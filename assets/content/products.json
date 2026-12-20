@@ -31,9 +31,9 @@
       "buttonLabel": "Ask about our agriculture",
       "reason": "General question",
       "gallery": [
-        { "image": "", "alt": "", "caption": "Crops in the garden (photo coming soon)" },
-        { "image": "", "alt": "", "caption": "Residents at work (photo coming soon)" },
-        { "image": "", "alt": "", "caption": "The harvest (photo coming soon)" }
+        { "image": "/assets/images/photos/plant-nursery.jpg", "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery", "caption": "Our plant nursery" },
+        { "image": "/assets/images/photos/papaya-rows.jpg", "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them", "caption": "Papaya rows with drip irrigation" },
+        { "image": "/assets/images/photos/cilantro-bed.jpg", "alt": "A long, thick bed of fresh cilantro growing in dark soil", "caption": "A bed of fresh cilantro" }
       ]
     },
     {

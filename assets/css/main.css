@@ -475,3 +475,10 @@ p + p { margin-top: 1em; }
 }
 /* Home: "Read more about our mission" link under the heading */
 .two-col h2 + .text-link { display: inline-block; margin-top: 18px; }
+/* Gallery photos: lift gently on hover and show a zoom cursor (click opens the photo viewer) */
+.gallery-item a { cursor: zoom-in; transition: transform .35s ease, box-shadow .35s ease; }
+.gallery-item a:hover, .gallery-item a:focus-visible { transform: translateY(-6px); box-shadow: var(--shadow); }
+.gallery-item a:hover img, .gallery-item a:focus-visible img { transform: scale(1.06); }
+.lightbox.is-open img { animation: lightbox-in .3s ease; }
+@keyframes lightbox-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gallery-item a { transition: none; } .gallery-item a:hover, .gallery-item a:focus-visible { transform: none; } .lightbox.is-open img { animation: none; } }
