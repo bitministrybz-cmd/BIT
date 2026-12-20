@@ -1,0 +1,45 @@
+{
+  "seo": {
+    "title": "About Us | Believe in Them Halfway House Ministry",
+    "description": "Believe in Them is a registered NGO in Belize: a halfway house ministry in Louisville, Corozal District, for people leaving prison or rehab."
+  },
+  "hero": {
+    "label": "About Us",
+    "heading": "Who we are",
+    "text": "A halfway house ministry in Louisville, Corozal District, giving people who are leaving prison or rehab a safe place to rebuild their lives."
+  },
+  "intro": {
+    "label": "Believe in Them Ministry",
+    "heading": "A bridge between old patterns and a new life",
+    "paragraphs": [
+      { "text": "Believe in Them is a halfway house ministry in Louisville, Corozal District, Belize. We open our doors to people transitioning out of drug and alcohol rehab and out of prison, and we walk with them as they rebuild their lives." },
+      { "text": "Residents receive safe transitional housing, emotional and spiritual support, skills training and mentorship, and help returning to the community. The house is free for the people who live there." },
+      { "text": "Life at the house is about rebuilding, not just recovering. Residents grow much of their own food, practise trades such as woodworking and masonry, and take on small projects. Many arrive with real skills, and where we can, we help them put those skills to work." }
+    ],
+    "image": "assets/images/photos/first-house.jpg",
+    "imageAlt": "The Believe in Them house in Louisville, a long building with blue doors and a covered porch",
+    "imageCaption": "Our house in Louisville, Corozal District"
+  },
+  "registered": {
+    "show": true,
+    "label": "Registered NGO",
+    "heading": "A registered non-governmental organization",
+    "text": "Believe in Them Ministry was registered as a non-governmental organization (NGO) in Belize in 2025, in accordance with the Non-Governmental Organisations Act of Belize."
+  },
+  "explore": {
+    "label": "Get to know us",
+    "heading": "Learn more about the ministry",
+    "cards": [
+      { "icon": "heart", "title": "Our Story", "text": "How a painful pattern of people returning to prison and rehab sparked the vision for Believe in Them.", "linkLabel": "Read our story", "link": "about.html" },
+      { "icon": "sprout", "title": "Our Mission", "text": "What we set out to do, and what our mission means in daily life at the house.", "linkLabel": "Read our mission", "link": "mission.html" },
+      { "icon": "people", "title": "Our Board", "text": "Meet the people who lead the ministry and guide its work.", "linkLabel": "Meet the board", "link": "board.html" },
+      { "icon": "tools", "title": "Our Products", "text": "Crops, custom-built furniture and masonry: the work our residents do with their hands.", "linkLabel": "See our products", "link": "products.html" }
+    ]
+  },
+  "cta": {
+    "heading": "Believe in them with us",
+    "text": "Your time, your skills, your prayers and your gifts all help someone rebuild their life. Find the way that fits you.",
+    "buttonLabel": "Get Involved",
+    "buttonLink": "get-involved.html"
+  }
+}

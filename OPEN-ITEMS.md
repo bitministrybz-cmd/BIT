@@ -5,15 +5,30 @@ Tick or delete each line when it is resolved. Nothing on the site was invented: 
 ## Content to confirm with the board
 - [ ] **Bank account name**: the brochure says "Believe in them Halfway house ltd". The site shows "Believe in Them Halfway House Ltd." Confirm the exact name the bank uses, and re-check account number 2110070865 (Site Settings > Donation Details).
 - [ ] **EMMC giving**: confirm with EMMC that gifts made under the designation "Belize: Halfway House Ministry" reach Believe in Them, and whether EMMC issues receipts (the site makes no tax or receipt claims).
-- [ ] **Board photos** were cut from the brochure screenshot, so they are small and a little soft. Send the original photos (square, at least 400 x 400 px) and replace them in the CMS (Our Story > Board Members).
+- [ ] **Board photos** were cut from the brochure screenshot, so they are small and a little soft. Send the original photos (portrait or square, at least 600 px wide) and replace them in the CMS (Our Board > Board Members).
 - [ ] **Logo**: the header uses a redrawn copy of the house icon (`assets/images/logos/logo-mark.svg`). If the designer has the original logo file (SVG or PNG with transparent background), send it.
 - [ ] **More photos**: only one facility photo exists. Photos of the inside, the porch, volunteers or work days would make the pages richer. Only use photos of residents with their written permission.
 - [ ] **"What We Provide" card descriptions** on the Homepage were written from the brochure wording (one sentence each). Edit them if the board wants different wording.
 - [ ] **Who the house serves**: the brochure says "more men". Confirm whether the house is for men only, and whether to add details such as how to apply or refer someone, house rules, or length of stay.
 - [ ] **Full street address**: the site shows only "Louisville, Corozal District, Belize". Decide whether the full address should be public (residents' privacy).
-- [ ] **Registered status / NGO / tax-deductible**: the design mockups mentioned these, but they are NOT on the site because they were not confirmed. Add only if true and documented.
-- [ ] **Workshop, furniture, plants, "hire a graduate"**: these mockup ideas were left out because they are not current programs. Add pages later if they start.
+- [ ] **Tax-deductible**: not claimed anywhere on the site (the Terms of Use say so). Add only if true and documented. (NGO registration in 2025 is now on About Us, as confirmed by the owner.)
+- [x] **Furniture, agriculture, hiring residents**: now on Our Products and Get Involved, as confirmed by the owner.
 - [ ] **Facebook or other social pages**: none known. Add them in Site Settings > Footer > Social Media Links.
+
+## New pages (added December 2026): placeholders to fill in
+Every placeholder on the site starts with **[Placeholder** or **[Sample**, so you can find them all by searching for "[" in the CMS.
+- [ ] **NGO registration**: About Us says only "registered as an NGO in Belize in 2025, in accordance with the Non-Governmental Organisations Act". When you have the exact date (and number, if you want it public), add it in About Us > Registered NGO Box.
+- [ ] **Board bios**: one short bio (2 to 3 sentences) per board member (Our Board > Board Members). Send the new portrait photos too; they will show in the circles.
+- [ ] **Office hours**: days, hours and a visiting note (Contact > Office Hours). Not copied from EMMC on purpose.
+- [ ] **Products photos**: agriculture, custom furniture and masonry photos (Our Products > each area > Gallery). Until then each shows a "photo coming soon" tile.
+- [ ] **Produce**: the Agriculture section says residents grow much of their own food. Confirm whether produce is also sold before saying so.
+- [ ] **Custom furniture**: the page says "we take custom orders". Confirm, and decide whether to mention prices or delivery.
+- [ ] **Events**: delete the sample event and add real ones (Events & Gallery > Events), each with its date, description and photos.
+- [ ] **Resource Center**: upload the brochure PDF and write and upload the referral guide; list visiting trainers and counselors only with their permission.
+- [ ] **Opportunities**: none listed, so the page shows "no open positions right now". Add roles in Get Involved > Opportunities when there are any.
+- [ ] **"What guides us"** on Our Mission (second chances, dignity, faith, work and responsibility) was written from the brochure's tone. Have the board confirm or edit it.
+- [ ] **Give in Kind** says the house, solar panels and furniture were all donated. Confirm the wording is accurate, and consider adding a "what we need right now" list.
+- [ ] **Privacy Policy and Terms of Use** are standard starting texts for a small NGO in Belize. Have them reviewed by a lawyer or advisor in Belize before relying on them, and update the "Last updated" line after any change.
 
 ## Accounts and setup (done by the owner; never paste secrets in chat or commit them)
 - [ ] Push the code to GitHub `bitministrybz-cmd/BIT` (main branch)

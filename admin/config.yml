@@ -46,7 +46,16 @@ collections:
             hint: "The links in the top menu and footer, in order. Click 'Add Menu Links' to add one, the X to remove one, or drag to reorder. The Link must be a real page file name."
             fields:
               - { label: "Words Shown", name: "label", widget: "string", hint: "Example: Our Story" }
-              - { label: "Link", name: "href", widget: "string", hint: "The page file name: index.html, about.html, give.html or contact.html" }
+              - { label: "Link", name: "href", widget: "string", hint: "The page file name, e.g. about-us.html. In the footer only these top-level links are listed." }
+              - label: "Drop-down Links"
+                name: "children"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                hint: "Optional. Links shown in a small drop-down under this menu item (on phones, behind the arrow). Leave empty for a plain link. Repeat the main page as the first entry so it is easy to find."
+                fields:
+                  - { label: "Words Shown", name: "label", widget: "string", hint: "Example: Our Mission" }
+                  - { label: "Link", name: "href", widget: "string", hint: "A page file name, optionally with a section, e.g. products.html#woodworking" }
           - label: "Menu Button"
             name: "navButton"
             widget: "object"
@@ -95,6 +104,15 @@ collections:
               - { label: "Short Description", name: "blurb", widget: "text", hint: "One sentence under the name in the footer." }
               - { label: "Copyright Line", name: "copyright", widget: "string", hint: "Bottom-left of the footer." }
               - { label: "Credit Line", name: "credit", widget: "string", required: false, hint: "Bottom-right of the footer." }
+              - label: "Legal Links"
+                name: "legal"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                hint: "Small links at the very bottom of every page: Privacy Policy and Terms of Use."
+                fields:
+                  - { label: "Words Shown", name: "label", widget: "string" }
+                  - { label: "Link", name: "href", widget: "string", hint: "privacy.html or terms.html" }
               - label: "Social Media Links"
                 name: "social"
                 widget: "list"
@@ -159,6 +177,8 @@ collections:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Mission Statement", name: "text", widget: "text", hint: "Shown in large serif type on the right." }
+              - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Link under the heading to the full Our Mission page. Leave empty to hide it." }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: mission.html" }
           - label: "What We Provide"
             name: "provide"
             widget: "object"
@@ -287,19 +307,13 @@ collections:
           - label: "Board Members"
             name: "board"
             widget: "object"
+            hint: "The names, roles and photos are edited once, on the Our Board page, and appear here too."
             fields:
               - { label: "Show this section?", name: "show", widget: "boolean", default: true }
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Heading", name: "heading", widget: "string" }
-              - label: "Members"
-                name: "members"
-                widget: "list"
-                summary: "{{fields.name}} ({{fields.role}})"
-                hint: "Click 'Add Members' to add a person, X to remove, drag to reorder."
-                fields:
-                  - { label: "Name", name: "name", widget: "string" }
-                  - { label: "Role", name: "role", widget: "string", hint: "Example: Chairman" }
-                  - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Square head-and-shoulders photo, at least 400 x 400 px, JPG under 200 KB. Shown in a circle. Without a photo, the person's initials are shown." }
+              - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Button under the photos, leading to the Our Board page. Leave empty to hide it." }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: board.html" }
           - label: "Looking Ahead (dark)"
             name: "vision"
             widget: "object"
@@ -310,6 +324,457 @@ collections:
               - { label: "Text", name: "text", widget: "text" }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
               - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+
+  # ---------- ABOUT US ----------
+  - name: "aboutus"
+    label: "About Us"
+    files:
+      - file: "assets/content/aboutus.json"
+        label: "About Us page"
+        name: "aboutus"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Who We Are"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                hint: "Each box becomes ONE paragraph, in this order. The first one is shown slightly larger."
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string" }
+              - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false }
+          - label: "Registered NGO Box"
+            name: "registered"
+            widget: "object"
+            hint: "The box under the photo. Only state registration facts the board can document."
+            fields:
+              - { label: "Show this box?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text", hint: "Add the exact registration date and number here once you have them." }
+          - label: "Learn More Cards"
+            name: "explore"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Four cards look best."
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "A page file name, e.g. mission.html" }
+          - &cta
+            label: "Closing Call to Action (dark)"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false, hint: "A page file name, e.g. contact.html" }
+
+  # ---------- OUR MISSION ----------
+  - name: "mission"
+    label: "Our Mission"
+    files:
+      - file: "assets/content/mission.json"
+        label: "Our Mission page"
+        name: "mission"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Mission Statement"
+            name: "statement"
+            widget: "object"
+            hint: "The Homepage has its own copy of the mission statement (Homepage > Our Mission). Keep the two the same."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Mission Statement", name: "text", widget: "text", hint: "Shown large, in the middle of the page." }
+              - { label: "Text Under It", name: "intro", widget: "text", required: false }
+          - label: "What It Means (cards)"
+            name: "meaning"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Cards"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Three cards look best."
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Why It Matters"
+            name: "why"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - { label: "Quote Beside the Text", name: "quote", widget: "text" }
+          - label: "What Guides Us (green)"
+            name: "values"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - *icon
+                  - { label: "Text", name: "text", widget: "text", hint: "Start with the value, then a full stop. Example: Dignity. Every resident is treated with respect." }
+          - label: "Our Vision (dark)"
+            name: "vision"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+
+  # ---------- OUR BOARD ----------
+  - name: "board"
+    label: "Our Board"
+    files:
+      - file: "assets/content/board.json"
+        label: "Our Board page"
+        name: "board"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Board Members"
+            name: "members"
+            widget: "list"
+            summary: "{{fields.name}} ({{fields.role}})"
+            hint: "Also shown on the Our Story page. Click 'Add Board Members' to add a person, X to remove, drag to reorder."
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string", hint: "Example: Chairman" }
+              - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Head-and-shoulders photo, portrait (upright) or square, at least 600 px wide, JPG under 300 KB. Shown in a circle, so keep the face in the upper middle. Without a photo, the person's initials are shown." }
+              - { label: "Short Bio", name: "bio", widget: "text", required: false, hint: "Two or three sentences. Shown on the Our Board page only." }
+          - *cta
+
+  # ---------- OUR PRODUCTS ----------
+  - name: "products"
+    label: "Our Products"
+    files:
+      - file: "assets/content/products.json"
+        label: "Our Products page"
+        name: "products"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Intro"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Product Areas"
+            name: "areas"
+            widget: "list"
+            summary: "{{fields.label}}"
+            hint: "Each area (Agriculture, Woodworking, Masonry) gets a card at the top of the page and its own section with text and a photo gallery. Click 'Add Product Areas' to add another trade."
+            fields:
+              - { label: "Section Link Name", name: "anchor", widget: "string", hint: "One lowercase word used in links, e.g. woodworking makes products.html#woodworking. The menu links to these, so change the menu too if you change it." }
+              - *icon
+              - { label: "Name", name: "label", widget: "string", hint: "Example: Woodworking" }
+              - { label: "Heading", name: "heading", widget: "string", hint: "Example: Custom-built furniture" }
+              - { label: "Card Summary", name: "summary", widget: "string", required: false, hint: "One short line on the card at the top of the page." }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - label: "Highlights"
+                name: "highlights"
+                widget: "list"
+                summary: "{{fields.item}}"
+                hint: "Short points shown in a list beside the text."
+                fields:
+                  - { label: "Highlight", name: "item", widget: "string" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "The button opens the contact form. Leave empty to hide it." }
+              - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Picked automatically in the contact form. Must match a reason in Site Settings > Contact Information." }
+              - label: "Gallery"
+                name: "gallery"
+                widget: "list"
+                required: false
+                summary: "{{fields.caption}}"
+                hint: "Photos under this section. Three or six look best. A photo can be clicked to see it larger. An item with no photo shows a 'coming soon' tile."
+                fields:
+                  - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
+                  - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
+                  - &galleryCaption { label: "Caption", name: "caption", widget: "string", required: false, hint: "Short line under the photo." }
+          - *cta
+
+  # ---------- EVENTS & GALLERY ----------
+  - name: "events"
+    label: "Events & Gallery"
+    files:
+      - file: "assets/content/events.json"
+        label: "Events & Gallery page"
+        name: "events"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Events"
+            name: "events"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "Text When There Are No Events", name: "emptyText", widget: "text" }
+              - label: "Events"
+                name: "items"
+                widget: "list"
+                required: false
+                summary: "{{fields.date}}: {{fields.title}}"
+                hint: "Newest first is usually best. Each event can have its own photo gallery. Delete the sample event before publishing."
+                fields:
+                  - { label: "Upcoming or Past", name: "status", widget: "select", options: [{ label: "Upcoming", value: "upcoming" }, { label: "Past", value: "past" }], default: "upcoming" }
+                  - { label: "Event Name", name: "title", widget: "string" }
+                  - { label: "Date", name: "date", widget: "string", hint: "Write it as you want it shown. Example: Saturday, 14 March 2026, 9:00 am" }
+                  - { label: "Place", name: "location", widget: "string", required: false }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - label: "Event Photos"
+                    name: "gallery"
+                    widget: "list"
+                    required: false
+                    summary: "{{fields.caption}}"
+                    fields:
+                      - *galleryImage
+                      - *galleryAlt
+                      - *galleryCaption
+          - label: "Photo Gallery"
+            name: "gallery"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Photos"
+                name: "photos"
+                widget: "list"
+                required: false
+                summary: "{{fields.caption}}"
+                hint: "Only use photos of residents with their written permission."
+                fields:
+                  - *galleryImage
+                  - *galleryAlt
+                  - *galleryCaption
+          - *cta
+
+  # ---------- GET INVOLVED ----------
+  - name: "involved"
+    label: "Get Involved"
+    files:
+      - file: "assets/content/involved.json"
+        label: "Get Involved page"
+        name: "involved"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Intro"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+          - label: "Ways to Help (cards)"
+            name: "ways"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Each card has a button. With a Link, the button goes to that page; without one, it opens the contact form with the Contact Reason already picked."
+                fields:
+                  - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. training makes get-involved.html#training" }
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+                  - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Leave empty to open the contact form instead." }
+                  - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
+          - label: "Give in Kind"
+            name: "inkind"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - { label: "List Heading", name: "listHeading", widget: "string", hint: "Above the list beside the photo." }
+              - label: "What Was Donated"
+                name: "donated"
+                widget: "list"
+                summary: "{{fields.item}}"
+                fields:
+                  - { label: "Item", name: "item", widget: "string" }
+              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string" }
+              - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Opens the contact form. Leave empty to hide it." }
+              - { label: "Contact Reason", name: "reason", widget: "string", required: false }
+          - label: "Opportunities"
+            name: "opportunities"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "Text When Nothing Is Open", name: "emptyText", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", hint: "Opens the contact form." }
+              - { label: "Contact Reason", name: "reason", widget: "string", required: false }
+              - label: "Open Positions"
+                name: "items"
+                widget: "list"
+                required: false
+                summary: "{{fields.type}}: {{fields.title}}"
+                hint: "Add one per open role. Remove it when it is filled."
+                fields:
+                  - { label: "Type", name: "type", widget: "select", options: ["Paid position", "Volunteer", "Internship", "Work for a resident"], default: "Volunteer" }
+                  - { label: "Role", name: "title", widget: "string" }
+                  - { label: "Time Commitment", name: "commitment", widget: "string", required: false, hint: "Example: Two Saturdays a month, or Full time" }
+                  - { label: "Description", name: "text", widget: "text" }
+                  - { label: "How to Apply", name: "howToApply", widget: "text", required: false, hint: "Example: Email a short letter to ... by 31 March." }
+          - *cta
+
+  # ---------- RESOURCE CENTER ----------
+  - name: "resources"
+    label: "Resource Center"
+    files:
+      - file: "assets/content/resources.json"
+        label: "Resource Center page"
+        name: "resources"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Downloads"
+            name: "downloads"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "Words When No File Yet", name: "comingSoon", widget: "string", hint: "Shown on a card that has no file yet." }
+              - label: "Documents"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - { label: "File", name: "file", widget: "file", required: false, hint: "Upload a PDF, under 5 MB. Leave empty to show 'Coming soon'." }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+          - label: "Visiting Trainers and Counselors"
+            name: "trainers"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "People"
+                name: "people"
+                widget: "list"
+                summary: "{{fields.name}}"
+                hint: "Ask each person before listing their name."
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "What They Offer", name: "focus", widget: "string", required: false, hint: "Example: Counseling, Carpentry training, Mentorship" }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+          - *cta
 
   # ---------- WAYS TO GIVE ----------
   - name: "give"
@@ -416,6 +881,23 @@ collections:
               - { label: "Message Box Heading", name: "messageHeading", widget: "string" }
               - { label: "Message Box Text", name: "messageText", widget: "text" }
               - { label: "Message Button Words", name: "messageButton", widget: "string", hint: "This button opens the contact form." }
+          - label: "Office Hours"
+            name: "hours"
+            widget: "object"
+            hint: "Shown under the contact boxes. Replace every [Placeholder] before publishing."
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text", required: false }
+              - label: "Hours"
+                name: "rows"
+                widget: "list"
+                summary: "{{fields.days}}: {{fields.time}}"
+                hint: "One line per group of days. Example: Monday to Friday / 8:00 am to 5:00 pm"
+                fields:
+                  - { label: "Days", name: "days", widget: "string" }
+                  - { label: "Hours", name: "time", widget: "string", hint: "Example: 8:00 am to 5:00 pm, or Closed" }
+              - { label: "Note Under the Hours", name: "note", widget: "text", required: false }
           - label: "Map"
             name: "map"
             widget: "object"
@@ -432,3 +914,33 @@ collections:
               - { label: "Text", name: "text", widget: "text" }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
               - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+
+  # ---------- PRIVACY POLICY & TERMS OF USE ----------
+  - name: "legal"
+    label: "Privacy & Terms"
+    files:
+      - file: "assets/content/privacy.json"
+        label: "Privacy Policy"
+        name: "privacy"
+        fields: &legalFields
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - { label: "Last Updated Line", name: "updated", widget: "string", hint: "Change the date whenever you change the text." }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "body", widget: "text", hint: "Leave a blank line between paragraphs. Start lines with a dash and a space (- ) to make a bulleted list." }
+      - file: "assets/content/terms.json"
+        label: "Terms of Use"
+        name: "terms"
+        fields: *legalFields

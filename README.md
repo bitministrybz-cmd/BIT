@@ -27,11 +27,21 @@ browser-based Content Manager (CMS) at `believeinthem.org/admin`, so most edits 
 
 | Section | What you can change |
 |---|---|
-| Site Settings | logo, menu links, Donate button, contact person/phone/email, **bank and EMMC donation details** (used on the Ways to Give page AND the donation pop-up), footer, contact-form service |
-| Homepage | top section and photo, question band, mission, What We Provide cards, story preview, quote, How You Can Help, Ways to Give cards, closing call to action |
-| Our Story | story paragraphs and photo, belief quote, mission + What We Provide list, board members (name, role, photo), Looking Ahead |
+| Site Settings | logo, menu links (with their drop-down links), Donate button, contact person/phone/email, **bank and EMMC donation details** (used on the Ways to Give page AND the donation pop-up), footer (including the Privacy Policy and Terms of Use links), contact-form service |
+| Homepage | top section and photo, question band, mission (with a link to the Our Mission page), What We Provide cards, story preview, quote, How You Can Help, Ways to Give cards, closing call to action |
+| Our Story | story paragraphs and photo, belief quote, mission + What We Provide list, board heading and button (the members themselves are edited on Our Board), Looking Ahead |
+| About Us | who we are, photo, Registered NGO box, Learn more cards, closing call to action |
+| Our Mission | mission statement, What it means cards, Why it matters, What guides us, Our vision |
+| Our Board | board members: name, role, photo and short bio (also shown on Our Story) |
+| Our Products | intro, and each product area (Agriculture, Woodworking, Masonry): text, highlights, contact button and photo gallery; add more areas with **Add Product Areas** |
+| Events & Gallery | events (upcoming or past, date, place, description, their own photos) and the general photo gallery |
+| Get Involved | intro, Ways to Help cards, Give in Kind, Opportunities (open positions), closing call to action |
+| Resource Center | downloadable documents (upload a PDF) and visiting trainers and counselors |
+| Privacy & Terms | the Privacy Policy and Terms of Use pages |
 | Ways to Give | intro, bank / EMMC / pledge option text, EMMC steps, What your gift helps do, vision photo + text |
-| Contact | intro, message box, map place, closing call to action |
+| Contact | intro, message box, office hours, map place, closing call to action |
+
+Buttons that say things like "Order custom furniture" or "Offer your skills" open the contact form with the right reason already picked. The reason must match one of the Reasons for Contact in Site Settings.
 
 Tips: use **Add …** for new items, **X** to delete, arrows/drag to reorder; press Enter twice for a new paragraph; use the **Show …?** switches to hide a section instead of deleting it; double-check bank/account numbers.
 
@@ -40,7 +50,9 @@ Tips: use **Add …** for new items, **X** to delete, arrows/drag to reorder; pr
 |---|---|
 | Homepage top photo | ~1600 × 1200 px (4:3), JPG under 500 KB |
 | Story / vision photos | ~1600 × 1000 px, JPG under 500 KB |
-| Board member photo | square, at least 400 × 400 px, JPG under 200 KB |
+| Board member photo | portrait or square head-and-shoulders, at least 600 px wide, JPG under 300 KB (shown in a circle) |
+| Gallery photos (products, events) | ~1600 × 1200 px (4:3), JPG under 500 KB |
+| Documents (Resource Center) | PDF under 5 MB |
 | Logo icon | SVG or PNG with transparent background, ~200 px |
 
 Photos are shrunk automatically in the browser (max 1600 px), and the deploy workflow also shrinks any new photo pushed with git.
@@ -52,7 +64,8 @@ Icons are simple line drawings in `assets/images/icons/` (editors choose them fr
 
 ## Project structure
 ```
-index.html, about.html, give.html, contact.html   pages           404.html   error page      robots.txt, sitemap.xml (generated)
+index.html, about.html (Our Story), about-us.html, mission.html, board.html, products.html, events.html,
+get-involved.html, give.html, resources.html, contact.html, privacy.html, terms.html   pages           404.html   error page      robots.txt, sitemap.xml (generated)
 scripts/build.js       writes JSON into the pages        scripts/validate-cms.py   consistency check
 admin/                 Decap CMS (index.html, config.yml, image-compress.js, preview-templates.js)
 assets/content/*.json  the content      assets/css/main.css   assets/js/main.js   assets/images/

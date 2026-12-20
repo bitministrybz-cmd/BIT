@@ -4,10 +4,27 @@
   "logoSubline": "Louisville, Corozal District, Belize",
   "logo": "assets/images/logos/logo-mark.svg",
   "nav": [
-    { "label": "Home", "href": "index.html" },
-    { "label": "Our Story", "href": "about.html" },
-    { "label": "Ways to Give", "href": "give.html" },
-    { "label": "Contact", "href": "contact.html" }
+    { "label": "Home", "href": "index.html", "children": [] },
+    { "label": "About Us", "href": "about-us.html", "children": [
+      { "label": "About Us", "href": "about-us.html" },
+      { "label": "Our Story", "href": "about.html" },
+      { "label": "Our Mission", "href": "mission.html" },
+      { "label": "Our Board", "href": "board.html" }
+    ] },
+    { "label": "Our Products", "href": "products.html", "children": [
+      { "label": "All Products", "href": "products.html" },
+      { "label": "Agriculture", "href": "products.html#agriculture" },
+      { "label": "Woodworking", "href": "products.html#woodworking" },
+      { "label": "Masonry", "href": "products.html#masonry" }
+    ] },
+    { "label": "Events", "href": "events.html", "children": [] },
+    { "label": "Get Involved", "href": "get-involved.html", "children": [
+      { "label": "Ways to Help", "href": "get-involved.html" },
+      { "label": "Ways to Give", "href": "give.html" },
+      { "label": "Opportunities", "href": "get-involved.html#opportunities" },
+      { "label": "Resource Center", "href": "resources.html" }
+    ] },
+    { "label": "Contact", "href": "contact.html", "children": [] }
   ],
   "navButton": { "label": "Donate", "href": "give.html" },
   "contact": {
@@ -21,6 +38,10 @@
       { "reason": "Make a pledge" },
       { "reason": "Donation" },
       { "reason": "Volunteering or in-kind help" },
+      { "reason": "Training, counseling or mentorship" },
+      { "reason": "Employ or sponsor a resident" },
+      { "reason": "Custom furniture or a project" },
+      { "reason": "Prayer or church partnership" },
       { "reason": "Housing a loved one" }
     ],
     "successMessage": "Thank you for reaching out. We have received your message and will be in touch soon."
@@ -42,6 +63,10 @@
     "blurb": "A halfway house ministry restoring broken lives to build a better society.",
     "copyright": "© Believe in Them Halfway House Ministry",
     "credit": "Built by Kismet Code Digital.",
+    "legal": [
+      { "label": "Privacy Policy", "href": "privacy.html" },
+      { "label": "Terms of Use", "href": "terms.html" }
+    ],
     "social": []
   },
   "emailjs": {

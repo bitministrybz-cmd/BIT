@@ -82,7 +82,8 @@ var HomePreview = createClass({
       hidden(q) ? hiddenNote("question band") : h("section", { className: "section-tight bg-slate question-band on-dark" },
         h("div", { className: "wrap" }, h("h2", {}, q.heading || ""), h("p", {}, q.text || ""))),
       h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
-        h("div", {}, h("span", { className: "label" }, m.label || ""), h("h2", {}, m.heading || "")),
+        h("div", {}, h("span", { className: "label" }, m.label || ""), h("h2", {}, m.heading || ""),
+          m.linkLabel ? h("span", { className: "text-link", style: { display: "inline-block", marginTop: "18px" } }, m.linkLabel + " →") : null),
         h("p", { className: "mission-statement" }, m.text || ""))),
       h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("span", { className: "label" }, pr.label || ""), h("h2", {}, pr.heading || "")),
@@ -129,13 +130,8 @@ var AboutPreview = createClass({
           h("ul", { className: "provide-list" }, arr(m.provide).map(function (x, i) { return h("li", { key: i }, x.item || ""); }))))),
       hidden(bo) ? hiddenNote("board") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("span", { className: "label" }, bo.label || ""), h("h2", {}, bo.heading || "")),
-        h("div", { className: "board-grid" }, arr(bo.members).map(function (mb, i) {
-          var initials = String(mb.name || "").replace(/^(mr|mrs|ms|dr|pastor)\.?\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2)
-            .map(function (w) { return w[0].toUpperCase(); }).join("");
-          return h("article", { key: i, className: "member" },
-            mb.photo ? h("img", { src: img(p, mb.photo), alt: mb.name || "" }) : h("div", { className: "member-initials" }, initials),
-            h("h3", {}, mb.name || ""), h("p", {}, mb.role || ""));
-        })))),
+        h("p", { className: "preview-note", style: { margin: "0 0 12px" } }, "The board members' names, roles and photos are edited on the Our Board page and appear here."),
+        bo.linkLabel ? h("div", { className: "button-row center-row" }, btn(bo.linkLabel, "btn btn-outline")) : null)),
       hidden(v) ? hiddenNote("Looking Ahead") : ctaBand(v, v.label)
     );
   }
@@ -184,7 +180,14 @@ var ContactPreview = createClass({
         h("p", { className: "preview-note", style: { margin: 0 } }, "The contact boxes (" + (det.personLabel || "contact person") + ", phone, email, location) come from Site Settings."),
         h("div", { className: "message-box" },
           h("div", {}, h("h3", {}, det.messageHeading || ""), h("p", {}, det.messageText || "")),
-          btn(det.messageButton, "btn btn-primary")))),
+          btn(det.messageButton, "btn btn-primary")),
+        hidden(d.hours) ? hiddenNote("office hours") : h("div", { className: "two-col top hours-row" },
+          h("div", {}, h("h2", {}, (d.hours || {}).heading || ""), h("p", { className: "hours-text" }, (d.hours || {}).text || "")),
+          h("div", { className: "give-panel" },
+            h("dl", { className: "bank-card hours-card" }, arr((d.hours || {}).rows).map(function (r, i) {
+              return h("div", { key: i }, h("dt", {}, r.days || ""), h("dd", {}, r.time || ""));
+            })),
+            h("p", { className: "give-note" }, (d.hours || {}).note || ""))))),
       hidden(m) ? hiddenNote("map") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap two-col" },
         h("div", {}, h("h2", {}, m.heading || ""), h("p", { style: { marginTop: "16px" } }, m.text || "")),
         h("div", { className: "map-frame", style: { padding: "40px", textAlign: "center" } }, "Map of: " + (m.query || "(not set)")))),
@@ -207,7 +210,10 @@ var SitePreview = createClass({
             h("span", { className: "brand-name" }, d.siteName || ""),
             d.logoSubline ? h("span", { className: "brand-sub" }, d.logoSubline) : null)))),
       h("ul", { className: "nav-menu", style: { display: "flex", flexWrap: "wrap", padding: "10px 28px" } },
-        arr(d.nav).map(function (n, i) { return h("li", { key: i }, h("a", {}, n.label || "")); }),
+        arr(d.nav).map(function (n, i) {
+          var kids = arr(n.children).map(function (c) { return c.label; }).filter(Boolean);
+          return h("li", { key: i }, h("a", { title: kids.join(", ") }, (n.label || "") + (kids.length ? " ▾" : "")));
+        }),
         nb.label ? h("li", { className: "nav-cta" }, h("span", { className: "btn btn-primary btn-small" }, nb.label)) : null),
       h("div", { style: { padding: "28px", background: "#e9e4da" } },
         h("div", { className: "modal-card donation-card", style: { opacity: 1, transform: "none", margin: "0 auto", maxHeight: "none" } },
@@ -228,8 +234,235 @@ var SitePreview = createClass({
         h("div", { className: "footer-grid" },
           h("div", { className: "footer-brand" }, h("p", { className: "footer-name" }, d.siteName || ""), h("p", {}, f.blurb || "")),
           h("div", {}, h("h2", { className: "footer-heading" }, "Contact"), h("p", {}, c.person || ""), h("p", {}, c.phone || ""), h("p", {}, c.email || ""), h("p", {}, c.address || ""))),
-        h("div", { className: "footer-bottom" }, h("span", {}, f.copyright || ""), h("span", {}, f.credit || "")))
+        h("div", { className: "footer-bottom" }, h("span", {}, f.copyright || ""),
+          h("span", { className: "footer-legal" }, arr(f.legal).map(function (l, i) { return h("a", { key: i }, l.label || ""); })),
+          h("span", {}, f.credit || "")))
     );
   }
 });
 CMS.registerPreviewTemplate("site", SitePreview);
+
+/* ==========================================================================
+   Added pages
+   ========================================================================== */
+function paras(list, leadFirst) {
+  return arr(list).map(function (x, i) { return h("p", { key: i, className: leadFirst && i === 0 ? "lead" : "" }, x.text || ""); });
+}
+function newCta(o) {
+  o = o || {};
+  return h("section", { className: "section bg-slate cta-band on-dark" }, h("div", { className: "wrap" },
+    h("h2", {}, or(o.heading, "Heading")), h("p", {}, o.text || ""), btn(o.buttonLabel, "btn btn-primary")));
+}
+function previewInitials(name) {
+  return String(name || "").replace(/^(mr|mrs|ms|dr|pastor)\.?\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2)
+    .map(function (w) { return w[0].toUpperCase(); }).join("");
+}
+function previewGallery(props, list, iconName) {
+  if (!arr(list).length) return null;
+  return h("div", { className: "gallery" }, arr(list).map(function (g, i) {
+    return h("figure", { key: i, className: "gallery-item" + (g.image ? "" : " is-placeholder") },
+      g.image ? h("a", {}, h("img", { src: img(props, g.image), alt: g.alt || "" }))
+        : h("div", { className: "gallery-placeholder" }, icon(iconName)),
+      g.caption ? h("figcaption", {}, g.caption) : null);
+  }));
+}
+function contactBtn(label, cls) { return label ? h("span", { className: cls }, label) : null; }
+
+/* ---------- About Us ---------- */
+CMS.registerPreviewTemplate("aboutus", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry), it = d.intro || {}, r = d.registered || {}, ex = d.explore || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+        h("div", {}, h("span", { className: "label" }, it.label || ""), h("h2", { className: "section-title" }, it.heading || ""),
+          h("div", { className: "story-body" }, paras(it.paragraphs, true))),
+        h("div", {}, figure(p, it, "story-photo"),
+          hidden(r) ? hiddenNote("Registered NGO box") : h("aside", { className: "registered-card" }, icon("handshake"),
+            h("div", {}, h("span", { className: "label" }, r.label || ""), h("h3", {}, r.heading || ""), h("p", {}, r.text || "")))))),
+      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, ex.label || ""), h("h2", {}, ex.heading || "")),
+        h("div", { className: "give-cards cols-4" }, arr(ex.cards).map(function (c, i) {
+          return h("article", { key: i, className: "give-card" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""),
+            c.linkLabel ? h("span", { className: "text-link" }, c.linkLabel + " →") : null);
+        })))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Our Mission ---------- */
+CMS.registerPreviewTemplate("mission", createClass({
+  render: function () {
+    var d = previewData(this.props.entry), st = d.statement || {}, me = d.meaning || {}, w = d.why || {}, va = d.values || {}, v = d.vision || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap narrow center-text" },
+        h("span", { className: "label" }, st.label || ""), h("p", { className: "mission-statement mission-feature" }, st.text || ""),
+        h("p", { className: "mission-intro" }, st.intro || ""))),
+      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, me.label || ""), h("h2", {}, me.heading || "")),
+        h("div", { className: "pillars cols-3" }, arr(me.items).map(function (c, i) {
+          return h("article", { key: i, className: "pillar" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""));
+        })))),
+      hidden(w) ? hiddenNote("Why it matters") : h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+        h("div", {}, h("span", { className: "label" }, w.label || ""), h("h2", { className: "section-title" }, w.heading || ""),
+          h("div", { className: "story-body" }, paras(w.paragraphs, true))),
+        h("div", { className: "pull-quote side-quote" }, h("blockquote", {}, w.quote || "")))),
+      hidden(va) ? hiddenNote("What guides us") : h("section", { className: "section bg-sage" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, va.label || ""), h("h2", {}, va.heading || "")),
+        iconList(va.items))),
+      hidden(v) ? hiddenNote("Our vision") : ctaBand(v, v.label));
+  }
+}));
+
+/* ---------- Our Board ---------- */
+CMS.registerPreviewTemplate("board", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry);
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap" }, h("div", { className: "board-cards" },
+        arr(d.members).map(function (m, i) {
+          return h("article", { key: i, className: "board-card" },
+            h("div", { className: "board-photo" }, m.photo ? h("img", { src: img(p, m.photo), alt: m.name || "" })
+              : h("div", { className: "member-initials" }, previewInitials(m.name))),
+            h("h3", {}, m.name || ""), m.role ? h("p", { className: "board-role" }, m.role) : null,
+            m.bio ? h("p", { className: "board-bio" }, m.bio) : null);
+        })))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Our Products ---------- */
+CMS.registerPreviewTemplate("products", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry), it = d.intro || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("h2", {}, it.heading || ""), h("p", {}, it.text || "")),
+        h("div", { className: "pillars cols-3" }, arr(d.areas).map(function (a, i) {
+          return h("div", { key: i, className: "pillar pillar-link" }, icon(a.icon), h("h3", {}, a.label || ""),
+            a.summary ? h("p", {}, a.summary) : null, h("span", { className: "text-link" }, "See more ↓"));
+        })))),
+      arr(d.areas).map(function (a, i) {
+        return h("section", { key: i, className: "section product-area" + (i % 2 ? " bg-cream" : "") }, h("div", { className: "wrap" },
+          h("div", { className: "two-col top" },
+            h("div", {}, h("span", { className: "label" }, a.label || ""), h("h2", {}, a.heading || ""),
+              h("div", { className: "story-body area-text" }, paras(a.paragraphs, false)),
+              contactBtn(a.buttonLabel, "btn btn-primary")),
+            h("div", {}, h("ul", { className: "provide-list" }, arr(a.highlights).map(function (x, j) { return h("li", { key: j }, x.item || ""); })))),
+          previewGallery(p, a.gallery, a.icon)));
+      }),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Events & Gallery ---------- */
+CMS.registerPreviewTemplate("events", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry), ev = d.events || {}, g = d.gallery || {};
+    var items = arr(ev.items);
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head" }, h("span", { className: "label" }, ev.label || ""), h("h2", {}, ev.heading || ""), h("p", {}, ev.intro || "")),
+        h("div", { className: "event-list" }, items.length ? items.map(function (e, i) {
+          return h("article", { key: i, className: "event-card" },
+            h("div", { className: "event-head" },
+              h("div", {}, h("span", { className: "tag" + (e.status === "past" ? " tag-muted" : "") }, e.status === "past" ? "Past event" : "Upcoming"),
+                h("h3", {}, e.title || "")),
+              h("p", { className: "event-meta" }, e.date ? h("span", {}, icon("calendar"), e.date) : null, e.location ? h("span", {}, icon("pin"), e.location) : null)),
+            e.text ? h("p", {}, e.text) : null,
+            previewGallery(p, e.gallery, "calendar"));
+        }) : h("p", { className: "empty-note" }, ev.emptyText || "")))),
+      hidden(g) ? hiddenNote("photo gallery") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, g.label || ""), h("h2", {}, g.heading || ""), h("p", {}, g.intro || "")),
+        previewGallery(p, g.photos, "heart"))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Get Involved ---------- */
+CMS.registerPreviewTemplate("involved", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry), it = d.intro || {}, w = d.ways || {}, k = d.inkind || {}, o = d.opportunities || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+        h("div", {}, h("span", { className: "label" }, it.label || ""), h("h2", {}, it.heading || "")),
+        h("div", { className: "story-body" }, paras(it.paragraphs, true)))),
+      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, w.label || ""), h("h2", {}, w.heading || "")),
+        h("div", { className: "give-cards" }, arr(w.cards).map(function (c, i) {
+          return h("article", { key: i, className: "give-card" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""),
+            contactBtn(c.buttonLabel, "btn btn-outline btn-small card-btn"));
+        })))),
+      hidden(k) ? hiddenNote("Give in kind") : h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+        h("div", {}, h("span", { className: "label" }, k.label || ""), h("h2", { className: "section-title" }, k.heading || ""),
+          h("div", { className: "story-body" }, paras(k.paragraphs, true)), contactBtn(k.buttonLabel, "btn btn-primary")),
+        h("div", {}, figure(p, k, "story-photo"),
+          h("div", { className: "donated-box" }, h("h3", {}, k.listHeading || ""),
+            h("ul", { className: "provide-list" }, arr(k.donated).map(function (x, i) { return h("li", { key: i }, x.item || ""); })))))),
+      hidden(o) ? hiddenNote("Opportunities") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")),
+        h("div", { className: "opportunity-list" }, arr(o.items).length ? arr(o.items).map(function (j, i) {
+          return h("article", { key: i, className: "opportunity" }, h("div", {},
+            j.type ? h("span", { className: "tag" }, j.type) : null, h("h3", {}, j.title || ""),
+            j.commitment ? h("p", { className: "event-meta" }, h("span", {}, icon("calendar"), j.commitment)) : null,
+            h("p", {}, j.text || ""), j.howToApply ? h("p", { className: "muted" }, h("strong", {}, "How to apply: "), j.howToApply) : null),
+            contactBtn("Ask about this role", "btn btn-outline btn-small"));
+        }) : h("div", { className: "message-box" }, h("p", {}, o.emptyText || ""), contactBtn(o.buttonLabel, "btn btn-primary"))))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Resource Center ---------- */
+CMS.registerPreviewTemplate("resources", createClass({
+  render: function () {
+    var d = previewData(this.props.entry), dl = d.downloads || {}, t = d.trainers || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head" }, h("span", { className: "label" }, dl.label || ""), h("h2", {}, dl.heading || ""), h("p", {}, dl.intro || "")),
+        h("div", { className: "give-cards" }, arr(dl.items).map(function (r, i) {
+          return h("article", { key: i, className: "give-card" }, icon(r.icon), h("h3", {}, r.title || ""), h("p", {}, r.text || ""),
+            r.file ? h("span", { className: "text-link" }, (r.linkLabel || "Download") + " ↓") : h("span", { className: "tag tag-muted card-tag" }, dl.comingSoon || "Coming soon"));
+        })))),
+      hidden(t) ? hiddenNote("Visiting trainers and counselors") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, t.label || ""), h("h2", {}, t.heading || ""), h("p", {}, t.intro || "")),
+        h("div", { className: "contact-cards people-cards" }, arr(t.people).map(function (x, i) {
+          return h("article", { key: i, className: "contact-card person-card" },
+            h("div", { className: "member-initials" }, previewInitials(x.name).replace(/[^A-Z]/g, "") || "•"),
+            h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
+        })),
+        h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Privacy Policy / Terms of Use ---------- */
+function richParas(text) {
+  return String(text || "").split(/\n\s*\n/).map(function (chunk, i) {
+    var lines = chunk.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return null;
+    if (lines.every(function (l) { return /^[-*•]\s+/.test(l); })) {
+      return h("ul", { key: i }, lines.map(function (l, j) { return h("li", { key: j }, l.replace(/^[-*•]\s+/, "")); }));
+    }
+    return h("p", { key: i }, lines.join(" "));
+  });
+}
+var LegalPreview = createClass({
+  render: function () {
+    var d = previewData(this.props.entry);
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap narrow legal-body" },
+        h("p", { className: "legal-updated" }, d.updated || ""), h("p", { className: "lead" }, d.intro || ""),
+        arr(d.sections).map(function (s, i) {
+          return h("section", { key: i, className: "legal-section" }, h("h2", {}, s.heading || ""), richParas(s.body));
+        }))));
+  }
+});
+CMS.registerPreviewTemplate("privacy", LegalPreview);
+CMS.registerPreviewTemplate("terms", LegalPreview);

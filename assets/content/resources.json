@@ -1,0 +1,38 @@
+{
+  "seo": {
+    "title": "Resource Center | Believe in Them Halfway House Ministry",
+    "description": "Brochures, referral information and the visiting trainers and counselors who serve the residents of Believe in Them in Belize."
+  },
+  "hero": {
+    "label": "Resource Center",
+    "heading": "Resources and support",
+    "text": "Information for families, churches, partners and anyone helping someone make a fresh start."
+  },
+  "downloads": {
+    "label": "Downloads",
+    "heading": "Guides and documents",
+    "intro": "Download, print or share these with anyone who would like to know more about Believe in Them.",
+    "comingSoon": "Coming soon",
+    "items": [
+      { "icon": "house", "title": "Ministry brochure", "text": "An overview of Believe in Them: who we are, what we provide and how you can help.", "file": "", "linkLabel": "Download the brochure" },
+      { "icon": "handshake", "title": "Referral guide", "text": "[Placeholder: how families, churches, rehab centres or the prison can refer someone to the house, and what happens next.]", "file": "", "linkLabel": "Download the guide" }
+    ]
+  },
+  "trainers": {
+    "show": true,
+    "label": "Visiting trainers and counselors",
+    "heading": "People who share their skills",
+    "intro": "Counselors, trainers and mentors visit the house to work with our residents. We are grateful for every one of them.",
+    "people": [
+      { "name": "[Placeholder: name]", "focus": "[Placeholder: e.g. Counseling]", "text": "[Placeholder: one or two sentences about what this person offers the residents.]" }
+    ],
+    "buttonLabel": "Offer your skills",
+    "buttonLink": "get-involved.html#training"
+  },
+  "cta": {
+    "heading": "Looking for something else?",
+    "text": "If you need information that is not here, or you would like to refer someone to the house, please get in touch.",
+    "buttonLabel": "Contact Us",
+    "buttonLink": "contact.html"
+  }
+}

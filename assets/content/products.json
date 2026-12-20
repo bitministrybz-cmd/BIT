@@ -1,0 +1,92 @@
+{
+  "seo": {
+    "title": "Our Products | Believe in Them Halfway House Ministry",
+    "description": "Agriculture, custom-built furniture and masonry: the work of the residents of Believe in Them in Louisville, Corozal District, Belize."
+  },
+  "hero": {
+    "label": "Our Products",
+    "heading": "Made by hands that are rebuilding",
+    "text": "Our residents grow food, build furniture and take on masonry work. Every product and project helps build skills, confidence and a fresh start."
+  },
+  "intro": {
+    "heading": "Work that rebuilds lives",
+    "text": "Many of the people who come to us arrive with real skills. Others learn new ones here. Good work gives the day a purpose and gives residents something to be proud of. Explore what they do below, and contact us if you would like to place an order or have a project in mind."
+  },
+  "areas": [
+    {
+      "anchor": "agriculture",
+      "icon": "sprout",
+      "label": "Agriculture",
+      "heading": "Growing our own food",
+      "summary": "Crops grown by residents at the house.",
+      "paragraphs": [
+        { "text": "Residents grow a lot of their own crops right here at the house. Working the land puts food on the table, builds routine and teaches patience: you plant, you tend, and in time you see the harvest." },
+        { "text": "Farming is also a practical skill residents can take with them, whether they go on to work on a farm or grow food for their own families." }
+      ],
+      "highlights": [
+        { "item": "Crops grown by residents for the house" },
+        { "item": "A daily routine of care and responsibility" },
+        { "item": "Practical skills for life after the house" }
+      ],
+      "buttonLabel": "Ask about our agriculture",
+      "reason": "General question",
+      "gallery": [
+        { "image": "", "alt": "", "caption": "Crops in the garden (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Residents at work (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "The harvest (photo coming soon)" }
+      ]
+    },
+    {
+      "anchor": "woodworking",
+      "icon": "tools",
+      "label": "Woodworking",
+      "heading": "Custom-built furniture",
+      "summary": "Handmade furniture, built to order.",
+      "paragraphs": [
+        { "text": "Our residents build sturdy, handmade furniture, and we take custom orders. Tell us what you need, whether a table, a bench, shelves or a piece of your own design, and we will talk through the details with you." },
+        { "text": "Every piece is a chance for a resident to practise a trade, take pride in good work and earn the trust of a customer." }
+      ],
+      "highlights": [
+        { "item": "Custom-built to your needs" },
+        { "item": "Handmade by residents" },
+        { "item": "Contact us to discuss your order" }
+      ],
+      "buttonLabel": "Order custom furniture",
+      "reason": "Custom furniture or a project",
+      "gallery": [
+        { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" }
+      ]
+    },
+    {
+      "anchor": "masonry",
+      "icon": "house",
+      "label": "Masonry",
+      "heading": "Building with skill",
+      "summary": "Small building projects by skilled residents.",
+      "paragraphs": [
+        { "text": "Some of our residents come to us as skilled masons. At Believe in Them they put those skills to work on small building projects, and share what they know with others along the way." },
+        { "text": "If you have a small masonry project, our residents may be able to help. Contact us to talk about what you have in mind." }
+      ],
+      "highlights": [
+        { "item": "Small building and repair projects" },
+        { "item": "Skills shared with other residents" },
+        { "item": "Contact us to discuss a project" }
+      ],
+      "buttonLabel": "Ask about a project",
+      "reason": "Custom furniture or a project",
+      "gallery": [
+        { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Have a project in mind?",
+    "text": "Whether it is a custom piece of furniture or a small building job, hiring our residents helps them build skills and confidence for life after the house.",
+    "buttonLabel": "Contact Us",
+    "buttonLink": "contact.html"
+  }
+}

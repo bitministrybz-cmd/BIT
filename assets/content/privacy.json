@@ -1,0 +1,67 @@
+{
+  "seo": {
+    "title": "Privacy Policy | Believe in Them Halfway House Ministry",
+    "description": "How Believe in Them collects, uses and protects the personal information of visitors, donors, partners and residents."
+  },
+  "hero": {
+    "label": "Privacy Policy",
+    "heading": "Your privacy matters to us",
+    "text": "How we collect, use and protect your personal information."
+  },
+  "updated": "Last updated: December 2026",
+  "intro": "Believe in Them Ministry (\"Believe in Them\", \"we\", \"us\") is a non-governmental organization registered in Belize. This policy explains what personal information we collect through this website and in the course of our ministry, how we use it, and the choices you have. By using this website you agree to the practices described here.",
+  "sections": [
+    {
+      "heading": "Information we collect",
+      "body": "We only collect the information we need to respond to you and to run the ministry.\n\n- Contact form: your name, email address, phone number (optional), the reason you are contacting us and your message.\n- Donations and pledges: if you give by bank transfer, pledge or contact us about a gift, we may keep your name, contact details and the amount and date of your gift so we can thank you and keep accurate records.\n- Volunteers, partners and employers: details you share with us when you offer to train, mentor, volunteer, partner or employ a resident.\n- Basic technical data: like most websites, our hosting provider may record standard technical information such as your IP address, browser type and the pages you visit, for security and to keep the site running."
+    },
+    {
+      "heading": "How we use your information",
+      "body": "We use your information to:\n\n- answer your questions and requests;\n- process, record and thank you for donations and pledges;\n- arrange visits, volunteering, training, partnerships and work opportunities;\n- send you updates about the ministry, if you have asked us to; and\n- meet our legal, accounting and reporting duties as a registered NGO in Belize.\n\nWe do not sell, rent or trade your personal information."
+    },
+    {
+      "heading": "Online giving through EMMC",
+      "body": "Online gifts are made on the website of the Evangelical Mennonite Mission Conference (EMMC), not on this website. We never see or store your card details. EMMC handles your payment under its own privacy policy and terms, so please read them before you give."
+    },
+    {
+      "heading": "Services we use",
+      "body": "This website uses a small number of trusted services to work:\n\n- GitHub Pages hosts the website.\n- EmailJS delivers messages sent through our contact form to our inbox.\n- Google Fonts provides the typefaces, and Google Maps shows our location on the Contact page.\n\nThese services may process limited technical information, such as your IP address, when you use the site. Each has its own privacy policy."
+    },
+    {
+      "heading": "Cookies",
+      "body": "This website does not use its own cookies for advertising or tracking. The embedded Google map may set cookies or collect data under Google's own policies. You can block or delete cookies in your browser settings."
+    },
+    {
+      "heading": "The privacy of our residents",
+      "body": "The people who live at our house are rebuilding their lives, and we protect their privacy with special care. We do not publish a resident's full name, photo or story without their written permission, and we keep information about residents confidential, sharing it only when the law requires it or with the resident's consent."
+    },
+    {
+      "heading": "How long we keep information",
+      "body": "We keep personal information only as long as we need it for the purposes above, or as long as the law requires us to keep financial and organizational records. When it is no longer needed, we delete it or store it securely."
+    },
+    {
+      "heading": "How we protect information",
+      "body": "We take reasonable steps to protect your information from loss, misuse and unauthorized access, and only people who need it for the work of the ministry can see it. No method of sending or storing information online is completely secure, so we cannot guarantee absolute security."
+    },
+    {
+      "heading": "Your choices and rights",
+      "body": "You may ask us at any time to see the personal information we hold about you, to correct it, to delete it, or to stop sending you updates. We will respond within a reasonable time, in line with the laws of Belize."
+    },
+    {
+      "heading": "Children",
+      "body": "This website is not intended for children under 16, and we do not knowingly collect personal information from them through the site."
+    },
+    {
+      "heading": "Links to other websites",
+      "body": "This website links to other websites, such as the EMMC donation page. We are not responsible for the content or privacy practices of other websites."
+    },
+    {
+      "heading": "Changes to this policy",
+      "body": "We may update this policy from time to time. The date at the top of this page shows when it was last changed."
+    },
+    {
+      "heading": "Contact us",
+      "body": "If you have any questions about this policy or your personal information, please contact us. You can reach us at mcbelieveinthem@gmail.com or +501 610-9345, or write to us at Believe in Them, Louisville, Corozal District, Belize."
+    }
+  ]
+}

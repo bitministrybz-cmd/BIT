@@ -48,12 +48,7 @@
     "show": true,
     "label": "Leadership",
     "heading": "Meet Our Board",
-    "members": [
-      { "name": "Mr Jacob Klassen", "role": "Chairman", "photo": "assets/images/board/jacob-klassen.jpg" },
-      { "name": "Mr Mario Castellanos", "role": "Vice-Chairman", "photo": "assets/images/board/mario-castellanos.jpg" },
-      { "name": "Mr Jake Rempel", "role": "Treasurer", "photo": "assets/images/board/jake-rempel.jpg" },
-      { "name": "Mr Cornelius Krahn", "role": "Advisor", "photo": "assets/images/board/cornelius-krahn.jpg" },
-      { "name": "Mr Andrew August", "role": "Secretary", "photo": "assets/images/board/andrew-august.jpg" }
-    ]
+    "linkLabel": "Read more about our board",
+    "link": "board.html"
   }
 }

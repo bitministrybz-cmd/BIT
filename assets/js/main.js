@@ -18,7 +18,7 @@ const DEFAULTS = {
 	navButton: { label: '', href: '' },
 	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successMessage: 'Thank you. We will be in touch shortly.' },
 	donate: { heading: 'Make a Donation', intro: '', bankName: '', bankAccountName: '', bankAccountNumber: '', onlineHeading: '', onlineText: '', onlineDesignation: '', onlineUrl: '', onlineButton: '', thanks: '' },
-	footer: { blurb: '', copyright: '', credit: '', social: [] },
+	footer: { blurb: '', copyright: '', credit: '', legal: [], social: [] },
 	emailjs: { serviceId: '', templateId: '', publicKey: '' }
 };
 
@@ -56,8 +56,16 @@ function currentPage() {
 /* ---------- Shared markup ---------- */
 function buildHeader() {
 	const here = currentPage();
-	const links = (SITE.nav || []).map((n) =>
-		`<li><a href="${attr(n.href)}"${n.href === here ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('');
+	const page = (href) => String(href || '').split('#')[0];
+	const isHere = (href) => page(href) === here && !String(href).includes('#');
+	const links = (SITE.nav || []).map((n, i) => {
+		const kids = (n.children || []).filter((c) => c && c.label && c.href);
+		const current = page(n.href) === here || kids.some((c) => page(c.href) === here);
+		const top = `<a href="${attr(n.href)}"${current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
+		if (!kids.length) return `<li>${top}</li>`;
+		const sub = kids.map((c) => `<li><a href="${attr(c.href)}"${isHere(c.href) ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`).join('');
+		return `<li class="has-sub">${top}<button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-menu-${i}"><span class="sr-only">Show the ${esc(n.label)} pages</span></button><ul class="sub-menu" id="sub-menu-${i}">${sub}</ul></li>`;
+	}).join('');
 	const cta = SITE.navButton.label && SITE.navButton.href
 		? `<li class="nav-cta"><a class="btn btn-primary btn-small" href="${attr(SITE.navButton.href)}">${esc(SITE.navButton.label)}</a></li>` : '';
 	return `
@@ -85,6 +93,8 @@ function buildFooter() {
 	const social = (f.social || []).map((s) =>
 		`<a href="${attr(s.url)}" target="_blank" rel="noopener">${s.icon ? `<img src="${attr(s.icon)}" alt="${attr(s.label)}">` : esc(s.label)}</a>`).join('');
 	const links = (SITE.nav || []).map((n) => `<li><a href="${attr(n.href)}">${esc(n.label)}</a></li>`).join('');
+	const legal = (f.legal || []).filter((l) => l && l.label && l.href)
+		.map((l) => `<a href="${attr(l.href)}">${esc(l.label)}</a>`).join('');
 	return `
 	<footer class="site-footer">
 		<div class="footer-grid">
@@ -113,6 +123,7 @@ function buildFooter() {
 		<div class="footer-bottom">
 			<span>${esc(f.copyright)}</span>
 			${social ? `<span class="footer-social">${social}</span>` : ''}
+			${legal ? `<span class="footer-legal">${legal}</span>` : ''}
 			${f.credit ? `<span>${esc(f.credit)}</span>` : ''}
 		</div>
 	</footer>`;
@@ -199,6 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		initGiveModal();
 	}
 	initCopyButtons();
+	initLightbox();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -216,6 +228,49 @@ function initNavToggle() {
 	btn.addEventListener('click', () => {
 		const open = menu.classList.toggle('is-open');
 		btn.setAttribute('aria-expanded', String(open));
+	});
+	initSubMenus(menu);
+}
+
+/* Drop-down menus: the arrow button opens/closes one (mouse hover also opens it on desktop).
+   Escape or a click elsewhere closes them. */
+function initSubMenus(menu) {
+	const items = Array.from(menu.querySelectorAll('.has-sub'));
+	if (!items.length) return;
+	const setOpen = (li, open) => {
+		li.classList.toggle('is-open', open);
+		li.querySelector('.sub-toggle').setAttribute('aria-expanded', String(open));
+	};
+	items.forEach((li) => {
+		li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) li.classList.remove('force-closed'); });
+		li.addEventListener('mouseenter', () => li.classList.remove('force-closed'));
+		li.querySelector('.sub-toggle').addEventListener('click', () => {
+			li.classList.remove('force-closed');
+			const open = !li.classList.contains('is-open');
+			items.forEach((other) => { if (other !== li) setOpen(other, false); });
+			setOpen(li, open);
+		});
+	});
+	document.addEventListener('click', (e) => {
+		items.forEach((li) => { if (!li.contains(e.target)) setOpen(li, false); });
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape') return;
+		const openLi = items.find((li) => li.classList.contains('is-open') || li.contains(document.activeElement));
+		items.forEach((li) => setOpen(li, false));
+		if (openLi && openLi.contains(document.activeElement)) {
+			// Keep focus on the arrow, but hide the menu that focus would otherwise keep open.
+			openLi.classList.add('force-closed');
+			openLi.querySelector('.sub-toggle').focus();
+		}
+	});
+	// Close the mobile menu after choosing a section link on the same page (e.g. products.html#woodworking).
+	menu.addEventListener('click', (e) => {
+		const a = e.target.closest('a[href*="#"]');
+		if (!a || window.innerWidth > 960) return;
+		menu.classList.remove('is-open');
+		const t = document.getElementById('nav-toggle');
+		if (t) t.setAttribute('aria-expanded', 'false');
 	});
 }
 
@@ -248,9 +303,9 @@ function makeModal({ name, overlay, card, closeBtn, focusFirst, onOpen }) {
 		if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
 		else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 	}
-	function open() {
+	function open(trigger) {
 		lastFocused = document.activeElement;
-		if (onOpen) onOpen();
+		if (onOpen) onOpen(trigger);
 		overlay.classList.add('is-visible');
 		void overlay.offsetHeight; // force reflow so the CSS transition runs
 		overlay.classList.add('is-open');
@@ -268,7 +323,7 @@ function makeModal({ name, overlay, card, closeBtn, focusFirst, onOpen }) {
 	}
 	document.addEventListener('click', (e) => {
 		const trigger = e.target.closest(`[data-open="${name}"]`);
-		if (trigger) { e.preventDefault(); open(); }
+		if (trigger) { e.preventDefault(); open(trigger); }
 	});
 	if (closeBtn) closeBtn.addEventListener('click', close);
 	overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
@@ -289,8 +344,12 @@ function initContactModal() {
 		closeBtn: overlay.querySelector('.modal-close'),
 		focusFirst: () => document.getElementById('contact-name'),
 		// Reset to the form view every time it opens.
-		onOpen: () => {
+		onOpen: (trigger) => {
 			initialView.hidden = false; success.hidden = true;
+			// A button with data-reason="..." picks that reason in the drop-down (if it is one of the choices).
+			const reason = trigger && trigger.dataset ? trigger.dataset.reason : '';
+			const select = document.getElementById('contact-reason');
+			if (reason && select && Array.from(select.options).some((o) => o.value === reason)) select.value = reason;
 			submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
 			statusEl.textContent = ''; statusEl.classList.remove('is-error');
 		}
@@ -330,5 +389,66 @@ function initGiveModal() {
 		card: overlay.querySelector('.modal-card'),
 		closeBtn,
 		focusFirst: closeBtn
+	});
+}
+
+/* Photo viewer: any link with data-lightbox="group" opens its photo large, with
+   previous/next through the photos of the same group. Without JavaScript the link
+   simply opens the photo. */
+function initLightbox() {
+	if (!document.querySelector('a[data-lightbox]')) return;
+	const box = document.createElement('div');
+	box.className = 'lightbox';
+	box.setAttribute('role', 'dialog');
+	box.setAttribute('aria-modal', 'true');
+	box.setAttribute('aria-label', 'Photo viewer');
+	box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>'
+		+ '<button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>'
+		+ '<img alt=""><p class="lightbox-caption"></p>'
+		+ '<button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>';
+	document.body.appendChild(box);
+	const img = box.querySelector('img'), cap = box.querySelector('.lightbox-caption');
+	const prev = box.querySelector('.lightbox-prev'), next = box.querySelector('.lightbox-next'), closeBtn = box.querySelector('.lightbox-close');
+	let group = [], index = 0, lastFocused = null;
+	const show = (i) => {
+		index = (i + group.length) % group.length;
+		const a = group[index];
+		img.src = a.getAttribute('href');
+		img.alt = (a.querySelector('img') || {}).alt || '';
+		cap.textContent = a.dataset.caption || '';
+		prev.hidden = next.hidden = group.length < 2;
+	};
+	const close = () => {
+		box.classList.remove('is-open');
+		document.body.classList.remove('modal-open');
+		img.removeAttribute('src');
+		if (lastFocused) lastFocused.focus();
+	};
+	document.addEventListener('click', (e) => {
+		const a = e.target.closest('a[data-lightbox]');
+		if (!a) return;
+		e.preventDefault();
+		lastFocused = a;
+		group = Array.from(document.querySelectorAll(`a[data-lightbox="${CSS.escape(a.dataset.lightbox)}"]`));
+		show(group.indexOf(a));
+		box.classList.add('is-open');
+		document.body.classList.add('modal-open');
+		closeBtn.focus();
+	});
+	prev.addEventListener('click', () => show(index - 1));
+	next.addEventListener('click', () => show(index + 1));
+	closeBtn.addEventListener('click', close);
+	box.addEventListener('click', (e) => { if (e.target === box) close(); });
+	document.addEventListener('keydown', (e) => {
+		if (!box.classList.contains('is-open')) return;
+		if (e.key === 'Escape') close();
+		else if (e.key === 'ArrowLeft') show(index - 1);
+		else if (e.key === 'ArrowRight') show(index + 1);
+		else if (e.key === 'Tab') {
+			const f = [closeBtn, prev, next].filter((b) => !b.hidden);
+			const i = f.indexOf(document.activeElement);
+			e.preventDefault();
+			f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+		}
 	});
 }

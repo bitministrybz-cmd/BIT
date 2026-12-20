@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Our Board | Believe in Them Halfway House Ministry",
+    "description": "Meet the board of Believe in Them, the halfway house ministry in Louisville, Corozal District, Belize."
+  },
+  "hero": {
+    "label": "Leadership",
+    "heading": "Our Board",
+    "text": "The people who lead Believe in Them and keep its mission at the heart of the work."
+  },
+  "members": [
+    { "name": "Mr Jacob Klassen", "role": "Chairman", "photo": "assets/images/board/jacob-klassen.jpg", "bio": "[Placeholder: a short bio of Jacob Klassen, two or three sentences.]" },
+    { "name": "Mr Mario Castellanos", "role": "Vice-Chairman", "photo": "assets/images/board/mario-castellanos.jpg", "bio": "[Placeholder: a short bio of Mario Castellanos, two or three sentences.]" },
+    { "name": "Mr Jake Rempel", "role": "Treasurer", "photo": "assets/images/board/jake-rempel.jpg", "bio": "[Placeholder: a short bio of Jake Rempel, two or three sentences.]" },
+    { "name": "Mr Cornelius Krahn", "role": "Advisor", "photo": "assets/images/board/cornelius-krahn.jpg", "bio": "[Placeholder: a short bio of Cornelius Krahn, two or three sentences.]" },
+    { "name": "Mr Andrew August", "role": "Secretary", "photo": "assets/images/board/andrew-august.jpg", "bio": "[Placeholder: a short bio of Andrew August, two or three sentences.]" }
+  ],
+  "cta": {
+    "heading": "Would you like to speak with the board?",
+    "text": "For partnerships, pledges or questions about the ministry, contact Mario Castellanos and we will make sure your message reaches the right person.",
+    "buttonLabel": "Contact Us",
+    "buttonLink": "contact.html"
+  }
+}

@@ -61,13 +61,13 @@ const COMMON = ['head', 'site-data', 'visibility'];
 const PAGES = {
 	'index.html': {
 		data: 'home',
-		blocks: [...COMMON, 'home-hero-buttons', 'home-hero-image', 'provide-cards', 'home-story-image', 'home-story-link',
+		blocks: [...COMMON, 'home-hero-buttons', 'home-hero-image', 'home-mission-link', 'provide-cards', 'home-story-image', 'home-story-link',
 			'help-list', 'give-cards', 'home-cta-button'],
 		hide: [['question', '#question-section'], ['quote', '#quote-section'], ['give', '#give-section']]
 	},
 	'about.html': {
 		data: 'about',
-		blocks: [...COMMON, 'story-paragraphs', 'about-story-image', 'provide-list', 'about-vision-button', 'board-members'],
+		blocks: [...COMMON, 'story-paragraphs', 'about-story-image', 'provide-list', 'about-vision-button', 'board-members', 'about-board-link'],
 		hide: [['belief', '#belief-section'], ['vision', '#vision-section'], ['board', '#board-section']]
 	},
 	'give.html': {
@@ -77,8 +77,54 @@ const PAGES = {
 	},
 	'contact.html': {
 		data: 'contact',
-		blocks: [...COMMON, 'contact-cards', 'map-embed', 'contact-help-button'],
-		hide: [['map', '#map-section']]
+		blocks: [...COMMON, 'contact-cards', 'hours-rows', 'map-embed', 'contact-help-button'],
+		hide: [['hours', '#hours-section'], ['map', '#map-section']]
+	},
+	'about-us.html': {
+		data: 'aboutus',
+		blocks: [...COMMON, 'aboutus-paragraphs', 'aboutus-image', 'explore-cards', 'cta-button'],
+		hide: [['registered', '#registered-card']]
+	},
+	'mission.html': {
+		data: 'mission',
+		blocks: [...COMMON, 'meaning-cards', 'why-paragraphs', 'values-list', 'mission-vision-button'],
+		hide: [['why', '#why-section'], ['values', '#values-section'], ['vision', '#vision-section']]
+	},
+	'board.html': {
+		data: 'board',
+		blocks: [...COMMON, 'board-cards', 'cta-button'],
+		hide: []
+	},
+	'products.html': {
+		data: 'products',
+		blocks: [...COMMON, 'product-jump', 'product-areas', 'cta-button'],
+		hide: []
+	},
+	'events.html': {
+		data: 'events',
+		blocks: [...COMMON, 'event-list', 'events-gallery', 'cta-button'],
+		hide: [['gallery', '#gallery-section']]
+	},
+	'resources.html': {
+		data: 'resources',
+		blocks: [...COMMON, 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
+		hide: [['trainers', '#trainers-section']]
+	},
+	'get-involved.html': {
+		data: 'involved',
+		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
+			'opportunity-list', 'cta-button'],
+		hide: [['inkind', '#in-kind'], ['opportunities', '#opportunities']]
+	},
+	'privacy.html': {
+		data: 'privacy',
+		blocks: [...COMMON, 'legal-sections'],
+		hide: []
+	},
+	'terms.html': {
+		data: 'terms',
+		blocks: [...COMMON, 'legal-sections'],
+		hide: []
 	},
 	// The error page only needs the site-wide settings baked in (header/footer/modals).
 	'404.html': {
@@ -157,6 +203,66 @@ const contactLines = (c) => [
 	c.phone ? `<p>${icon('phone')}<a href="tel:${attr(tel(c.phone))}">${esc(c.phone)}</a></p>` : '',
 	c.email ? `<p>${icon('mail')}<a href="mailto:${attr(c.email)}">${esc(c.email)}</a></p>` : ''
 ].filter(Boolean);
+
+// Paragraph list ([{ text }]) -> <p> tags; the first one can be the larger "lead" paragraph.
+const paragraphs = (list, label, leadFirst) => needArray(list, label)
+	.map((p, i) => `<p${leadFirst && i === 0 ? ' class="lead"' : ''}>${esc(p.text)}</p>`);
+
+// Card with icon, title, text and an optional "Learn more →" link (same look as the Ways to Give cards).
+const linkCards = (list, label) => needArray(list, label).map((c) => [
+	'<article class="give-card">',
+	`\t${icon(c.icon)}`,
+	`\t<h3>${esc(c.title)}</h3>`,
+	c.text ? `\t<p>${esc(c.text)}</p>` : '',
+	c.link ? `\t<a class="text-link" href="${attr(c.link)}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
+	'</article>'
+].filter(Boolean).join('\n'));
+
+// A button that goes to a link, or (with no link) opens the Contact pop-up with a reason already picked.
+const contactButton = (label, link, reason, cls) => {
+	if (!label) return '';
+	if (link) return `<a class="${cls}" href="${attr(link)}">${esc(label)}</a>`;
+	return `<button type="button" class="${cls}" data-open="contact"${reason ? ` data-reason="${attr(reason)}"` : ''} aria-haspopup="dialog">${esc(label)}</button>`;
+};
+
+// "Woodworking & More" -> "woodworking-more" (used for #anchors).
+const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+
+// Photo grid. Photos open in a larger view (lightbox in main.js). An item without a photo
+// shows a soft "photo coming soon" tile, so a gallery can be laid out before the photos arrive.
+const gallery = (list, fallbackIcon, group) => {
+	const items = Array.isArray(list) ? list : [];
+	if (!items.length) return [];
+	return [[
+		'<div class="gallery">',
+		...items.map((g) => (g.image
+			? [
+				'\t<figure class="gallery-item">',
+				`\t\t<a href="${attr(g.image)}" data-lightbox="${attr(group)}"${g.caption ? ` data-caption="${attr(g.caption)}"` : ''}>`,
+				`\t\t\t<img src="${attr(g.image)}" alt="${attr(g.alt || g.caption || '')}" loading="lazy">`,
+				'\t\t</a>',
+				g.caption ? `\t\t<figcaption>${esc(g.caption)}</figcaption>` : '',
+				'\t</figure>'
+			]
+			: [
+				'\t<figure class="gallery-item is-placeholder">',
+				`\t\t<div class="gallery-placeholder">${icon(fallbackIcon)}</div>`,
+				g.caption ? `\t\t<figcaption>${esc(g.caption)}</figcaption>` : '',
+				'\t</figure>'
+			]).filter(Boolean).join('\n')),
+		'</div>'
+	].join('\n')];
+};
+
+// Plain text with blank lines between paragraphs and "- " bullet lines -> <p> and <ul> (always escaped).
+const richText = (text) => String(text || '').replace(/\r\n/g, '\n').split(/\n\s*\n/).map((chunk) => {
+	const lines = chunk.split('\n').map((l) => l.trim()).filter(Boolean);
+	if (!lines.length) return '';
+	if (lines.every((l) => /^[-*•]\s+/.test(l))) {
+		return ['<ul>', ...lines.map((l) => `\t<li>${esc(l.replace(/^[-*•]\s+/, ''))}</li>`), '</ul>'].join('\n');
+	}
+	return `<p>${esc(lines.join(' '))}</p>`;
+}).filter(Boolean);
 
 const initials = (name) => String(name || '').replace(/^(mr|mrs|ms|dr|pastor)\.?\s+/i, '')
 	.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
@@ -244,8 +350,9 @@ const BLOCKS = {
 		return needArray(d.mission && d.mission.provide, 'mission.provide').map((p) => `<li>${esc(p.item)}</li>`);
 	},
 	'about-vision-button'({ d }) { return [button(d.vision && d.vision.buttonLabel, d.vision && d.vision.buttonLink, 'btn btn-primary')].filter(Boolean); },
-	'board-members'({ d }) {
-		return needArray(d.board && d.board.members, 'board.members').map((m) => [
+	// The members are edited once, on the Our Board page (board.json), and shown here too.
+	'board-members'({ all }) {
+		return needArray(all('board').members, 'members (Our Board page)').map((m) => [
 			'<article class="member">',
 			m.photo
 				? `\t<img src="${attr(m.photo)}" alt="${attr(m.name)}" width="320" height="320" loading="lazy">`
@@ -298,7 +405,193 @@ const BLOCKS = {
 		if (!q) return [];
 		return [`<iframe title="Map of ${attr(q)}" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`];
 	},
-	'contact-help-button'({ d }) { return [button(d.help && d.help.buttonLabel, d.help && d.help.buttonLink, 'btn btn-primary')].filter(Boolean); }
+	'contact-help-button'({ d }) { return [button(d.help && d.help.buttonLabel, d.help && d.help.buttonLink, 'btn btn-primary')].filter(Boolean); },
+	'hours-rows'({ d }) {
+		return needArray(d.hours && d.hours.rows, 'hours.rows').map((r) => `<div><dt>${esc(r.days)}</dt><dd>${esc(r.time)}</dd></div>`);
+	},
+
+	/* ----- Small additions to existing pages ----- */
+	'home-mission-link'({ d }) { return [button(d.mission && d.mission.linkLabel, d.mission && d.mission.link, 'text-link', ' →')].filter(Boolean); },
+	'about-board-link'({ d }) { return [button(d.board && d.board.linkLabel, d.board && d.board.link, 'btn btn-outline')].filter(Boolean); },
+
+	/* ----- Shared by the newer pages: the button in the dark closing band ("cta" in the JSON) ----- */
+	'cta-button'({ d }) { return [button(d.cta && d.cta.buttonLabel, d.cta && d.cta.buttonLink, 'btn btn-primary')].filter(Boolean); },
+
+	/* ----- About Us ----- */
+	'aboutus-paragraphs'({ d }) { return paragraphs(d.intro && d.intro.paragraphs, 'intro.paragraphs', true); },
+	'aboutus-image'({ d }) { return figure(d.intro, 'story-photo', true); },
+	'explore-cards'({ d }) { return linkCards(d.explore && d.explore.cards, 'explore.cards'); },
+
+	/* ----- Our Mission ----- */
+	'meaning-cards'({ d }) {
+		return needArray(d.meaning && d.meaning.items, 'meaning.items').map((c) => [
+			'<article class="pillar">',
+			`\t${icon(c.icon)}`,
+			`\t<h3>${esc(c.title)}</h3>`,
+			c.text ? `\t<p>${esc(c.text)}</p>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'why-paragraphs'({ d }) { return paragraphs(d.why && d.why.paragraphs, 'why.paragraphs', true); },
+	'values-list'({ d }) { return iconList(d.values && d.values.items, 'values.items'); },
+	'mission-vision-button'({ d }) { return [button(d.vision && d.vision.buttonLabel, d.vision && d.vision.buttonLink, 'btn btn-primary')].filter(Boolean); },
+
+	/* ----- Our Board ----- */
+	'board-cards'({ d }) {
+		return needArray(d.members, 'members').map((m) => [
+			'<article class="board-card">',
+			'\t<div class="board-photo">',
+			m.photo
+				? `\t\t<img src="${attr(m.photo)}" alt="${attr(m.name)}" width="400" height="400" loading="lazy">`
+				: `\t\t<div class="member-initials" aria-hidden="true">${esc(initials(m.name))}</div>`,
+			'\t</div>',
+			`\t<h3>${esc(m.name)}</h3>`,
+			m.role ? `\t<p class="board-role">${esc(m.role)}</p>` : '',
+			m.bio ? `\t<p class="board-bio">${esc(m.bio)}</p>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+
+	/* ----- Our Products ----- */
+	'product-jump'({ d }) {
+		return needArray(d.areas, 'areas').map((a) => [
+			`<a class="pillar pillar-link" href="#${attr(slug(a.anchor || a.label))}">`,
+			`\t${icon(a.icon)}`,
+			`\t<h3>${esc(a.label)}</h3>`,
+			a.summary ? `\t<p>${esc(a.summary)}</p>` : '',
+			'\t<span class="text-link">See more ↓</span>',
+			'</a>'
+		].filter(Boolean).join('\n'));
+	},
+	'product-areas'({ d }) {
+		return needArray(d.areas, 'areas').map((a, i) => {
+			const id = slug(a.anchor || a.label);
+			return [
+				`<section class="section product-area${i % 2 ? ' bg-cream' : ''}" id="${attr(id)}">`,
+				'\t<div class="wrap">',
+				`\t\t<div class="two-col top${i % 2 ? ' flip' : ''}">`,
+				'\t\t\t<div>',
+				`\t\t\t\t<span class="label">${esc(a.label)}</span>`,
+				`\t\t\t\t<h2>${esc(a.heading)}</h2>`,
+				'\t\t\t\t<div class="story-body area-text">',
+				...needArray(a.paragraphs || [], `${a.label}: paragraphs`).map((p) => `\t\t\t\t\t<p>${esc(p.text)}</p>`),
+				'\t\t\t\t</div>',
+				contactButton(a.buttonLabel, '', a.reason, 'btn btn-primary') ? `\t\t\t\t${contactButton(a.buttonLabel, '', a.reason, 'btn btn-primary')}` : '',
+				'\t\t\t</div>',
+				'\t\t\t<div>',
+				'\t\t\t\t<ul class="provide-list">',
+				...needArray(a.highlights || [], `${a.label}: highlights`).map((h) => `\t\t\t\t\t<li>${esc(h.item)}</li>`),
+				'\t\t\t\t</ul>',
+				'\t\t\t</div>',
+				'\t\t</div>',
+				gallery(a.gallery, a.icon, id).map((g) => indentAll(g, '\t\t')).join('\n'),
+				'\t</div>',
+				'</section>'
+			].filter(Boolean).join('\n');
+		});
+	},
+
+	/* ----- Events & Gallery ----- */
+	'event-list'({ d }) {
+		const ev = d.events || {};
+		const items = needArray(ev.items, 'events.items');
+		if (!items.length) return [`<p class="empty-note">${esc(ev.emptyText || 'No events are posted right now.')}</p>`];
+		return items.map((e, i) => [
+			'<article class="event-card">',
+			'\t<div class="event-head">',
+			'\t\t<div>',
+			e.status === 'past' ? '\t\t\t<span class="tag tag-muted">Past event</span>' : '\t\t\t<span class="tag">Upcoming</span>',
+			`\t\t\t<h3>${esc(e.title)}</h3>`,
+			'\t\t</div>',
+			'\t\t<p class="event-meta">',
+			e.date ? `\t\t\t<span>${icon('calendar')}${esc(e.date)}</span>` : '',
+			e.location ? `\t\t\t<span>${icon('pin')}${esc(e.location)}</span>` : '',
+			'\t\t</p>',
+			'\t</div>',
+			e.text ? `\t<p>${esc(e.text)}</p>` : '',
+			(e.gallery && e.gallery.length) ? gallery(e.gallery, 'calendar', `event-${i + 1}`).map((g) => indentAll(g, '\t')).join('\n') : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'events-gallery'({ d }) { return gallery(d.gallery && d.gallery.photos, 'heart', 'gallery'); },
+
+	/* ----- Resource Center ----- */
+	'resource-downloads'({ d }) {
+		const dl = d.downloads || {};
+		return needArray(dl.items, 'downloads.items').map((r) => [
+			'<article class="give-card">',
+			`\t${icon(r.icon)}`,
+			`\t<h3>${esc(r.title)}</h3>`,
+			r.text ? `\t<p>${esc(r.text)}</p>` : '',
+			r.file
+				? `\t<a class="text-link" href="${attr(r.file)}" target="_blank" rel="noopener">${esc(r.linkLabel || 'Download')} ↓</a>`
+				: `\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'trainer-list'({ d }) {
+		return needArray(d.trainers && d.trainers.people, 'trainers.people').map((p) => [
+			'<article class="contact-card person-card">',
+			`\t<div class="member-initials" aria-hidden="true">${esc(initials(p.name).replace(/[^A-Z]/g, '') || '•')}</div>`,
+			`\t<h3>${esc(p.name)}</h3>`,
+			p.focus ? `\t<p class="board-role">${esc(p.focus)}</p>` : '',
+			p.text ? `\t<p>${esc(p.text)}</p>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'trainers-button'({ d }) { return [button(d.trainers && d.trainers.buttonLabel, d.trainers && d.trainers.buttonLink, 'btn btn-outline')].filter(Boolean); },
+
+	/* ----- Get Involved ----- */
+	'involved-paragraphs'({ d }) { return paragraphs(d.intro && d.intro.paragraphs, 'intro.paragraphs', true); },
+	'ways-cards'({ d }) {
+		return needArray(d.ways && d.ways.cards, 'ways.cards').map((c) => [
+			`<article class="give-card"${c.anchor ? ` id="${attr(slug(c.anchor))}"` : ''}>`,
+			`\t${icon(c.icon)}`,
+			`\t<h3>${esc(c.title)}</h3>`,
+			`\t<p>${esc(c.text)}</p>`,
+			contactButton(c.buttonLabel, c.link, c.reason, 'btn btn-outline btn-small card-btn') ? `\t${contactButton(c.buttonLabel, c.link, c.reason, 'btn btn-outline btn-small card-btn')}` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'inkind-paragraphs'({ d }) { return paragraphs(d.inkind && d.inkind.paragraphs, 'inkind.paragraphs', true); },
+	'inkind-list'({ d }) { return needArray(d.inkind && d.inkind.donated, 'inkind.donated').map((x) => `<li>${esc(x.item)}</li>`); },
+	'inkind-image'({ d }) { return figure(d.inkind, 'story-photo', true); },
+	'inkind-button'({ d }) { return [contactButton(d.inkind && d.inkind.buttonLabel, '', d.inkind && d.inkind.reason, 'btn btn-primary')].filter(Boolean); },
+	'opportunity-list'({ d }) {
+		const o = d.opportunities || {};
+		const items = needArray(o.items, 'opportunities.items');
+		if (!items.length) {
+			return [[
+				'<div class="message-box">',
+				`\t<p>${esc(o.emptyText || 'There are no open positions right now.')}</p>`,
+				contactButton(o.buttonLabel, '', o.reason, 'btn btn-primary') ? `\t${contactButton(o.buttonLabel, '', o.reason, 'btn btn-primary')}` : '',
+				'</div>'
+			].filter(Boolean).join('\n')];
+		}
+		return items.map((j) => [
+			'<article class="opportunity">',
+			'\t<div>',
+			j.type ? `\t\t<span class="tag">${esc(j.type)}</span>` : '',
+			`\t\t<h3>${esc(j.title)}</h3>`,
+			j.commitment ? `\t\t<p class="event-meta"><span>${icon('calendar')}${esc(j.commitment)}</span></p>` : '',
+			j.text ? `\t\t<p>${esc(j.text)}</p>` : '',
+			j.howToApply ? `\t\t<p class="muted"><strong>How to apply:</strong> ${esc(j.howToApply)}</p>` : '',
+			'\t</div>',
+			`\t${contactButton('Ask about this role', '', o.reason, 'btn btn-outline btn-small')}`,
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+
+	/* ----- Privacy Policy / Terms of Use ----- */
+	// Each section's text: a blank line starts a new paragraph; lines starting with "- " become a bulleted list.
+	'legal-sections'({ d }) {
+		return needArray(d.sections, 'sections').map((s) => [
+			'<section class="legal-section">',
+			`\t<h2>${esc(s.heading)}</h2>`,
+			...richText(s.body).map((x) => indentAll(x, '\t')),
+			'</section>'
+		].join('\n'));
+	}
 };
 
 /* ------------------------------------------------------------------ */

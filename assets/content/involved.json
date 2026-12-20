@@ -1,0 +1,69 @@
+{
+  "seo": {
+    "title": "Get Involved | Believe in Them Halfway House Ministry",
+    "description": "Train, mentor, employ, volunteer, pray or give in kind: the ways you can stand with the residents of Believe in Them in Belize."
+  },
+  "hero": {
+    "label": "Get Involved",
+    "heading": "Believe in them with us",
+    "text": "There are many ways to stand with our residents. Your time, your skills, your prayers and your gifts all help rebuild lives."
+  },
+  "intro": {
+    "label": "A free home for a fresh start",
+    "heading": "Our residents live here free of charge",
+    "paragraphs": [
+      { "text": "Residents live at Believe in Them free of charge. There is no rent to pay while they rebuild their lives. That is only possible because people like you choose to stand with them." },
+      { "text": "Some give money. Others give their time, their skills, their prayers or the things the house needs. Every kind of help matters, and every one is a way of saying: I believe in you." }
+    ]
+  },
+  "ways": {
+    "label": "Ways to help",
+    "heading": "Find your way to help",
+    "cards": [
+      { "anchor": "training", "icon": "people", "title": "Provide training, counseling or mentorship", "text": "Share what you know. Counselors, tradespeople, teachers and mentors can visit the house to train residents, lead a session or walk alongside someone one-on-one.", "buttonLabel": "Offer your skills", "link": "", "reason": "Training, counseling or mentorship" },
+      { "anchor": "employ", "icon": "handshake", "title": "Sponsor or employ a resident", "text": "Many residents arrive with real skills in farming, woodworking, masonry and more. A job, an apprenticeship or a project can change the course of a life. You can also sponsor a resident's needs while they get back on their feet.", "buttonLabel": "Talk to us about a job", "link": "", "reason": "Employ or sponsor a resident" },
+      { "anchor": "in-kind", "icon": "bed", "title": "Give in kind", "text": "Everything in our house was given by someone who believed. Furniture, tools, building materials, seeds and household supplies all help keep the house running.", "buttonLabel": "Offer an in-kind gift", "link": "", "reason": "Volunteering or in-kind help" },
+      { "anchor": "volunteer", "icon": "calendar", "title": "Volunteer or visit", "text": "Come and see the house, lend a hand or share a meal with the residents. A visit reminds them that people outside these walls believe in them.", "buttonLabel": "Plan a visit", "link": "", "reason": "Volunteering or in-kind help" },
+      { "anchor": "prayer", "icon": "heart", "title": "Become a prayer or church partner", "text": "Pray for our residents and our ministry, or partner with us as a church through prayer, visits, fellowship and support.", "buttonLabel": "Become a partner", "link": "", "reason": "Prayer or church partnership" },
+      { "anchor": "give", "icon": "bank", "title": "Give financially", "text": "Gifts by bank transfer, online through EMMC or by pledge keep the doors open and help us grow.", "buttonLabel": "See ways to give", "link": "give.html", "reason": "" }
+    ]
+  },
+  "inkind": {
+    "show": true,
+    "label": "Give in kind",
+    "heading": "Everything here was given by someone who believed",
+    "paragraphs": [
+      { "text": "Look around Believe in Them and you will see the generosity of others everywhere. The house itself. The solar panels that keep the lights on, because we live off the grid. The beds, the tables, the chairs, the furniture. Everything we have was donated by people who believed in our residents." },
+      { "text": "Each gift carries a quiet message to the person who uses it: someone you have never met believed you deserved a second chance. For someone starting over with nothing, that message can change everything." },
+      { "text": "Today we are asking you to become part of that story. What you give will not sit on a shelf. It will hold a meal, power a light, build a skill or give someone a safe place to rest while they rebuild their life." }
+    ],
+    "listHeading": "Given by people who believed",
+    "donated": [
+      { "item": "The house" },
+      { "item": "Solar panels, because we are off the grid" },
+      { "item": "The furniture" },
+      { "item": "And so much more" }
+    ],
+    "image": "assets/images/photos/first-house.jpg",
+    "imageAlt": "The Believe in Them house in Louisville, Corozal District",
+    "imageCaption": "Our house, made possible by people who believed",
+    "buttonLabel": "Offer an in-kind gift",
+    "reason": "Volunteering or in-kind help"
+  },
+  "opportunities": {
+    "show": true,
+    "label": "Opportunities",
+    "heading": "Open opportunities",
+    "intro": "Paid roles, volunteer positions and placements with the ministry are posted here. Each listing says what the role involves, the time it takes and how to apply.",
+    "emptyText": "There are no open positions right now. If you would like to serve with us, or you have work for one of our residents, we would love to hear from you.",
+    "buttonLabel": "Get in touch",
+    "reason": "General question",
+    "items": []
+  },
+  "cta": {
+    "heading": "Not sure where to start?",
+    "text": "Tell us a little about yourself and how you would like to help, and we will find the right fit together.",
+    "buttonLabel": "Contact Us",
+    "buttonLink": "contact.html"
+  }
+}

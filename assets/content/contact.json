@@ -15,6 +15,15 @@
     "messageText": "Prefer to write? Use our short contact form and we'll reply by email.",
     "messageButton": "Open the contact form"
   },
+  "hours": {
+    "show": true,
+    "heading": "Office hours",
+    "text": "[Placeholder: one sentence about the best times to call or visit.]",
+    "rows": [
+      { "days": "[Placeholder: days, e.g. Monday to Friday]", "time": "[Placeholder: hours]" }
+    ],
+    "note": "[Placeholder: e.g. Visits to the house are by appointment. Please call ahead.]"
+  },
   "map": {
     "show": true,
     "heading": "Where we are",

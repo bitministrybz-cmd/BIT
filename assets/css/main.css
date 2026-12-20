@@ -8,7 +8,7 @@
    All page styles live in this one file so the CMS preview (admin/preview-
    templates.js loads this file) always matches the live pages.
    Keep the class hooks used by assets/js/main.js.
-   Breakpoints: 1024 / 860 (menu collapses) / 768 (columns stack) / 420.
+   Breakpoints: 1120 (compact menu) / 1024 / 960 (menu collapses; was 860 before the drop-down menu was added) / 768 (columns stack) / 420.
    ========================================================================== */
 
 :root {
@@ -98,7 +98,7 @@ p + p { margin-top: 1em; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
 	.nav-toggle { display: block; }
 	.nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 20px; box-shadow: var(--shadow-soft); }
 	.nav-menu.is-open { display: flex; }
@@ -301,3 +301,177 @@ p + p { margin-top: 1em; }
 .not-found { text-align: center; padding: 110px 0; }
 .not-found .label { display: block; }
 .not-found p { margin: 18px auto 30px; max-width: 520px; }
+
+/* ==========================================================================
+   ADDED PAGES (About Us, Mission, Board, Products, Events & Gallery,
+   Resource Center, Get Involved, Privacy, Terms) and the drop-down menu.
+   Everything below is new; the rules above are unchanged.
+   ========================================================================== */
+
+/* ---------- Drop-down menu ---------- */
+.nav-menu .has-sub { position: relative; display: flex; align-items: center; }
+.nav-menu .has-sub > a { padding-right: 6px; }
+.sub-toggle { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 34px; margin-right: 4px; background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--ink); }
+.sub-toggle::before { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.sub-toggle:hover { color: var(--terracotta); }
+.has-sub.is-open > .sub-toggle::before { transform: translateY(2px) rotate(-135deg); }
+.sub-menu { list-style: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 220px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 120; }
+.sub-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* keeps the menu open while the pointer moves down */
+.sub-menu a { padding: 9px 14px; border-radius: 6px; white-space: nowrap; font-size: .95rem; }
+.sub-menu a:hover, .sub-menu a[aria-current="page"] { background: var(--cream); }
+@media (hover: hover) and (min-width: 961px) { .has-sub:hover > .sub-menu { opacity: 1; visibility: visible; transform: none; } }
+.has-sub:focus-within > .sub-menu, .has-sub.is-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 960px) {
+	.nav-menu.is-open { max-height: calc(100vh - 80px); overflow-y: auto; }
+	.nav-menu .has-sub { display: grid; grid-template-columns: 1fr 52px; align-items: stretch; }
+	.nav-menu .has-sub > a { padding-right: 8px; }
+	.sub-toggle { width: 52px; height: auto; margin: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+	.sub-menu, .has-sub:focus-within > .sub-menu { grid-column: 1 / -1; position: static; display: none; min-width: 0; padding: 0 0 6px 14px; background: transparent; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+	.has-sub.is-open > .sub-menu { display: block; }
+	.sub-menu::before { display: none; }
+	.nav-menu .sub-menu a { padding: 11px 8px; font-size: .95rem; color: var(--text); }
+}
+@media (prefers-reduced-motion: reduce) { .sub-menu, .sub-toggle::before { transition: none; } }
+
+/* Footer legal links */
+.footer-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-legal a { color: #c9d0d2; }
+
+/* ---------- Shared bits for the added pages ---------- */
+.section-title { margin-bottom: 22px; }
+.center-text { text-align: center; }
+.center-row { justify-content: center; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--sage); border-radius: 999px; padding: 4px 12px; margin-bottom: 10px; }
+.tag-muted { background: var(--sage-soft); color: var(--slate); }
+.empty-note { background: var(--white); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
+.give-cards.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.pillars.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1024px) { .give-cards.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .pillars.cols-3 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .give-cards.cols-4 { grid-template-columns: 1fr; } }
+
+/* About Us: registered NGO box */
+.registered-card { display: flex; gap: 18px; align-items: flex-start; margin-top: 28px; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--sage); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-soft); }
+.registered-card .icon { flex: 0 0 40px; width: 40px; height: 40px; }
+.registered-card .label { margin-bottom: 6px; }
+.registered-card h3 { margin-bottom: 8px; }
+.registered-card p { font-size: .98rem; }
+
+/* Our Mission */
+.mission-feature { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin: 6px 0 22px; }
+.mission-intro { font-size: 1.12rem; color: var(--muted); max-width: 620px; margin: 0 auto; }
+.side-quote { display: flex; align-items: center; height: 100%; background: var(--sage-soft); border-radius: var(--radius); padding: 48px 36px; }
+.side-quote blockquote { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.bg-sage .icon-list li { border-color: transparent; }
+
+/* Our Board: photos in circles that grow slightly and sharpen on hover */
+.board-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 36px; }
+.board-cards > .board-card { flex: 0 1 calc((100% - 72px) / 3); }
+.board-card { text-align: center; padding: 8px 10px; }
+.board-photo { width: 210px; height: 210px; margin: 0 auto 22px; border-radius: 50%; padding: 6px; background: var(--white); border: 2px solid var(--line); box-shadow: var(--shadow-soft); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.board-photo img, .board-photo .member-initials { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 25%; filter: saturate(.7) contrast(.95); opacity: .92; transition: filter .35s ease, opacity .35s ease; }
+.board-photo .member-initials { border: 0; box-shadow: none; margin: 0; max-width: none; }
+.board-card:hover .board-photo, .board-card:focus-within .board-photo { transform: scale(1.07); border-color: var(--terracotta-soft); box-shadow: var(--shadow); }
+.board-card:hover .board-photo img, .board-card:focus-within .board-photo img { filter: none; opacity: 1; }
+.board-card h3 { font-size: 1.3rem; }
+.board-role { color: var(--terracotta); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+.board-bio { margin-top: 12px !important; font-size: .98rem; max-width: 320px; margin-left: auto; margin-right: auto; }
+@media (hover: none) { .board-photo img { filter: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .board-photo, .board-photo img { transition: none; } .board-card:hover .board-photo { transform: none; } }
+@media (max-width: 900px) { .board-cards > .board-card { flex-basis: calc((100% - 36px) / 2); } }
+@media (max-width: 560px) { .board-cards > .board-card { flex-basis: 100%; } .board-photo { width: 190px; height: 190px; } }
+
+/* Our Products */
+.pillar-link { display: flex; flex-direction: column; text-decoration: none; color: var(--text); transition: transform .2s, box-shadow .2s; }
+.pillar-link:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: var(--text); }
+.pillar-link .text-link { margin-top: auto; padding-top: 12px; }
+.product-area h2 { margin-bottom: 20px; }
+.product-area .btn { margin-top: 10px; }
+.area-text p { margin-bottom: 1em; }
+.two-col.flip > :first-child { order: 2; }
+@media (max-width: 768px) { .two-col.flip > :first-child { order: 0; } }
+
+/* Galleries (products, events) */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 350px)); justify-content: center; gap: 20px; margin-top: 48px; }
+.gallery-item a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); }
+.gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+.gallery-item a:hover img { transform: scale(1.04); }
+.gallery-item figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); font-style: italic; }
+.gallery-placeholder { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); background: var(--sage-soft); border: 1px dashed #c4cdbf; }
+.bg-cream .gallery-placeholder { background: #ece6da; border-color: #d8cdb9; }
+.gallery-placeholder .icon { width: 52px; height: 52px; opacity: .55; }
+@media (max-width: 768px) { .gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; } }
+@media (max-width: 420px) { .gallery { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .gallery-item img { transition: none; } }
+
+/* Events */
+.event-list { display: grid; gap: 28px; }
+.event-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-soft); }
+.event-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-bottom: 12px; }
+.event-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: .95rem; }
+.event-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.event-meta .icon { width: 22px; height: 22px; }
+.event-card .gallery { margin-top: 26px; }
+
+/* Resource Center */
+.card-tag { margin-top: auto; align-self: flex-start; margin-bottom: 0; }
+.people-cards { grid-template-columns: repeat(3, 1fr); }
+.person-card { text-align: center; }
+.person-card .member-initials { width: 88px; height: 88px; margin: 0 auto 16px; font-size: 1.6rem; border-width: 3px; }
+@media (max-width: 1024px) { .people-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .people-cards { grid-template-columns: 1fr; } }
+
+/* Get Involved */
+.card-btn { margin-top: auto; align-self: flex-start; }
+.give-card > p:has(+ .card-btn), .give-card > p:has(+ .card-tag) { margin-bottom: 20px; }
+.give-card[id] { scroll-margin-top: 110px; }
+#in-kind .btn { margin-top: 12px; }
+.donated-box { margin-top: 28px; background: var(--cream); border-radius: var(--radius); padding: 26px 28px; }
+.donated-box h3 { margin-bottom: 4px; }
+.donated-box .provide-list li:last-child { border-bottom: 0; }
+.opportunity-list { display: grid; gap: 20px; }
+.opportunity-list .message-box { margin-top: 0; }
+.opportunity { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow-soft); }
+.opportunity > div { flex: 1 1 420px; }
+.opportunity h3 { margin-bottom: 6px; }
+.opportunity p { margin-top: 8px; }
+
+/* Contact: office hours */
+.hours-row { margin-top: 56px; }
+.hours-text { margin-top: 14px; }
+.hours-card { margin-top: 14px; }
+
+/* Privacy Policy / Terms of Use */
+.legal-updated { font-size: .9rem; color: var(--muted); margin-bottom: 18px; }
+.legal-body > .lead { margin-bottom: 12px; }
+.legal-section { margin-top: 40px; }
+.legal-section h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin-bottom: 12px; }
+.legal-section ul { margin: 12px 0 12px 22px; }
+.legal-section li { margin-bottom: 6px; }
+
+/* ---------- Photo viewer (lightbox) ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 3100; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 60px 70px; background: rgba(20, 25, 28, .92); }
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 160px); border-radius: var(--radius-sm); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.lightbox-caption { color: #e9ecec; font-size: .95rem; text-align: center; min-height: 1.4em; }
+.lightbox button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 48px; height: 48px; font-size: 28px; line-height: 1; cursor: pointer; }
+.lightbox button:hover { background: rgba(255,255,255,.24); }
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 14px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 560px) { .lightbox { padding: 70px 12px; } .lightbox-prev, .lightbox-next { top: auto; bottom: 14px; transform: none; } }
+.has-sub.force-closed:not(.is-open) > .sub-menu { opacity: 0; visibility: hidden; }
+@media (max-width: 960px) { .has-sub.force-closed:not(.is-open) > .sub-menu { display: none; } }
+/* Between tablet and wide desktop the longer menu is set a little tighter so it stays on one line. */
+@media (min-width: 961px) and (max-width: 1120px) {
+	.site-nav { gap: 14px; }
+	.nav-menu { gap: 0; }
+	.nav-menu a { padding: 8px 9px; font-size: .93rem; }
+	.nav-menu .has-sub > a { padding-right: 2px; }
+	.sub-toggle { width: 22px; margin-right: 2px; }
+	.nav-menu .nav-cta { margin-left: 6px; }
+	.nav-menu .nav-cta a { padding: 9px 18px; }
+	.brand-sub { display: none; }
+}
+/* Home: "Read more about our mission" link under the heading */
+.two-col h2 + .text-link { display: inline-block; margin-top: 18px; }

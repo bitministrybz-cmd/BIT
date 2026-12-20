@@ -23,7 +23,9 @@
   "mission": {
     "label": "Our Mission",
     "heading": "A living environment that supports recovery",
-    "text": "Create a living environment that supports recovery for people transitioning out of drug and/or alcohol rehab, and incarceration."
+    "text": "Create a living environment that supports recovery for people transitioning out of drug and/or alcohol rehab, and incarceration.",
+    "linkLabel": "Read more about our mission",
+    "link": "mission.html"
   },
   "provide": {
     "label": "What We Provide",
