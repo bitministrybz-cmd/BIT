@@ -59,7 +59,7 @@ for col in cfg.get("collections", []):
 SLOT = re.compile(r"<!--cms:([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[\d+\])*)(?:\|\w+)?-->")
 page_to_json = {}
 build = (ROOT / "scripts" / "build.js").read_text(encoding="utf8")
-for m in re.finditer(r"'([\w.-]+\.html)':\s*\{\s*data:\s*'(\w+)'", build):
+for m in re.finditer(r"'([\w./-]+\.html)':\s*\{\s*data:\s*'(\w+)'", build):
     page_to_json[m.group(1)] = m.group(2)
 for page, dname in page_to_json.items():
     p = ROOT / page

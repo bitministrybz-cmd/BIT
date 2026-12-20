@@ -27,12 +27,12 @@
       { "name": "[Placeholder: name]", "focus": "[Placeholder: e.g. Counseling]", "text": "[Placeholder: one or two sentences about what this person offers the residents.]" }
     ],
     "buttonLabel": "Offer your skills",
-    "buttonLink": "get-involved.html#training"
+    "buttonLink": "/get-involved/#training"
   },
   "cta": {
     "heading": "Looking for something else?",
     "text": "If you need information that is not here, or you would like to refer someone to the house, please get in touch.",
     "buttonLabel": "Contact Us",
-    "buttonLink": "contact.html"
+    "buttonLink": "/contact/"
   }
 }

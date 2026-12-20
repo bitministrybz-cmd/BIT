@@ -30,13 +30,13 @@
     "heading": "Life at the house",
     "intro": "A look at the house and the life our residents are building.",
     "photos": [
-      { "image": "assets/images/photos/first-house.jpg", "alt": "The Believe in Them house, a long building with blue doors and a covered porch", "caption": "Our house in Louisville, Corozal District" }
+      { "image": "/assets/images/photos/first-house.jpg", "alt": "The Believe in Them house, a long building with blue doors and a covered porch", "caption": "Our house in Louisville, Corozal District" }
     ]
   },
   "cta": {
     "heading": "Would you like to host or support an event?",
     "text": "Churches, groups and businesses can partner with us on events that raise support for the house. Get in touch and let us plan something together.",
     "buttonLabel": "Contact Us",
-    "buttonLink": "contact.html"
+    "buttonLink": "/contact/"
   }
 }

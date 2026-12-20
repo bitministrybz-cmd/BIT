@@ -25,7 +25,7 @@
       { "anchor": "in-kind", "icon": "bed", "title": "Give in kind", "text": "Everything in our house was given by someone who believed. Furniture, tools, building materials, seeds and household supplies all help keep the house running.", "buttonLabel": "Offer an in-kind gift", "link": "", "reason": "Volunteering or in-kind help" },
       { "anchor": "volunteer", "icon": "calendar", "title": "Volunteer or visit", "text": "Come and see the house, lend a hand or share a meal with the residents. A visit reminds them that people outside these walls believe in them.", "buttonLabel": "Plan a visit", "link": "", "reason": "Volunteering or in-kind help" },
       { "anchor": "prayer", "icon": "heart", "title": "Become a prayer or church partner", "text": "Pray for our residents and our ministry, or partner with us as a church through prayer, visits, fellowship and support.", "buttonLabel": "Become a partner", "link": "", "reason": "Prayer or church partnership" },
-      { "anchor": "give", "icon": "bank", "title": "Give financially", "text": "Gifts by bank transfer, online through EMMC or by pledge keep the doors open and help us grow.", "buttonLabel": "See ways to give", "link": "give.html", "reason": "" }
+      { "anchor": "give", "icon": "bank", "title": "Give financially", "text": "Gifts by bank transfer, online through EMMC or by pledge keep the doors open and help us grow.", "buttonLabel": "See ways to give", "link": "/give/", "reason": "" }
     ]
   },
   "inkind": {
@@ -44,7 +44,7 @@
       { "item": "The furniture" },
       { "item": "And so much more" }
     ],
-    "image": "assets/images/photos/first-house.jpg",
+    "image": "/assets/images/photos/first-house.jpg",
     "imageAlt": "The Believe in Them house in Louisville, Corozal District",
     "imageCaption": "Our house, made possible by people who believed",
     "buttonLabel": "Offer an in-kind gift",
@@ -64,6 +64,6 @@
     "heading": "Not sure where to start?",
     "text": "Tell us a little about yourself and how you would like to help, and we will find the right fit together.",
     "buttonLabel": "Contact Us",
-    "buttonLink": "contact.html"
+    "buttonLink": "/contact/"
   }
 }

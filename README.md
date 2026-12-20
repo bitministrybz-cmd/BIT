@@ -10,7 +10,7 @@ browser-based Content Manager (CMS) at `believeinthem.org/admin`, so most edits 
 
 | Piece | What it does | Where it lives |
 |---|---|---|
-| Website pages | HTML pages whose editable text is written in by the build script (nothing is fetched in the browser) | repo root (`*.html`) |
+| Website pages | HTML pages whose editable text is written in by the build script (nothing is fetched in the browser). Clean URLs: each page is a folder with an `index.html` (`about/index.html` is served at `/about/`); home is the root `index.html` | `index.html` and `*/index.html` |
 | Content files | All editable text, image paths, lists and switches — the single source of truth | `assets/content/*.json` |
 | Build script | Writes the content files into the HTML pages (`node scripts/build.js`) | `scripts/build.js` |
 | Content Manager | Decap CMS — form-based editor that commits straight to this repo | `admin/` → `believeinthem.org/admin` |
@@ -64,14 +64,19 @@ Icons are simple line drawings in `assets/images/icons/` (editors choose them fr
 
 ## Project structure
 ```
-index.html, about.html (Our Story), about-us.html, mission.html, board.html, products.html, events.html,
-get-involved.html, give.html, resources.html, contact.html, privacy.html, terms.html   pages           404.html   error page      robots.txt, sitemap.xml (generated)
+index.html (/)   about/ (About Us)   our-story/   mission/   board/   products/   events/   get-involved/   give/   resources/
+contact/   privacy/   terms/   each folder holds that page's index.html        404.html   error page
+give.html, contact.html   tiny redirect pages so the old addresses keep working        robots.txt, sitemap.xml (generated)
 scripts/build.js       writes JSON into the pages        scripts/validate-cms.py   consistency check
 admin/                 Decap CMS (index.html, config.yml, image-compress.js, preview-templates.js)
 assets/content/*.json  the content      assets/css/main.css   assets/js/main.js   assets/images/
 .github/workflows/     static.yml (shrink photos + build + deploy)
 worker/                Cloudflare Worker source (CMS login) — reference copy
 ```
+
+## Page addresses (clean URLs)
+Links in the CMS are written as page addresses: `/` for home, `/about/`, `/give/#bank` and so on. Old-style links such as `give.html` are converted automatically, so nothing breaks if someone types one. Photo and file paths start at the site root (`/assets/...`), which is why the site must be viewed at its own domain (believeinthem.org) or at the root of a local server, not in a sub-folder such as `username.github.io/BIT/`.
+To add a page: create `newpage/index.html`, add `'newpage/index.html'` to `PAGES` in `scripts/build.js`, a JSON file and a CMS collection.
 
 ## How pages get their content
 `assets/content/*.json` → `scripts/build.js` → the HTML between marker comments.
@@ -85,7 +90,7 @@ Rollback: every Publish is a git commit — `git revert <commit>` and push.
 node scripts/build.js            # write pages        (or: npm run build)
 node scripts/build.js --check    # exit 1 if stale    (or: npm run check)
 py scripts/validate-cms.py       # config/JSON/HTML consistency (pip install pyyaml)
-py -m http.server 8000           # then open http://localhost:8000
+py -m http.server 8000           # then open http://localhost:8000 (pages at /about/, /give/ ...)
 npx decap-server                 # (second terminal) edit locally at http://localhost:8000/admin/ with no GitHub login
 ```
 Pull before editing locally (`git pull`): the CMS and the build workflow both commit to `main`.

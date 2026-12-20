@@ -16,7 +16,7 @@
       { "text": "Our first house was secured hastily, not because it was ideal, but because people were already knocking. The need was immediate, and we stepped in." },
       { "text": "Now, our vision has grown. We dream of a larger space, one built to offer not only housing but the tools, training and mentorship necessary for full reintegration into society." }
     ],
-    "image": "assets/images/photos/first-house.jpg",
+    "image": "/assets/images/photos/first-house.jpg",
     "imageAlt": "The first Believe in Them house, a long building with blue doors and a covered porch",
     "imageCaption": "Our first house in Louisville, Corozal District"
   },
@@ -42,13 +42,13 @@
     "heading": "A larger, fully equipped facility",
     "text": "We're working toward a larger, fully equipped facility: a place where more men can find the support they need to heal, grow and reintegrate into society with dignity.",
     "buttonLabel": "Help us get there",
-    "buttonLink": "give.html"
+    "buttonLink": "/give/"
   },
   "board": {
     "show": true,
     "label": "Leadership",
     "heading": "Meet Our Board",
     "linkLabel": "Read more about our board",
-    "link": "board.html"
+    "link": "/board/"
   }
 }

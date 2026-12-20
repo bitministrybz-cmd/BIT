@@ -13,8 +13,8 @@ const DEFAULTS = {
 	siteName: 'Believe in Them',
 	logoEyebrow: '',
 	logoSubline: '',
-	logo: 'assets/images/logos/logo-mark.svg',
-	nav: [{ label: 'Home', href: 'index.html' }],
+	logo: '/assets/images/logos/logo-mark.svg',
+	nav: [{ label: 'Home', href: '/' }],
 	navButton: { label: '', href: '' },
 	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successMessage: 'Thank you. We will be in touch shortly.' },
 	donate: { heading: 'Make a Donation', intro: '', bankName: '', bankAccountName: '', bankAccountNumber: '', onlineHeading: '', onlineText: '', onlineDesignation: '', onlineUrl: '', onlineButton: '', thanks: '' },
@@ -47,33 +47,49 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
 const tel = (p) => String(p || '').replace(/[^\d+]/g, '');
 
-/* Which menu link is the current page? (works for /, /index.html and /about.html) */
-function currentPage() {
-	const last = location.pathname.split('/').pop();
-	return last === '' ? 'index.html' : last;
+/* CLEAN URLS: pages live in folders (about/index.html is served at /about/), so links and
+   image paths start at the site root. Older-style values typed in the CMS still work:
+   "give.html#bank" becomes "/give/#bank" and "assets/x.jpg" becomes "/assets/x.jpg". */
+const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/our-story/' };
+function cleanHref(h) {
+	const v = String(h || '').trim();
+	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);
+	if (!m) return v;
+	const file = m[1].toLowerCase();
+	return (OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || '');
 }
+const asset = (p) => { const v = String(p || '').trim(); return /^assets\//.test(v) ? '/' + v : v; };
+
+/* Which menu link is the current page? "/about/", "/about" and "/about/index.html" all count as "/about/". */
+function normalPath(p) {
+	let v = String(p || '/').split('#')[0].split('?')[0].replace(/index\.html$/, '');
+	if (!v.startsWith('/')) v = '/' + v;
+	if (!v.endsWith('/')) v += '/';
+	return v;
+}
+function currentPage() { return normalPath(location.pathname); }
 
 /* ---------- Shared markup ---------- */
 function buildHeader() {
 	const here = currentPage();
-	const page = (href) => String(href || '').split('#')[0];
+	const page = (href) => normalPath(cleanHref(href));
 	const isHere = (href) => page(href) === here && !String(href).includes('#');
 	const links = (SITE.nav || []).map((n, i) => {
 		const kids = (n.children || []).filter((c) => c && c.label && c.href);
 		const current = page(n.href) === here || kids.some((c) => page(c.href) === here);
-		const top = `<a href="${attr(n.href)}"${current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
+		const top = `<a href="${attr(cleanHref(n.href))}"${current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
 		if (!kids.length) return `<li>${top}</li>`;
-		const sub = kids.map((c) => `<li><a href="${attr(c.href)}"${isHere(c.href) ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`).join('');
+		const sub = kids.map((c) => `<li><a href="${attr(cleanHref(c.href))}"${isHere(c.href) ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`).join('');
 		return `<li class="has-sub">${top}<button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-menu-${i}"><span class="sr-only">Show the ${esc(n.label)} pages</span></button><ul class="sub-menu" id="sub-menu-${i}">${sub}</ul></li>`;
 	}).join('');
 	const cta = SITE.navButton.label && SITE.navButton.href
-		? `<li class="nav-cta"><a class="btn btn-primary btn-small" href="${attr(SITE.navButton.href)}">${esc(SITE.navButton.label)}</a></li>` : '';
+		? `<li class="nav-cta"><a class="btn btn-primary btn-small" href="${attr(cleanHref(SITE.navButton.href))}">${esc(SITE.navButton.label)}</a></li>` : '';
 	return `
 	<a class="skip-link" href="#main">Skip to content</a>
 	<header class="site-header">
 		<nav class="site-nav" aria-label="Main">
-			<a href="index.html" class="brand">
-				<img src="${attr(SITE.logo)}" alt="" width="52" height="50">
+			<a href="/" class="brand">
+				<img src="${attr(asset(SITE.logo))}" alt="" width="52" height="50">
 				<span class="brand-text">
 					${SITE.logoEyebrow ? `<span class="brand-eyebrow">${esc(SITE.logoEyebrow)}</span>` : ''}
 					<span class="brand-name">${esc(SITE.siteName)}</span>
@@ -91,15 +107,15 @@ function buildHeader() {
 function buildFooter() {
 	const f = SITE.footer, c = SITE.contact;
 	const social = (f.social || []).map((s) =>
-		`<a href="${attr(s.url)}" target="_blank" rel="noopener">${s.icon ? `<img src="${attr(s.icon)}" alt="${attr(s.label)}">` : esc(s.label)}</a>`).join('');
-	const links = (SITE.nav || []).map((n) => `<li><a href="${attr(n.href)}">${esc(n.label)}</a></li>`).join('');
+		`<a href="${attr(s.url)}" target="_blank" rel="noopener">${s.icon ? `<img src="${attr(asset(s.icon))}" alt="${attr(s.label)}">` : esc(s.label)}</a>`).join('');
+	const links = (SITE.nav || []).map((n) => `<li><a href="${attr(cleanHref(n.href))}">${esc(n.label)}</a></li>`).join('');
 	const legal = (f.legal || []).filter((l) => l && l.label && l.href)
-		.map((l) => `<a href="${attr(l.href)}">${esc(l.label)}</a>`).join('');
+		.map((l) => `<a href="${attr(cleanHref(l.href))}">${esc(l.label)}</a>`).join('');
 	return `
 	<footer class="site-footer">
 		<div class="footer-grid">
 			<div class="footer-brand">
-				<img src="${attr(SITE.logo)}" alt="" width="56" height="54">
+				<img src="${attr(asset(SITE.logo))}" alt="" width="56" height="54">
 				<p class="footer-name">${esc(SITE.siteName)}</p>
 				<p>${esc(f.blurb)}</p>
 			</div>
@@ -264,7 +280,7 @@ function initSubMenus(menu) {
 			openLi.querySelector('.sub-toggle').focus();
 		}
 	});
-	// Close the mobile menu after choosing a section link on the same page (e.g. products.html#woodworking).
+	// Close the mobile menu after choosing a section link on the same page (e.g. /products/#woodworking).
 	menu.addEventListener('click', (e) => {
 		const a = e.target.closest('a[href*="#"]');
 		if (!a || window.innerWidth > 960) return;

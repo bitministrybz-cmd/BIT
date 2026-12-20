@@ -65,63 +65,63 @@ const PAGES = {
 			'help-list', 'give-cards', 'home-cta-button'],
 		hide: [['question', '#question-section'], ['quote', '#quote-section'], ['give', '#give-section']]
 	},
-	'about.html': {
+	'our-story/index.html': {
 		data: 'about',
 		blocks: [...COMMON, 'story-paragraphs', 'about-story-image', 'provide-list', 'about-vision-button', 'board-members', 'about-board-link'],
 		hide: [['belief', '#belief-section'], ['vision', '#vision-section'], ['board', '#board-section']]
 	},
-	'give.html': {
+	'give/index.html': {
 		data: 'give',
 		blocks: [...COMMON, 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'impact-list', 'give-vision-image'],
 		hide: [['impact', '#impact-section'], ['vision', '#vision-section']]
 	},
-	'contact.html': {
+	'contact/index.html': {
 		data: 'contact',
 		blocks: [...COMMON, 'contact-cards', 'hours-rows', 'map-embed', 'contact-help-button'],
 		hide: [['hours', '#hours-section'], ['map', '#map-section']]
 	},
-	'about-us.html': {
+	'about/index.html': {
 		data: 'aboutus',
 		blocks: [...COMMON, 'aboutus-paragraphs', 'aboutus-image', 'explore-cards', 'cta-button'],
 		hide: [['registered', '#registered-card']]
 	},
-	'mission.html': {
+	'mission/index.html': {
 		data: 'mission',
 		blocks: [...COMMON, 'meaning-cards', 'why-paragraphs', 'values-list', 'mission-vision-button'],
 		hide: [['why', '#why-section'], ['values', '#values-section'], ['vision', '#vision-section']]
 	},
-	'board.html': {
+	'board/index.html': {
 		data: 'board',
 		blocks: [...COMMON, 'board-cards', 'cta-button'],
 		hide: []
 	},
-	'products.html': {
+	'products/index.html': {
 		data: 'products',
 		blocks: [...COMMON, 'product-jump', 'product-areas', 'cta-button'],
 		hide: []
 	},
-	'events.html': {
+	'events/index.html': {
 		data: 'events',
 		blocks: [...COMMON, 'event-list', 'events-gallery', 'cta-button'],
 		hide: [['gallery', '#gallery-section']]
 	},
-	'resources.html': {
+	'resources/index.html': {
 		data: 'resources',
 		blocks: [...COMMON, 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
 		hide: [['trainers', '#trainers-section']]
 	},
-	'get-involved.html': {
+	'get-involved/index.html': {
 		data: 'involved',
 		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
 			'opportunity-list', 'cta-button'],
 		hide: [['inkind', '#in-kind'], ['opportunities', '#opportunities']]
 	},
-	'privacy.html': {
+	'privacy/index.html': {
 		data: 'privacy',
 		blocks: [...COMMON, 'legal-sections'],
 		hide: []
 	},
-	'terms.html': {
+	'terms/index.html': {
 		data: 'terms',
 		blocks: [...COMMON, 'legal-sections'],
 		hide: []
@@ -162,6 +162,22 @@ function readJson(name) {
 	catch (e) { throw new Error(`assets/content/${name}.json is not valid JSON: ${e.message}`); }
 }
 
+// CLEAN URLS. Every page is a folder with an index.html (about/index.html is served at /about/),
+// which is how GitHub Pages gives extensionless addresses. Home stays at the root (/).
+const pageUrl = (page) => '/' + page.replace(/index\.html$/, '');
+
+// Links typed in the CMS the old way still work: "give.html#bank" becomes "/give/#bank".
+const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/our-story/' };
+const href = (h) => {
+	const v = String(h || '').trim();
+	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);
+	if (!m) return v;
+	const file = m[1].toLowerCase();
+	return (OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || '');
+};
+// Pages live in folders, so photo and file paths must start at the site root: "assets/x.jpg" -> "/assets/x.jpg".
+const asset = (p) => { const v = String(p || '').trim(); return /^assets\//.test(v) ? '/' + v : v; };
+
 const siteDomain = () => { try { return fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim(); } catch (e) { return ''; } };
 
 const needArray = (value, label) => {
@@ -175,18 +191,18 @@ const needArray = (value, label) => {
 
 // Line icons live in assets/images/icons/<name>.svg. Editors pick the name from a drop-down.
 const ICONS = ['house', 'heart', 'tools', 'people', 'sprout', 'bed', 'bank', 'globe', 'handshake', 'phone', 'mail', 'pin', 'calendar'];
-const icon = (name) => `<img class="icon" src="assets/images/icons/${ICONS.includes(name) ? name : 'heart'}.svg" alt="" width="44" height="44">`;
+const icon = (name) => `<img class="icon" src="/assets/images/icons/${ICONS.includes(name) ? name : 'heart'}.svg" alt="" width="44" height="44">`;
 
 // A button-style link. Returns '' when the label or link is empty, so the CMS can hide a button by clearing it.
-const button = (label, href, cls, suffix = '') => (label && href)
-	? `<a class="${cls}" href="${attr(href)}">${esc(label)}${suffix}</a>` : '';
+const button = (label, link, cls, suffix = '') => (label && link)
+	? `<a class="${cls}" href="${attr(href(link))}">${esc(label)}${suffix}</a>` : '';
 
 // <figure> with photo + optional caption, from an object with image / imageAlt / imageCaption keys.
 const figure = (o, cls, lazy) => {
 	if (!o || !o.image) return [];
 	return [[
 		`<figure class="${cls}">`,
-		`\t<img src="${attr(o.image)}" alt="${attr(o.imageAlt || '')}"${lazy ? ' loading="lazy"' : ''}>`,
+		`\t<img src="${attr(asset(o.image))}" alt="${attr(o.imageAlt || '')}"${lazy ? ' loading="lazy"' : ''}>`,
 		o.imageCaption ? `\t<figcaption>${esc(o.imageCaption)}</figcaption>` : '',
 		'</figure>'
 	].filter(Boolean).join('\n')];
@@ -214,14 +230,14 @@ const linkCards = (list, label) => needArray(list, label).map((c) => [
 	`\t${icon(c.icon)}`,
 	`\t<h3>${esc(c.title)}</h3>`,
 	c.text ? `\t<p>${esc(c.text)}</p>` : '',
-	c.link ? `\t<a class="text-link" href="${attr(c.link)}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
+	c.link ? `\t<a class="text-link" href="${attr(href(c.link))}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
 	'</article>'
 ].filter(Boolean).join('\n'));
 
 // A button that goes to a link, or (with no link) opens the Contact pop-up with a reason already picked.
 const contactButton = (label, link, reason, cls) => {
 	if (!label) return '';
-	if (link) return `<a class="${cls}" href="${attr(link)}">${esc(label)}</a>`;
+	if (link) return `<a class="${cls}" href="${attr(href(link))}">${esc(label)}</a>`;
 	return `<button type="button" class="${cls}" data-open="contact"${reason ? ` data-reason="${attr(reason)}"` : ''} aria-haspopup="dialog">${esc(label)}</button>`;
 };
 
@@ -238,8 +254,8 @@ const gallery = (list, fallbackIcon, group) => {
 		...items.map((g) => (g.image
 			? [
 				'\t<figure class="gallery-item">',
-				`\t\t<a href="${attr(g.image)}" data-lightbox="${attr(group)}"${g.caption ? ` data-caption="${attr(g.caption)}"` : ''}>`,
-				`\t\t\t<img src="${attr(g.image)}" alt="${attr(g.alt || g.caption || '')}" loading="lazy">`,
+				`\t\t<a href="${attr(asset(g.image))}" data-lightbox="${attr(group)}"${g.caption ? ` data-caption="${attr(g.caption)}"` : ''}>`,
+				`\t\t\t<img src="${attr(asset(g.image))}" alt="${attr(g.alt || g.caption || '')}" loading="lazy">`,
 				'\t\t</a>',
 				g.caption ? `\t\t<figcaption>${esc(g.caption)}</figcaption>` : '',
 				'\t</figure>'
@@ -285,7 +301,7 @@ const BLOCKS = {
 		out.push('<meta property="og:type" content="website">');
 		const domain = siteDomain();
 		if (domain) {
-			out.push(`<link rel="canonical" href="https://${domain}/${page === 'index.html' ? '' : page}">`);
+			out.push(`<link rel="canonical" href="https://${domain}${pageUrl(page)}">`);
 			out.push(`<meta property="og:image" content="https://${domain}/assets/images/photos/first-house.jpg">`);
 		}
 		return out;
@@ -334,7 +350,7 @@ const BLOCKS = {
 			`\t${icon(c.icon)}`,
 			`\t<h3>${esc(c.title)}</h3>`,
 			`\t<p>${esc(c.text)}</p>`,
-			c.link ? `\t<a class="text-link" href="${attr(c.link)}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
+			c.link ? `\t<a class="text-link" href="${attr(href(c.link))}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},
@@ -355,7 +371,7 @@ const BLOCKS = {
 		return needArray(all('board').members, 'members (Our Board page)').map((m) => [
 			'<article class="member">',
 			m.photo
-				? `\t<img src="${attr(m.photo)}" alt="${attr(m.name)}" width="320" height="320" loading="lazy">`
+				? `\t<img src="${attr(asset(m.photo))}" alt="${attr(m.name)}" width="320" height="320" loading="lazy">`
 				: `\t<div class="member-initials" aria-hidden="true">${esc(initials(m.name))}</div>`,
 			`\t<h3>${esc(m.name)}</h3>`,
 			`\t<p>${esc(m.role)}</p>`,
@@ -442,7 +458,7 @@ const BLOCKS = {
 			'<article class="board-card">',
 			'\t<div class="board-photo">',
 			m.photo
-				? `\t\t<img src="${attr(m.photo)}" alt="${attr(m.name)}" width="400" height="400" loading="lazy">`
+				? `\t\t<img src="${attr(asset(m.photo))}" alt="${attr(m.name)}" width="400" height="400" loading="lazy">`
 				: `\t\t<div class="member-initials" aria-hidden="true">${esc(initials(m.name))}</div>`,
 			'\t</div>',
 			`\t<h3>${esc(m.name)}</h3>`,
@@ -524,7 +540,7 @@ const BLOCKS = {
 			`\t<h3>${esc(r.title)}</h3>`,
 			r.text ? `\t<p>${esc(r.text)}</p>` : '',
 			r.file
-				? `\t<a class="text-link" href="${attr(r.file)}" target="_blank" rel="noopener">${esc(r.linkLabel || 'Download')} ↓</a>`
+				? `\t<a class="text-link" href="${attr(asset(r.file))}" target="_blank" rel="noopener">${esc(r.linkLabel || 'Download')} ↓</a>`
 				: `\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
 			'</article>'
 		].filter(Boolean).join('\n'));
@@ -665,7 +681,7 @@ function main() {
 	const domain = (() => { try { return fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim(); } catch (e) { return ''; } })();
 	if (domain) {
 		const urls = Object.keys(PAGES).filter((p) => p !== '404.html')
-			.map((p) => `\t<url><loc>https://${domain}/${p === 'index.html' ? '' : p}</loc></url>`);
+			.map((p) => `\t<url><loc>https://${domain}${pageUrl(p)}</loc></url>`);
 		const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
 			'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>', ''].join('\n');
 		const current = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf8') : '';

@@ -1,6 +1,7 @@
 # =============================================================================
 # Decap CMS configuration for believeinthem.org  (served at /admin/config.yml)
 # =============================================================================
+# Page addresses are clean URLs: /about/, /give/, / for home (each page is a folder with an index.html).
 # Every editable field = one entry here + one key in the JSON file it belongs to
 # + one <!--cms:path--> slot (or block) in the HTML. Run `py scripts/validate-cms.py`
 # after changing anything here.
@@ -46,7 +47,7 @@ collections:
             hint: "The links in the top menu and footer, in order. Click 'Add Menu Links' to add one, the X to remove one, or drag to reorder. The Link must be a real page file name."
             fields:
               - { label: "Words Shown", name: "label", widget: "string", hint: "Example: Our Story" }
-              - { label: "Link", name: "href", widget: "string", hint: "The page file name, e.g. about-us.html. In the footer only these top-level links are listed." }
+              - { label: "Link", name: "href", widget: "string", hint: "The page address, starting and ending with a slash, e.g. /about/ (home is just /). In the footer only these top-level links are listed." }
               - label: "Drop-down Links"
                 name: "children"
                 widget: "list"
@@ -55,14 +56,14 @@ collections:
                 hint: "Optional. Links shown in a small drop-down under this menu item (on phones, behind the arrow). Leave empty for a plain link. Repeat the main page as the first entry so it is easy to find."
                 fields:
                   - { label: "Words Shown", name: "label", widget: "string", hint: "Example: Our Mission" }
-                  - { label: "Link", name: "href", widget: "string", hint: "A page file name, optionally with a section, e.g. products.html#woodworking" }
+                  - { label: "Link", name: "href", widget: "string", hint: "A page address, optionally with a section, e.g. /products/#woodworking" }
           - label: "Menu Button"
             name: "navButton"
             widget: "object"
             hint: "The red button at the end of the top menu."
             fields:
               - { label: "Button Words", name: "label", widget: "string", required: false, hint: "Currently: Donate. Leave empty to hide the button." }
-              - { label: "Button Link", name: "href", widget: "string", required: false, hint: "Currently: give.html" }
+              - { label: "Button Link", name: "href", widget: "string", required: false, hint: "Currently: /give/" }
           - label: "Contact Information"
             name: "contact"
             widget: "object"
@@ -112,7 +113,7 @@ collections:
                 hint: "Small links at the very bottom of every page: Privacy Policy and Terms of Use."
                 fields:
                   - { label: "Words Shown", name: "label", widget: "string" }
-                  - { label: "Link", name: "href", widget: "string", hint: "privacy.html or terms.html" }
+                  - { label: "Link", name: "href", widget: "string", hint: "/privacy/ or /terms/" }
               - label: "Social Media Links"
                 name: "social"
                 widget: "list"
@@ -157,9 +158,9 @@ collections:
               - { label: "Big Title", name: "heading", widget: "string", hint: "Currently: Restoring broken lives to build a better society" }
               - { label: "Text Under Title", name: "text", widget: "text", hint: "Two or three sentences." }
               - { label: "Red Button Words", name: "primaryLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
-              - { label: "Red Button Link", name: "primaryLink", widget: "string", required: false, hint: "A page file name, e.g. give.html" }
+              - { label: "Red Button Link", name: "primaryLink", widget: "string", required: false, hint: "A page address, e.g. /give/" }
               - { label: "Outline Button Words", name: "secondaryLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
-              - { label: "Outline Button Link", name: "secondaryLink", widget: "string", required: false, hint: "A page file name, e.g. about.html" }
+              - { label: "Outline Button Link", name: "secondaryLink", widget: "string", required: false, hint: "A page address, e.g. /our-story/" }
               - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. It is cropped to 4:3, so keep the subject in the middle." }
               - { label: "Photo Description", name: "imageAlt", widget: "string", hint: "Describe the photo for people using screen readers." }
               - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false, hint: "Small italic text under the photo. Leave empty to hide." }
@@ -178,7 +179,7 @@ collections:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Mission Statement", name: "text", widget: "text", hint: "Shown in large serif type on the right." }
               - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Link under the heading to the full Our Mission page. Leave empty to hide it." }
-              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: mission.html" }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: /mission/" }
           - label: "What We Provide"
             name: "provide"
             widget: "object"
@@ -202,7 +203,7 @@ collections:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Text", name: "text", widget: "text", hint: "A short paragraph. The full story is edited under 'Our Story'." }
               - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Leave empty to hide the link." }
-              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: about.html" }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: /our-story/" }
               - { label: "Picture", name: "image", widget: "image", hint: "Square picture, about 900 x 900 px, JPG under 400 KB. Currently the logo artwork." }
               - { label: "Picture Description", name: "imageAlt", widget: "string" }
           - label: "Quote Band (green)"
@@ -244,7 +245,7 @@ collections:
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Text", name: "text", widget: "text" }
                   - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
-                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Example: give.html#bank, give.html#online or give.html#pledge" }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Example: /give/#bank, /give/#online or /give/#pledge" }
           - label: "Closing Call to Action (dark)"
             name: "cta"
             widget: "object"
@@ -313,7 +314,7 @@ collections:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Button under the photos, leading to the Our Board page. Leave empty to hide it." }
-              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: board.html" }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: /board/" }
           - label: "Looking Ahead (dark)"
             name: "vision"
             widget: "object"
@@ -382,7 +383,7 @@ collections:
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Text", name: "text", widget: "text" }
                   - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
-                  - { label: "Link", name: "link", widget: "string", required: false, hint: "A page file name, e.g. mission.html" }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "A page address, e.g. /mission/" }
           - &cta
             label: "Closing Call to Action (dark)"
             name: "cta"
@@ -391,7 +392,7 @@ collections:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Text", name: "text", widget: "text" }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
-              - { label: "Button Link", name: "buttonLink", widget: "string", required: false, hint: "A page file name, e.g. contact.html" }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false, hint: "A page address, e.g. /contact/" }
 
   # ---------- OUR MISSION ----------
   - name: "mission"
@@ -527,7 +528,7 @@ collections:
             summary: "{{fields.label}}"
             hint: "Each area (Agriculture, Woodworking, Masonry) gets a card at the top of the page and its own section with text and a photo gallery. Click 'Add Product Areas' to add another trade."
             fields:
-              - { label: "Section Link Name", name: "anchor", widget: "string", hint: "One lowercase word used in links, e.g. woodworking makes products.html#woodworking. The menu links to these, so change the menu too if you change it." }
+              - { label: "Section Link Name", name: "anchor", widget: "string", hint: "One lowercase word used in links, e.g. woodworking makes /products/#woodworking. The menu links to these, so change the menu too if you change it." }
               - *icon
               - { label: "Name", name: "label", widget: "string", hint: "Example: Woodworking" }
               - { label: "Heading", name: "heading", widget: "string", hint: "Example: Custom-built furniture" }
@@ -664,7 +665,7 @@ collections:
                 summary: "{{fields.title}}"
                 hint: "Each card has a button. With a Link, the button goes to that page; without one, it opens the contact form with the Contact Reason already picked."
                 fields:
-                  - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. training makes get-involved.html#training" }
+                  - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. training makes /get-involved/#training" }
                   - *icon
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Text", name: "text", widget: "text" }
