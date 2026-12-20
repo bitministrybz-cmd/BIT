@@ -18,7 +18,10 @@
       { "label": "Masonry", "href": "/products/#masonry" },
       { "label": "Welding", "href": "/products/#welding" }
     ] },
-    { "label": "Events", "href": "/events/", "children": [] },
+    { "label": "Events", "href": "/events/", "children": [
+      { "label": "Events", "href": "/events/" },
+      { "label": "Gallery", "href": "/gallery/" }
+    ] },
     { "label": "Get Involved", "href": "/get-involved/", "children": [
       { "label": "Ways to Help", "href": "/get-involved/" },
       { "label": "Ways to Give", "href": "/give/" },

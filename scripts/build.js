@@ -102,7 +102,7 @@ const PAGES = {
 	},
 	'events/index.html': {
 		data: 'events',
-		blocks: [...COMMON, 'event-list', 'events-gallery', 'cta-button'],
+		blocks: [...COMMON, 'event-list', 'events-gallery', 'events-gallery-link', 'cta-button'],
 		hide: [['gallery', '#gallery-section']]
 	},
 	'resources/index.html': {
@@ -115,6 +115,11 @@ const PAGES = {
 		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'action-groups', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
 			'opportunity-list', 'cta-button'],
 		hide: [['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities']]
+	},
+	'gallery/index.html': {
+		data: 'gallery',
+		blocks: [...COMMON, 'video-list', 'photo-categories', 'cta-button'],
+		hide: [['videos', '#videos'], ['photos', '#photos']]
 	},
 	'partners/index.html': {
 		data: 'partners',
@@ -686,6 +691,34 @@ const BLOCKS = {
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},
+
+	/* ----- Gallery page ----- */
+	// One group per category. All photos are in the page (so the photo viewer can step through
+	// all of them); main.js shows three at a time, changes them every few seconds, and the
+	// "View all" button opens the whole group. Without JavaScript every photo simply shows.
+	'photo-categories'({ d }) {
+		const ph = d.photos || {};
+		return needArray(ph.categories, 'photos.categories').map((c) => {
+			const id = slug(c.anchor || c.title);
+			const list = needArray(c.photos || [], `${c.title || 'category'}: photos`);
+			const real = list.filter((p) => p.image).length;
+			const grid = gallery(list, c.icon, id).map((x) => x.replace('<div class="gallery">', '<div class="gallery photo-rotator" data-rotator>'));
+			return [
+				`<div class="action-group photo-category" id="${attr(id)}">`,
+				'\t<div class="action-head">',
+				`\t\t${icon(c.icon)}`,
+				'\t\t<div>',
+				`\t\t\t<h3>${esc(c.title)}</h3>`,
+				c.text ? `\t\t\t<p>${esc(c.text)}</p>` : '',
+				'\t\t</div>',
+				real > 3 ? `\t\t<button type="button" class="btn btn-outline btn-small" data-view-all data-more="${attr((ph.viewAllLabel || 'View all') + ' (' + real + ')')}" data-less="${attr(ph.showFewerLabel || 'Show fewer')}" aria-expanded="false" hidden>${esc((ph.viewAllLabel || 'View all') + ' (' + real + ')')}</button>` : '',
+				'\t</div>',
+				...grid.map((x) => indentAll(x, '\t')),
+				'</div>'
+			].filter(Boolean).join('\n');
+		});
+	},
+	'events-gallery-link'({ d }) { return [button(d.gallery && d.gallery.linkLabel, d.gallery && d.gallery.link, 'btn btn-outline')].filter(Boolean); },
 
 	/* ----- Partners & Supporters ----- */
 	// One section per group ("Ministry partners", "Churches", ...), alternating backgrounds.

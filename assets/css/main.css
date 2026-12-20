@@ -537,3 +537,9 @@ p + p { margin-top: 1em; }
 .partner-logo { width: 110px; height: 110px; margin: 0 auto 18px; border-radius: 50%; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-soft); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .partner-logo img { width: 78%; height: 78%; object-fit: contain; }
 .member-initials.partner-logo { max-width: none; aspect-ratio: auto; background: var(--sage-soft); border: 3px solid var(--white); font-size: 1.8rem; }
+/* ---------- Gallery page: rotating three-photo preview per group ---------- */
+.photo-rotator { transition: opacity .35s ease; }
+.photo-rotator.is-rotating .gallery-item.is-off { display: none; }
+.photo-rotator.is-fading { opacity: 0; }
+.photo-category .gallery { margin-top: 26px; }
+@media (prefers-reduced-motion: reduce) { .photo-rotator { transition: none; } }

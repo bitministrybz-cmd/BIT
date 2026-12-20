@@ -65,7 +65,7 @@ Icons are simple line drawings in `assets/images/icons/` (editors choose them fr
 ## Project structure
 ```
 index.html (/)   about/ (About Us)   our-story/   mission/   board/   products/   events/   get-involved/   give/   resources/
-partners/   contact/   privacy/   terms/   each folder holds that page's index.html        404.html   error page
+gallery/   partners/   contact/   privacy/   terms/   each folder holds that page's index.html        404.html   error page
 give.html, contact.html   tiny redirect pages so the old addresses keep working        robots.txt, sitemap.xml (generated)
 scripts/build.js       writes JSON into the pages        scripts/validate-cms.py   consistency check
 admin/                 Decap CMS (index.html, config.yml, image-compress.js, preview-templates.js)

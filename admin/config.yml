@@ -623,6 +623,76 @@ collections:
                   - *galleryImage
                   - *galleryAlt
                   - *galleryCaption
+              - { label: "Gallery Button Words", name: "linkLabel", widget: "string", required: false, hint: "Button under the photos, e.g. View the full gallery. Leave empty to hide it." }
+              - { label: "Gallery Button Link", name: "link", widget: "string", required: false, hint: "/gallery/" }
+          - *cta
+
+  # ---------- GALLERY (/gallery/) ----------
+  - name: "gallery"
+    label: "Gallery"
+    files:
+      - file: "assets/content/gallery.json"
+        label: "Gallery page"
+        name: "gallery"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Videos (top of the page)"
+            name: "videos"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "YouTube Link Words", name: "watchLabel", widget: "string", required: false, hint: "Link under each video that opens it on YouTube. Leave empty to hide." }
+              - label: "Videos"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Two per row, in this order (drag to reorder)."
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Made By", name: "source", widget: "string", required: false }
+                  - { label: "Date", name: "date", widget: "string", required: false, hint: "As you want it shown, e.g. August 18, 2026" }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - { label: "YouTube Link", name: "youtube", widget: "string", hint: "Paste the video's address from YouTube (Share > Copy link)." }
+                  - { label: "Cover Picture (optional)", name: "poster", widget: "image", required: false, hint: "Leave empty to use YouTube's own picture. Otherwise landscape 16:9, about 1280 x 720 px, JPG under 300 KB." }
+          - label: "Photos (below the videos)"
+            name: "photos"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "View All Button Words", name: "viewAllLabel", widget: "string", hint: "Shown on a group with more than 3 photos. The number of photos is added." }
+              - { label: "Show Fewer Button Words", name: "showFewerLabel", widget: "string" }
+              - label: "Photo Groups"
+                name: "categories"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Each group shows 3 photos side by side that change every few seconds. With more than 3 photos a View all button appears."
+                fields:
+                  - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. agriculture makes /gallery/#agriculture" }
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
+                  - label: "Photos"
+                    name: "photos"
+                    widget: "list"
+                    summary: "{{fields.caption}}"
+                    hint: "Only use photos of residents with their written permission. Uploads go to the assets/images/gallery folder."
+                    fields:
+                      - { label: "Photo", name: "image", widget: "image", required: false, media_folder: "/assets/images/gallery", public_folder: "/assets/images/gallery", hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 and in full when clicked." }
+                      - *galleryAlt
+                      - *galleryCaption
           - *cta
 
   # ---------- GET INVOLVED ----------

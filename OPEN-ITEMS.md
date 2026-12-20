@@ -25,6 +25,7 @@ Every placeholder on the site starts with **[Placeholder** or **[Sample**, so yo
 - [x] **Documentary**: Belize Watch, August 18, 2026, with the owner's sentence. Add more videos by pasting their YouTube links.
 - [ ] **Partners & Supporters page** (/partners/): add how Edenthal Church helps, anything more for EMMC, logos or photos (they show as initials until then), and more partners. Name people only the way they agreed to be shown.
 - [ ] **Get Involved photos** (Get Involved > Helping in Action): 3 photos for each way to help (training, employing, volunteering, church partners). Ask people before using their photos.
+- [ ] **Gallery page photos** (/gallery/, Gallery > Photo Groups): Woodworking, Masonry, Welding, Events, Community Building and Journey to Freedom are waiting for photos. A group with more than 3 photos changes every few seconds and gets a View all button. Ask residents before using their photos.
 - [ ] **Produce**: the Agriculture section says residents grow much of their own food. Confirm whether produce is also sold before saying so.
 - [ ] **Custom furniture**: the page says "we take custom orders". Confirm, and decide whether to mention prices or delivery.
 - [ ] **Events**: delete the sample event and add real ones (Events & Gallery > Events), each with its date, description and photos.

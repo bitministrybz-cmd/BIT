@@ -378,7 +378,8 @@ CMS.registerPreviewTemplate("events", createClass({
         }) : h("p", { className: "empty-note" }, ev.emptyText || "")))),
       hidden(g) ? hiddenNote("photo gallery") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("span", { className: "label" }, g.label || ""), h("h2", {}, g.heading || ""), h("p", {}, g.intro || "")),
-        previewGallery(p, g.photos, "heart"))),
+        previewGallery(p, g.photos, "heart"),
+        h("div", { className: "button-row center-row" }, btn(g.link ? g.linkLabel : "", "btn btn-outline")))),
       newCta(d.cta));
   }
 }));
@@ -473,6 +474,41 @@ CMS.registerPreviewTemplate("resources", createClass({
             h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
         })),
         h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Gallery page ---------- */
+function previewVideos(p, v) {
+  function ytId(u) { var m = String(u || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ""; }
+  return h("div", { className: "video-grid" }, arr(v.items).map(function (x, i) {
+    var id = ytId(x.youtube), poster = x.poster ? img(p, x.poster) : (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
+    return h("article", { key: i, className: "video-card" },
+      poster ? h("div", { className: "video-frame" }, h("img", { src: poster, alt: "" }), h("span", { className: "video-play" }))
+        : h("div", { className: "video-frame gallery-placeholder" }, icon("play")),
+      h("div", { className: "video-body" },
+        (x.source || x.date) ? h("p", { className: "video-meta" }, [x.source, x.date].filter(Boolean).join(" · ")) : null,
+        h("h3", {}, x.title || ""), x.text ? h("p", {}, x.text) : null,
+        id && v.watchLabel ? h("span", { className: "text-link" }, v.watchLabel + " ↗") : null,
+        id ? null : h("p", { className: "preview-note" }, "Paste a YouTube link to show the video.")));
+  }));
+}
+CMS.registerPreviewTemplate("gallery", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry), v = d.videos || {}, ph = d.photos || {};
+    function head(o) { return h("div", { className: "section-head center" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")); }
+    return h("main", {},
+      pageHero(d.hero),
+      hidden(v) ? hiddenNote("Videos") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(v), previewVideos(p, v))),
+      hidden(ph) ? hiddenNote("Photos") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(ph),
+        h("div", { className: "action-groups" }, arr(ph.categories).map(function (c, i) {
+          var n = arr(c.photos).filter(function (x) { return x.image; }).length;
+          return h("div", { key: i, className: "action-group photo-category" },
+            h("div", { className: "action-head" }, icon(c.icon), h("div", {}, h("h3", {}, c.title || ""), c.text ? h("p", {}, c.text) : null),
+              n > 3 ? btn((ph.viewAllLabel || "View all") + " (" + n + ")", "btn btn-outline btn-small") : null),
+            previewGallery(p, c.photos, c.icon),
+            n > 3 ? h("p", { className: "preview-note" }, "On the site this group shows 3 photos at a time and changes every few seconds.") : null);
+        })))),
       newCta(d.cta));
   }
 }));

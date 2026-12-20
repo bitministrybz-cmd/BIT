@@ -1,0 +1,99 @@
+{
+  "seo": {
+    "title": "Gallery | Believe in Them Halfway House Ministry",
+    "description": "Videos and photos of Believe in Them: the house, our residents' work in agriculture, woodworking, masonry and welding, and our events."
+  },
+  "hero": {
+    "label": "Gallery",
+    "heading": "See the life being rebuilt",
+    "text": "Videos and photos from the house in Louisville, Corozal District, and the work our residents do every day."
+  },
+  "videos": {
+    "show": true,
+    "label": "Videos",
+    "heading": "Watch",
+    "intro": "Press play to watch without leaving the page.",
+    "watchLabel": "Watch on YouTube",
+    "items": [
+      { "title": "Believe in Them on Belize Watch", "source": "Belize Watch", "date": "August 18, 2026", "text": "They did a documentary on what the Believe in Them Ministry is about.", "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo", "poster": "" }
+    ]
+  },
+  "photos": {
+    "show": true,
+    "label": "Photos",
+    "heading": "Moments from the house",
+    "intro": "Each group shows three photos at a time and changes on its own. Press View all to see every photo, and click any photo to open it large.",
+    "viewAllLabel": "View all",
+    "showFewerLabel": "Show fewer",
+    "categories": [
+      {
+        "anchor": "agriculture", "icon": "sprout", "title": "Agriculture", "text": "Crops grown by our residents.",
+        "photos": [
+          { "image": "/assets/images/gallery/agriculture/plant-nursery.jpg", "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery", "caption": "Our plant nursery" },
+          { "image": "/assets/images/gallery/agriculture/papaya-rows.jpg", "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them", "caption": "Papaya rows with drip irrigation" },
+          { "image": "/assets/images/gallery/agriculture/cilantro-bed.jpg", "alt": "A long, thick bed of fresh cilantro growing in dark soil", "caption": "A bed of fresh cilantro" }
+        ]
+      },
+      {
+        "anchor": "woodworking", "icon": "tools", "title": "Woodworking", "text": "Custom-built furniture made by our residents.",
+        "photos": [
+          { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" }
+        ]
+      },
+      {
+        "anchor": "masonry", "icon": "house", "title": "Masonry", "text": "Small building projects by skilled residents.",
+        "photos": [
+          { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" }
+        ]
+      },
+      {
+        "anchor": "welding", "icon": "flame", "title": "Welding", "text": "Grills and metalwork made to order.",
+        "photos": [
+          { "image": "", "alt": "", "caption": "Grills (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Barbecue grills (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Metalwork (photo coming soon)" }
+        ]
+      },
+      {
+        "anchor": "events", "icon": "calendar", "title": "Events", "text": "Gatherings, visits and celebrations.",
+        "photos": [
+          { "image": "", "alt": "", "caption": "Events (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Events (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Events (photo coming soon)" }
+        ]
+      },
+      {
+        "anchor": "community-building", "icon": "people", "title": "Community Building", "text": "Fellowship, working together and building community.",
+        "photos": [
+          { "image": "", "alt": "", "caption": "Community building (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Community building (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Community building (photo coming soon)" }
+        ]
+      },
+      {
+        "anchor": "journey-to-freedom", "icon": "heart", "title": "Journey to Freedom", "text": "Moments from our residents' journey to a new life.",
+        "photos": [
+          { "image": "", "alt": "", "caption": "Journey to Freedom (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Journey to Freedom (photo coming soon)" },
+          { "image": "", "alt": "", "caption": "Journey to Freedom (photo coming soon)" }
+        ]
+      },
+      {
+        "anchor": "the-house", "icon": "bed", "title": "The house", "text": "Our home in Louisville, Corozal District.",
+        "photos": [
+          { "image": "/assets/images/gallery/the-house/first-house.jpg", "alt": "The Believe in Them house, a long building with blue doors and a covered porch", "caption": "Our house in Louisville, Corozal District" }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Want to be part of the story?",
+    "text": "Visit, volunteer, partner with us or give. Every bit of help shows up in these photos.",
+    "buttonLabel": "Get Involved",
+    "buttonLink": "/get-involved/"
+  }
+}

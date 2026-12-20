@@ -237,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initCopyButtons();
 	initLightbox();
 	initVideos();
+	initPhotoRotators();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -499,5 +500,50 @@ function initVideos() {
 			link.replaceWith(frame);
 			player.focus();
 		});
+	});
+}
+
+/* Gallery page: each photo group shows three photos at a time and moves on to the next three
+   every few seconds. It pauses while the mouse or keyboard is on it, and does not move at all
+   for visitors who ask for less motion. "View all" shows the whole group. */
+function initPhotoRotators() {
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.querySelectorAll('[data-rotator]').forEach((grid) => {
+		const items = Array.from(grid.querySelectorAll(':scope > .gallery-item:not(.is-placeholder)'));
+		const btn = grid.parentElement.querySelector('[data-view-all]');
+		if (items.length <= 3) return;
+		const SIZE = 3, DELAY = 4500;
+		let start = 0, paused = false, expanded = false, timer = null;
+		grid.classList.add('is-rotating');
+		const render = () => {
+			items.forEach((it) => { it.classList.add('is-off'); it.style.order = ''; });
+			for (let k = 0; k < SIZE; k++) {
+				const it = items[(start + k) % items.length];
+				it.classList.remove('is-off');
+				it.style.order = k;
+			}
+		};
+		const step = () => {
+			if (paused || expanded || document.hidden) return;
+			grid.classList.add('is-fading');
+			setTimeout(() => { start = (start + SIZE) % items.length; render(); grid.classList.remove('is-fading'); }, 350);
+		};
+		render();
+		if (!still) timer = setInterval(step, DELAY);
+		grid.addEventListener('mouseenter', () => { paused = true; });
+		grid.addEventListener('mouseleave', () => { paused = false; });
+		grid.addEventListener('focusin', () => { paused = true; });
+		grid.addEventListener('focusout', () => { paused = false; });
+		if (btn) {
+			btn.hidden = false;
+			btn.addEventListener('click', () => {
+				expanded = !expanded;
+				grid.classList.toggle('is-rotating', !expanded);
+				items.forEach((it) => { it.style.order = ''; });
+				if (!expanded) render();
+				btn.textContent = expanded ? btn.dataset.less : btn.dataset.more;
+				btn.setAttribute('aria-expanded', String(expanded));
+			});
+		}
 	});
 }

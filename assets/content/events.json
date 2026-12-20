@@ -29,6 +29,8 @@
     "label": "Gallery",
     "heading": "Life at the house",
     "intro": "A look at the house and the life our residents are building.",
+    "linkLabel": "View the full gallery",
+    "link": "/gallery/",
     "photos": [
       { "image": "/assets/images/photos/first-house.jpg", "alt": "The Believe in Them house, a long building with blue doors and a covered porch", "caption": "Our house in Louisville, Corozal District" }
     ]
