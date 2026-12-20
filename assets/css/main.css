@@ -503,13 +503,14 @@ p + p { margin-top: 1em; }
 .video-body .text-link { margin-top: auto; padding-top: 14px; }
 .book-list { display: grid; gap: 28px; max-width: 900px; margin: 0 auto; }
 .book-card { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; box-shadow: var(--shadow-soft); }
-.book-cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px 10px 10px 4px; box-shadow: -6px 0 0 -2px var(--line), 0 22px 40px -18px rgba(40, 50, 56, .55); transform: rotate(-2deg); transition: transform .4s ease; }
-.book-card:hover .book-cover { transform: rotate(0) translateY(-6px) scale(1.02); }
+.book-cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px 10px 10px 4px; box-shadow: -6px 0 0 -2px var(--line), 0 22px 40px -18px rgba(40, 50, 56, .55); transition: transform .4s ease, box-shadow .4s ease; }
+.book-card:hover .book-cover, .book-card:focus-within .book-cover { transform: translateY(-8px) scale(1.03); box-shadow: -6px 0 0 -2px var(--line), 0 30px 50px -18px rgba(40, 50, 56, .6); }
 .book-cover-empty { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--sage-soft), #d6dfd2); }
 .book-cover-empty .icon { width: 64px; height: 64px; opacity: .7; }
-.book-card h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.book-card h3 { font-size: 1.5rem; margin-bottom: 2px; }
+.book-subtitle { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--muted); margin-bottom: 8px !important; }
 .book-card p { margin-bottom: 14px; }
-.book-card .btn { margin-top: 8px; }
+.book-card .text-link { display: inline-block; margin-top: 4px; }
 .link-tag { align-self: flex-start; }
 @media (max-width: 640px) {
 	.book-card { grid-template-columns: 1fr; gap: 26px; padding: 26px; text-align: center; }
@@ -547,3 +548,4 @@ p + p { margin-top: 1em; }
 .help-box p { margin-bottom: 6px; }
 .help-box .btn { margin-top: 14px; }
 .bg-cream .help-box { background: var(--white); border: 1px solid var(--line); }
+.book-cover-link { display: block; cursor: zoom-in; }

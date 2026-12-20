@@ -21,10 +21,10 @@
   "books": {
     "show": true,
     "label": "Books",
-    "heading": "Recommended reading",
-    "intro": "Books written by people connected to Believe in Them.",
+    "heading": "Books written by people connected to our ministry",
+    "intro": "",
     "items": [
-      { "title": "I Fell on My Face Again, What Now? Meet God Halfway", "author": "by Andrew August", "text": "", "cover": "/assets/images/photos/book-i-fell-on-my-face-again.jpg", "coverAlt": "Cover of I Fell on My Face Again, What Now? Meet God Halfway by Andrew August: a man kneeling in broken chains on a bar-room floor, facing a bright window", "link": "https://www.amazon.com/dp/B0HWJCV7YW", "buttonLabel": "View on Amazon" }
+      { "title": "I Fell on My Face Again, What Now?", "subtitle": "Meet God Halfway", "author": "by Andrew August", "text": "", "cover": "/assets/images/photos/book-i-fell-on-my-face-again.jpg", "coverAlt": "Cover of I Fell on My Face Again, What Now? Meet God Halfway by Andrew August: a man kneeling in broken chains on a bar-room floor, facing a bright window", "link": "https://www.amazon.com/dp/B0HWJCV7YW", "buttonLabel": "View on Amazon" }
     ]
   },
   "links": {

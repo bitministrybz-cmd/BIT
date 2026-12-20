@@ -444,7 +444,28 @@ CMS.registerPreviewTemplate("resources", createClass({
     function ytId(u) { var m = String(u || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ""; }
     return h("main", {},
       pageHero(d.hero),
-      hidden(v) ? hiddenNote("Documentaries") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(v),
+      hidden(ln) ? hiddenNote("Supporters and useful links") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(ln),
+        h("div", { className: "give-cards link-cards" }, arr(ln.items).map(function (l, i) {
+          return h("article", { key: i, className: "give-card" }, icon(l.icon), l.tag ? h("span", { className: "tag tag-muted link-tag" }, l.tag) : null,
+            h("h3", {}, l.title || ""), l.text ? h("p", {}, l.text) : null,
+            l.url ? h("span", { className: "text-link" }, (l.linkLabel || "Visit") + (/^https?:/i.test(l.url) ? " ↗" : " →")) : null);
+        })))),
+      hidden(t) ? hiddenNote("Visiting trainers and counselors") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, t.label || ""), h("h2", {}, t.heading || ""), h("p", {}, t.intro || "")),
+        h("div", { className: "contact-cards people-cards" }, arr(t.people).map(function (x, i) {
+          return h("article", { key: i, className: "contact-card person-card" },
+            h("div", { className: "member-initials" }, previewInitials(x.name).replace(/[^A-Z]/g, "") || "•"),
+            h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
+        })),
+        h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
+      hidden(bk) ? hiddenNote("Books") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(bk),
+        h("div", { className: "book-list" }, arr(bk.items).map(function (b, i) {
+          return h("article", { key: i, className: "book-card" },
+            b.cover ? h("img", { className: "book-cover", src: img(p, b.cover), alt: "" }) : h("div", { className: "book-cover book-cover-empty" }, icon("book")),
+            h("div", {}, h("h3", {}, b.title || ""), b.subtitle ? h("p", { className: "book-subtitle" }, b.subtitle) : null, b.author ? h("p", { className: "board-role" }, b.author) : null,
+              b.text ? h("p", {}, b.text) : null, b.link ? btn(b.buttonLabel ? b.buttonLabel + " ↗" : "", "text-link") : null));
+        })))),
+      hidden(v) ? hiddenNote("Documentaries") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(v),
         h("div", { className: "video-grid" }, arr(v.items).map(function (x, i) {
           var id = ytId(x.youtube), poster = x.poster ? img(p, x.poster) : (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
           return h("article", { key: i, className: "video-card" },
@@ -456,33 +477,12 @@ CMS.registerPreviewTemplate("resources", createClass({
               id && v.watchLabel ? h("span", { className: "text-link" }, v.watchLabel + " ↗") : null,
               id ? null : h("p", { className: "preview-note" }, "Paste a YouTube link to show the video.")));
         })))),
-      hidden(bk) ? hiddenNote("Books") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(bk),
-        h("div", { className: "book-list" }, arr(bk.items).map(function (b, i) {
-          return h("article", { key: i, className: "book-card" },
-            b.cover ? h("img", { className: "book-cover", src: img(p, b.cover), alt: "" }) : h("div", { className: "book-cover book-cover-empty" }, icon("book")),
-            h("div", {}, h("h3", {}, b.title || ""), b.author ? h("p", { className: "board-role" }, b.author) : null,
-              b.text ? h("p", {}, b.text) : null, b.link ? btn(b.buttonLabel ? b.buttonLabel + " ↗" : "", "btn btn-primary") : null));
-        })))),
       h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head" }, h("span", { className: "label" }, dl.label || ""), h("h2", {}, dl.heading || ""), h("p", {}, dl.intro || "")),
         h("div", { className: "give-cards" }, arr(dl.items).map(function (r, i) {
           return h("article", { key: i, className: "give-card" }, icon(r.icon), h("h3", {}, r.title || ""), h("p", {}, r.text || ""),
             r.file ? h("span", { className: "text-link" }, (r.linkLabel || "Download") + " ↓") : h("span", { className: "tag tag-muted card-tag" }, dl.comingSoon || "Coming soon"));
         })))),
-      hidden(ln) ? hiddenNote("Supporters and useful links") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(ln),
-        h("div", { className: "give-cards link-cards" }, arr(ln.items).map(function (l, i) {
-          return h("article", { key: i, className: "give-card" }, icon(l.icon), l.tag ? h("span", { className: "tag tag-muted link-tag" }, l.tag) : null,
-            h("h3", {}, l.title || ""), l.text ? h("p", {}, l.text) : null,
-            l.url ? h("span", { className: "text-link" }, (l.linkLabel || "Visit") + (/^https?:/i.test(l.url) ? " ↗" : " →")) : null);
-        })))),
-      hidden(t) ? hiddenNote("Visiting trainers and counselors") : h("section", { className: "section" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, t.label || ""), h("h2", {}, t.heading || ""), h("p", {}, t.intro || "")),
-        h("div", { className: "contact-cards people-cards" }, arr(t.people).map(function (x, i) {
-          return h("article", { key: i, className: "contact-card person-card" },
-            h("div", { className: "member-initials" }, previewInitials(x.name).replace(/[^A-Z]/g, "") || "•"),
-            h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
-        })),
-        h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
       newCta(d.cta));
   }
 }));

@@ -609,13 +609,14 @@ const BLOCKS = {
 		return needArray(d.books && d.books.items, 'books.items').map((b) => [
 			'<article class="book-card">',
 			b.cover
-				? `\t<img class="book-cover" src="${attr(asset(b.cover))}" alt="${attr(b.coverAlt || 'Cover of ' + (b.title || 'the book'))}" loading="lazy">`
+				? `\t<a class="book-cover-link" href="${attr(asset(b.cover))}" data-lightbox="books" data-caption="${attr([b.title, b.subtitle].filter(Boolean).join(' '))}"><img class="book-cover" src="${attr(asset(b.cover))}" alt="${attr(b.coverAlt || 'Cover of ' + (b.title || 'the book'))}" loading="lazy"></a>`
 				: `\t<div class="book-cover book-cover-empty" aria-hidden="true">${icon('book')}</div>`,
 			'\t<div>',
 			`\t\t<h3>${esc(b.title)}</h3>`,
+			b.subtitle ? `\t\t<p class="book-subtitle">${esc(b.subtitle)}</p>` : '',
 			b.author ? `\t\t<p class="board-role">${esc(b.author)}</p>` : '',
 			b.text ? `\t\t<p>${esc(b.text)}</p>` : '',
-			b.link && b.buttonLabel ? `\t\t<a class="btn btn-primary" href="${attr(href(b.link))}" target="_blank" rel="noopener">${esc(b.buttonLabel)} ↗</a>` : '',
+			b.link && b.buttonLabel ? `\t\t<a class="text-link" href="${attr(href(b.link))}" target="_blank" rel="noopener">${esc(b.buttonLabel)} ↗</a>` : '',
 			'\t</div>',
 			'</article>'
 		].filter(Boolean).join('\n'));
