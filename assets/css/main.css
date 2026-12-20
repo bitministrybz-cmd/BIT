@@ -144,7 +144,7 @@ p + p { margin-top: 1em; }
 .hero-text { font-size: 1.15rem; max-width: 560px; }
 .eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); margin-bottom: 18px; }
 .hero-photo { position: relative; }
-.hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
+.hero-photo img { width: 100%; height: auto; border-radius: 22px; box-shadow: var(--shadow); }
 .hero-photo figcaption, .story-photo figcaption { margin-top: 12px; font-size: .88rem; color: var(--muted); font-style: italic; }
 @media (max-width: 768px) { .hero { padding: 56px 0 64px; } .hero .two-col { grid-template-columns: 1fr; } }
 
@@ -180,7 +180,7 @@ p + p { margin-top: 1em; }
 
 /* ---------- Story teaser / photos ---------- */
 .story-photo img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
-.story-photo.logo-photo img { aspect-ratio: 1 / 1; object-fit: cover; object-position: center 35%; max-width: 440px; margin: 0 auto; }
+.story-photo.logo-photo img { height: auto; max-width: 400px; margin: 0 auto; }
 .story-teaser p { margin-bottom: 22px; }
 
 /* ---------- Pull quote ---------- */
