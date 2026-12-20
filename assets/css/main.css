@@ -717,11 +717,10 @@ p + p { margin-top: 1em; }
 .founders-photo .label { display: block; margin-bottom: 16px; }
 .founders-frame { position: relative; border-radius: 22px; overflow: hidden; border: 8px solid var(--white); background: var(--white); box-shadow: 0 30px 60px -28px rgba(40, 50, 56, .55); }
 .founders-frame img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.founders-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); transform: translateX(-120%); pointer-events: none; }
-.js-reveal .founders-photo.reveal { transform: translateY(50px) scale(.96); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
-.js-reveal .founders-photo.reveal.is-visible { transform: none; }
-.js-reveal .founders-photo .founders-frame img { transform: scale(1.06); transition: transform 2.6s ease .2s; }
-.js-reveal .founders-photo.is-visible .founders-frame img { transform: none; }
-.js-reveal .founders-photo.is-visible .founders-frame::after { animation: founders-shine 2.2s ease 1.1s 1 forwards; }
-@keyframes founders-shine { to { transform: translateX(120%); } }
-@media (prefers-reduced-motion: reduce) { .founders-frame::after { display: none; } .founders-frame img { transform: none !important; } }
+.founders-frame img { transform-origin: 50% 55%; animation: founders-kenburns 26s ease-in-out infinite alternate; will-change: transform; }
+@keyframes founders-kenburns {
+	0% { transform: scale(1) translate(0, 0); }
+	50% { transform: scale(1.07) translate(-1.5%, -1%); }
+	100% { transform: scale(1.1) translate(1.5%, -1.5%); }
+}
+@media (prefers-reduced-motion: reduce) { .founders-frame img { animation: none; } }

@@ -490,7 +490,7 @@ const BLOCKS = {
 		const t = d.hearts || {};
 		if (!t.photo) return [];
 		return [
-			'<figure class="founders-photo reveal">',
+			'<figure class="founders-photo">',
 			t.photoLabel ? `\t<span class="label">${esc(t.photoLabel)}</span>` : '',
 			`\t<div class="founders-frame"><img src="${attr(asset(t.photo))}" alt="${attr(t.photoAlt || '')}" loading="lazy"></div>`,
 			'</figure>'
