@@ -197,7 +197,7 @@ const needArray = (value, label) => {
 /* ------------------------------------------------------------------ */
 
 // Line icons live in assets/images/icons/<name>.svg. Editors pick the name from a drop-down.
-const ICONS = ['house', 'heart', 'tools', 'people', 'sprout', 'bed', 'bank', 'globe', 'handshake', 'phone', 'mail', 'pin', 'calendar'];
+const ICONS = ['house', 'heart', 'tools', 'people', 'sprout', 'bed', 'bank', 'globe', 'handshake', 'phone', 'mail', 'pin', 'calendar', 'flame'];
 const icon = (name) => `<img class="icon" src="${UP}assets/images/icons/${ICONS.includes(name) ? name : 'heart'}.svg" alt="" width="44" height="44">`;
 
 // A button-style link. Returns '' when the label or link is empty, so the CMS can hide a button by clearing it.

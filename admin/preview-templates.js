@@ -341,7 +341,7 @@ CMS.registerPreviewTemplate("products", createClass({
       pageHero(d.hero),
       h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("h2", {}, it.heading || ""), h("p", {}, it.text || "")),
-        h("div", { className: "pillars cols-3" }, arr(d.areas).map(function (a, i) {
+        h("div", { className: "pillars" }, arr(d.areas).map(function (a, i) {
           return h("div", { key: i, className: "pillar pillar-link" }, icon(a.icon), h("h3", {}, a.label || ""),
             a.summary ? h("p", {}, a.summary) : null, h("span", { className: "text-link" }, "See more ↓"));
         })))),

@@ -192,7 +192,7 @@ collections:
                 summary: "{{fields.title}}"
                 hint: "Four cards look best. Click 'Add Cards' to add one, X to remove, drag to reorder."
                 fields:
-                  - &icon { label: "Icon", name: "icon", widget: "select", options: ["house", "heart", "tools", "people", "sprout", "bed", "bank", "globe", "handshake", "phone", "mail", "pin", "calendar"], default: "heart", hint: "Small drawing shown on the card." }
+                  - &icon { label: "Icon", name: "icon", widget: "select", options: ["house", "heart", "tools", "people", "sprout", "bed", "bank", "globe", "handshake", "phone", "mail", "pin", "calendar", "flame"], default: "heart", hint: "Small drawing shown on the card." }
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Short Description", name: "text", widget: "text", required: false, hint: "One sentence." }
           - label: "Our Story Preview"

@@ -20,7 +20,7 @@ Every placeholder on the site starts with **[Placeholder** or **[Sample**, so yo
 - [ ] **NGO registration**: About Us says only "registered as an NGO in Belize in 2025, in accordance with the Non-Governmental Organisations Act". When you have the exact date (and number, if you want it public), add it in About Us > Registered NGO Box.
 - [ ] **Board bios**: one short bio (2 to 3 sentences) per board member (Our Board > Board Members). Send the new portrait photos too; they will show in the circles.
 - [ ] **Office hours**: days, hours and a visiting note (Contact > Office Hours). Not copied from EMMC on purpose.
-- [ ] **Products photos**: Agriculture has 3 photos (nursery, papaya, cilantro); still needed: custom furniture and masonry photos (Our Products > each area > Gallery). Until then each shows a "photo coming soon" tile.
+- [ ] **Products photos**: Agriculture has 3 photos (nursery, papaya, cilantro); still needed: custom furniture, masonry and welding (grills, metalwork) photos (Our Products > each area > Gallery). Until then each shows a "photo coming soon" tile.
 - [ ] **Produce**: the Agriculture section says residents grow much of their own food. Confirm whether produce is also sold before saying so.
 - [ ] **Custom furniture**: the page says "we take custom orders". Confirm, and decide whether to mention prices or delivery.
 - [ ] **Events**: delete the sample event and add real ones (Events & Gallery > Events), each with its date, description and photos.

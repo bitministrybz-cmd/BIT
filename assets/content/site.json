@@ -15,7 +15,8 @@
       { "label": "All Products", "href": "/products/" },
       { "label": "Agriculture", "href": "/products/#agriculture" },
       { "label": "Woodworking", "href": "/products/#woodworking" },
-      { "label": "Masonry", "href": "/products/#masonry" }
+      { "label": "Masonry", "href": "/products/#masonry" },
+      { "label": "Welding", "href": "/products/#welding" }
     ] },
     { "label": "Events", "href": "/events/", "children": [] },
     { "label": "Get Involved", "href": "/get-involved/", "children": [

@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "Our Products | Believe in Them Halfway House Ministry",
-    "description": "Agriculture, custom-built furniture and masonry: the work of the residents of Believe in Them in Louisville, Corozal District, Belize."
+    "description": "Agriculture, custom-built furniture, masonry and welding: the work of the residents of Believe in Them in Louisville, Corozal District, Belize."
   },
   "hero": {
     "label": "Our Products",
     "heading": "Made by hands that are rebuilding",
-    "text": "Our residents grow food, build furniture and take on masonry work. Every product and project helps build skills, confidence and a fresh start."
+    "text": "Our residents grow food, build furniture, take on masonry work and weld grills and other metalwork. Every product and project helps build skills, confidence and a fresh start."
   },
   "intro": {
     "heading": "Work that rebuilds lives",
@@ -81,11 +81,34 @@
         { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
         { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" }
       ]
+    },
+    {
+      "anchor": "welding",
+      "icon": "flame",
+      "label": "Welding",
+      "heading": "Strong work in metal",
+      "summary": "Grills and metalwork made to order.",
+      "paragraphs": [
+        { "text": "Our residents also take on welding and metalwork. It is a practical trade that turns raw metal into sturdy, useful things, and a skill that can lead to steady work after the house." },
+        { "text": "We can make prefabricated grills, barbecue grills and other metalwork to order. Contact us to talk about what you need." }
+      ],
+      "highlights": [
+        { "item": "Prefabricated grills" },
+        { "item": "Barbecue grills" },
+        { "item": "Other metalwork made to order" }
+      ],
+      "buttonLabel": "Ask about metalwork",
+      "reason": "Custom furniture or a project",
+      "gallery": [
+        { "image": "", "alt": "", "caption": "Grills (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Barbecue grills (photo coming soon)" },
+        { "image": "", "alt": "", "caption": "Metalwork (photo coming soon)" }
+      ]
     }
   ],
   "cta": {
     "heading": "Have a project in mind?",
-    "text": "Whether it is a custom piece of furniture or a small building job, hiring our residents helps them build skills and confidence for life after the house.",
+    "text": "Whether it is a custom piece of furniture, a grill or a small building job, hiring our residents helps them build skills and confidence for life after the house.",
     "buttonLabel": "Contact Us",
     "buttonLink": "/contact/"
   }
