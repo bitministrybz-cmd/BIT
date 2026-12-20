@@ -116,22 +116,31 @@ CMS.registerPreviewTemplate("home", HomePreview);
 var AboutPreview = createClass({
   render: function () {
     var p = this.props, d = previewData(p.entry);
-    var s = d.story || {}, b = d.belief || {}, m = d.mission || {}, bo = d.board || {}, v = d.vision || {};
-    return h("main", {},
+    var s = d.story || {}, b = d.belief || {}, jn = d.journey || {}, m = d.mission || {}, v = d.vision || {};
+    return h("main", { className: "story-page" },
       pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
-        h("div", { className: "story-body" }, arr(s.paragraphs).map(function (x, i) { return h("p", { key: i, className: i === 0 ? "lead" : "" }, x.text || ""); })),
-        h("div", {}, figure(p, s, "story-photo")))),
+      h("section", { className: "section story-chapters" }, h("div", { className: "wrap" },
+        h("div", { className: "chapters" }, arr(s.chapters).map(function (c, i) {
+          return h("article", { key: i, className: "chapter" },
+            h("span", { className: "chapter-num" }, (i < 9 ? "0" : "") + (i + 1)),
+            h("div", { className: "chapter-body" }, c.label ? h("span", { className: "label" }, c.label) : null, h("h2", {}, c.heading || ""),
+              arr(c.paragraphs).map(function (x, k) { return h("p", { key: k }, x.text || ""); })));
+        })))),
       hidden(b) ? hiddenNote("belief quote") : h("section", { className: "section-tight bg-sage pull-quote" },
         h("div", { className: "wrap" }, h("blockquote", {}, h("span", { className: "quote-lead" }, b.lead || ""), b.text || ""))),
-      h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+      hidden(jn) ? hiddenNote("The Journey") : h("section", { className: "section" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, jn.label || ""), h("h2", {}, jn.heading || ""), h("p", {}, jn.intro || "")),
+        h("ol", { className: "journey" }, arr(jn.steps).map(function (st, i) {
+          var img = st.image ? p.getAsset(st.image) : null;
+          return h("li", { key: i, className: "journey-step" },
+            h("figure", { className: "journey-photo" }, img ? h("img", { src: img.toString(), alt: st.alt || "" }) : h("div", { className: "gallery-placeholder" }, icon("house")),
+              st.caption ? h("figcaption", {}, st.caption) : null),
+            h("div", { className: "journey-text" }, st.label ? h("span", { className: "journey-label" }, st.label) : null, h("h3", {}, st.title || ""), st.text ? h("p", {}, st.text) : null));
+        })))),
+      h("section", { className: "section story-mission" }, h("div", { className: "wrap two-col top" },
         h("div", {}, h("span", { className: "label" }, m.label || ""), h("p", { className: "mission-statement" }, m.text || "")),
         h("div", {}, h("h2", {}, m.provideHeading || ""),
           h("ul", { className: "provide-list" }, arr(m.provide).map(function (x, i) { return h("li", { key: i }, x.item || ""); }))))),
-      hidden(bo) ? hiddenNote("board") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, bo.label || ""), h("h2", {}, bo.heading || "")),
-        h("p", { className: "preview-note", style: { margin: "0 0 12px" } }, "The board members' names, roles and photos are edited on the Our Board page and appear here."),
-        bo.linkLabel ? h("div", { className: "button-row center-row" }, btn(bo.linkLabel, "btn btn-outline")) : null)),
       hidden(v) ? hiddenNote("Looking Ahead") : ctaBand(v, v.label)
     );
   }

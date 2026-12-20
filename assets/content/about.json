@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Our Story | Believe in Them Halfway House Ministry",
-    "description": "How Believe in Them began: a vision for a safe, supportive halfway house in Corozal District, Belize, and the board that leads it."
+    "description": "How Believe in Them began: a vision for a safe, supportive halfway house in Corozal District, Belize, and how the home has grown since."
   },
   "hero": {
     "label": "Our Story",
@@ -9,31 +9,116 @@
     "text": "Restoring broken lives to build a better society."
   },
   "story": {
-    "paragraphs": [
-      { "text": "After years of working in the field of rehabilitation, one of our founding leaders, Mario Castellanos, noticed a troubling pattern: individuals were completing rehab programs or being released from prison, only to return just days or weeks later. The success rate was painfully low." },
-      { "text": "It became clear that something crucial was missing. What was needed wasn't just recovery, it was rebuilding. A safe space. A supportive environment. A bridge between old patterns and a new life." },
-      { "text": "That realization sparked the birth of Believe in Them Ministry: a place where those leaving prison or rehab can find real, lasting support. A place that offers not just shelter, but stability. Not just a bed, but a chance." },
-      { "text": "Our first house was secured hastily, not because it was ideal, but because people were already knocking. The need was immediate, and we stepped in. From the start, the house has been free for the people who live there: no rent, with food and everything they need provided." },
-      { "text": "Now, our vision has grown. We dream of a larger space, one built to offer not only housing but the tools, training and mentorship necessary for full reintegration into society." }
-    ],
-    "image": "/assets/images/photos/first-house.jpg",
-    "imageAlt": "The first Believe in Them house, a long building with blue doors and a covered porch",
-    "imageCaption": "Our first house in Louisville, Corozal District"
+    "chapters": [
+      {
+        "label": "Chapter one",
+        "heading": "A troubling pattern",
+        "paragraphs": [
+          {
+            "text": "After years of working in the field of rehabilitation, one of our founding leaders, Mario Castellanos, noticed a troubling pattern: individuals were completing rehab programs or being released from prison, only to return just days or weeks later. The success rate was painfully low."
+          }
+        ]
+      },
+      {
+        "label": "Chapter two",
+        "heading": "Something was missing",
+        "paragraphs": [
+          {
+            "text": "It became clear that something crucial was missing. What was needed wasn't just recovery, it was rebuilding. A safe space. A supportive environment. A bridge between old patterns and a new life."
+          }
+        ]
+      },
+      {
+        "label": "Chapter three",
+        "heading": "Believe in Them is born",
+        "paragraphs": [
+          {
+            "text": "That realization sparked the birth of Believe in Them Ministry: a place where those leaving prison or rehab can find real, lasting support. A place that offers not just shelter, but stability. Not just a bed, but a chance."
+          }
+        ]
+      },
+      {
+        "label": "Chapter four",
+        "heading": "The door opens",
+        "paragraphs": [
+          {
+            "text": "Our first house was secured hastily, not because it was ideal, but because people were already knocking. The need was immediate, and we stepped in. From the start, the house has been free for the people who live there: no rent, with food and everything they need provided."
+          }
+        ]
+      },
+      {
+        "label": "Chapter five",
+        "heading": "A vision that keeps growing",
+        "paragraphs": [
+          {
+            "text": "Now, our vision has grown. We dream of a larger space, one built to offer not only housing but the tools, training and mentorship necessary for full reintegration into society."
+          }
+        ]
+      }
+    ]
   },
   "belief": {
     "show": true,
     "lead": "And we believe…",
     "text": "That with the right support, broken lives can be restored, and rebuilt stronger than before."
   },
+  "journey": {
+    "show": true,
+    "label": "The journey",
+    "heading": "From the first door to today",
+    "intro": "Every step has been an answer to people knocking. These photos show how the home has grown.",
+    "steps": [
+      {
+        "label": "The beginning",
+        "title": "Where it started",
+        "text": "Our first home was secured in a hurry, because people were already knocking. It wasn't ideal, but it was a start.",
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "label": "The next step",
+        "title": "Making room for more",
+        "text": "As more people came to us for help, the ministry moved to a new home.",
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "label": "Today",
+        "title": "Where we are today",
+        "text": "Today our residents live at the house free of charge while they rebuild: growing food, learning trades and preparing for life after the house.",
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "label": "Tomorrow",
+        "title": "Where we're going",
+        "text": "Our vision is a larger, fully equipped facility, with room for training, mentorship and more people who need a second chance.",
+        "image": "",
+        "alt": "",
+        "caption": ""
+      }
+    ]
+  },
   "mission": {
     "label": "Our Mission",
     "text": "Create a living environment that supports recovery for people transitioning out of drug and/or alcohol rehab, and incarceration.",
     "provideHeading": "What We Provide",
     "provide": [
-      { "item": "Safe transitional housing" },
-      { "item": "Emotional and spiritual support" },
-      { "item": "Skills training and mentorship" },
-      { "item": "Assistance with community reintegration" }
+      {
+        "item": "Safe transitional housing"
+      },
+      {
+        "item": "Emotional and spiritual support"
+      },
+      {
+        "item": "Skills training and mentorship"
+      },
+      {
+        "item": "Assistance with community reintegration"
+      }
     ]
   },
   "vision": {
@@ -43,12 +128,5 @@
     "text": "We're working toward a larger, fully equipped facility: a place where more men can find the support they need to heal, grow and reintegrate into society with dignity.",
     "buttonLabel": "Help us get there",
     "buttonLink": "/give/"
-  },
-  "board": {
-    "show": true,
-    "label": "Leadership",
-    "heading": "Meet Our Board",
-    "linkLabel": "Read more about our board",
-    "link": "/board/"
   }
 }

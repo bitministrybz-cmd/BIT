@@ -67,8 +67,8 @@ const PAGES = {
 	},
 	'our-story/index.html': {
 		data: 'about',
-		blocks: [...COMMON, 'story-paragraphs', 'about-story-image', 'provide-list', 'about-vision-button', 'board-members', 'about-board-link'],
-		hide: [['belief', '#belief-section'], ['vision', '#vision-section'], ['board', '#board-section']]
+		blocks: [...COMMON, 'story-chapters', 'journey-steps', 'provide-list', 'about-vision-button'],
+		hide: [['belief', '#belief-section'], ['journey', '#journey'], ['vision', '#vision-section']]
 	},
 	'give/index.html': {
 		data: 'give',
@@ -392,27 +392,40 @@ const BLOCKS = {
 	'home-cta-button'({ d }) { return [button(d.cta && d.cta.buttonLabel, d.cta && d.cta.buttonLink, 'btn btn-primary')].filter(Boolean); },
 
 	/* ----- Our Story ----- */
-	'story-paragraphs'({ d }) {
-		return needArray(d.story && d.story.paragraphs, 'story.paragraphs')
-			.map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p.text)}</p>`);
+	'story-chapters'({ d }) {
+		return needArray(d.story && d.story.chapters, 'story.chapters').map((c, i) => [
+			'<article class="chapter reveal">',
+			`\t<span class="chapter-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
+			'\t<div class="chapter-body">',
+			c.label ? `\t\t<span class="label">${esc(c.label)}</span>` : '',
+			`\t\t<h2>${esc(c.heading)}</h2>`,
+			...paragraphs(c.paragraphs, `${c.heading || 'chapter'}: paragraphs`).map((x) => '\t\t' + x),
+			'\t</div>',
+			'</article>'
+		].filter(Boolean).join('\n'));
 	},
-	'about-story-image'({ d }) { return figure(d.story, 'story-photo', true); },
+	'journey-steps'({ d }) {
+		const j = d.journey || {};
+		return needArray(j.steps, 'journey.steps').map((st) => [
+			'<li class="journey-step reveal">',
+			st.image ? '\t<figure class="journey-photo">' : '\t<figure class="journey-photo is-placeholder">',
+			st.image
+				? `\t\t<a href="${attr(asset(st.image))}" data-lightbox="journey"${st.caption ? ` data-caption="${attr(st.caption)}"` : ''}><img src="${attr(asset(st.image))}" alt="${attr(st.alt || st.caption || st.title || '')}" loading="lazy"></a>`
+				: `\t\t<div class="gallery-placeholder">${icon('house')}</div>`,
+			st.caption ? `\t\t<figcaption>${esc(st.caption)}</figcaption>` : '',
+			'\t</figure>',
+			'\t<div class="journey-text">',
+			st.label ? `\t\t<span class="journey-label">${esc(st.label)}</span>` : '',
+			`\t\t<h3>${esc(st.title)}</h3>`,
+			st.text ? `\t\t<p>${esc(st.text)}</p>` : '',
+			'\t</div>',
+			'</li>'
+		].filter(Boolean).join('\n'));
+	},
 	'provide-list'({ d }) {
 		return needArray(d.mission && d.mission.provide, 'mission.provide').map((p) => `<li>${esc(p.item)}</li>`);
 	},
 	'about-vision-button'({ d }) { return [button(d.vision && d.vision.buttonLabel, d.vision && d.vision.buttonLink, 'btn btn-primary')].filter(Boolean); },
-	// The members are edited once, on the Our Board page (board.json), and shown here too.
-	'board-members'({ all }) {
-		return needArray(all('board').members, 'members (Our Board page)').map((m) => [
-			'<article class="member">',
-			m.photo
-				? `\t<img src="${attr(asset(m.photo))}" alt="${attr(m.name)}" width="320" height="320" loading="lazy">`
-				: `\t<div class="member-initials" aria-hidden="true">${esc(initials(m.name))}</div>`,
-			`\t<h3>${esc(m.name)}</h3>`,
-			`\t<p>${esc(m.role)}</p>`,
-			'</article>'
-		].join('\n'));
-	},
 
 	/* ----- Ways to Give (bank + online details come from site.json, edited once in Site Settings) ----- */
 	'bank-details'({ all }) {
@@ -463,7 +476,6 @@ const BLOCKS = {
 
 	/* ----- Small additions to existing pages ----- */
 	'home-mission-link'({ d }) { return [button(d.mission && d.mission.linkLabel, d.mission && d.mission.link, 'text-link', ' →')].filter(Boolean); },
-	'about-board-link'({ d }) { return [button(d.board && d.board.linkLabel, d.board && d.board.link, 'btn btn-outline')].filter(Boolean); },
 
 	/* ----- Shared by the newer pages: the button in the dark closing band ("cta" in the JSON) ----- */
 	'cta-button'({ d }) { return [button(d.cta && d.cta.buttonLabel, d.cta && d.cta.buttonLink, 'btn btn-primary')].filter(Boolean); },

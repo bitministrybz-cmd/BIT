@@ -271,20 +271,25 @@ collections:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Big Title", name: "heading", widget: "string" }
               - { label: "Text Under Title", name: "text", widget: "string" }
-          - label: "The Story"
+          - label: "The Story (chapters)"
             name: "story"
             widget: "object"
             fields:
-              - label: "Paragraphs"
-                name: "paragraphs"
+              - label: "Chapters"
+                name: "chapters"
                 widget: "list"
-                summary: "{{fields.text}}"
-                hint: "Each box becomes ONE paragraph, in this order. The first one is shown slightly larger."
+                summary: "{{fields.heading}}"
+                hint: "The story is told in chapters, in this order. Each chapter fades in as visitors scroll down."
                 fields:
-                  - { label: "Paragraph", name: "text", widget: "text" }
-              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB." }
-              - { label: "Photo Description", name: "imageAlt", widget: "string" }
-              - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false }
+                  - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: Chapter one" }
+                  - { label: "Heading", name: "heading", widget: "string" }
+                  - label: "Paragraphs"
+                    name: "paragraphs"
+                    widget: "list"
+                    summary: "{{fields.text}}"
+                    hint: "Each box becomes ONE paragraph."
+                    fields:
+                      - { label: "Paragraph", name: "text", widget: "text" }
           - label: "Belief Quote (green)"
             name: "belief"
             widget: "object"
@@ -292,6 +297,26 @@ collections:
               - { label: "Show this section?", name: "show", widget: "boolean", default: true }
               - { label: "Small Italic Lead-in", name: "lead", widget: "string" }
               - { label: "Quote", name: "text", widget: "text" }
+          - label: "The Journey (progress photos)"
+            name: "journey"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                summary: "{{fields.label}}: {{fields.title}}"
+                hint: "One step for each stage of the home, oldest first: where it started, each move, where it is today."
+                fields:
+                  - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: The beginning" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
+                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown whole. Leave empty to show a placeholder." }
+                  - { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
+                  - { label: "Caption", name: "caption", widget: "string", required: false }
           - label: "Mission & What We Provide"
             name: "mission"
             widget: "object"
@@ -305,16 +330,6 @@ collections:
                 summary: "{{fields.item}}"
                 fields:
                   - { label: "Item", name: "item", widget: "string" }
-          - label: "Board Members"
-            name: "board"
-            widget: "object"
-            hint: "The names, roles and photos are edited once, on the Our Board page, and appear here too."
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Button under the photos, leading to the Our Board page. Leave empty to hide it." }
-              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: /board/" }
           - label: "Looking Ahead (dark)"
             name: "vision"
             widget: "object"

@@ -238,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initLightbox();
 	initVideos();
 	initPhotoRotators();
+	initReveal();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -546,4 +547,18 @@ function initPhotoRotators() {
 			});
 		}
 	});
+}
+
+// Fade sections in as they scroll into view (Our Story). Skipped when the visitor prefers less motion.
+function initReveal() {
+	const items = document.querySelectorAll('.reveal');
+	if (!items.length || !('IntersectionObserver' in window)) return;
+	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	document.documentElement.classList.add('js-reveal');
+	const io = new IntersectionObserver((entries) => {
+		entries.forEach((e) => {
+			if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+		});
+	}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+	items.forEach((el) => io.observe(el));
 }
