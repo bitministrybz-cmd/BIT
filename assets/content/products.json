@@ -155,9 +155,9 @@
         "reason": "Volunteering or in-kind help"
       },
       "gallery": [
-        { "image": "", "alt": "", "caption": "Grills (photo coming soon)" },
-        { "image": "", "alt": "", "caption": "Barbecue grills (photo coming soon)" },
-        { "image": "", "alt": "", "caption": "Metalwork (photo coming soon)" }
+        { "image": "/assets/images/photos/steel-wood-chair.jpg", "alt": "A black steel chair with a wooden seat and backrest", "caption": "Steel and wood chair" },
+        { "image": "/assets/images/photos/bunk-bed-frame.jpg", "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats", "caption": "Bunk bed frame in progress" },
+        { "image": "/assets/images/photos/welded-chair-frames.jpg", "alt": "Two welded steel chair frames waiting for their seats", "caption": "Chair frames, welded by residents" }
       ]
     }
   ],

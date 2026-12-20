@@ -43,9 +43,9 @@
       {
         "anchor": "welding", "icon": "flame", "title": "Welding", "text": "Grills and metalwork made to order.",
         "photos": [
-          { "image": "", "alt": "", "caption": "Grills (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Barbecue grills (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Metalwork (photo coming soon)" }
+          { "image": "/assets/images/gallery/welding/steel-wood-chair.jpg", "alt": "A black steel chair with a wooden seat and backrest", "caption": "Steel and wood chair" },
+          { "image": "/assets/images/gallery/welding/bunk-bed-frame.jpg", "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats", "caption": "Bunk bed frame in progress" },
+          { "image": "/assets/images/gallery/welding/welded-chair-frames.jpg", "alt": "Two welded steel chair frames waiting for their seats", "caption": "Chair frames, welded by residents" }
         ]
       },
       {
