@@ -15,16 +15,16 @@
     "intro": "Films and news features about Believe in Them and the lives being rebuilt here. Press play to watch without leaving the page.",
     "watchLabel": "Watch on YouTube",
     "items": [
-      { "title": "Believe in Them on Belize Watch", "source": "Belize Watch", "date": "August 18, 2026", "text": "[Placeholder: a sentence or two about this documentary: what it shows and who you meet in it.]", "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo", "poster": "" }
+      { "title": "Believe in Them on Belize Watch", "source": "Belize Watch", "date": "August 18, 2026", "text": "They did a documentary on what the Believe in Them Ministry is about.", "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo", "poster": "" }
     ]
   },
   "books": {
     "show": true,
     "label": "Books",
-    "heading": "Read the story",
-    "intro": "Books written by people whose lives have been touched by Believe in Them.",
+    "heading": "Recommended reading",
+    "intro": "Books written by people connected to Believe in Them.",
     "items": [
-      { "title": "[Placeholder: book title]", "author": "[Placeholder: author's name]", "text": "A book about Believe in Them, written by a former resident of the rehab. [Placeholder: a short description of the book.]", "cover": "", "coverAlt": "", "link": "https://www.amazon.com/dp/B0HWJCV7YW", "buttonLabel": "View on Amazon" }
+      { "title": "I Fell on My Face Again, What Now? Meet God Halfway", "author": "by Andrew August", "text": "", "cover": "/assets/images/photos/book-i-fell-on-my-face-again.jpg", "coverAlt": "Cover of I Fell on My Face Again, What Now? Meet God Halfway by Andrew August: a man kneeling in broken chains on a bar-room floor, facing a bright window", "link": "https://www.amazon.com/dp/B0HWJCV7YW", "buttonLabel": "View on Amazon" }
     ]
   },
   "links": {

@@ -28,6 +28,22 @@
       { "anchor": "give", "icon": "bank", "title": "Give financially", "text": "Gifts by bank transfer, online through EMMC or by pledge keep the doors open and help us grow.", "buttonLabel": "See ways to give", "link": "/give/", "reason": "" }
     ]
   },
+  "action": {
+    "show": true,
+    "label": "Helping in action",
+    "heading": "See the people already helping",
+    "intro": "Every photo here is someone who chose to believe in our residents. Find the way that fits you and join them.",
+    "groups": [
+      { "anchor": "training-photos", "icon": "people", "title": "Training, counseling and mentorship", "text": "Counselors, trainers and mentors sharing their time and skills with our residents.", "buttonLabel": "Join them", "reason": "Training, counseling or mentorship",
+        "gallery": [{ "image": "", "alt": "", "caption": "A training session (photo coming soon)" }, { "image": "", "alt": "", "caption": "Counseling (photo coming soon)" }, { "image": "", "alt": "", "caption": "Mentorship (photo coming soon)" }] },
+      { "anchor": "employ-photos", "icon": "handshake", "title": "Sponsoring and employing residents", "text": "Employers and sponsors giving residents a job, an apprenticeship or a helping hand.", "buttonLabel": "Join them", "reason": "Employ or sponsor a resident",
+        "gallery": [{ "image": "", "alt": "", "caption": "Residents at work (photo coming soon)" }, { "image": "", "alt": "", "caption": "An apprenticeship (photo coming soon)" }, { "image": "", "alt": "", "caption": "A sponsor visit (photo coming soon)" }] },
+      { "anchor": "volunteer-photos", "icon": "calendar", "title": "Volunteering and visiting", "text": "Volunteers and visitors spending time with our residents at the house.", "buttonLabel": "Join them", "reason": "Volunteering or in-kind help",
+        "gallery": [{ "image": "", "alt": "", "caption": "Volunteers at the house (photo coming soon)" }, { "image": "", "alt": "", "caption": "A visit (photo coming soon)" }, { "image": "", "alt": "", "caption": "Working together (photo coming soon)" }] },
+      { "anchor": "prayer-photos", "icon": "heart", "title": "Church and prayer partners", "text": "Churches and prayer partners standing with the house and its residents.", "buttonLabel": "Join them", "reason": "Prayer or church partnership",
+        "gallery": [{ "image": "", "alt": "", "caption": "Praying together (photo coming soon)" }, { "image": "", "alt": "", "caption": "A church visit (photo coming soon)" }, { "image": "", "alt": "", "caption": "Fellowship (photo coming soon)" }] }
+    ]
+  },
   "inkind": {
     "show": true,
     "label": "Give in kind",

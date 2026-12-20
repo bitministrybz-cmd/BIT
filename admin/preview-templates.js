@@ -386,7 +386,7 @@ CMS.registerPreviewTemplate("events", createClass({
 /* ---------- Get Involved ---------- */
 CMS.registerPreviewTemplate("involved", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {}, w = d.ways || {}, k = d.inkind || {}, o = d.opportunities || {};
+    var p = this.props, d = previewData(p.entry), it = d.intro || {}, w = d.ways || {}, k = d.inkind || {}, o = d.opportunities || {}, ac = d.action || {};
     return h("main", {},
       pageHero(d.hero),
       h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
@@ -398,13 +398,21 @@ CMS.registerPreviewTemplate("involved", createClass({
           return h("article", { key: i, className: "give-card" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""),
             contactBtn(c.buttonLabel, "btn btn-outline btn-small card-btn"));
         })))),
-      hidden(k) ? hiddenNote("Give in kind") : h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+      hidden(ac) ? hiddenNote("Helping in action") : h("section", { className: "section" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, ac.label || ""), h("h2", {}, ac.heading || ""), h("p", {}, ac.intro || "")),
+        h("div", { className: "action-groups" }, arr(ac.groups).map(function (g, i) {
+          return h("div", { key: i, className: "action-group" },
+            h("div", { className: "action-head" }, icon(g.icon), h("div", {}, h("h3", {}, g.title || ""), g.text ? h("p", {}, g.text) : null),
+              contactBtn(g.buttonLabel, "btn btn-outline btn-small")),
+            previewGallery(p, g.gallery, g.icon));
+        })))),
+      hidden(k) ? hiddenNote("Give in kind") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap two-col top" },
         h("div", {}, h("span", { className: "label" }, k.label || ""), h("h2", { className: "section-title" }, k.heading || ""),
           h("div", { className: "story-body" }, paras(k.paragraphs, true)), contactBtn(k.buttonLabel, "btn btn-primary")),
         h("div", {}, figure(p, k, "story-photo"),
           h("div", { className: "donated-box" }, h("h3", {}, k.listHeading || ""),
             h("ul", { className: "provide-list" }, arr(k.donated).map(function (x, i) { return h("li", { key: i }, x.item || ""); })))))),
-      hidden(o) ? hiddenNote("Opportunities") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+      hidden(o) ? hiddenNote("Opportunities") : h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")),
         h("div", { className: "opportunity-list" }, arr(o.items).length ? arr(o.items).map(function (j, i) {
           return h("article", { key: i, className: "opportunity" }, h("div", {},
@@ -465,6 +473,30 @@ CMS.registerPreviewTemplate("resources", createClass({
             h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
         })),
         h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
+      newCta(d.cta));
+  }
+}));
+
+/* ---------- Partners & Supporters ---------- */
+CMS.registerPreviewTemplate("partners", createClass({
+  render: function () {
+    var p = this.props, d = previewData(p.entry), it = d.intro || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, it.label || ""), h("h2", {}, it.heading || ""), h("p", {}, it.text || "")))),
+      arr(d.groups).map(function (g, i) {
+        return h("section", { key: i, className: "section" + (i % 2 ? "" : " bg-cream") }, h("div", { className: "wrap" },
+          h("div", { className: "section-head center" }, g.label ? h("span", { className: "label" }, g.label) : null,
+            g.heading ? h("h2", {}, g.heading) : null, g.intro ? h("p", {}, g.intro) : null),
+          h("div", { className: "partner-cards" }, arr(g.partners).map(function (x, j) {
+            return h("article", { key: j, className: "contact-card partner-card" },
+              x.logo ? h("div", { className: "partner-logo" }, h("img", { src: img(p, x.logo), alt: "" }))
+                : h("div", { className: "member-initials partner-logo" }, previewInitials(String(x.name || "").replace(/^the\s+/i, "")).replace(/[^A-Z]/g, "").slice(0, 2) || "•"),
+              h("h3", {}, x.name || ""), x.note ? h("p", { className: "board-role" }, x.note) : null, x.text ? h("p", {}, x.text) : null,
+              x.url ? h("span", { className: "text-link" }, (x.linkLabel || "Visit") + (/^https?:/i.test(x.url) ? " ↗" : " →")) : null);
+          }))));
+      }),
       newCta(d.cta));
   }
 }));

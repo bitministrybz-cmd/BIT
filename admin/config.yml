@@ -110,7 +110,7 @@ collections:
                 widget: "list"
                 required: false
                 summary: "{{fields.label}}"
-                hint: "Small links at the very bottom of every page: Privacy Policy and Terms of Use."
+                hint: "Small links at the very bottom of every page: Partners & Supporters, Privacy Policy and Terms of Use."
                 fields:
                   - { label: "Words Shown", name: "label", widget: "string" }
                   - { label: "Link", name: "href", widget: "string", hint: "/privacy/ or /terms/" }
@@ -672,6 +672,36 @@ collections:
                   - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
                   - { label: "Link", name: "link", widget: "string", required: false, hint: "Leave empty to open the contact form instead." }
                   - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
+          - label: "Helping in Action (photo galleries)"
+            name: "action"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Groups"
+                name: "groups"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "One photo gallery for each way to help. Photos of people: ask them first, and name them only the way they agreed to (full name, first name or group)."
+                fields:
+                  - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. training-photos makes /get-involved/#training-photos" }
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
+                  - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "e.g. Join them. Leave empty to hide the button." }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Leave empty to open the contact form instead." }
+                  - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
+                  - label: "Gallery"
+                    name: "gallery"
+                    widget: "list"
+                    summary: "{{fields.caption}}"
+                    hint: "Photos open large when clicked. A photo left empty shows a 'photo coming soon' tile."
+                    fields:
+                      - *galleryImage
+                      - *galleryAlt
+                      - *galleryCaption
           - label: "Give in Kind"
             name: "inkind"
             widget: "object"
@@ -774,7 +804,7 @@ collections:
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Author", name: "author", widget: "string", required: false, hint: "Shown under the title, e.g. by John Smith" }
-                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - { label: "Description", name: "text", widget: "text", required: false, hint: "Optional short description. Leave empty to hide it." }
                   - { label: "Cover", name: "cover", widget: "image", required: false, hint: "The front cover, portrait (2:3), about 600 x 900 px, JPG under 200 KB. Leave empty to show a book drawing." }
                   - { label: "Cover Description", name: "coverAlt", widget: "string", required: false, hint: "For screen readers. Leave empty to use 'Cover of' plus the title." }
                   - { label: "Link", name: "link", widget: "string", required: false, hint: "Where to buy or read it, e.g. the Amazon page. Opens in a new tab." }
@@ -835,6 +865,53 @@ collections:
                   - { label: "Description", name: "text", widget: "text", required: false }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
               - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+          - *cta
+
+  # ---------- PARTNERS & SUPPORTERS (/partners/) ----------
+  - name: "partners"
+    label: "Partners & Supporters"
+    files:
+      - file: "assets/content/partners.json"
+        label: "Partners & Supporters page"
+        name: "partners"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Thank You"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Groups"
+            name: "groups"
+            widget: "list"
+            summary: "{{fields.label}}"
+            hint: "Partners grouped by how they helped, e.g. Ministry partners, Churches, Businesses, Friends. Each group is its own band on the page."
+            fields:
+              - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. churches makes /partners/#churches" }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string", required: false }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Partners"
+                name: "partners"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: "name", widget: "string", hint: "Write it the way they agreed to be shown: full name, first name only, or a group or church name." }
+                  - { label: "Small Line Under Name", name: "note", widget: "string", required: false, hint: "e.g. the full name of the organization, or Hope Gala" }
+                  - { label: "How They Helped", name: "text", widget: "text", required: false }
+                  - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Square logo or photo, at least 300 x 300 px, PNG or JPG under 200 KB. Shown in a circle. Leave empty to show their initials." }
+                  - { label: "Logo Description", name: "logoAlt", widget: "string", required: false, hint: "Leave empty to use the name." }
+                  - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Opens in a new tab. Leave empty for no link." }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
           - *cta
 
   # ---------- WAYS TO GIVE ----------

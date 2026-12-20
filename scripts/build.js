@@ -112,9 +112,14 @@ const PAGES = {
 	},
 	'get-involved/index.html': {
 		data: 'involved',
-		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
+		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'action-groups', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
 			'opportunity-list', 'cta-button'],
-		hide: [['inkind', '#in-kind'], ['opportunities', '#opportunities']]
+		hide: [['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities']]
+	},
+	'partners/index.html': {
+		data: 'partners',
+		blocks: [...COMMON, 'partner-groups', 'cta-button'],
+		hide: []
 	},
 	'privacy/index.html': {
 		data: 'privacy',
@@ -632,6 +637,27 @@ const BLOCKS = {
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},
+	// Helping in action: one photo gallery per way to help, each with a "Join them" button
+	// that opens the contact form with the matching reason picked.
+	'action-groups'({ d }) {
+		return needArray(d.action && d.action.groups, 'action.groups').map((g) => {
+			const id = slug(g.anchor || g.title);
+			const btn = contactButton(g.buttonLabel, g.link, g.reason, 'btn btn-outline btn-small');
+			return [
+				`<div class="action-group" id="${attr(id)}">`,
+				'\t<div class="action-head">',
+				`\t\t${icon(g.icon)}`,
+				'\t\t<div>',
+				`\t\t\t<h3>${esc(g.title)}</h3>`,
+				g.text ? `\t\t\t<p>${esc(g.text)}</p>` : '',
+				'\t\t</div>',
+				btn ? `\t\t${btn}` : '',
+				'\t</div>',
+				...gallery(g.gallery, g.icon, id).map((x) => indentAll(x, '\t')),
+				'</div>'
+			].filter(Boolean).join('\n');
+		});
+	},
 	'inkind-paragraphs'({ d }) { return paragraphs(d.inkind && d.inkind.paragraphs, 'inkind.paragraphs', true); },
 	'inkind-list'({ d }) { return needArray(d.inkind && d.inkind.donated, 'inkind.donated').map((x) => `<li>${esc(x.item)}</li>`); },
 	'inkind-image'({ d }) { return figure(d.inkind, 'story-photo', true); },
@@ -658,6 +684,35 @@ const BLOCKS = {
 			'\t</div>',
 			`\t${contactButton('Ask about this role', '', o.reason, 'btn btn-outline btn-small')}`,
 			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+
+	/* ----- Partners & Supporters ----- */
+	// One section per group ("Ministry partners", "Churches", ...), alternating backgrounds.
+	'partner-groups'({ d }) {
+		return needArray(d.groups, 'groups').map((g, i) => [
+			`<section class="section${i % 2 ? '' : ' bg-cream'}"${g.anchor ? ` id="${attr(slug(g.anchor))}"` : ''}>`,
+			'\t<div class="wrap">',
+			'\t\t<div class="section-head center">',
+			g.label ? `\t\t\t<span class="label">${esc(g.label)}</span>` : '',
+			g.heading ? `\t\t\t<h2>${esc(g.heading)}</h2>` : '',
+			g.intro ? `\t\t\t<p>${esc(g.intro)}</p>` : '',
+			'\t\t</div>',
+			'\t\t<div class="partner-cards">',
+			...needArray(g.partners || [], `${g.label || 'group'}: partners`).map((p) => indentAll([
+				'<article class="contact-card partner-card">',
+				p.logo
+					? `\t<div class="partner-logo"><img src="${attr(asset(p.logo))}" alt="${attr(p.logoAlt || p.name)}" loading="lazy"></div>`
+					: `\t<div class="member-initials partner-logo" aria-hidden="true">${esc(initials(String(p.name || '').replace(/^the\s+/i, '')).replace(/[^A-Z]/g, '').slice(0, 2) || '•')}</div>`,
+				`\t<h3>${esc(p.name)}</h3>`,
+				p.note ? `\t<p class="board-role">${esc(p.note)}</p>` : '',
+				p.text ? `\t<p>${esc(p.text)}</p>` : '',
+				p.url ? `\t<a class="text-link" href="${attr(href(p.url))}"${/^https?:/i.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(p.linkLabel || 'Visit')} ${/^https?:/i.test(p.url) ? '↗' : '→'}</a>` : '',
+				'</article>'
+			].filter(Boolean).join('\n'), '\t\t\t')),
+			'\t\t</div>',
+			'\t</div>',
+			'</section>'
 		].filter(Boolean).join('\n'));
 	},
 

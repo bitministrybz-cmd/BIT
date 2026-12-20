@@ -23,7 +23,8 @@
       { "label": "Ways to Help", "href": "/get-involved/" },
       { "label": "Ways to Give", "href": "/give/" },
       { "label": "Opportunities", "href": "/get-involved/#opportunities" },
-      { "label": "Resource Center", "href": "/resources/" }
+      { "label": "Resource Center", "href": "/resources/" },
+      { "label": "Partners & Supporters", "href": "/partners/" }
     ] },
     { "label": "Contact", "href": "/contact/", "children": [] }
   ],
@@ -65,6 +66,7 @@
     "copyright": "© Believe in Them Halfway House Ministry",
     "credit": "Built by Kismet Code Digital.",
     "legal": [
+      { "label": "Partners & Supporters", "href": "/partners/" },
       { "label": "Privacy Policy", "href": "/privacy/" },
       { "label": "Terms of Use", "href": "/terms/" }
     ],

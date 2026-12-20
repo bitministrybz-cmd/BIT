@@ -21,9 +21,10 @@ Every placeholder on the site starts with **[Placeholder** or **[Sample**, so yo
 - [ ] **Board bios**: one short bio (2 to 3 sentences) per board member (Our Board > Board Members). Send the new portrait photos too; they will show in the circles.
 - [ ] **Office hours**: days, hours and a visiting note (Contact > Office Hours). Not copied from EMMC on purpose.
 - [ ] **Products photos**: Agriculture has 3 photos (nursery, papaya, cilantro); still needed: custom furniture, masonry and welding (grills, metalwork) photos (Our Products > each area > Gallery). Until then each shows a "photo coming soon" tile.
-- [ ] **Book** (Resource Center > Books): the book's title, the author's name as it should appear, a short description and the front cover. Amazon link is https://www.amazon.com/dp/B0HWJCV7YW.
-- [ ] **Documentary description** (Resource Center > Documentaries): a sentence or two about the Belize Watch feature (August 18, 2026). Add more videos by pasting their YouTube links.
-- [ ] **Supporters**: confirm the wording for The Belize Project / Hope Gala and EMMC, and add any other supporters (Resource Center > Supporters and Useful Links).
+- [ ] **Book** (Resource Center > Books): cover, title and author are in. The short description is left empty on purpose; add one later if wanted. You also mentioned a second book (your husband's): send its link and cover to add a card.
+- [x] **Documentary**: Belize Watch, August 18, 2026, with the owner's sentence. Add more videos by pasting their YouTube links.
+- [ ] **Partners & Supporters page** (/partners/): add how Edenthal Church helps, anything more for EMMC, logos or photos (they show as initials until then), and more partners. Name people only the way they agreed to be shown.
+- [ ] **Get Involved photos** (Get Involved > Helping in Action): 3 photos for each way to help (training, employing, volunteering, church partners). Ask people before using their photos.
 - [ ] **Produce**: the Agriculture section says residents grow much of their own food. Confirm whether produce is also sold before saying so.
 - [ ] **Custom furniture**: the page says "we take custom orders". Confirm, and decide whether to mention prices or delivery.
 - [ ] **Events**: delete the sample event and add real ones (Events & Gallery > Events), each with its date, description and photos.
