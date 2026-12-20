@@ -360,17 +360,22 @@ CMS.registerPreviewTemplate("products", createClass({
           return h("article", { key: i, className: "pillar" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""));
         })))),
       arr(d.areas).map(function (a, i) {
-        var hp = a.help || {};
-        return h("section", { key: i, className: "section product-area" + (i % 2 ? " bg-cream" : "") }, h("div", { className: "wrap" },
-          h("div", { className: "two-col top" },
-            h("div", {}, h("span", { className: "label" }, a.label || ""), h("h2", {}, a.heading || ""),
-              h("div", { className: "story-body area-text" }, paras(a.paragraphs, false)),
-              contactBtn(a.buttonLabel, "btn btn-primary")),
-            h("div", {}, h("ul", { className: "provide-list" }, arr(a.highlights).map(function (x, j) { return h("li", { key: j }, x.item || ""); })),
-              arr(hp.items).length ? h("div", { className: "donated-box help-box" }, h("h3", {}, hp.heading || "How you can help"), hp.text ? h("p", {}, hp.text) : null,
-                h("ul", { className: "provide-list" }, arr(hp.items).map(function (x, j) { return h("li", { key: j }, x.item || ""); })),
-                contactBtn(hp.buttonLabel, "btn btn-outline btn-small")) : null)),
-          previewGallery(p, a.gallery, a.icon)));
+        var hp = a.help || {}, ph = a.photo || {};
+        var main = ph.image ? p.getAsset(ph.image) : null;
+        var pics = arr(a.gallery).filter(function (g) { return g.image; }).slice(0, 3);
+        return h("section", { key: i, className: "product-area" + (i % 2 ? " flip bg-cream" : "") },
+          h("div", { className: "pa-title" }, h("span", { className: "label" }, "Our Products"), h("h2", {}, a.label || ""), a.summary ? h("p", {}, a.summary) : null),
+          h("div", { className: "pa-main" },
+            main ? h("div", { className: "pa-hero" }, h("img", { src: main.toString(), alt: ph.alt || "" })) : h("div", { className: "pa-hero is-placeholder" }, h("div", { className: "gallery-placeholder" }, icon(a.icon))),
+            h("div", { className: "pa-text" }, h("h3", {}, a.heading || ""),
+              arr(a.paragraphs).map(function (x, k) { return h("p", { key: k }, x.text || ""); }),
+              arr(hp.items).length ? h("div", { className: "donated-box help-box" }, h("h4", {}, hp.heading || "How you can help"), hp.text ? h("p", {}, hp.text) : null,
+                h("ul", { className: "provide-list" }, arr(hp.items).map(function (x, k) { return h("li", { key: k }, x.item || ""); }))) : null,
+              h("div", { className: "pa-buttons" }, contactBtn(hp.buttonLabel, "btn btn-primary"), contactBtn(a.buttonLabel, "btn btn-outline")))),
+          pics.length ? h("div", { className: "pa-trio count-" + pics.length }, pics.map(function (g, k) {
+            var im = p.getAsset(g.image);
+            return h("div", { key: k, className: "pa-trio-item t" + (k + 1) }, h("img", { src: im ? im.toString() : "", alt: g.alt || "" }));
+          })) : null);
       }),
       newCta(d.cta));
   }

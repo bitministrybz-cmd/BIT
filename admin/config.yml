@@ -571,13 +571,13 @@ collections:
                 summary: "{{fields.text}}"
                 fields:
                   - { label: "Paragraph", name: "text", widget: "text" }
-              - label: "Highlights"
-                name: "highlights"
-                widget: "list"
-                summary: "{{fields.item}}"
-                hint: "Short points shown in a list beside the text."
+              - label: "Main Photo"
+                name: "photo"
+                widget: "object"
+                hint: "The large photo that fills one side of the screen, beside the text."
                 fields:
-                  - { label: "Highlight", name: "item", widget: "string" }
+                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px, JPG under 500 KB. Shown cropped to fill its side of the screen." }
+                  - { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "The button opens the contact form. Leave empty to hide it." }
               - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Picked automatically in the contact form. Must match a reason in Site Settings > Contact Information." }
               - label: "How You Can Help"
@@ -600,12 +600,11 @@ collections:
                 name: "gallery"
                 widget: "list"
                 required: false
-                summary: "{{fields.caption}}"
-                hint: "Photos under this section. Three or six look best. A photo can be clicked to see it larger. An item with no photo shows a 'coming soon' tile."
+                summary: "{{fields.alt}}"
+                hint: "Three photos shown layered under this section (the first three are used). Clicking one opens a large viewer."
                 fields:
                   - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
                   - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
-                  - &galleryCaption { label: "Caption", name: "caption", widget: "string", required: false, hint: "Short line under the photo." }
           - *cta
 
   # ---------- EVENTS & GALLERY ----------
@@ -652,7 +651,7 @@ collections:
                     fields:
                       - *galleryImage
                       - *galleryAlt
-                      - *galleryCaption
+                      - &galleryCaption { label: "Caption", name: "caption", widget: "string", required: false, hint: "Short line under the photo." }
           - label: "Photo Gallery"
             name: "gallery"
             widget: "object"
@@ -713,12 +712,11 @@ collections:
                   - label: "Photos"
                     name: "photos"
                     widget: "list"
-                    summary: "{{fields.caption}}"
+                    summary: "{{fields.alt}}"
                     hint: "Only use photos of residents with their written permission. Uploads go to the assets/images/gallery folder."
                     fields:
                       - { label: "Photo", name: "image", widget: "image", required: false, media_folder: "/assets/images/gallery", public_folder: "/assets/images/gallery", hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 and in full when clicked." }
                       - *galleryAlt
-                      - *galleryCaption
                   - label: "Story Steps"
                     name: "stages"
                     widget: "list"
@@ -736,7 +734,6 @@ collections:
                         fields:
                           - { label: "Photo", name: "image", widget: "image", required: false, media_folder: "/assets/images/gallery", public_folder: "/assets/images/gallery", hint: "JPG under 500 KB. Shown cropped in the story and in full in the viewer." }
                           - *galleryAlt
-                          - *galleryCaption
           - *cta
 
   # ---------- GET INVOLVED ----------

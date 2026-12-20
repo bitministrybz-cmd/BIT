@@ -260,21 +260,6 @@ const contactButton = (label, link, reason, cls) => {
 
 // "Woodworking & More" -> "woodworking-more" (used for #anchors).
 // "How you can help" box under a product area: what to donate, and a button that opens
-// the contact form with the in-kind reason picked. Nothing is shown when the list is empty.
-const helpBox = (h) => {
-	if (!h || !Array.isArray(h.items) || !h.items.length) return [];
-	const btn = contactButton(h.buttonLabel, '', h.reason, 'btn btn-outline btn-small');
-	return [[
-		'<div class="donated-box help-box">',
-		`\t<h3>${esc(h.heading || 'How you can help')}</h3>`,
-		h.text ? `\t<p>${esc(h.text)}</p>` : '',
-		'\t<ul class="provide-list">',
-		...h.items.map((x) => `\t\t<li>${esc(x.item)}</li>`),
-		'\t</ul>',
-		btn ? `\t${btn}` : '',
-		'</div>'
-	].filter(Boolean).join('\n')];
-};
 // The 11-character video ID from any usual YouTube address (watch?v=, youtu.be/, shorts/, embed/, live/).
 const youtubeId = (u) => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ''; };
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
@@ -538,27 +523,45 @@ const BLOCKS = {
 	'product-areas'({ d }) {
 		return needArray(d.areas, 'areas').map((a, i) => {
 			const id = slug(a.anchor || a.label);
+			const h = a.help || {};
+			const helpItems = needArray(h.items || [], `${a.label}: help items`);
+			const pics = needArray(a.gallery || [], `${a.label}: gallery`).filter((g) => g.image).slice(0, 3);
+			const main = a.photo && a.photo.image ? a.photo : null;
+			const buttons = [
+				contactButton(h.buttonLabel, '', h.reason, 'btn btn-primary'),
+				contactButton(a.buttonLabel, '', a.reason, 'btn btn-outline')
+			].filter(Boolean);
 			return [
-				`<section class="section product-area${i % 2 ? ' bg-cream' : ''}" id="${attr(id)}">`,
-				'\t<div class="wrap">',
-				`\t\t<div class="two-col top${i % 2 ? ' flip' : ''}">`,
-				'\t\t\t<div>',
-				`\t\t\t\t<span class="label">${esc(a.label)}</span>`,
-				`\t\t\t\t<h2>${esc(a.heading)}</h2>`,
-				'\t\t\t\t<div class="story-body area-text">',
-				...needArray(a.paragraphs || [], `${a.label}: paragraphs`).map((p) => `\t\t\t\t\t<p>${esc(p.text)}</p>`),
-				'\t\t\t\t</div>',
-				contactButton(a.buttonLabel, '', a.reason, 'btn btn-primary') ? `\t\t\t\t${contactButton(a.buttonLabel, '', a.reason, 'btn btn-primary')}` : '',
-				'\t\t\t</div>',
-				'\t\t\t<div>',
-				'\t\t\t\t<ul class="provide-list">',
-				...needArray(a.highlights || [], `${a.label}: highlights`).map((h) => `\t\t\t\t\t<li>${esc(h.item)}</li>`),
-				'\t\t\t\t</ul>',
-				...helpBox(a.help).map((x) => indentAll(x, '\t\t\t\t')),
-				'\t\t\t</div>',
-				'\t\t</div>',
-				gallery(a.gallery, a.icon, id).map((g) => indentAll(g, '\t\t')).join('\n'),
+				`<section class="product-area${i % 2 ? ' flip bg-cream' : ''}" id="${attr(id)}">`,
+				'\t<div class="pa-title">',
+				`\t\t<span class="label">${esc(d.areaLabel || 'Our Products')}</span>`,
+				`\t\t<h2>${esc(a.label)}</h2>`,
+				a.summary ? `\t\t<p>${esc(a.summary)}</p>` : '',
 				'\t</div>',
+				'\t<div class="pa-main">',
+				main
+					? `\t\t<a class="pa-hero" href="${attr(asset(main.image))}" data-lightbox="${attr(id)}"><img src="${attr(asset(main.image))}" alt="${attr(main.alt || '')}" loading="lazy"></a>`
+					: `\t\t<div class="pa-hero is-placeholder"><div class="gallery-placeholder">${icon(a.icon)}</div></div>`,
+				'\t\t<div class="pa-text">',
+				`\t\t\t<h3>${esc(a.heading)}</h3>`,
+				...needArray(a.paragraphs || [], `${a.label}: paragraphs`).map((p) => `\t\t\t<p>${esc(p.text)}</p>`),
+				helpItems.length ? [
+					'\t\t\t<div class="donated-box help-box">',
+					`\t\t\t\t<h4>${esc(h.heading || 'How you can help')}</h4>`,
+					h.text ? `\t\t\t\t<p>${esc(h.text)}</p>` : '',
+					'\t\t\t\t<ul class="provide-list">',
+					...helpItems.map((x) => `\t\t\t\t\t<li>${esc(x.item)}</li>`),
+					'\t\t\t\t</ul>',
+					'\t\t\t</div>'
+				].filter(Boolean).join('\n') : '',
+				buttons.length ? `\t\t\t<div class="pa-buttons">${buttons.join('')}</div>` : '',
+				'\t\t</div>',
+				'\t</div>',
+				pics.length ? [
+					`\t<div class="pa-trio count-${pics.length}">`,
+					...pics.map((g, k) => `\t\t<a class="pa-trio-item t${k + 1}" href="${attr(asset(g.image))}" data-lightbox="${attr(id)}"><img src="${attr(asset(g.image))}" alt="${attr(g.alt || '')}" loading="lazy"></a>`),
+					'\t</div>'
+				].join('\n') : '',
 				'</section>'
 			].filter(Boolean).join('\n');
 		});
@@ -755,8 +758,7 @@ const BLOCKS = {
 							`\t\t<div class="stage-photos"${pics.length > 1 ? ' data-crossfade' : ''}>`,
 							...(pics.length ? pics.map((p, k) => [
 								`\t\t\t<figure class="stage-photo${k === 0 ? ' is-active' : ''}">`,
-								`\t\t\t\t<a href="${attr(asset(p.image))}" data-lightbox="${attr(id)}" data-caption="${attr([st.title, p.caption].filter(Boolean).join(': '))}"><img src="${attr(asset(p.image))}" alt="${attr(p.alt || p.caption || '')}" loading="lazy"></a>`,
-								p.caption ? `\t\t\t\t<figcaption>${esc(p.caption)}</figcaption>` : '',
+								`\t\t\t\t<a href="${attr(asset(p.image))}" data-lightbox="${attr(id)}"><img src="${attr(asset(p.image))}" alt="${attr(p.alt || p.caption || '')}" loading="lazy"></a>`,
 								'\t\t\t</figure>'
 							].filter(Boolean).join('\n')) : [`\t\t\t<div class="gallery-placeholder">${icon(c.icon)}</div>`]),
 							'\t\t</div>',

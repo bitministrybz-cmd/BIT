@@ -29,13 +29,11 @@
             "photos": [
               {
                 "image": "/assets/images/gallery/agriculture/barren-ground.jpg",
-                "alt": "Bare, cleared ground under a wide blue sky",
-                "caption": "Cleared, empty ground"
+                "alt": "Bare, cleared ground under a wide blue sky"
               },
               {
                 "image": "/assets/images/gallery/agriculture/preparing-beds.jpg",
-                "alt": "Residents preparing garden beds with drip lines beside the Believe in Them sign",
-                "caption": "Residents preparing the first beds"
+                "alt": "Residents preparing garden beds with drip lines beside the Believe in Them sign"
               }
             ]
           },
@@ -46,33 +44,27 @@
             "photos": [
               {
                 "image": "/assets/images/gallery/agriculture/shade-nursery.jpg",
-                "alt": "Residents working at a seedling table under a shade-cloth nursery",
-                "caption": "Working in the shade nursery"
+                "alt": "Residents working at a seedling table under a shade-cloth nursery"
               },
               {
                 "image": "/assets/images/gallery/agriculture/plant-nursery.jpg",
-                "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery",
-                "caption": "Seedlings in our plant nursery"
+                "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery"
               },
               {
                 "image": "/assets/images/gallery/agriculture/tomato-rows.jpg",
-                "alt": "Staked tomato plants growing in dark soil, with the house in the distance",
-                "caption": "Tomato plants growing, with the house behind"
+                "alt": "Staked tomato plants growing in dark soil, with the house in the distance"
               },
               {
                 "image": "/assets/images/gallery/agriculture/cherry-tomatoes.jpg",
-                "alt": "A staked cherry tomato plant full of green fruit",
-                "caption": "Cherry tomatoes on the vine"
+                "alt": "A staked cherry tomato plant full of green fruit"
               },
               {
                 "image": "/assets/images/gallery/agriculture/papaya-rows.jpg",
-                "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them",
-                "caption": "Papaya rows with drip irrigation"
+                "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them"
               },
               {
                 "image": "/assets/images/gallery/agriculture/cilantro-bed.jpg",
-                "alt": "A long, thick bed of fresh cilantro growing in dark soil",
-                "caption": "A bed of fresh cilantro"
+                "alt": "A long, thick bed of fresh cilantro growing in dark soil"
               }
             ]
           },
@@ -83,23 +75,19 @@
             "photos": [
               {
                 "image": "/assets/images/gallery/agriculture/papaya-tree.jpg",
-                "alt": "A papaya tree heavy with large green papayas",
-                "caption": "Papayas heavy on the tree"
+                "alt": "A papaya tree heavy with large green papayas"
               },
               {
                 "image": "/assets/images/gallery/agriculture/melon-harvest.jpg",
-                "alt": "A young visitor smiling as he carries a large melon from the garden",
-                "caption": "A melon from the garden"
+                "alt": "A young visitor smiling as he carries a large melon from the garden"
               },
               {
                 "image": "/assets/images/gallery/agriculture/sweet-potatoes.jpg",
-                "alt": "A large pile of freshly dug sweet potatoes",
-                "caption": "Sweet potatoes, freshly dug"
+                "alt": "A large pile of freshly dug sweet potatoes"
               },
               {
                 "image": "/assets/images/gallery/agriculture/cassava.jpg",
-                "alt": "A crate full of freshly harvested cassava roots",
-                "caption": "Cassava from the harvest"
+                "alt": "A crate full of freshly harvested cassava roots"
               }
             ]
           }
@@ -113,18 +101,15 @@
         "photos": [
           {
             "image": "/assets/images/gallery/woodworking/plant-stands.jpg",
-            "alt": "Wooden X-shaped plant stands holding potted plants",
-            "caption": "Plant stands"
+            "alt": "Wooden X-shaped plant stands holding potted plants"
           },
           {
             "image": "/assets/images/gallery/woodworking/wooden-shelves.jpg",
-            "alt": "Three handmade wooden shelves, two stained and one natural",
-            "caption": "Handmade wooden shelves"
+            "alt": "Three handmade wooden shelves, two stained and one natural"
           },
           {
             "image": "/assets/images/gallery/woodworking/three-tier-shelf.jpg",
-            "alt": "A three-tier wooden shelf unit",
-            "caption": "Three-tier shelf"
+            "alt": "A three-tier wooden shelf unit"
           }
         ],
         "stages": []
@@ -137,18 +122,15 @@
         "photos": [
           {
             "image": "/assets/images/gallery/masonry/plastering-block-wall.jpg",
-            "alt": "A resident plastering a concrete block wall",
-            "caption": "Plastering a block wall"
+            "alt": "A resident plastering a concrete block wall"
           },
           {
             "image": "/assets/images/gallery/masonry/pouring-concrete-floor.jpg",
-            "alt": "A concrete floor being poured under a covered building",
-            "caption": "Pouring a concrete floor"
+            "alt": "A concrete floor being poured under a covered building"
           },
           {
             "image": "/assets/images/gallery/masonry/raising-block-walls.jpg",
-            "alt": "Concrete block walls going up, with steel rebar showing",
-            "caption": "Raising the block walls"
+            "alt": "Concrete block walls going up, with steel rebar showing"
           }
         ],
         "stages": []
@@ -161,18 +143,15 @@
         "photos": [
           {
             "image": "/assets/images/gallery/welding/steel-wood-chair.jpg",
-            "alt": "A black steel chair with a wooden seat and backrest",
-            "caption": "Steel and wood chair"
+            "alt": "A black steel chair with a wooden seat and backrest"
           },
           {
             "image": "/assets/images/gallery/welding/bunk-bed-frame.jpg",
-            "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats",
-            "caption": "Bunk bed frame in progress"
+            "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats"
           },
           {
             "image": "/assets/images/gallery/welding/welded-chair-frames.jpg",
-            "alt": "Two welded steel chair frames waiting for their seats",
-            "caption": "Chair frames, welded by residents"
+            "alt": "Two welded steel chair frames waiting for their seats"
           }
         ],
         "stages": []
@@ -185,18 +164,15 @@
         "photos": [
           {
             "image": "",
-            "alt": "",
-            "caption": "Events (photo coming soon)"
+            "alt": ""
           },
           {
             "image": "",
-            "alt": "",
-            "caption": "Events (photo coming soon)"
+            "alt": ""
           },
           {
             "image": "",
-            "alt": "",
-            "caption": "Events (photo coming soon)"
+            "alt": ""
           }
         ],
         "stages": []
@@ -209,18 +185,15 @@
         "photos": [
           {
             "image": "",
-            "alt": "",
-            "caption": "Community building (photo coming soon)"
+            "alt": ""
           },
           {
             "image": "",
-            "alt": "",
-            "caption": "Community building (photo coming soon)"
+            "alt": ""
           },
           {
             "image": "",
-            "alt": "",
-            "caption": "Community building (photo coming soon)"
+            "alt": ""
           }
         ],
         "stages": []
@@ -233,18 +206,15 @@
         "photos": [
           {
             "image": "",
-            "alt": "",
-            "caption": "Journey to Freedom (photo coming soon)"
+            "alt": ""
           },
           {
             "image": "",
-            "alt": "",
-            "caption": "Journey to Freedom (photo coming soon)"
+            "alt": ""
           },
           {
             "image": "",
-            "alt": "",
-            "caption": "Journey to Freedom (photo coming soon)"
+            "alt": ""
           }
         ],
         "stages": []
@@ -257,8 +227,7 @@
         "photos": [
           {
             "image": "/assets/images/gallery/the-house/first-house.jpg",
-            "alt": "The Believe in Them house, a long building with blue doors and a covered porch",
-            "caption": "Our house in Louisville, Corozal District"
+            "alt": "The Believe in Them house, a long building with blue doors and a covered porch"
           }
         ],
         "stages": []
