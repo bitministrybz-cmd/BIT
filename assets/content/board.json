@@ -9,12 +9,56 @@
     "text": "The people who lead Believe in Them and keep its mission at the heart of the work."
   },
   "members": [
-    { "name": "Mr Jacob Klassen", "role": "Chairman", "photo": "/assets/images/board/jacob-klassen.jpg", "bio": "[Placeholder: a short bio of Jacob Klassen, two or three sentences.]" },
-    { "name": "Mr Mario Castellanos", "role": "Vice-Chairman", "photo": "/assets/images/board/mario-castellanos.jpg", "bio": "[Placeholder: a short bio of Mario Castellanos, two or three sentences.]" },
-    { "name": "Mr Jake Rempel", "role": "Treasurer", "photo": "/assets/images/board/jake-rempel.jpg", "bio": "[Placeholder: a short bio of Jake Rempel, two or three sentences.]" },
-    { "name": "Mr Cornelius Krahn", "role": "Advisor", "photo": "/assets/images/board/cornelius-krahn.jpg", "bio": "[Placeholder: a short bio of Cornelius Krahn, two or three sentences.]" },
-    { "name": "Mr Andrew August", "role": "Secretary", "photo": "/assets/images/board/andrew-august.jpg", "bio": "[Placeholder: a short bio of Andrew August, two or three sentences.]" }
+    {
+      "name": "Mr Jacob Klassen",
+      "role": "Chairman",
+      "photo": "/assets/images/board/jacob-klassen.jpg",
+      "bio": "[Placeholder: a short bio of Jacob Klassen, two or three sentences.]"
+    },
+    {
+      "name": "Mr Mario Castellanos",
+      "role": "Vice-Chairman",
+      "photo": "/assets/images/board/mario-castellanos.jpg",
+      "bio": "[Placeholder: a short bio of Mario Castellanos, two or three sentences.]"
+    },
+    {
+      "name": "Mr Jake Rempel",
+      "role": "Treasurer",
+      "photo": "/assets/images/board/jake-rempel.jpg",
+      "bio": "[Placeholder: a short bio of Jake Rempel, two or three sentences.]"
+    },
+    {
+      "name": "Mr Cornelius Krahn",
+      "role": "Advisor",
+      "photo": "/assets/images/board/cornelius-krahn.jpg",
+      "bio": "[Placeholder: a short bio of Cornelius Krahn, two or three sentences.]"
+    },
+    {
+      "name": "Mr Andrew August",
+      "role": "Secretary",
+      "photo": "/assets/images/board/andrew-august.jpg",
+      "bio": "[Placeholder: a short bio of Andrew August, two or three sentences.]"
+    }
   ],
+  "hearts": {
+    "show": true,
+    "label": "Their hearts",
+    "heading": "The hearts behind the house",
+    "paragraphs": [
+      {
+        "text": "Behind every bed, every meal and every second chance at Believe in Them are people who chose to care."
+      },
+      {
+        "text": "Our board members carry this ministry on their hearts. They give their time, their prayers and their effort so that people coming out of prison, rehab or a broken home have a safe place to begin again."
+      },
+      {
+        "text": "Much of what they give is never seen. It happens in quiet prayers, in long conversations and in choosing, again and again, to believe in people others have given up on."
+      }
+    ],
+    "photoLabel": "Our founding board",
+    "photo": "/assets/images/board/founding-board.jpg",
+    "photoAlt": "The five founding board members, in matching B.I.T. shirts, holding a ribbon in front of the house"
+  },
   "cta": {
     "heading": "Would you like to speak with the board?",
     "text": "For partnerships, pledges or questions about the ministry, contact Mario Castellanos and we will make sure your message reaches the right person.",

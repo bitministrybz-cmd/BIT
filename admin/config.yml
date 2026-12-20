@@ -513,6 +513,24 @@ collections:
               - { label: "Role", name: "role", widget: "string", hint: "Example: Chairman" }
               - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Head-and-shoulders photo, portrait (upright) or square, at least 600 px wide, JPG under 300 KB. Shown in a circle, so keep the face in the upper middle. Without a photo, the person's initials are shown." }
               - { label: "Short Bio", name: "bio", widget: "text", required: false, hint: "Two or three sentences. Shown on the Our Board page only." }
+          - label: "Their Hearts"
+            name: "hearts"
+            widget: "object"
+            hint: "Shown after the last board member: a few heartfelt words about the board, then the founding board photo."
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                hint: "The first paragraph is shown a little larger."
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - { label: "Words Above the Photo", name: "photoLabel", widget: "string", required: false, hint: "A short line above the photo. Leave empty to hide it." }
+              - { label: "Founding Board Photo", name: "photo", widget: "image", required: false, hint: "Wide (landscape) group photo, at least 1600 px wide, JPG under 500 KB. Shown whole, never cropped. Leave empty to hide it." }
+              - { label: "Photo Description", name: "photoAlt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
           - *cta
 
   # ---------- OUR PRODUCTS ----------

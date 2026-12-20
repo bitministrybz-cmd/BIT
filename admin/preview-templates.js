@@ -338,6 +338,11 @@ CMS.registerPreviewTemplate("board", createClass({
             h("h3", {}, m.name || ""), m.role ? h("p", { className: "board-role" }, m.role) : null,
             m.bio ? h("p", { className: "board-bio" }, m.bio) : null);
         })))),
+      (d.hearts && d.hearts.show !== false) ? h("section", { className: "section bg-cream hearts-section" }, h("div", { className: "wrap" },
+        h("div", { className: "hearts-text" }, h("span", { className: "label" }, d.hearts.label || ""), h("h2", { className: "section-title" }, d.hearts.heading || ""),
+          h("div", { className: "story-body" }, arr(d.hearts.paragraphs).map(function (x, k) { return h("p", { key: k, className: k === 0 ? "lead" : null }, x.text || ""); }))),
+        d.hearts.photo ? h("figure", { className: "founders-photo" }, d.hearts.photoLabel ? h("span", { className: "label" }, d.hearts.photoLabel) : null,
+          h("div", { className: "founders-frame" }, h("img", { src: img(p, d.hearts.photo), alt: d.hearts.photoAlt || "" }))) : null)) : null,
       newCta(d.cta));
   }
 }));

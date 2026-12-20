@@ -92,8 +92,8 @@ const PAGES = {
 	},
 	'board/index.html': {
 		data: 'board',
-		blocks: [...COMMON, 'board-cards', 'cta-button'],
-		hide: []
+		blocks: [...COMMON, 'board-cards', 'hearts-paragraphs', 'hearts-photo', 'cta-button'],
+		hide: [['hearts', '#hearts-section']]
 	},
 	'products/index.html': {
 		data: 'products',
@@ -485,6 +485,17 @@ const BLOCKS = {
 	'mission-vision-button'({ d }) { return [button(d.vision && d.vision.buttonLabel, d.vision && d.vision.buttonLink, 'btn btn-primary')].filter(Boolean); },
 
 	/* ----- Our Board ----- */
+	'hearts-paragraphs'({ d }) { return paragraphs(d.hearts && d.hearts.paragraphs, 'hearts.paragraphs', true); },
+	'hearts-photo'({ d }) {
+		const t = d.hearts || {};
+		if (!t.photo) return [];
+		return [
+			'<figure class="founders-photo reveal">',
+			t.photoLabel ? `\t<span class="label">${esc(t.photoLabel)}</span>` : '',
+			`\t<div class="founders-frame"><img src="${attr(asset(t.photo))}" alt="${attr(t.photoAlt || '')}" loading="lazy"></div>`,
+			'</figure>'
+		].filter(Boolean);
+	},
 	'board-cards'({ d }) {
 		return needArray(d.members, 'members').map((m) => [
 			'<article class="board-card">',
