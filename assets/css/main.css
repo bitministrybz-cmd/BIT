@@ -664,22 +664,19 @@ p + p { margin-top: 1em; }
 	.js-reveal .story-stage.reveal .stage-text > * { opacity: 1; transform: none; transition: none; }
 }
 
-/* ---------- Our Products: big title, large photo on one side, three layered photos below ---------- */
-.product-area { padding: 0 0 110px; scroll-margin-top: 70px; }
-.pa-title { text-align: center; padding: 90px 20px 46px; }
+/* ---------- Our Products: big title, wide photo beside the text, three layered photos below ---------- */
+.product-area { padding: 0 0 70px; scroll-margin-top: 70px; }
+.pa-title { text-align: center; padding: 90px 20px 36px; }
 .pa-title .label { margin-bottom: 8px; }
 .pa-title h2 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; letter-spacing: -.01em; }
 .pa-title p { color: var(--muted); margin-top: 14px; font-size: 1.1rem; }
-.pa-main { display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch; min-height: 600px; }
-.product-area.flip .pa-main { grid-template-columns: 1fr 1.05fr; }
-.pa-hero { position: relative; display: block; border-radius: 0 28px 28px 0; overflow: hidden; box-shadow: var(--shadow); min-height: 540px; cursor: zoom-in; }
-.product-area.flip .pa-hero { order: 2; border-radius: 28px 0 0 28px; }
-.pa-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
-.pa-hero:hover img { transform: scale(1.03); }
-.pa-hero.is-placeholder { cursor: default; }
+.pa-main { --edge: max(24px, calc((100vw - 1200px) / 2 + 24px)); display: grid; grid-template-columns: 1fr minmax(0, 552px); gap: 48px; align-items: stretch; padding: 0 var(--edge) 0 40px; }
+.product-area.flip .pa-main { grid-template-columns: minmax(0, 552px) 1fr; padding: 0 40px 0 var(--edge); }
+.pa-hero { position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); min-height: 340px; }
+.product-area.flip .pa-hero { order: 2; }
+.pa-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 .pa-hero .gallery-placeholder { position: absolute; inset: 0; }
-.pa-text { padding: 20px clamp(24px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; max-width: 660px; }
-.product-area.flip .pa-text { margin-left: auto; }
+.pa-text { display: flex; flex-direction: column; justify-content: center; }
 .pa-text h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 14px; }
 .pa-text > p + p { margin-top: 12px; }
 .pa-text .donated-box { margin-top: 24px; }
@@ -689,28 +686,26 @@ p + p { margin-top: 1em; }
 .pa-text .donated-box .provide-list li { padding: 8px 0 8px 30px; }
 .pa-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 
-.pa-trio { position: relative; max-width: 1080px; margin: 70px auto 0; height: 520px; }
-.pa-trio-item { position: absolute; display: block; border-radius: 18px; overflow: hidden; border: 8px solid var(--white); background: var(--white); box-shadow: 0 26px 50px -22px rgba(40, 50, 56, .55); transition: transform .45s ease, box-shadow .45s ease; cursor: zoom-in; }
+.pa-trio { position: relative; max-width: 1080px; margin: 34px auto 0; padding: 0 24px; box-sizing: content-box; height: 470px; }
+.pa-trio-item { position: absolute; border-radius: 18px; overflow: hidden; border: 8px solid var(--white); background: var(--white); box-shadow: 0 26px 50px -22px rgba(40, 50, 56, .55); transition: transform .45s ease, box-shadow .45s ease; }
 .pa-trio-item img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
-.pa-trio-item:hover, .pa-trio-item:focus-visible { transform: translateY(-10px); z-index: 3; box-shadow: 0 36px 60px -22px rgba(40, 50, 56, .6); }
-.pa-trio .t1 { left: 0; top: 40px; width: 46%; height: 380px; z-index: 1; }
+.pa-trio-item:hover { transform: translateY(-10px); z-index: 3; box-shadow: 0 36px 60px -22px rgba(40, 50, 56, .6); }
+.pa-trio .t1 { left: 24px; top: 40px; width: calc(46% - 20px); height: 380px; z-index: 1; }
 .pa-trio .t2 { left: 32%; top: 0; width: 36%; height: 470px; z-index: 2; }
-.pa-trio .t3 { right: 0; top: 90px; width: 42%; height: 360px; z-index: 1; }
-.pa-trio.count-2 { max-width: 900px; height: 460px; }
-.pa-trio.count-2 .t1 { left: 0; top: 50px; width: 58%; height: 380px; }
-.pa-trio.count-2 .t2 { left: auto; right: 0; top: 0; width: 50%; height: 420px; }
-.pa-trio.count-1 { max-width: 640px; height: 440px; }
-.pa-trio.count-1 .t1 { left: 0; top: 0; width: 100%; height: 420px; }
+.pa-trio .t3 { right: 24px; top: 90px; width: calc(42% - 20px); height: 360px; z-index: 1; }
+.pa-trio.count-2 { max-width: 900px; height: 440px; }
+.pa-trio.count-2 .t1 { left: 24px; top: 40px; width: 56%; height: 380px; }
+.pa-trio.count-2 .t2 { left: auto; right: 24px; top: 0; width: 48%; height: 420px; }
+.pa-trio.count-1 { max-width: 640px; height: 420px; }
+.pa-trio.count-1 .t1 { left: 24px; right: 24px; top: 0; width: auto; height: 420px; }
 @media (max-width: 860px) {
-	.product-area { padding-bottom: 70px; }
 	.pa-title { padding: 60px 20px 28px; }
-	.pa-main, .product-area.flip .pa-main { grid-template-columns: 1fr; min-height: 0; }
-	.pa-hero, .product-area.flip .pa-hero { order: 0; border-radius: 0; min-height: 300px; height: 62vw; }
-	.pa-text { padding: 30px 20px 0; max-width: none; }
-	.pa-trio, .pa-trio.count-2, .pa-trio.count-1 { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; margin-top: 40px; }
+	.pa-main, .product-area.flip .pa-main { grid-template-columns: 1fr; gap: 26px; padding: 0 16px; }
+	.pa-hero, .product-area.flip .pa-hero { order: 0; min-height: 0; aspect-ratio: 4 / 3; border-radius: 18px; }
+	.pa-trio, .pa-trio.count-2, .pa-trio.count-1 { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; margin-top: 30px; }
 	.pa-trio-item { position: relative; left: auto !important; right: auto !important; top: auto !important; width: auto !important; height: 200px !important; border-width: 5px; }
 	.pa-trio .t2 { grid-column: 1 / 3; grid-row: 1; height: 250px !important; }
 	.pa-trio.count-2 .t2, .pa-trio.count-1 .t1 { grid-column: auto; grid-row: auto; height: 220px !important; }
 	.pa-trio.count-1 { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .pa-hero img, .pa-trio-item { transition: none; } .pa-hero:hover img, .pa-trio-item:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pa-trio-item { transition: none; } .pa-trio-item:hover { transform: none; } }

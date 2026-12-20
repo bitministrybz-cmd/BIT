@@ -540,7 +540,7 @@ const BLOCKS = {
 				'\t</div>',
 				'\t<div class="pa-main">',
 				main
-					? `\t\t<a class="pa-hero" href="${attr(asset(main.image))}" data-lightbox="${attr(id)}"><img src="${attr(asset(main.image))}" alt="${attr(main.alt || '')}" loading="lazy"></a>`
+					? `\t\t<div class="pa-hero"><img src="${attr(asset(main.image))}" alt="${attr(main.alt || '')}" loading="lazy"></div>`
 					: `\t\t<div class="pa-hero is-placeholder"><div class="gallery-placeholder">${icon(a.icon)}</div></div>`,
 				'\t\t<div class="pa-text">',
 				`\t\t\t<h3>${esc(a.heading)}</h3>`,
@@ -559,7 +559,7 @@ const BLOCKS = {
 				'\t</div>',
 				pics.length ? [
 					`\t<div class="pa-trio count-${pics.length}">`,
-					...pics.map((g, k) => `\t\t<a class="pa-trio-item t${k + 1}" href="${attr(asset(g.image))}" data-lightbox="${attr(id)}"><img src="${attr(asset(g.image))}" alt="${attr(g.alt || '')}" loading="lazy"></a>`),
+					...pics.map((g, k) => `\t\t<div class="pa-trio-item t${k + 1}"><img src="${attr(asset(g.image))}" alt="${attr(g.alt || '')}" loading="lazy"></div>`),
 					'\t</div>'
 				].join('\n') : '',
 				'</section>'

@@ -576,7 +576,7 @@ collections:
                 widget: "object"
                 hint: "The large photo that fills one side of the screen, beside the text."
                 fields:
-                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px, JPG under 500 KB. Shown cropped to fill its side of the screen." }
+                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px, JPG under 500 KB. It fills the box beside the text, so a little of the edges may be trimmed." }
                   - { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "The button opens the contact form. Leave empty to hide it." }
               - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Picked automatically in the contact form. Must match a reason in Site Settings > Contact Information." }
@@ -601,7 +601,7 @@ collections:
                 widget: "list"
                 required: false
                 summary: "{{fields.alt}}"
-                hint: "Three photos shown layered under this section (the first three are used). Clicking one opens a large viewer."
+                hint: "Three photos shown layered under this section (the first three are used)."
                 fields:
                   - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
                   - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }

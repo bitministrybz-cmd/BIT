@@ -75,16 +75,16 @@
       },
       "gallery": [
         {
-          "image": "/assets/images/gallery/agriculture/shade-nursery.jpg",
-          "alt": "Residents working at a seedling table under a shade-cloth nursery"
+          "image": "/assets/images/photos/plant-nursery.jpg",
+          "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery"
         },
         {
-          "image": "/assets/images/gallery/agriculture/tomato-rows.jpg",
-          "alt": "Staked tomato plants growing in dark soil, with the house in the distance"
+          "image": "/assets/images/photos/papaya-rows.jpg",
+          "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them"
         },
         {
-          "image": "/assets/images/gallery/agriculture/sweet-potatoes.jpg",
-          "alt": "A large pile of freshly dug sweet potatoes"
+          "image": "/assets/images/photos/cilantro-bed.jpg",
+          "alt": "A long, thick bed of fresh cilantro growing in dark soil"
         }
       ]
     },
