@@ -107,8 +107,8 @@ const PAGES = {
 	},
 	'resources/index.html': {
 		data: 'resources',
-		blocks: [...COMMON, 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
-		hide: [['trainers', '#trainers-section']]
+		blocks: [...COMMON, 'video-list', 'book-list', 'link-list', 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
+		hide: [['videos', '#videos'], ['books', '#books'], ['links', '#links'], ['trainers', '#trainers-section']]
 	},
 	'get-involved/index.html': {
 		data: 'involved',
@@ -197,7 +197,7 @@ const needArray = (value, label) => {
 /* ------------------------------------------------------------------ */
 
 // Line icons live in assets/images/icons/<name>.svg. Editors pick the name from a drop-down.
-const ICONS = ['house', 'heart', 'tools', 'people', 'sprout', 'bed', 'bank', 'globe', 'handshake', 'phone', 'mail', 'pin', 'calendar', 'flame'];
+const ICONS = ['house', 'heart', 'tools', 'people', 'sprout', 'bed', 'bank', 'globe', 'handshake', 'phone', 'mail', 'pin', 'calendar', 'flame', 'book', 'play'];
 const icon = (name) => `<img class="icon" src="${UP}assets/images/icons/${ICONS.includes(name) ? name : 'heart'}.svg" alt="" width="44" height="44">`;
 
 // A button-style link. Returns '' when the label or link is empty, so the CMS can hide a button by clearing it.
@@ -249,6 +249,8 @@ const contactButton = (label, link, reason, cls) => {
 };
 
 // "Woodworking & More" -> "woodworking-more" (used for #anchors).
+// The 11-character video ID from any usual YouTube address (watch?v=, youtu.be/, shorts/, embed/, live/).
+const youtubeId = (u) => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ''; };
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
 
 // Photo grid. Photos open in a larger view (lightbox in main.js). An item without a photo
@@ -539,6 +541,60 @@ const BLOCKS = {
 	'events-gallery'({ d }) { return gallery(d.gallery && d.gallery.photos, 'heart', 'gallery'); },
 
 	/* ----- Resource Center ----- */
+	// Documentaries: a YouTube link in the CMS becomes a poster with a play button. The video itself
+	// (youtube-nocookie.com) only loads when someone presses play (main.js), which keeps the page fast
+	// and stops YouTube tracking visitors who never watch. Without JavaScript the poster opens YouTube.
+	'video-list'({ d }) {
+		const v = d.videos || {};
+		return needArray(v.items, 'videos.items').map((x) => {
+			const id = youtubeId(x.youtube);
+			const poster = x.poster ? asset(x.poster) : (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
+			const meta = [x.source, x.date].filter(Boolean).map(esc).join(' · ');
+			const frame = id ? [
+				`\t<a class="video-frame" href="https://www.youtube.com/watch?v=${attr(id)}" target="_blank" rel="noopener" data-video="${attr(id)}" data-title="${attr(x.title)}" aria-label="Play video: ${attr(x.title)}">`,
+				`\t\t<img src="${attr(poster)}" alt="" loading="lazy">`,
+				'\t\t<span class="video-play" aria-hidden="true"></span>',
+				'\t</a>'
+			] : ['\t<div class="video-frame gallery-placeholder">' + icon('play') + '</div>'];
+			return [
+				'<article class="video-card">',
+				...frame,
+				'\t<div class="video-body">',
+				meta ? `\t\t<p class="video-meta">${meta}</p>` : '',
+				`\t\t<h3>${esc(x.title)}</h3>`,
+				x.text ? `\t\t<p>${esc(x.text)}</p>` : '',
+				id && v.watchLabel ? `\t\t<a class="text-link" href="https://www.youtube.com/watch?v=${attr(id)}" target="_blank" rel="noopener">${esc(v.watchLabel)} ↗</a>` : '',
+				'\t</div>',
+				'</article>'
+			].filter(Boolean).join('\n');
+		});
+	},
+	'book-list'({ d }) {
+		return needArray(d.books && d.books.items, 'books.items').map((b) => [
+			'<article class="book-card">',
+			b.cover
+				? `\t<img class="book-cover" src="${attr(asset(b.cover))}" alt="${attr(b.coverAlt || 'Cover of ' + (b.title || 'the book'))}" loading="lazy">`
+				: `\t<div class="book-cover book-cover-empty" aria-hidden="true">${icon('book')}</div>`,
+			'\t<div>',
+			`\t\t<h3>${esc(b.title)}</h3>`,
+			b.author ? `\t\t<p class="board-role">${esc(b.author)}</p>` : '',
+			b.text ? `\t\t<p>${esc(b.text)}</p>` : '',
+			b.link && b.buttonLabel ? `\t\t<a class="btn btn-primary" href="${attr(href(b.link))}" target="_blank" rel="noopener">${esc(b.buttonLabel)} ↗</a>` : '',
+			'\t</div>',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'link-list'({ d }) {
+		return needArray(d.links && d.links.items, 'links.items').map((l) => [
+			'<article class="give-card">',
+			`\t${icon(l.icon)}`,
+			l.tag ? `\t<span class="tag tag-muted link-tag">${esc(l.tag)}</span>` : '',
+			`\t<h3>${esc(l.title)}</h3>`,
+			l.text ? `\t<p>${esc(l.text)}</p>` : '',
+			l.url ? `\t<a class="text-link" href="${attr(href(l.url))}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.linkLabel || 'Visit')} ${/^https?:/i.test(l.url) ? '↗' : '→'}</a>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
 	'resource-downloads'({ d }) {
 		const dl = d.downloads || {};
 		return needArray(dl.items, 'downloads.items').map((r) => [

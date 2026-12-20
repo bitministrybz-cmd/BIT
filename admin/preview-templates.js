@@ -420,16 +420,44 @@ CMS.registerPreviewTemplate("involved", createClass({
 /* ---------- Resource Center ---------- */
 CMS.registerPreviewTemplate("resources", createClass({
   render: function () {
-    var d = previewData(this.props.entry), dl = d.downloads || {}, t = d.trainers || {};
+    var p = this.props, d = previewData(p.entry), dl = d.downloads || {}, t = d.trainers || {};
+    var v = d.videos || {}, bk = d.books || {}, ln = d.links || {};
+    function head(o) { return h("div", { className: "section-head center" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")); }
+    function ytId(u) { var m = String(u || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ""; }
     return h("main", {},
       pageHero(d.hero),
+      hidden(v) ? hiddenNote("Documentaries") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(v),
+        h("div", { className: "video-grid" }, arr(v.items).map(function (x, i) {
+          var id = ytId(x.youtube), poster = x.poster ? img(p, x.poster) : (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
+          return h("article", { key: i, className: "video-card" },
+            poster ? h("div", { className: "video-frame" }, h("img", { src: poster, alt: "" }), h("span", { className: "video-play" }))
+              : h("div", { className: "video-frame gallery-placeholder" }, icon("play")),
+            h("div", { className: "video-body" },
+              (x.source || x.date) ? h("p", { className: "video-meta" }, [x.source, x.date].filter(Boolean).join(" · ")) : null,
+              h("h3", {}, x.title || ""), x.text ? h("p", {}, x.text) : null,
+              id && v.watchLabel ? h("span", { className: "text-link" }, v.watchLabel + " ↗") : null,
+              id ? null : h("p", { className: "preview-note" }, "Paste a YouTube link to show the video.")));
+        })))),
+      hidden(bk) ? hiddenNote("Books") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(bk),
+        h("div", { className: "book-list" }, arr(bk.items).map(function (b, i) {
+          return h("article", { key: i, className: "book-card" },
+            b.cover ? h("img", { className: "book-cover", src: img(p, b.cover), alt: "" }) : h("div", { className: "book-cover book-cover-empty" }, icon("book")),
+            h("div", {}, h("h3", {}, b.title || ""), b.author ? h("p", { className: "board-role" }, b.author) : null,
+              b.text ? h("p", {}, b.text) : null, b.link ? btn(b.buttonLabel ? b.buttonLabel + " ↗" : "", "btn btn-primary") : null));
+        })))),
       h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head" }, h("span", { className: "label" }, dl.label || ""), h("h2", {}, dl.heading || ""), h("p", {}, dl.intro || "")),
         h("div", { className: "give-cards" }, arr(dl.items).map(function (r, i) {
           return h("article", { key: i, className: "give-card" }, icon(r.icon), h("h3", {}, r.title || ""), h("p", {}, r.text || ""),
             r.file ? h("span", { className: "text-link" }, (r.linkLabel || "Download") + " ↓") : h("span", { className: "tag tag-muted card-tag" }, dl.comingSoon || "Coming soon"));
         })))),
-      hidden(t) ? hiddenNote("Visiting trainers and counselors") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+      hidden(ln) ? hiddenNote("Supporters and useful links") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(ln),
+        h("div", { className: "give-cards link-cards" }, arr(ln.items).map(function (l, i) {
+          return h("article", { key: i, className: "give-card" }, icon(l.icon), l.tag ? h("span", { className: "tag tag-muted link-tag" }, l.tag) : null,
+            h("h3", {}, l.title || ""), l.text ? h("p", {}, l.text) : null,
+            l.url ? h("span", { className: "text-link" }, (l.linkLabel || "Visit") + (/^https?:/i.test(l.url) ? " ↗" : " →")) : null);
+        })))),
+      hidden(t) ? hiddenNote("Visiting trainers and counselors") : h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("span", { className: "label" }, t.label || ""), h("h2", {}, t.heading || ""), h("p", {}, t.intro || "")),
         h("div", { className: "contact-cards people-cards" }, arr(t.people).map(function (x, i) {
           return h("article", { key: i, className: "contact-card person-card" },

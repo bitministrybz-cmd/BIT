@@ -236,6 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	}
 	initCopyButtons();
 	initLightbox();
+	initVideos();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -475,5 +476,28 @@ function initLightbox() {
 			e.preventDefault();
 			f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
 		}
+	});
+}
+
+/* Documentaries: the poster is a link to YouTube. Pressing it swaps in the player from
+   youtube-nocookie.com, so nothing from YouTube loads until a visitor chooses to watch. */
+function initVideos() {
+	document.querySelectorAll('a[data-video]').forEach((link) => {
+		link.addEventListener('click', (e) => {
+			const id = link.dataset.video;
+			if (!/^[\w-]{11}$/.test(id)) return;
+			e.preventDefault();
+			const frame = document.createElement('div');
+			frame.className = 'video-frame is-playing';
+			const player = document.createElement('iframe');
+			player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+			player.title = link.dataset.title || 'Video';
+			player.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+			player.allowFullscreen = true;
+			player.referrerPolicy = 'strict-origin-when-cross-origin';
+			frame.appendChild(player);
+			link.replaceWith(frame);
+			player.focus();
+		});
 	});
 }

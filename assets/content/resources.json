@@ -1,12 +1,41 @@
 {
   "seo": {
     "title": "Resource Center | Believe in Them Halfway House Ministry",
-    "description": "Brochures, referral information and the visiting trainers and counselors who serve the residents of Believe in Them in Belize."
+    "description": "Documentaries, books, brochures, referral information, supporters and the visiting trainers and counselors who serve the residents of Believe in Them in Belize."
   },
   "hero": {
     "label": "Resource Center",
     "heading": "Resources and support",
-    "text": "Information for families, churches, partners and anyone helping someone make a fresh start."
+    "text": "Documentaries, books, guides and links for families, churches, partners and anyone helping someone make a fresh start."
+  },
+  "videos": {
+    "show": true,
+    "label": "Documentaries",
+    "heading": "Watch our story",
+    "intro": "Films and news features about Believe in Them and the lives being rebuilt here. Press play to watch without leaving the page.",
+    "watchLabel": "Watch on YouTube",
+    "items": [
+      { "title": "Believe in Them on Belize Watch", "source": "Belize Watch", "date": "August 18, 2026", "text": "[Placeholder: a sentence or two about this documentary: what it shows and who you meet in it.]", "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo", "poster": "" }
+    ]
+  },
+  "books": {
+    "show": true,
+    "label": "Books",
+    "heading": "Read the story",
+    "intro": "Books written by people whose lives have been touched by Believe in Them.",
+    "items": [
+      { "title": "[Placeholder: book title]", "author": "[Placeholder: author's name]", "text": "A book about Believe in Them, written by a former resident of the rehab. [Placeholder: a short description of the book.]", "cover": "", "coverAlt": "", "link": "https://www.amazon.com/dp/B0HWJCV7YW", "buttonLabel": "View on Amazon" }
+    ]
+  },
+  "links": {
+    "show": true,
+    "label": "Supporters and useful links",
+    "heading": "Friends of the ministry",
+    "intro": "Organizations that stand with Believe in Them, and other places to learn more.",
+    "items": [
+      { "tag": "Supporter", "icon": "handshake", "title": "The Belize Project and Hope Gala", "text": "The Belize Project walks alongside ministries across Belize, including halfway houses. Its Hope Gala website features Believe in Them and the support it has given.", "url": "https://hopegala.bz", "linkLabel": "Visit hopegala.bz" },
+      { "tag": "Useful link", "icon": "globe", "title": "EMMC", "text": "The Evangelical Mennonite Mission Conference lists our ministry on its donation page. Choose Belize: Halfway House Ministry to give online.", "url": "https://www.emmc.ca/donate", "linkLabel": "Visit EMMC" }
+    ]
   },
   "downloads": {
     "label": "Downloads",

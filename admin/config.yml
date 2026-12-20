@@ -192,7 +192,7 @@ collections:
                 summary: "{{fields.title}}"
                 hint: "Four cards look best. Click 'Add Cards' to add one, X to remove, drag to reorder."
                 fields:
-                  - &icon { label: "Icon", name: "icon", widget: "select", options: ["house", "heart", "tools", "people", "sprout", "bed", "bank", "globe", "handshake", "phone", "mail", "pin", "calendar", "flame"], default: "heart", hint: "Small drawing shown on the card." }
+                  - &icon { label: "Icon", name: "icon", widget: "select", options: ["house", "heart", "tools", "people", "sprout", "bed", "bank", "globe", "handshake", "phone", "mail", "pin", "calendar", "flame", "book", "play"], default: "heart", hint: "Small drawing shown on the card." }
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Short Description", name: "text", widget: "text", required: false, hint: "One sentence." }
           - label: "Our Story Preview"
@@ -738,6 +738,66 @@ collections:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Big Title", name: "heading", widget: "string" }
               - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Documentaries"
+            name: "videos"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "YouTube Link Words", name: "watchLabel", widget: "string", required: false, hint: "Link under each video that opens it on YouTube, e.g. Watch on YouTube. Leave empty to hide." }
+              - label: "Videos"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Add as many as you like. They show two per row, in this order (drag to reorder)."
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Made By", name: "source", widget: "string", required: false, hint: "Who made it, e.g. Belize Watch, Channel 5, a church." }
+                  - { label: "Date", name: "date", widget: "string", required: false, hint: "As you want it shown, e.g. August 18, 2026" }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - { label: "YouTube Link", name: "youtube", widget: "string", hint: "Paste the video's address from YouTube (Share > Copy link). Any YouTube link works, e.g. https://youtu.be/8WYle4zNcOo" }
+                  - { label: "Cover Picture (optional)", name: "poster", widget: "image", required: false, hint: "Leave empty to use YouTube's own picture. Otherwise a landscape photo, 16:9, about 1280 x 720 px, JPG under 300 KB." }
+          - label: "Books"
+            name: "books"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Books"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Author", name: "author", widget: "string", required: false, hint: "Shown under the title, e.g. by John Smith" }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - { label: "Cover", name: "cover", widget: "image", required: false, hint: "The front cover, portrait (2:3), about 600 x 900 px, JPG under 200 KB. Leave empty to show a book drawing." }
+                  - { label: "Cover Description", name: "coverAlt", widget: "string", required: false, hint: "For screen readers. Leave empty to use 'Cover of' plus the title." }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Where to buy or read it, e.g. the Amazon page. Opens in a new tab." }
+                  - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "e.g. View on Amazon. Leave empty to hide the button." }
+          - label: "Supporters and Useful Links"
+            name: "links"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Links"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.tag}}: {{fields.title}}"
+                fields:
+                  - { label: "Small Tag", name: "tag", widget: "string", required: false, hint: "e.g. Supporter, Partner, Useful link" }
+                  - *icon
+                  - { label: "Name", name: "title", widget: "string" }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Websites open in a new tab." }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
           - label: "Downloads"
             name: "downloads"
             widget: "object"
