@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Content Manager · Believe in Them</title>
+  <link rel="icon" href="/assets/images/logos/favicon.svg" type="image/svg+xml">
+  <!--
+    This page lives at /admin/, but image paths stored in the content files
+    (like "assets/images/logos/logo.png") are relative to the SITE ROOT.
+    <base href="/"> makes the editor load images from /assets/... instead of
+    /admin/assets/... (404). It works on localhost AND on the live domain
+    because it is root-relative.
+  -->
+  <base href="/">
+  <!-- <base> would otherwise send Decap's config lookup to /config.yml, so pin it. -->
+  <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+</head>
+<body>
+  <!-- Decap CMS: free, open-source, Git-based editor. Commits straight to the repo on Publish. -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Shrinks photos in the browser before upload. Must load AFTER decap-cms.js. -->
+  <script src="/admin/image-compress.js"></script>
+  <!-- Makes the editor preview look like the real pages. Must load AFTER decap-cms.js. -->
+  <script src="/admin/preview-templates.js"></script>
+</body>
+</html>

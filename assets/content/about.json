@@ -1,0 +1,59 @@
+{
+  "seo": {
+    "title": "Our Story | Believe in Them Halfway House Ministry",
+    "description": "How Believe in Them began: a vision for a safe, supportive halfway house in Corozal District, Belize, and the board that leads it."
+  },
+  "hero": {
+    "label": "Our Story",
+    "heading": "It all began with a vision",
+    "text": "Restoring broken lives to build a better society."
+  },
+  "story": {
+    "paragraphs": [
+      { "text": "After years of working in the field of rehabilitation, one of our founding leaders, Mario Castellanos, noticed a troubling pattern: individuals were completing rehab programs or being released from prison, only to return just days or weeks later. The success rate was painfully low." },
+      { "text": "It became clear that something crucial was missing. What was needed wasn't just recovery, it was rebuilding. A safe space. A supportive environment. A bridge between old patterns and a new life." },
+      { "text": "That realization sparked the birth of Believe in Them Ministry: a place where those leaving prison or rehab can find real, lasting support. A place that offers not just shelter, but stability. Not just a bed, but a chance." },
+      { "text": "Our first house was secured hastily, not because it was ideal, but because people were already knocking. The need was immediate, and we stepped in." },
+      { "text": "Now, our vision has grown. We dream of a larger space, one built to offer not only housing but the tools, training and mentorship necessary for full reintegration into society." }
+    ],
+    "image": "assets/images/photos/first-house.jpg",
+    "imageAlt": "The first Believe in Them house, a long building with blue doors and a covered porch",
+    "imageCaption": "Our first house in Louisville, Corozal District"
+  },
+  "belief": {
+    "show": true,
+    "lead": "And we believe…",
+    "text": "That with the right support, broken lives can be restored, and rebuilt stronger than before."
+  },
+  "mission": {
+    "label": "Our Mission",
+    "text": "Create a living environment that supports recovery for people transitioning out of drug and/or alcohol rehab, and incarceration.",
+    "provideHeading": "What We Provide",
+    "provide": [
+      { "item": "Safe transitional housing" },
+      { "item": "Emotional and spiritual support" },
+      { "item": "Skills training and mentorship" },
+      { "item": "Assistance with community reintegration" }
+    ]
+  },
+  "vision": {
+    "show": true,
+    "label": "Looking Ahead",
+    "heading": "A larger, fully equipped facility",
+    "text": "We're working toward a larger, fully equipped facility: a place where more men can find the support they need to heal, grow and reintegrate into society with dignity.",
+    "buttonLabel": "Help us get there",
+    "buttonLink": "give.html"
+  },
+  "board": {
+    "show": true,
+    "label": "Leadership",
+    "heading": "Meet Our Board",
+    "members": [
+      { "name": "Mr Jacob Klassen", "role": "Chairman", "photo": "assets/images/board/jacob-klassen.jpg" },
+      { "name": "Mr Mario Castellanos", "role": "Vice-Chairman", "photo": "assets/images/board/mario-castellanos.jpg" },
+      { "name": "Mr Jake Rempel", "role": "Treasurer", "photo": "assets/images/board/jake-rempel.jpg" },
+      { "name": "Mr Cornelius Krahn", "role": "Advisor", "photo": "assets/images/board/cornelius-krahn.jpg" },
+      { "name": "Mr Andrew August", "role": "Secretary", "photo": "assets/images/board/andrew-august.jpg" }
+    ]
+  }
+}

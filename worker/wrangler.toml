@@ -1,0 +1,12 @@
+# Optional: only needed if you deploy with `npx wrangler deploy` instead of pasting the code in the dashboard.
+name = "believeinthem-decap-proxy"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+# and plain variables in the dashboard (or [vars] below, never the secret):
+[vars]
+GITHUB_CLIENT_ID = "PASTE_CLIENT_ID_HERE"
+ALLOWED_ORIGINS = "https://believeinthem.org,https://www.believeinthem.org"
+OAUTH_SCOPE = "repo,user"

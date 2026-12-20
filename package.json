@@ -1,0 +1,13 @@
+{
+  "name": "believeinthem",
+  "private": true,
+  "description": "Static site. scripts/build.js bakes the CMS content (assets/content/*.json) into the HTML pages.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "validate": "py scripts/validate-cms.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,434 @@
+# =============================================================================
+# Decap CMS configuration for believeinthem.org  (served at /admin/config.yml)
+# =============================================================================
+# Every editable field = one entry here + one key in the JSON file it belongs to
+# + one <!--cms:path--> slot (or block) in the HTML. Run `py scripts/validate-cms.py`
+# after changing anything here.
+#
+# STILL TO DO before the online editor can log in:
+#   base_url -> replace with the real Cloudflare Worker address (see README.md, "CMS login").
+
+backend:
+  name: github
+  repo: bitministrybz-cmd/BIT
+  branch: main
+  base_url: https://believeinthem-decap-proxy.YOUR-SUBDOMAIN.workers.dev
+  auth_endpoint: /auth
+
+# Lets you edit locally WITHOUT GitHub login: run `npx decap-server` in a second
+# terminal, then open http://localhost:8000/admin/ . Only activates on localhost.
+local_backend: true
+
+media_folder: "assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+site_url: https://believeinthem.org
+display_url: https://believeinthem.org
+logo_url: /assets/images/logos/logo-mark.svg
+
+collections:
+  # ---------- SITE-WIDE SETTINGS ----------
+  - name: "site"
+    label: "Site Settings"
+    files:
+      - file: "assets/content/site.json"
+        label: "Menu, Contact, Donations & Footer"
+        name: "site"
+        fields:
+          - { label: "Organization Name", name: "siteName", widget: "string", hint: "The big name in the top-left logo and the footer. Currently: Believe in Them" }
+          - { label: "Small Line Above the Name", name: "logoEyebrow", widget: "string", required: false, hint: "Tiny capital letters above the name in the logo. Currently: Half Way House. Leave empty to hide." }
+          - { label: "Small Line Under the Name", name: "logoSubline", widget: "string", required: false, hint: "Shown under the name in the logo (hidden on small phones). Currently: Louisville, Corozal District, Belize" }
+          - { label: "Logo Icon", name: "logo", widget: "image", hint: "The small house icon in the header and footer. Square-ish PNG or SVG with a transparent background, about 200 x 200 px, under 50 KB." }
+          - label: "Menu Links"
+            name: "nav"
+            widget: "list"
+            summary: "{{fields.label}}"
+            hint: "The links in the top menu and footer, in order. Click 'Add Menu Links' to add one, the X to remove one, or drag to reorder. The Link must be a real page file name."
+            fields:
+              - { label: "Words Shown", name: "label", widget: "string", hint: "Example: Our Story" }
+              - { label: "Link", name: "href", widget: "string", hint: "The page file name: index.html, about.html, give.html or contact.html" }
+          - label: "Menu Button"
+            name: "navButton"
+            widget: "object"
+            hint: "The red button at the end of the top menu."
+            fields:
+              - { label: "Button Words", name: "label", widget: "string", required: false, hint: "Currently: Donate. Leave empty to hide the button." }
+              - { label: "Button Link", name: "href", widget: "string", required: false, hint: "Currently: give.html" }
+          - label: "Contact Information"
+            name: "contact"
+            widget: "object"
+            hint: "Used on the Contact page, the Ways to Give page, the footer and both pop-ups. Change it here once and it updates everywhere."
+            fields:
+              - { label: "Contact Pop-up Intro", name: "intro", widget: "text", hint: "The welcome sentence at the top of the Contact Us pop-up form." }
+              - { label: "Contact Person", name: "person", widget: "string", required: false, hint: "Who people should ask for. Currently: Mario Castellanos" }
+              - { label: "Phone", name: "phone", widget: "string", required: false, hint: "Include the country code. Example: +501 610-9345" }
+              - { label: "Email", name: "email", widget: "string", required: false, hint: "The public email address. Currently: mcbelieveinthem@gmail.com" }
+              - { label: "Location", name: "address", widget: "string", required: false, hint: "Town and district only, unless the board agrees to publish the full address." }
+              - label: "Reasons for Contact"
+                name: "reasons"
+                widget: "list"
+                summary: "{{fields.reason}}"
+                hint: "The choices in the 'Reason for contact' drop-down of the contact form."
+                fields:
+                  - { label: "Reason", name: "reason", widget: "string", hint: "Example: Make a pledge" }
+              - { label: "Message Sent Text", name: "successMessage", widget: "text", hint: "Shown after someone sends the contact form." }
+          - label: "Donation Details"
+            name: "donate"
+            widget: "object"
+            hint: "Used in the Make a Donation pop-up AND on the Ways to Give page. Double-check every number. Donors send money to these details."
+            fields:
+              - { label: "Pop-up Heading", name: "heading", widget: "string", hint: "Also the footer button words. Currently: Make a Donation" }
+              - { label: "Pop-up Intro", name: "intro", widget: "text", hint: "One or two sentences at the top of the donation pop-up." }
+              - { label: "Bank Name", name: "bankName", widget: "string", required: false, hint: "Currently: Atlantic Bank" }
+              - { label: "Account Name", name: "bankAccountName", widget: "string", required: false, hint: "Exactly as the bank has it. Currently: Believe in Them Halfway House Ltd." }
+              - { label: "Account Number", name: "bankAccountNumber", widget: "string", required: false, hint: "WARNING: donors send money to this number. Check it twice. Leave empty to hide the bank section." }
+              - { label: "Online Giving Heading", name: "onlineHeading", widget: "string", required: false, hint: "Label for the EMMC option in the pop-up. Currently: Give online through EMMC" }
+              - { label: "Online Giving Text", name: "onlineText", widget: "text", required: false, hint: "One or two sentences explaining online giving in the pop-up." }
+              - { label: "EMMC Designation", name: "onlineDesignation", widget: "string", required: false, hint: "The exact option donors must pick in the EMMC form. Currently: Belize: Halfway House Ministry" }
+              - { label: "Online Giving Link", name: "onlineUrl", widget: "string", required: false, hint: "Full web address of the donation page, starting with https://. Leave empty to hide online giving." }
+              - { label: "Online Giving Button Words", name: "onlineButton", widget: "string", required: false, hint: "Currently: Go to the EMMC donation page" }
+              - { label: "Closing Thank-you Line", name: "thanks", widget: "string", required: false, hint: "Shown above the contact details at the bottom of the pop-up." }
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Short Description", name: "blurb", widget: "text", hint: "One sentence under the name in the footer." }
+              - { label: "Copyright Line", name: "copyright", widget: "string", hint: "Bottom-left of the footer." }
+              - { label: "Credit Line", name: "credit", widget: "string", required: false, hint: "Bottom-right of the footer." }
+              - label: "Social Media Links"
+                name: "social"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                hint: "Optional. Click 'Add Social Media Links' to add a Facebook page, for example."
+                fields:
+                  - { label: "Name", name: "label", widget: "string", hint: "Example: Facebook" }
+                  - { label: "Web Address", name: "url", widget: "string", hint: "The full link, starting with https://" }
+                  - { label: "Icon", name: "icon", widget: "image", required: false, hint: "Optional small square icon, under 50 KB. Without it the name is shown." }
+          - label: "Contact Form Service (EmailJS)"
+            name: "emailjs"
+            widget: "object"
+            hint: "ADVANCED. Only change if the contact form stops working. These IDs are public by design."
+            fields:
+              - { label: "Service ID", name: "serviceId", widget: "string" }
+              - { label: "Template ID", name: "templateId", widget: "string" }
+              - { label: "Public Key", name: "publicKey", widget: "string" }
+
+  # ---------- HOMEPAGE ----------
+  - name: "home"
+    label: "Homepage"
+    files:
+      - file: "assets/content/home.json"
+        label: "Homepage"
+        name: "home"
+        fields:
+          - &seo
+            label: "Page Title & Search Description"
+            name: "seo"
+            widget: "object"
+            hint: "How this page appears in the browser tab, Google results and link previews. It does not change anything you see on the page."
+            fields:
+              - { label: "Page Title", name: "title", widget: "string", hint: "Keep it under 60 characters." }
+              - { label: "Search Description", name: "description", widget: "text", required: false, hint: "One or two sentences, under 160 characters." }
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            hint: "The first thing visitors see: the big title, the text, two buttons and the photo."
+            fields:
+              - { label: "Small Line Above Title", name: "eyebrow", widget: "string", hint: "Small capital letters above the big title." }
+              - { label: "Big Title", name: "heading", widget: "string", hint: "Currently: Restoring broken lives to build a better society" }
+              - { label: "Text Under Title", name: "text", widget: "text", hint: "Two or three sentences." }
+              - { label: "Red Button Words", name: "primaryLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
+              - { label: "Red Button Link", name: "primaryLink", widget: "string", required: false, hint: "A page file name, e.g. give.html" }
+              - { label: "Outline Button Words", name: "secondaryLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
+              - { label: "Outline Button Link", name: "secondaryLink", widget: "string", required: false, hint: "A page file name, e.g. about.html" }
+              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. It is cropped to 4:3, so keep the subject in the middle." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string", hint: "Describe the photo for people using screen readers." }
+              - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false, hint: "Small italic text under the photo. Leave empty to hide." }
+          - label: "Question Band (dark)"
+            name: "question"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true, hint: "Turn off to hide the dark 'Do you believe in them?' band." }
+              - { label: "Big Question", name: "heading", widget: "string" }
+              - { label: "Text Under It", name: "text", widget: "string" }
+          - label: "Our Mission"
+            name: "mission"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Mission Statement", name: "text", widget: "text", hint: "Shown in large serif type on the right." }
+          - label: "What We Provide"
+            name: "provide"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Cards"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Four cards look best. Click 'Add Cards' to add one, X to remove, drag to reorder."
+                fields:
+                  - &icon { label: "Icon", name: "icon", widget: "select", options: ["house", "heart", "tools", "people", "sprout", "bed", "bank", "globe", "handshake", "phone", "mail", "pin", "calendar"], default: "heart", hint: "Small drawing shown on the card." }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Short Description", name: "text", widget: "text", required: false, hint: "One sentence." }
+          - label: "Our Story Preview"
+            name: "story"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text", hint: "A short paragraph. The full story is edited under 'Our Story'." }
+              - { label: "Link Words", name: "linkLabel", widget: "string", required: false, hint: "Leave empty to hide the link." }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Currently: about.html" }
+              - { label: "Picture", name: "image", widget: "image", hint: "Square picture, about 900 x 900 px, JPG under 400 KB. Currently the logo artwork." }
+              - { label: "Picture Description", name: "imageAlt", widget: "string" }
+          - label: "Quote Band (green)"
+            name: "quote"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Quote", name: "text", widget: "text" }
+          - label: "How You Can Help"
+            name: "help"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - label: "Ways to Help"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.text}}"
+                hint: "Each item is one box. Click 'Add Ways to Help' to add one."
+                fields:
+                  - *icon
+                  - { label: "Text", name: "text", widget: "text" }
+              - { label: "Closing Line", name: "closing", widget: "text", hint: "Italic line under the boxes." }
+          - label: "Ways to Give Cards"
+            name: "give"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Example: give.html#bank, give.html#online or give.html#pledge" }
+          - label: "Closing Call to Action (dark)"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+
+  # ---------- OUR STORY ----------
+  - name: "about"
+    label: "Our Story"
+    files:
+      - file: "assets/content/about.json"
+        label: "Our Story page"
+        name: "about"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "string" }
+          - label: "The Story"
+            name: "story"
+            widget: "object"
+            fields:
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                hint: "Each box becomes ONE paragraph, in this order. The first one is shown slightly larger."
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string" }
+              - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false }
+          - label: "Belief Quote (green)"
+            name: "belief"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Italic Lead-in", name: "lead", widget: "string" }
+              - { label: "Quote", name: "text", widget: "text" }
+          - label: "Mission & What We Provide"
+            name: "mission"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Mission Statement", name: "text", widget: "text" }
+              - { label: "List Heading", name: "provideHeading", widget: "string" }
+              - label: "What We Provide"
+                name: "provide"
+                widget: "list"
+                summary: "{{fields.item}}"
+                fields:
+                  - { label: "Item", name: "item", widget: "string" }
+          - label: "Board Members"
+            name: "board"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Members"
+                name: "members"
+                widget: "list"
+                summary: "{{fields.name}} ({{fields.role}})"
+                hint: "Click 'Add Members' to add a person, X to remove, drag to reorder."
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Role", name: "role", widget: "string", hint: "Example: Chairman" }
+                  - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Square head-and-shoulders photo, at least 400 x 400 px, JPG under 200 KB. Shown in a circle. Without a photo, the person's initials are shown." }
+          - label: "Looking Ahead (dark)"
+            name: "vision"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
+
+  # ---------- WAYS TO GIVE ----------
+  - name: "give"
+    label: "Ways to Give"
+    files:
+      - file: "assets/content/give.json"
+        label: "Ways to Give page"
+        name: "give"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Intro"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Option: Bank Transfer"
+            name: "bank"
+            widget: "object"
+            hint: "The bank name, account name and number themselves are edited in Site Settings > Donation Details, so they always match the pop-up."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Note Under Details", name: "note", widget: "text", required: false }
+          - label: "Option: Online through EMMC"
+            name: "online"
+            widget: "object"
+            hint: "The EMMC link, button words and designation are edited in Site Settings > Donation Details."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                summary: "{{fields.step}}"
+                hint: "Numbered steps. Click 'Add Steps' to add one."
+                fields:
+                  - { label: "Step", name: "step", widget: "text" }
+              - { label: "Note Under Button", name: "note", widget: "text", required: false }
+          - label: "Option: Pledge"
+            name: "pledge"
+            widget: "object"
+            hint: "The contact person, phone and email come from Site Settings > Contact Information."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", hint: "This button opens the contact form." }
+          - label: "What Your Gift Helps Do"
+            name: "impact"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - *icon
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Vision (photo + text)"
+            name: "vision"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string" }
+
+  # ---------- CONTACT ----------
+  - name: "contact"
+    label: "Contact"
+    files:
+      - file: "assets/content/contact.json"
+        label: "Contact page"
+        name: "contact"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - label: "Contact Details"
+            name: "details"
+            widget: "object"
+            hint: "The phone, email and location boxes come from Site Settings > Contact Information."
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Contact Person Label", name: "personLabel", widget: "string", hint: "Shown above the contact person's name." }
+              - { label: "Message Box Heading", name: "messageHeading", widget: "string" }
+              - { label: "Message Box Text", name: "messageText", widget: "text" }
+              - { label: "Message Button Words", name: "messageButton", widget: "string", hint: "This button opens the contact form." }
+          - label: "Map"
+            name: "map"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Place Shown on the Map", name: "query", widget: "string", hint: "What Google Maps searches for. Currently: Louisville, Corozal District, Belize" }
+          - label: "Closing Call to Action (dark)"
+            name: "help"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
+              - { label: "Button Link", name: "buttonLink", widget: "string", required: false }

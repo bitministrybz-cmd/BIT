@@ -1,0 +1,80 @@
+{
+  "seo": {
+    "title": "Believe in Them | Halfway House Ministry in Corozal, Belize",
+    "description": "Believe in Them is a halfway house in Louisville, Corozal District, Belize, restoring broken lives to build a better society."
+  },
+  "hero": {
+    "eyebrow": "Half Way House · Louisville, Corozal District, Belize",
+    "heading": "Restoring broken lives to build a better society",
+    "text": "Believe in Them is a halfway house for people leaving prison or completing rehab. A place that offers not just shelter, but stability. Not just a bed, but a chance.",
+    "primaryLabel": "Ways to Give",
+    "primaryLink": "give.html",
+    "secondaryLabel": "Read Our Story",
+    "secondaryLink": "about.html",
+    "image": "assets/images/photos/first-house.jpg",
+    "imageAlt": "The Believe in Them halfway house in Louisville, Corozal District",
+    "imageCaption": "Our first house in Louisville, Corozal District"
+  },
+  "question": {
+    "show": true,
+    "heading": "Do you believe in them?",
+    "text": "Your belief in second chances can help us expand beyond these four walls."
+  },
+  "mission": {
+    "label": "Our Mission",
+    "heading": "A living environment that supports recovery",
+    "text": "Create a living environment that supports recovery for people transitioning out of drug and/or alcohol rehab, and incarceration."
+  },
+  "provide": {
+    "label": "What We Provide",
+    "heading": "More than a place to stay",
+    "items": [
+      { "icon": "house", "title": "Safe transitional housing", "text": "A safe, stable place to live while starting over." },
+      { "icon": "heart", "title": "Emotional and spiritual support", "text": "Encouragement and care for the whole person, not just a roof overhead." },
+      { "icon": "tools", "title": "Skills training and mentorship", "text": "Guidance and practical skills that prepare residents for work and independence." },
+      { "icon": "people", "title": "Assistance with community reintegration", "text": "A bridge between old patterns and a new life in the community." }
+    ]
+  },
+  "story": {
+    "label": "Our Story",
+    "heading": "It all began with a vision",
+    "text": "After years of working in the field of rehabilitation, one of our founding leaders, Mario Castellanos, noticed a troubling pattern: individuals were completing rehab programs or being released from prison, only to return just days or weeks later. It became clear that something crucial was missing.",
+    "linkLabel": "Read the full story",
+    "link": "about.html",
+    "image": "assets/images/logos/logo-full.jpg",
+    "imageAlt": "Believe in Them Half Way House logo"
+  },
+  "quote": {
+    "show": true,
+    "text": "What was needed wasn't just recovery. It was rebuilding. A safe space. A supportive environment. A bridge between old patterns and a new life."
+  },
+  "help": {
+    "label": "How You Can Help",
+    "heading": "Your support can make a life-changing difference",
+    "intro": "By contributing, you're not just meeting physical needs. You're planting seeds of hope. You're helping to:",
+    "items": [
+      { "icon": "house", "text": "Expand our space so we never have to turn anyone away." },
+      { "icon": "bed", "text": "Provide beds, clothing and food for those starting over with nothing." },
+      { "icon": "tools", "text": "Offer skills training and mentorship to prepare residents for jobs and independence." },
+      { "icon": "sprout", "text": "Create a safe, stable environment where healing can truly begin." }
+    ],
+    "closing": "Every act of generosity, big or small, helps restore dignity, rebuild confidence and rewrite someone's story."
+  },
+  "give": {
+    "show": true,
+    "label": "Ways to Give",
+    "heading": "Stand with us",
+    "intro": "Whether monthly, one-time or in-kind, there is a way for everyone to be part of this vision.",
+    "cards": [
+      { "icon": "bank", "title": "Bank transfer in Belize", "text": "Give directly to our Atlantic Bank account.", "linkLabel": "See account details", "link": "give.html#bank" },
+      { "icon": "globe", "title": "Give online through EMMC", "text": "Donate by card on the EMMC donation page and choose Belize: Halfway House Ministry.", "linkLabel": "How to give online", "link": "give.html#online" },
+      { "icon": "handshake", "title": "Make a pledge", "text": "Pledge monthly, one-time or in-kind support. Let us know how you'd like to stand with us.", "linkLabel": "Make a pledge", "link": "give.html#pledge" }
+    ]
+  },
+  "cta": {
+    "heading": "Will you be part of that vision?",
+    "text": "To pledge your support or ask a question, contact Mario Castellanos. Let us know how you'd like to stand with us.",
+    "buttonLabel": "Contact Us",
+    "buttonLink": "contact.html"
+  }
+}

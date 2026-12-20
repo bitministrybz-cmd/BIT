@@ -1,0 +1,91 @@
+# Builds the pages from the CMS content, then deploys the site to GitHub Pages.
+#
+# Flow on every push to main (including every CMS "Publish"):
+#   1. new/changed photos are shrunk (longest side 1600 px) as a safety net
+#   2. scripts/build.js writes assets/content/*.json into the HTML pages
+#   3. if anything changed, it is committed back to main ("Build pages from CMS content"),
+#      so GitHub always shows the same text the live site shows
+#   4. the site is deployed
+# If a content file is invalid, step 2 fails and the live site is left as-is.
+#
+# Publishing several times in a row is safe: only the newest run keeps going
+# (older ones show as "Cancelled" - that is expected, not an error).
+# Commits made by this workflow do not start the workflow again (no loop).
+name: Build and deploy to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Shrink new or changed photos
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          command -v mogrify >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          bash scripts/compress-images.sh "${{ github.event.before }}" "${{ github.sha }}"
+
+      - name: Build pages from CMS content and commit them
+        run: |
+          set -e
+          node --version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            node scripts/build.js
+            git add -A -- '*.html' sitemap.xml 'assets/images/*'
+            if git diff --cached --quiet; then
+              echo "Pages already match the content files."
+              pushed=true
+              break
+            fi
+            git commit -m "Build pages from CMS content"
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            # Someone published again while this run was building. Start over
+            # from the newest main (the build is deterministic) instead of failing.
+            echo "::notice::main moved on (attempt $attempt); rebuilding on top of the newest content."
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::warning::Could not push the updated pages to main; the live site is still deployed correctly."
+          fi
+          # Whatever happened above, deploy pages built from the newest content.
+          node scripts/build.js
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

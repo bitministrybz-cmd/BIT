@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Contact | Believe in Them Halfway House Ministry",
+    "description": "Contact Believe in Them in Louisville, Corozal District, Belize. Call +501 610-9345 or email mcbelieveinthem@gmail.com."
+  },
+  "hero": {
+    "label": "Contact Us",
+    "heading": "We'd love to hear from you",
+    "text": "Whether you'd like to make a pledge, volunteer, ask about the house or simply learn more, reach out and we'll get back to you."
+  },
+  "details": {
+    "heading": "Get in touch",
+    "personLabel": "Pledges and enquiries",
+    "messageHeading": "Send us a message",
+    "messageText": "Prefer to write? Use our short contact form and we'll reply by email.",
+    "messageButton": "Open the contact form"
+  },
+  "map": {
+    "show": true,
+    "heading": "Where we are",
+    "text": "Louisville is a village in the Corozal District of northern Belize.",
+    "query": "Louisville, Corozal District, Belize"
+  },
+  "help": {
+    "heading": "Want to help today?",
+    "text": "See the ways you can give, by bank transfer, online through EMMC, or with a pledge.",
+    "buttonLabel": "Ways to Give",
+    "buttonLink": "give.html"
+  }
+}

@@ -1,0 +1,334 @@
+/* Shared header, footer, Contact modal and Donate modal for believeinthem.org.
+   Injects into any page that has <div id="site-header"></div>,
+   <div id="site-footer"></div> and <div id="site-modal"></div>.
+
+   DATA SOURCE: assets/content/site.json, baked into every page by scripts/build.js as
+   <script type="application/json" id="site-data">. Nothing is fetched. If the block is
+   missing (e.g. a page was not built yet) the DEFAULTS below are used so the page never breaks.
+
+   Any element on a page with data-open="contact" or data-open="give" opens that pop-up.
+   Any button with data-copy="text" copies that text to the clipboard. */
+
+const DEFAULTS = {
+	siteName: 'Believe in Them',
+	logoEyebrow: '',
+	logoSubline: '',
+	logo: 'assets/images/logos/logo-mark.svg',
+	nav: [{ label: 'Home', href: 'index.html' }],
+	navButton: { label: '', href: '' },
+	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successMessage: 'Thank you. We will be in touch shortly.' },
+	donate: { heading: 'Make a Donation', intro: '', bankName: '', bankAccountName: '', bankAccountNumber: '', onlineHeading: '', onlineText: '', onlineDesignation: '', onlineUrl: '', onlineButton: '', thanks: '' },
+	footer: { blurb: '', copyright: '', credit: '', social: [] },
+	emailjs: { serviceId: '', templateId: '', publicKey: '' }
+};
+
+function readSiteData() {
+	try {
+		const el = document.getElementById('site-data');
+		const d = el ? JSON.parse(el.textContent) : {};
+		return {
+			...DEFAULTS, ...d,
+			navButton: { ...DEFAULTS.navButton, ...(d.navButton || {}) },
+			contact: { ...DEFAULTS.contact, ...(d.contact || {}) },
+			donate: { ...DEFAULTS.donate, ...(d.donate || {}) },
+			footer: { ...DEFAULTS.footer, ...(d.footer || {}) },
+			emailjs: { ...DEFAULTS.emailjs, ...(d.emailjs || {}) }
+		};
+	} catch (e) {
+		console.warn('site-data could not be read; using defaults', e);
+		return DEFAULTS;
+	}
+}
+
+const SITE = readSiteData();
+
+/* Content from the CMS is plain text, never HTML, so everything is escaped. */
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = (s) => esc(s).replace(/"/g, '&quot;');
+const tel = (p) => String(p || '').replace(/[^\d+]/g, '');
+
+/* Which menu link is the current page? (works for /, /index.html and /about.html) */
+function currentPage() {
+	const last = location.pathname.split('/').pop();
+	return last === '' ? 'index.html' : last;
+}
+
+/* ---------- Shared markup ---------- */
+function buildHeader() {
+	const here = currentPage();
+	const links = (SITE.nav || []).map((n) =>
+		`<li><a href="${attr(n.href)}"${n.href === here ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('');
+	const cta = SITE.navButton.label && SITE.navButton.href
+		? `<li class="nav-cta"><a class="btn btn-primary btn-small" href="${attr(SITE.navButton.href)}">${esc(SITE.navButton.label)}</a></li>` : '';
+	return `
+	<a class="skip-link" href="#main">Skip to content</a>
+	<header class="site-header">
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html" class="brand">
+				<img src="${attr(SITE.logo)}" alt="" width="52" height="50">
+				<span class="brand-text">
+					${SITE.logoEyebrow ? `<span class="brand-eyebrow">${esc(SITE.logoEyebrow)}</span>` : ''}
+					<span class="brand-name">${esc(SITE.siteName)}</span>
+					${SITE.logoSubline ? `<span class="brand-sub">${esc(SITE.logoSubline)}</span>` : ''}
+				</span>
+			</a>
+			<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+				<span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+			</button>
+			<ul class="nav-menu" id="nav-menu">${links}${cta}</ul>
+		</nav>
+	</header>`;
+}
+
+function buildFooter() {
+	const f = SITE.footer, c = SITE.contact;
+	const social = (f.social || []).map((s) =>
+		`<a href="${attr(s.url)}" target="_blank" rel="noopener">${s.icon ? `<img src="${attr(s.icon)}" alt="${attr(s.label)}">` : esc(s.label)}</a>`).join('');
+	const links = (SITE.nav || []).map((n) => `<li><a href="${attr(n.href)}">${esc(n.label)}</a></li>`).join('');
+	return `
+	<footer class="site-footer">
+		<div class="footer-grid">
+			<div class="footer-brand">
+				<img src="${attr(SITE.logo)}" alt="" width="56" height="54">
+				<p class="footer-name">${esc(SITE.siteName)}</p>
+				<p>${esc(f.blurb)}</p>
+			</div>
+			<div>
+				<h2 class="footer-heading">Explore</h2>
+				<ul class="footer-links">${links}</ul>
+			</div>
+			<div>
+				<h2 class="footer-heading">Contact</h2>
+				${c.person ? `<p>${esc(c.person)}</p>` : ''}
+				${c.phone ? `<p><a href="tel:${attr(tel(c.phone))}">${esc(c.phone)}</a></p>` : ''}
+				${c.email ? `<p><a href="mailto:${attr(c.email)}">${esc(c.email)}</a></p>` : ''}
+				${c.address ? `<p>${esc(c.address)}</p>` : ''}
+			</div>
+			<div class="footer-actions">
+				<h2 class="footer-heading">Get involved</h2>
+				<button type="button" class="btn btn-primary" data-open="give" aria-haspopup="dialog">${esc(SITE.donate.heading)}</button>
+				<button type="button" class="btn btn-ghost" data-open="contact" aria-haspopup="dialog">Contact Us</button>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<span>${esc(f.copyright)}</span>
+			${social ? `<span class="footer-social">${social}</span>` : ''}
+			${f.credit ? `<span>${esc(f.credit)}</span>` : ''}
+		</div>
+	</footer>`;
+}
+
+function buildContactModal() {
+	const c = SITE.contact;
+	const reasons = (c.reasons || []).map((r) => `<option value="${attr(r.reason)}">${esc(r.reason)}</option>`).join('');
+	return `
+	<div class="modal-overlay" id="contact-overlay">
+		<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+			<button type="button" class="modal-close" aria-label="Close">&times;</button>
+			<div class="modal-body">
+				<div id="modal-initial-view">
+					<h2 id="contact-modal-title">Contact Us</h2>
+					<p>${esc(c.intro)}</p>
+					<form id="contact-form">
+						<div class="form-field"><label for="contact-name">Name</label><input type="text" id="contact-name" name="from_name" autocomplete="name" required></div>
+						<div class="form-field"><label for="contact-email">Email</label><input type="email" id="contact-email" name="reply_to" autocomplete="email" required></div>
+						<div class="form-field"><label for="contact-phone">Phone (optional)</label><input type="tel" id="contact-phone" name="phone_number" autocomplete="tel"></div>
+						<div class="form-field"><label for="contact-reason">Reason for contact</label>
+							<select id="contact-reason" name="contact_reason" required><option value="" disabled selected>Select an option…</option>${reasons}</select></div>
+						<div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="4" required></textarea></div>
+						<!-- Honeypot: real people never see/fill this; bots do. -->
+						<input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+						<button type="submit" class="btn btn-primary modal-submit">Send Message</button>
+						<p class="form-status" role="status" aria-live="polite"></p>
+					</form>
+					<div class="modal-contact-info">
+						${c.phone ? `<p><strong>Phone:</strong> <a href="tel:${attr(tel(c.phone))}">${esc(c.phone)}</a></p>` : ''}
+						${c.email ? `<p><strong>Email:</strong> <a href="mailto:${attr(c.email)}">${esc(c.email)}</a></p>` : ''}
+					</div>
+				</div>
+				<div class="success-message" hidden>
+					<h2 tabindex="-1">Message sent</h2>
+					<p>${esc(c.successMessage)}</p>
+				</div>
+			</div>
+		</div>
+	</div>`;
+}
+
+function buildGiveModal() {
+	const d = SITE.donate, c = SITE.contact;
+	return `
+	<div class="modal-overlay" id="give-modal-overlay">
+		<div class="modal-card donation-card" role="dialog" aria-modal="true" aria-labelledby="give-modal-title">
+			<button type="button" class="modal-close" aria-label="Close">&times;</button>
+			<h2 id="give-modal-title">${esc(d.heading)}</h2>
+			<p class="donation-intro">${esc(d.intro)}</p>
+			${d.bankAccountNumber ? `
+			<p class="donation-method-label">Bank transfer in Belize</p>
+			<dl class="bank-card">
+				<div><dt>Bank</dt><dd>${esc(d.bankName)}</dd></div>
+				<div><dt>Account name</dt><dd>${esc(d.bankAccountName)}</dd></div>
+				<div><dt>Account number</dt><dd><span class="acct">${esc(d.bankAccountNumber)}</span> <button type="button" class="copy-btn" data-copy="${attr(d.bankAccountNumber)}">Copy</button></dd></div>
+			</dl>` : ''}
+			${d.onlineUrl ? `
+			<p class="donation-method-label">${esc(d.onlineHeading)}</p>
+			<p>${esc(d.onlineText)}</p>
+			${d.onlineDesignation ? `<p class="designation"><span>Designation</span><strong>${esc(d.onlineDesignation)}</strong></p>` : ''}
+			<a class="btn btn-primary" href="${attr(d.onlineUrl)}" target="_blank" rel="noopener">${esc(d.onlineButton || 'Give online')} ↗</a>` : ''}
+			<div class="donation-contact-footer">
+				<p>${esc(d.thanks)}</p>
+				${c.person ? `<p><strong>${esc(c.person)}</strong></p>` : ''}
+				${c.phone ? `<p><a href="tel:${attr(tel(c.phone))}">${esc(c.phone)}</a></p>` : ''}
+				${c.email ? `<p><a href="mailto:${attr(c.email)}">${esc(c.email)}</a></p>` : ''}
+			</div>
+		</div>
+	</div>`;
+}
+
+/* ---------- Inject shared markup ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+	const headerSlot = document.getElementById('site-header');
+	const footerSlot = document.getElementById('site-footer');
+	const modalSlot = document.getElementById('site-modal');
+
+	if (headerSlot) { headerSlot.innerHTML = buildHeader(); initNavToggle(); }
+	if (footerSlot) footerSlot.innerHTML = buildFooter();
+	if (modalSlot) {
+		modalSlot.innerHTML = buildContactModal() + buildGiveModal();
+		initContactModal();
+		initGiveModal();
+	}
+	initCopyButtons();
+
+	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
+	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
+		const s = document.createElement('script');
+		s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+		s.onload = () => emailjs.init({ publicKey: SITE.emailjs.publicKey });
+		document.head.appendChild(s);
+	}
+});
+
+function initNavToggle() {
+	const btn = document.getElementById('nav-toggle');
+	const menu = document.getElementById('nav-menu');
+	if (!btn || !menu) return;
+	btn.addEventListener('click', () => {
+		const open = menu.classList.toggle('is-open');
+		btn.setAttribute('aria-expanded', String(open));
+	});
+}
+
+function initCopyButtons() {
+	document.addEventListener('click', (e) => {
+		const btn = e.target.closest('[data-copy]');
+		if (!btn) return;
+		const original = btn.dataset.label || (btn.dataset.label = btn.textContent);
+		const done = (ok) => {
+			btn.textContent = ok ? 'Copied' : 'Copy failed';
+			setTimeout(() => { btn.textContent = original; }, 1800);
+		};
+		if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(() => done(true), () => done(false));
+		else done(false);
+	});
+}
+
+/* Generic accessible modal: open/close, Escape, click-outside, focus trap, focus restore.
+   Opened by every element with data-open="<name>". */
+function makeModal({ name, overlay, card, closeBtn, focusFirst, onOpen }) {
+	if (!overlay) return null;
+	let lastFocused = null;
+	function onKeydown(e) {
+		if (e.key === 'Escape') { close(); return; }
+		if (e.key !== 'Tab') return;
+		const focusable = Array.from(card.querySelectorAll('a[href], input, textarea, select, button'))
+			.filter((el) => el.tabIndex !== -1 && !el.disabled && el.offsetParent !== null);
+		if (!focusable.length) return;
+		const first = focusable[0], last = focusable[focusable.length - 1];
+		if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+		else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+	}
+	function open() {
+		lastFocused = document.activeElement;
+		if (onOpen) onOpen();
+		overlay.classList.add('is-visible');
+		void overlay.offsetHeight; // force reflow so the CSS transition runs
+		overlay.classList.add('is-open');
+		document.body.classList.add('modal-open');
+		document.addEventListener('keydown', onKeydown);
+		const f = typeof focusFirst === 'function' ? focusFirst() : focusFirst;
+		if (f) f.focus();
+	}
+	function close() {
+		overlay.classList.remove('is-open');
+		document.body.classList.remove('modal-open');
+		document.removeEventListener('keydown', onKeydown);
+		setTimeout(() => overlay.classList.remove('is-visible'), 250);
+		if (lastFocused) lastFocused.focus();
+	}
+	document.addEventListener('click', (e) => {
+		const trigger = e.target.closest(`[data-open="${name}"]`);
+		if (trigger) { e.preventDefault(); open(); }
+	});
+	if (closeBtn) closeBtn.addEventListener('click', close);
+	overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+	return { open, close };
+}
+
+function initContactModal() {
+	const overlay = document.getElementById('contact-overlay');
+	const form = document.getElementById('contact-form');
+	const success = overlay.querySelector('.success-message');
+	const initialView = document.getElementById('modal-initial-view');
+	const submitBtn = form.querySelector('.modal-submit');
+	const statusEl = form.querySelector('.form-status');
+	makeModal({
+		name: 'contact',
+		overlay,
+		card: overlay.querySelector('.modal-card'),
+		closeBtn: overlay.querySelector('.modal-close'),
+		focusFirst: () => document.getElementById('contact-name'),
+		// Reset to the form view every time it opens.
+		onOpen: () => {
+			initialView.hidden = false; success.hidden = true;
+			submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
+			statusEl.textContent = ''; statusEl.classList.remove('is-error');
+		}
+	});
+
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		if (!form.reportValidity()) return;
+		if (form.website.value) return; // honeypot filled -> silently drop
+		if (typeof emailjs === 'undefined') {
+			statusEl.textContent = 'The contact form is not available right now. Please call or email us directly.';
+			statusEl.classList.add('is-error');
+			return;
+		}
+		submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+		statusEl.textContent = ''; statusEl.classList.remove('is-error');
+		emailjs.sendForm(SITE.emailjs.serviceId, SITE.emailjs.templateId, form)
+			.then(() => {
+				form.reset(); initialView.hidden = true; success.hidden = false;
+				success.querySelector('h2').focus();
+			})
+			.catch((err) => {
+				submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
+				statusEl.textContent = 'Something went wrong. Please try again, or email us directly.';
+				statusEl.classList.add('is-error');
+				console.error('EmailJS error:', err);
+			});
+	});
+}
+
+function initGiveModal() {
+	const overlay = document.getElementById('give-modal-overlay');
+	const closeBtn = overlay.querySelector('.modal-close');
+	makeModal({
+		name: 'give',
+		overlay,
+		card: overlay.querySelector('.modal-card'),
+		closeBtn,
+		focusFirst: closeBtn
+	});
+}
