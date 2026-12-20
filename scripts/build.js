@@ -492,7 +492,7 @@ const BLOCKS = {
 		return [
 			'<figure class="founders-photo">',
 			t.photoLabel ? `\t<span class="label">${esc(t.photoLabel)}</span>` : '',
-			`\t<div class="founders-frame"><img src="${attr(asset(t.photo))}" alt="${attr(t.photoAlt || '')}" loading="lazy"></div>`,
+			`\t<div class="founders-frame"><img src="${attr(asset(t.photo))}" alt="${attr(t.photoAlt || '')}" decoding="async"></div>`,
 			'</figure>'
 		].filter(Boolean);
 	},

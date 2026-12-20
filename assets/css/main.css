@@ -713,10 +713,10 @@ p + p { margin-top: 1em; }
 /* ---------- Our Board: their hearts and the founding board photo ---------- */
 .hearts-text { max-width: 760px; margin: 0 auto; text-align: center; }
 .hearts-text .story-body p { margin-bottom: 1em; }
-.founders-photo { max-width: 1060px; margin: 56px auto 0; text-align: center; }
+.founders-photo { max-width: 800px; margin: 48px auto 0; text-align: center; }
 .founders-photo .label { display: block; margin-bottom: 16px; }
-.founders-frame { position: relative; border-radius: 22px; overflow: hidden; border: 8px solid var(--white); background: var(--white); box-shadow: 0 30px 60px -28px rgba(40, 50, 56, .55); }
-.founders-frame img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.founders-frame { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent); mask-composite: intersect; }
+.founders-frame img { display: block; width: 100%; height: auto; }
 .founders-frame img { transform-origin: 50% 55%; animation: founders-kenburns 26s ease-in-out infinite alternate; will-change: transform; }
 @keyframes founders-kenburns {
 	0% { transform: scale(1) translate(0, 0); }
