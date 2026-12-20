@@ -522,6 +522,23 @@ collections:
             fields:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Text", name: "text", widget: "text" }
+          - label: "Made by Hands That Are Rebuilding"
+            name: "promise"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Three cards side by side: free for residents, residents earn from their work, proceeds feed the home."
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
           - label: "Product Areas"
             name: "areas"
             widget: "list"
@@ -548,6 +565,22 @@ collections:
                   - { label: "Highlight", name: "item", widget: "string" }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "The button opens the contact form. Leave empty to hide it." }
               - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Picked automatically in the contact form. Must match a reason in Site Settings > Contact Information." }
+              - label: "How You Can Help"
+                name: "help"
+                widget: "object"
+                fields:
+                  - { label: "Heading", name: "heading", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
+                  - label: "Things to Donate"
+                    name: "items"
+                    widget: "list"
+                    required: false
+                    summary: "{{fields.item}}"
+                    hint: "Leave the list empty to hide the box."
+                    fields:
+                      - { label: "Item", name: "item", widget: "string" }
+                  - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Opens the contact form. Leave empty to hide." }
+                  - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
               - label: "Gallery"
                 name: "gallery"
                 widget: "list"

@@ -543,3 +543,7 @@ p + p { margin-top: 1em; }
 .photo-rotator.is-fading { opacity: 0; }
 .photo-category .gallery { margin-top: 26px; }
 @media (prefers-reduced-motion: reduce) { .photo-rotator { transition: none; } }
+/* Our Products: "How you can help" box */
+.help-box p { margin-bottom: 6px; }
+.help-box .btn { margin-top: 14px; }
+.bg-cream .help-box { background: var(--white); border: 1px solid var(--line); }

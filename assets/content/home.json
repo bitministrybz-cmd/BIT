@@ -31,7 +31,7 @@
     "label": "What We Provide",
     "heading": "More than a place to stay",
     "items": [
-      { "icon": "house", "title": "Safe transitional housing", "text": "A safe, stable place to live while starting over." },
+      { "icon": "house", "title": "Safe transitional housing", "text": "A safe, stable place to live while starting over, completely free: no rent, with food and daily needs provided." },
       { "icon": "heart", "title": "Emotional and spiritual support", "text": "Encouragement and care for the whole person, not just a roof overhead." },
       { "icon": "tools", "title": "Skills training and mentorship", "text": "Guidance and practical skills that prepare residents for work and independence." },
       { "icon": "people", "title": "Assistance with community reintegration", "text": "A bridge between old patterns and a new life in the community." }
@@ -56,7 +56,7 @@
     "intro": "By contributing, you're not just meeting physical needs. You're planting seeds of hope. You're helping to:",
     "items": [
       { "icon": "house", "text": "Expand our space so we never have to turn anyone away." },
-      { "icon": "bed", "text": "Provide beds, clothing and food for those starting over with nothing." },
+      { "icon": "bed", "text": "Provide beds, clothing and food for people who arrive from prison, rehab or a broken home with almost nothing." },
       { "icon": "tools", "text": "Offer skills training and mentorship to prepare residents for jobs and independence." },
       { "icon": "sprout", "text": "Create a safe, stable environment where healing can truly begin." }
     ],

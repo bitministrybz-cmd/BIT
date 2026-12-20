@@ -336,7 +336,7 @@ CMS.registerPreviewTemplate("board", createClass({
 /* ---------- Our Products ---------- */
 CMS.registerPreviewTemplate("products", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {};
+    var p = this.props, d = previewData(p.entry), it = d.intro || {}, pr = d.promise || {};
     return h("main", {},
       pageHero(d.hero),
       h("section", { className: "section" }, h("div", { className: "wrap" },
@@ -345,13 +345,22 @@ CMS.registerPreviewTemplate("products", createClass({
           return h("div", { key: i, className: "pillar pillar-link" }, icon(a.icon), h("h3", {}, a.label || ""),
             a.summary ? h("p", {}, a.summary) : null, h("span", { className: "text-link" }, "See more ↓"));
         })))),
+      hidden(pr) ? hiddenNote("Made by hands that are rebuilding") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, pr.label || ""), h("h2", {}, pr.heading || ""), h("p", {}, pr.intro || "")),
+        h("div", { className: "pillars cols-3" }, arr(pr.cards).map(function (c, i) {
+          return h("article", { key: i, className: "pillar" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""));
+        })))),
       arr(d.areas).map(function (a, i) {
+        var hp = a.help || {};
         return h("section", { key: i, className: "section product-area" + (i % 2 ? " bg-cream" : "") }, h("div", { className: "wrap" },
           h("div", { className: "two-col top" },
             h("div", {}, h("span", { className: "label" }, a.label || ""), h("h2", {}, a.heading || ""),
               h("div", { className: "story-body area-text" }, paras(a.paragraphs, false)),
               contactBtn(a.buttonLabel, "btn btn-primary")),
-            h("div", {}, h("ul", { className: "provide-list" }, arr(a.highlights).map(function (x, j) { return h("li", { key: j }, x.item || ""); })))),
+            h("div", {}, h("ul", { className: "provide-list" }, arr(a.highlights).map(function (x, j) { return h("li", { key: j }, x.item || ""); })),
+              arr(hp.items).length ? h("div", { className: "donated-box help-box" }, h("h3", {}, hp.heading || "How you can help"), hp.text ? h("p", {}, hp.text) : null,
+                h("ul", { className: "provide-list" }, arr(hp.items).map(function (x, j) { return h("li", { key: j }, x.item || ""); })),
+                contactBtn(hp.buttonLabel, "btn btn-outline btn-small")) : null)),
           previewGallery(p, a.gallery, a.icon)));
       }),
       newCta(d.cta));

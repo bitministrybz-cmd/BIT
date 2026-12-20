@@ -97,8 +97,8 @@ const PAGES = {
 	},
 	'products/index.html': {
 		data: 'products',
-		blocks: [...COMMON, 'product-jump', 'product-areas', 'cta-button'],
-		hide: []
+		blocks: [...COMMON, 'product-jump', 'promise-cards', 'product-areas', 'cta-button'],
+		hide: [['promise', '#promise']]
 	},
 	'events/index.html': {
 		data: 'events',
@@ -259,6 +259,22 @@ const contactButton = (label, link, reason, cls) => {
 };
 
 // "Woodworking & More" -> "woodworking-more" (used for #anchors).
+// "How you can help" box under a product area: what to donate, and a button that opens
+// the contact form with the in-kind reason picked. Nothing is shown when the list is empty.
+const helpBox = (h) => {
+	if (!h || !Array.isArray(h.items) || !h.items.length) return [];
+	const btn = contactButton(h.buttonLabel, '', h.reason, 'btn btn-outline btn-small');
+	return [[
+		'<div class="donated-box help-box">',
+		`\t<h3>${esc(h.heading || 'How you can help')}</h3>`,
+		h.text ? `\t<p>${esc(h.text)}</p>` : '',
+		'\t<ul class="provide-list">',
+		...h.items.map((x) => `\t\t<li>${esc(x.item)}</li>`),
+		'\t</ul>',
+		btn ? `\t${btn}` : '',
+		'</div>'
+	].filter(Boolean).join('\n')];
+};
 // The 11-character video ID from any usual YouTube address (watch?v=, youtu.be/, shorts/, embed/, live/).
 const youtubeId = (u) => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ''; };
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
@@ -498,6 +514,15 @@ const BLOCKS = {
 			'</a>'
 		].filter(Boolean).join('\n'));
 	},
+	'promise-cards'({ d }) {
+		return needArray(d.promise && d.promise.cards, 'promise.cards').map((c) => [
+			'<article class="pillar">',
+			`\t${icon(c.icon)}`,
+			`\t<h3>${esc(c.title)}</h3>`,
+			`\t<p>${esc(c.text)}</p>`,
+			'</article>'
+		].join('\n'));
+	},
 	'product-areas'({ d }) {
 		return needArray(d.areas, 'areas').map((a, i) => {
 			const id = slug(a.anchor || a.label);
@@ -517,6 +542,7 @@ const BLOCKS = {
 				'\t\t\t\t<ul class="provide-list">',
 				...needArray(a.highlights || [], `${a.label}: highlights`).map((h) => `\t\t\t\t\t<li>${esc(h.item)}</li>`),
 				'\t\t\t\t</ul>',
+				...helpBox(a.help).map((x) => indentAll(x, '\t\t\t\t')),
 				'\t\t\t</div>',
 				'\t\t</div>',
 				gallery(a.gallery, a.icon, id).map((g) => indentAll(g, '\t\t')).join('\n'),

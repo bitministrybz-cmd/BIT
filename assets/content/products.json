@@ -12,6 +12,17 @@
     "heading": "Work that rebuilds lives",
     "text": "Many of the people who come to us arrive with real skills. Others learn new ones here. Good work gives the day a purpose and gives residents something to be proud of. Explore what they do below, and contact us if you would like to place an order or have a project in mind."
   },
+  "promise": {
+    "show": true,
+    "label": "Made by hands that are rebuilding",
+    "heading": "Every purchase helps rebuild a life",
+    "intro": "Our residents come to us straight from prison, from rehab or from a broken home, usually with almost nothing. What they make here gives them purpose, skills and a way to provide for themselves again.",
+    "cards": [
+      { "icon": "house", "title": "Free for every resident", "text": "Residents live at the house free of charge. They pay no rent, and their housing, food and everything they need are provided." },
+      { "icon": "handshake", "title": "Residents earn from their work", "text": "When the things they make are sold, residents earn wages from their work: money in their own pockets as they prepare for life after the house." },
+      { "icon": "heart", "title": "Sales keep the home running", "text": "The same income goes back into the ministry to feed and house the residents and keep the facility running. The home is sustained by the work of its residents and by supporters who believe in them." }
+    ]
+  },
   "areas": [
     {
       "anchor": "agriculture",
@@ -30,6 +41,17 @@
       ],
       "buttonLabel": "Ask about our agriculture",
       "reason": "General question",
+      "help": {
+        "heading": "How you can help",
+        "text": "Every seed planted here feeds the house. You are welcome to donate:",
+        "items": [
+          { "item": "Seeds and seedlings" },
+          { "item": "Garden tools and equipment" },
+          { "item": "Fertilizer, soil and irrigation supplies" }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
       "gallery": [
         { "image": "/assets/images/photos/plant-nursery.jpg", "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery", "caption": "Our plant nursery" },
         { "image": "/assets/images/photos/papaya-rows.jpg", "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them", "caption": "Papaya rows with drip irrigation" },
@@ -53,6 +75,17 @@
       ],
       "buttonLabel": "Order custom furniture",
       "reason": "Custom furniture or a project",
+      "help": {
+        "heading": "How you can help",
+        "text": "Good wood and good tools let residents build furniture that lasts. You are welcome to donate:",
+        "items": [
+          { "item": "Lumber" },
+          { "item": "Hand and power tools" },
+          { "item": "Workshop equipment and supplies" }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
       "gallery": [
         { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" },
         { "image": "", "alt": "", "caption": "Custom furniture (photo coming soon)" },
@@ -76,6 +109,17 @@
       ],
       "buttonLabel": "Ask about a project",
       "reason": "Custom furniture or a project",
+      "help": {
+        "heading": "How you can help",
+        "text": "Materials and tools let residents take on more building work. You are welcome to donate:",
+        "items": [
+          { "item": "Building materials such as cement, blocks and sand" },
+          { "item": "Masonry tools" },
+          { "item": "Safety gear" }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
       "gallery": [
         { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
         { "image": "", "alt": "", "caption": "Masonry work (photo coming soon)" },
@@ -99,6 +143,17 @@
       ],
       "buttonLabel": "Ask about metalwork",
       "reason": "Custom furniture or a project",
+      "help": {
+        "heading": "How you can help",
+        "text": "Metal and equipment let residents build grills and metalwork to order. You are welcome to donate:",
+        "items": [
+          { "item": "Steel and scrap metal" },
+          { "item": "Welding equipment and rods" },
+          { "item": "Tools and safety gear" }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
       "gallery": [
         { "image": "", "alt": "", "caption": "Grills (photo coming soon)" },
         { "image": "", "alt": "", "caption": "Barbecue grills (photo coming soon)" },
@@ -108,7 +163,7 @@
   ],
   "cta": {
     "heading": "Have a project in mind?",
-    "text": "Whether it is a custom piece of furniture, a grill or a small building job, hiring our residents helps them build skills and confidence for life after the house.",
+    "text": "Whether it is a custom piece of furniture, a grill or a small building job, every order pays a resident's wages, helps keep the house running and builds skills and confidence for life after the house.",
     "buttonLabel": "Contact Us",
     "buttonLink": "/contact/"
   }
