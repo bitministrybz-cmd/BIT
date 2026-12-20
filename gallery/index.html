@@ -46,37 +46,98 @@
 				<div class="section-head center">
 					<span class="label"><!--cms:photos.label-->Photos<!--/cms--></span>
 					<h2><!--cms:photos.heading-->Moments from the house<!--/cms--></h2>
-					<p><!--cms:photos.intro-->Each group shows three photos at a time and changes on its own. Press View all to see every photo, and click any photo to open it large.<!--/cms--></p>
+					<p><!--cms:photos.intro-->Each group shows three photos at a time that change on their own. Press View gallery to see every photo, one by one.<!--/cms--></p>
 				</div>
 				<div class="action-groups">
 					<!--cms-block:photo-categories-->
-					<div class="action-group photo-category" id="agriculture">
+					<div class="action-group photo-category has-story" id="agriculture">
 						<div class="action-head">
 							<img class="icon" src="../assets/images/icons/sprout.svg" alt="" width="44" height="44">
 							<div>
 								<h3>Agriculture</h3>
-								<p>Crops grown by our residents.</p>
+								<p>From barren ground to harvest, grown by the hands of our residents.</p>
 							</div>
+							<button type="button" class="btn btn-primary btn-small" data-gallery-open="agriculture">View gallery (12)</button>
 						</div>
-						<div class="gallery photo-rotator" data-rotator>
-							<figure class="gallery-item">
-								<a href="../assets/images/gallery/agriculture/plant-nursery.jpg" data-lightbox="agriculture" data-caption="Our plant nursery">
-									<img src="../assets/images/gallery/agriculture/plant-nursery.jpg" alt="Seedlings and potted plants on a wooden table under a shade-cloth nursery" loading="lazy">
-								</a>
-								<figcaption>Our plant nursery</figcaption>
-							</figure>
-							<figure class="gallery-item">
-								<a href="../assets/images/gallery/agriculture/papaya-rows.jpg" data-lightbox="agriculture" data-caption="Papaya rows with drip irrigation">
-									<img src="../assets/images/gallery/agriculture/papaya-rows.jpg" alt="Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them" loading="lazy">
-								</a>
-								<figcaption>Papaya rows with drip irrigation</figcaption>
-							</figure>
-							<figure class="gallery-item">
-								<a href="../assets/images/gallery/agriculture/cilantro-bed.jpg" data-lightbox="agriculture" data-caption="A bed of fresh cilantro">
-									<img src="../assets/images/gallery/agriculture/cilantro-bed.jpg" alt="A long, thick bed of fresh cilantro growing in dark soil" loading="lazy">
-								</a>
-								<figcaption>A bed of fresh cilantro</figcaption>
-							</figure>
+						<div class="story-strip">
+							<article class="story-stage reveal" style="--i:0">
+								<div class="stage-photos" data-crossfade>
+									<figure class="stage-photo is-active">
+										<a href="../assets/images/gallery/agriculture/barren-ground.jpg" data-lightbox="agriculture" data-caption="The barren ground: Cleared, empty ground"><img src="../assets/images/gallery/agriculture/barren-ground.jpg" alt="Bare, cleared ground under a wide blue sky" loading="lazy"></a>
+										<figcaption>Cleared, empty ground</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/preparing-beds.jpg" data-lightbox="agriculture" data-caption="The barren ground: Residents preparing the first beds"><img src="../assets/images/gallery/agriculture/preparing-beds.jpg" alt="Residents preparing garden beds with drip lines beside the Believe in Them sign" loading="lazy"></a>
+										<figcaption>Residents preparing the first beds</figcaption>
+									</figure>
+								</div>
+								<div class="stage-text">
+									<span class="stage-num" aria-hidden="true">1</span>
+									<span class="stage-label">Step one</span>
+									<h4>The barren ground</h4>
+									<p>It started with empty, cleared ground. Residents broke the soil, laid drip lines and shaped the first beds by hand.</p>
+								</div>
+							</article>
+							<article class="story-stage reveal" style="--i:1">
+								<div class="stage-photos" data-crossfade>
+									<figure class="stage-photo is-active">
+										<a href="../assets/images/gallery/agriculture/shade-nursery.jpg" data-lightbox="agriculture" data-caption="Planting and growing: Working in the shade nursery"><img src="../assets/images/gallery/agriculture/shade-nursery.jpg" alt="Residents working at a seedling table under a shade-cloth nursery" loading="lazy"></a>
+										<figcaption>Working in the shade nursery</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/plant-nursery.jpg" data-lightbox="agriculture" data-caption="Planting and growing: Seedlings in our plant nursery"><img src="../assets/images/gallery/agriculture/plant-nursery.jpg" alt="Seedlings and potted plants on a wooden table under a shade-cloth nursery" loading="lazy"></a>
+										<figcaption>Seedlings in our plant nursery</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/tomato-rows.jpg" data-lightbox="agriculture" data-caption="Planting and growing: Tomato plants growing, with the house behind"><img src="../assets/images/gallery/agriculture/tomato-rows.jpg" alt="Staked tomato plants growing in dark soil, with the house in the distance" loading="lazy"></a>
+										<figcaption>Tomato plants growing, with the house behind</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/cherry-tomatoes.jpg" data-lightbox="agriculture" data-caption="Planting and growing: Cherry tomatoes on the vine"><img src="../assets/images/gallery/agriculture/cherry-tomatoes.jpg" alt="A staked cherry tomato plant full of green fruit" loading="lazy"></a>
+										<figcaption>Cherry tomatoes on the vine</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/papaya-rows.jpg" data-lightbox="agriculture" data-caption="Planting and growing: Papaya rows with drip irrigation"><img src="../assets/images/gallery/agriculture/papaya-rows.jpg" alt="Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them" loading="lazy"></a>
+										<figcaption>Papaya rows with drip irrigation</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/cilantro-bed.jpg" data-lightbox="agriculture" data-caption="Planting and growing: A bed of fresh cilantro"><img src="../assets/images/gallery/agriculture/cilantro-bed.jpg" alt="A long, thick bed of fresh cilantro growing in dark soil" loading="lazy"></a>
+										<figcaption>A bed of fresh cilantro</figcaption>
+									</figure>
+								</div>
+								<div class="stage-text">
+									<span class="stage-num" aria-hidden="true">2</span>
+									<span class="stage-label">Step two</span>
+									<h4>Planting and growing</h4>
+									<p>Seeds went into the nursery and seedlings into the beds. Day by day, residents watered, staked and tended every row.</p>
+								</div>
+							</article>
+							<article class="story-stage reveal" style="--i:2">
+								<div class="stage-photos" data-crossfade>
+									<figure class="stage-photo is-active">
+										<a href="../assets/images/gallery/agriculture/papaya-tree.jpg" data-lightbox="agriculture" data-caption="The harvest: Papayas heavy on the tree"><img src="../assets/images/gallery/agriculture/papaya-tree.jpg" alt="A papaya tree heavy with large green papayas" loading="lazy"></a>
+										<figcaption>Papayas heavy on the tree</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/melon-harvest.jpg" data-lightbox="agriculture" data-caption="The harvest: A melon from the garden"><img src="../assets/images/gallery/agriculture/melon-harvest.jpg" alt="A young visitor smiling as he carries a large melon from the garden" loading="lazy"></a>
+										<figcaption>A melon from the garden</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/sweet-potatoes.jpg" data-lightbox="agriculture" data-caption="The harvest: Sweet potatoes, freshly dug"><img src="../assets/images/gallery/agriculture/sweet-potatoes.jpg" alt="A large pile of freshly dug sweet potatoes" loading="lazy"></a>
+										<figcaption>Sweet potatoes, freshly dug</figcaption>
+									</figure>
+									<figure class="stage-photo">
+										<a href="../assets/images/gallery/agriculture/cassava.jpg" data-lightbox="agriculture" data-caption="The harvest: Cassava from the harvest"><img src="../assets/images/gallery/agriculture/cassava.jpg" alt="A crate full of freshly harvested cassava roots" loading="lazy"></a>
+										<figcaption>Cassava from the harvest</figcaption>
+									</figure>
+								</div>
+								<div class="stage-text">
+									<span class="stage-num" aria-hidden="true">3</span>
+									<span class="stage-label">Step three</span>
+									<h4>The harvest</h4>
+									<p>Now the land gives back: papayas, melons, sweet potatoes, cassava and more, grown by the hands that are rebuilding.</p>
+								</div>
+							</article>
 						</div>
 					</div>
 					<div class="action-group photo-category" id="woodworking">
@@ -86,6 +147,7 @@
 								<h3>Woodworking</h3>
 								<p>Custom-built furniture made by our residents.</p>
 							</div>
+							<button type="button" class="btn btn-primary btn-small" data-gallery-open="woodworking">View gallery (3)</button>
 						</div>
 						<div class="gallery photo-rotator" data-rotator>
 							<figure class="gallery-item">
@@ -115,6 +177,7 @@
 								<h3>Masonry</h3>
 								<p>Small building projects by skilled residents.</p>
 							</div>
+							<button type="button" class="btn btn-primary btn-small" data-gallery-open="masonry">View gallery (3)</button>
 						</div>
 						<div class="gallery photo-rotator" data-rotator>
 							<figure class="gallery-item">
@@ -144,6 +207,7 @@
 								<h3>Welding</h3>
 								<p>Grills and metalwork made to order.</p>
 							</div>
+							<button type="button" class="btn btn-primary btn-small" data-gallery-open="welding">View gallery (3)</button>
 						</div>
 						<div class="gallery photo-rotator" data-rotator>
 							<figure class="gallery-item">
@@ -242,6 +306,7 @@
 								<h3>The house</h3>
 								<p>Our home in Louisville, Corozal District.</p>
 							</div>
+							<button type="button" class="btn btn-primary btn-small" data-gallery-open="the-house">View gallery (1)</button>
 						</div>
 						<div class="gallery photo-rotator" data-rotator>
 							<figure class="gallery-item">

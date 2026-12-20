@@ -519,12 +519,20 @@ CMS.registerPreviewTemplate("gallery", createClass({
       pageHero(d.hero),
       hidden(ph) ? hiddenNote("Photos") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(ph),
         h("div", { className: "action-groups" }, arr(ph.categories).map(function (c, i) {
-          var n = arr(c.photos).filter(function (x) { return x.image; }).length;
+          var st = arr(c.stages);
+          var all = st.length ? [].concat.apply([], st.map(function (x) { return arr(x.photos); })) : arr(c.photos);
+          var n = all.filter(function (x) { return x.image; }).length;
           return h("div", { key: i, className: "action-group photo-category" },
             h("div", { className: "action-head" }, icon(c.icon), h("div", {}, h("h3", {}, c.title || ""), c.text ? h("p", {}, c.text) : null),
-              n > 3 ? btn((ph.viewAllLabel || "View all") + " (" + n + ")", "btn btn-outline btn-small") : null),
-            previewGallery(p, c.photos, c.icon),
-            n > 3 ? h("p", { className: "preview-note" }, "On the site this group shows 3 photos at a time and changes every few seconds.") : null);
+              n ? btn((ph.viewGalleryLabel || "View gallery") + " (" + n + ")", "btn btn-primary btn-small") : null),
+            st.length ? h("div", { className: "story-strip" }, st.map(function (x, k) {
+              var first = arr(x.photos).filter(function (q) { return q.image; })[0];
+              var img = first ? p.getAsset(first.image) : null;
+              return h("article", { key: k, className: "story-stage" },
+                h("div", { className: "stage-photos" }, img ? h("figure", { className: "stage-photo is-active" }, h("img", { src: img.toString(), alt: first.alt || "" }), first.caption ? h("figcaption", {}, first.caption) : null) : h("div", { className: "gallery-placeholder" }, icon(c.icon))),
+                h("div", { className: "stage-text" }, h("span", { className: "stage-num" }, k + 1), x.label ? h("span", { className: "stage-label" }, x.label) : null, h("h4", {}, x.title || ""), x.text ? h("p", {}, x.text) : null));
+            })) : previewGallery(p, c.photos, c.icon),
+            h("p", { className: "preview-note" }, st.length ? "On the site each step's photos change on their own and the steps fade in one after another." : "On the site this group shows 3 photos at a time and changes every few seconds."));
         })))),
       newCta(d.cta));
   }

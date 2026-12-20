@@ -737,22 +737,54 @@ const BLOCKS = {
 	// "View all" button opens the whole group. Without JavaScript every photo simply shows.
 	'photo-categories'({ d }) {
 		const ph = d.photos || {};
+		const viewLabel = ph.viewGalleryLabel || 'View gallery';
 		return needArray(ph.categories, 'photos.categories').map((c) => {
 			const id = slug(c.anchor || c.title);
+			const stages = needArray(c.stages || [], `${c.title || 'category'}: stages`);
 			const list = needArray(c.photos || [], `${c.title || 'category'}: photos`);
-			const real = list.filter((p) => p.image).length;
-			const grid = gallery(list, c.icon, id).map((x) => x.replace('<div class="gallery">', '<div class="gallery photo-rotator" data-rotator>'));
+			const all = stages.length ? stages.flatMap((st) => (st.photos || []).map((x) => ({ ...x, stage: st.title }))) : list;
+			const real = all.filter((p) => p.image).length;
+			let body;
+			if (stages.length) {
+				body = [[
+					'<div class="story-strip">',
+					...stages.map((st, i) => {
+						const pics = (st.photos || []).filter((p) => p.image);
+						return [
+							`\t<article class="story-stage reveal" style="--i:${i}">`,
+							`\t\t<div class="stage-photos"${pics.length > 1 ? ' data-crossfade' : ''}>`,
+							...(pics.length ? pics.map((p, k) => [
+								`\t\t\t<figure class="stage-photo${k === 0 ? ' is-active' : ''}">`,
+								`\t\t\t\t<a href="${attr(asset(p.image))}" data-lightbox="${attr(id)}" data-caption="${attr([st.title, p.caption].filter(Boolean).join(': '))}"><img src="${attr(asset(p.image))}" alt="${attr(p.alt || p.caption || '')}" loading="lazy"></a>`,
+								p.caption ? `\t\t\t\t<figcaption>${esc(p.caption)}</figcaption>` : '',
+								'\t\t\t</figure>'
+							].filter(Boolean).join('\n')) : [`\t\t\t<div class="gallery-placeholder">${icon(c.icon)}</div>`]),
+							'\t\t</div>',
+							'\t\t<div class="stage-text">',
+							`\t\t\t<span class="stage-num" aria-hidden="true">${i + 1}</span>`,
+							st.label ? `\t\t\t<span class="stage-label">${esc(st.label)}</span>` : '',
+							`\t\t\t<h4>${esc(st.title)}</h4>`,
+							st.text ? `\t\t\t<p>${esc(st.text)}</p>` : '',
+							'\t\t</div>',
+							'\t</article>'
+						].filter(Boolean).join('\n');
+					}),
+					'</div>'
+				].join('\n')];
+			} else {
+				body = gallery(list, c.icon, id).map((x) => x.replace('<div class="gallery">', '<div class="gallery photo-rotator" data-rotator>'));
+			}
 			return [
-				`<div class="action-group photo-category" id="${attr(id)}">`,
+				`<div class="action-group photo-category${stages.length ? ' has-story' : ''}" id="${attr(id)}">`,
 				'\t<div class="action-head">',
 				`\t\t${icon(c.icon)}`,
 				'\t\t<div>',
 				`\t\t\t<h3>${esc(c.title)}</h3>`,
 				c.text ? `\t\t\t<p>${esc(c.text)}</p>` : '',
 				'\t\t</div>',
-				real > 3 ? `\t\t<button type="button" class="btn btn-outline btn-small" data-view-all data-more="${attr((ph.viewAllLabel || 'View all') + ' (' + real + ')')}" data-less="${attr(ph.showFewerLabel || 'Show fewer')}" aria-expanded="false" hidden>${esc((ph.viewAllLabel || 'View all') + ' (' + real + ')')}</button>` : '',
+				real ? `\t\t<button type="button" class="btn btn-primary btn-small" data-gallery-open="${attr(id)}">${esc(viewLabel)} (${real})</button>` : '',
 				'\t</div>',
-				...grid.map((x) => indentAll(x, '\t')),
+				...body.map((x) => indentAll(x, '\t')),
 				'</div>'
 			].filter(Boolean).join('\n');
 		});

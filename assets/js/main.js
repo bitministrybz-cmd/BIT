@@ -239,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initVideos();
 	initPhotoRotators();
 	initReveal();
+	initStoryCrossfades();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -430,21 +431,57 @@ function initLightbox() {
 	box.setAttribute('role', 'dialog');
 	box.setAttribute('aria-modal', 'true');
 	box.setAttribute('aria-label', 'Photo viewer');
-	box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>'
-		+ '<button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>'
-		+ '<img alt=""><p class="lightbox-caption"></p>'
-		+ '<button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>';
+	box.innerHTML = '<div class="lightbox-top"><p class="lightbox-count" aria-live="polite"></p>'
+		+ '<button type="button" class="lightbox-close" aria-label="Close">&times;</button></div>'
+		+ '<div class="lightbox-stage"><button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>'
+		+ '<figure class="lightbox-figure"><img alt=""><figcaption class="lightbox-caption"></figcaption></figure>'
+		+ '<button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button></div>'
+		+ '<div class="lightbox-thumbs" role="list"></div>';
 	document.body.appendChild(box);
-	const img = box.querySelector('img'), cap = box.querySelector('.lightbox-caption');
+	const img = box.querySelector('img'), cap = box.querySelector('.lightbox-caption'), count = box.querySelector('.lightbox-count');
+	const thumbs = box.querySelector('.lightbox-thumbs');
 	const prev = box.querySelector('.lightbox-prev'), next = box.querySelector('.lightbox-next'), closeBtn = box.querySelector('.lightbox-close');
 	let group = [], index = 0, lastFocused = null;
 	const show = (i) => {
 		index = (i + group.length) % group.length;
 		const a = group[index];
+		img.classList.remove('is-in'); void img.offsetWidth; img.classList.add('is-in');
 		img.src = a.getAttribute('href');
 		img.alt = (a.querySelector('img') || {}).alt || '';
 		cap.textContent = a.dataset.caption || '';
+		count.textContent = group.length > 1 ? `${index + 1} / ${group.length}` : '';
 		prev.hidden = next.hidden = group.length < 2;
+		thumbs.querySelectorAll('button').forEach((b, k) => {
+			b.classList.toggle('is-current', k === index);
+			b.setAttribute('aria-current', k === index ? 'true' : 'false');
+			if (k === index) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+		});
+	};
+	const open = (list, start, opener) => {
+		group = list;
+		lastFocused = opener;
+		thumbs.innerHTML = '';
+		thumbs.hidden = group.length < 2;
+		group.forEach((a, k) => {
+			const t = document.createElement('button');
+			t.type = 'button';
+			t.setAttribute('role', 'listitem');
+			t.setAttribute('aria-label', `Photo ${k + 1}: ${a.dataset.caption || ''}`);
+			const ti = document.createElement('img');
+			ti.src = a.getAttribute('href'); ti.alt = ''; ti.loading = 'lazy';
+			t.appendChild(ti);
+			t.addEventListener('click', () => show(k));
+			thumbs.appendChild(t);
+		});
+		box.classList.add('is-open');
+		document.body.classList.add('modal-open');
+		show(start);
+		closeBtn.focus();
+	};
+	const groupOf = (name) => {
+		const seen = new Set();
+		return Array.from(document.querySelectorAll(`a[data-lightbox="${CSS.escape(name)}"]`))
+			.filter((a) => { const h = a.getAttribute('href'); if (seen.has(h)) return false; seen.add(h); return true; });
 	};
 	const close = () => {
 		box.classList.remove('is-open');
@@ -453,27 +490,37 @@ function initLightbox() {
 		if (lastFocused) lastFocused.focus();
 	};
 	document.addEventListener('click', (e) => {
+		const opener = e.target.closest('[data-gallery-open]');
+		if (opener) {
+			const list = groupOf(opener.dataset.galleryOpen);
+			if (list.length) open(list, 0, opener);
+			return;
+		}
 		const a = e.target.closest('a[data-lightbox]');
-		if (!a) return;
+		if (!a || box.contains(a)) return;
 		e.preventDefault();
-		lastFocused = a;
-		group = Array.from(document.querySelectorAll(`a[data-lightbox="${CSS.escape(a.dataset.lightbox)}"]`));
-		show(group.indexOf(a));
-		box.classList.add('is-open');
-		document.body.classList.add('modal-open');
-		closeBtn.focus();
+		const list = groupOf(a.dataset.lightbox);
+		open(list, Math.max(0, list.findIndex((x) => x.getAttribute('href') === a.getAttribute('href'))), a);
 	});
 	prev.addEventListener('click', () => show(index - 1));
 	next.addEventListener('click', () => show(index + 1));
 	closeBtn.addEventListener('click', close);
-	box.addEventListener('click', (e) => { if (e.target === box) close(); });
+	box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-stage')) close(); });
+	let touchX = null;
+	box.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+	box.addEventListener('touchend', (e) => {
+		if (touchX === null || group.length < 2) return;
+		const dx = e.changedTouches[0].clientX - touchX;
+		touchX = null;
+		if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
+	});
 	document.addEventListener('keydown', (e) => {
 		if (!box.classList.contains('is-open')) return;
 		if (e.key === 'Escape') close();
 		else if (e.key === 'ArrowLeft') show(index - 1);
 		else if (e.key === 'ArrowRight') show(index + 1);
 		else if (e.key === 'Tab') {
-			const f = [closeBtn, prev, next].filter((b) => !b.hidden);
+			const f = Array.from(box.querySelectorAll('button')).filter((b) => !b.hidden && b.offsetParent !== null);
 			const i = f.indexOf(document.activeElement);
 			e.preventDefault();
 			f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
@@ -561,4 +608,26 @@ function initReveal() {
 		});
 	}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 	items.forEach((el) => io.observe(el));
+}
+
+// Gallery story steps: each step's photos change one after another, a little after the step before it.
+function initStoryCrossfades() {
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	document.querySelectorAll('[data-crossfade]').forEach((box, n) => {
+		const pics = Array.from(box.querySelectorAll('.stage-photo'));
+		let i = 0, paused = false;
+		const card = box.closest('.story-stage') || box;
+		card.addEventListener('mouseenter', () => { paused = true; });
+		card.addEventListener('mouseleave', () => { paused = false; });
+		card.addEventListener('focusin', () => { paused = true; });
+		card.addEventListener('focusout', () => { paused = false; });
+		setTimeout(() => {
+			setInterval(() => {
+				if (paused || document.hidden) return;
+				pics[i].classList.remove('is-active');
+				i = (i + 1) % pics.length;
+				pics[i].classList.add('is-active');
+			}, 4800);
+		}, 1600 * (n % 3));
+	});
 }

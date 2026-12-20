@@ -12,71 +12,256 @@
     "show": true,
     "label": "Photos",
     "heading": "Moments from the house",
-    "intro": "Each group shows three photos at a time and changes on its own. Press View all to see every photo, and click any photo to open it large.",
-    "viewAllLabel": "View all",
-    "showFewerLabel": "Show fewer",
+    "intro": "Each group shows three photos at a time that change on their own. Press View gallery to see every photo, one by one.",
+    "viewGalleryLabel": "View gallery",
     "categories": [
       {
-        "anchor": "agriculture", "icon": "sprout", "title": "Agriculture", "text": "Crops grown by our residents.",
-        "photos": [
-          { "image": "/assets/images/gallery/agriculture/plant-nursery.jpg", "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery", "caption": "Our plant nursery" },
-          { "image": "/assets/images/gallery/agriculture/papaya-rows.jpg", "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them", "caption": "Papaya rows with drip irrigation" },
-          { "image": "/assets/images/gallery/agriculture/cilantro-bed.jpg", "alt": "A long, thick bed of fresh cilantro growing in dark soil", "caption": "A bed of fresh cilantro" }
+        "anchor": "agriculture",
+        "icon": "sprout",
+        "title": "Agriculture",
+        "text": "From barren ground to harvest, grown by the hands of our residents.",
+        "photos": [],
+        "stages": [
+          {
+            "label": "Step one",
+            "title": "The barren ground",
+            "text": "It started with empty, cleared ground. Residents broke the soil, laid drip lines and shaped the first beds by hand.",
+            "photos": [
+              {
+                "image": "/assets/images/gallery/agriculture/barren-ground.jpg",
+                "alt": "Bare, cleared ground under a wide blue sky",
+                "caption": "Cleared, empty ground"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/preparing-beds.jpg",
+                "alt": "Residents preparing garden beds with drip lines beside the Believe in Them sign",
+                "caption": "Residents preparing the first beds"
+              }
+            ]
+          },
+          {
+            "label": "Step two",
+            "title": "Planting and growing",
+            "text": "Seeds went into the nursery and seedlings into the beds. Day by day, residents watered, staked and tended every row.",
+            "photos": [
+              {
+                "image": "/assets/images/gallery/agriculture/shade-nursery.jpg",
+                "alt": "Residents working at a seedling table under a shade-cloth nursery",
+                "caption": "Working in the shade nursery"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/plant-nursery.jpg",
+                "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery",
+                "caption": "Seedlings in our plant nursery"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/tomato-rows.jpg",
+                "alt": "Staked tomato plants growing in dark soil, with the house in the distance",
+                "caption": "Tomato plants growing, with the house behind"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/cherry-tomatoes.jpg",
+                "alt": "A staked cherry tomato plant full of green fruit",
+                "caption": "Cherry tomatoes on the vine"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/papaya-rows.jpg",
+                "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them",
+                "caption": "Papaya rows with drip irrigation"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/cilantro-bed.jpg",
+                "alt": "A long, thick bed of fresh cilantro growing in dark soil",
+                "caption": "A bed of fresh cilantro"
+              }
+            ]
+          },
+          {
+            "label": "Step three",
+            "title": "The harvest",
+            "text": "Now the land gives back: papayas, melons, sweet potatoes, cassava and more, grown by the hands that are rebuilding.",
+            "photos": [
+              {
+                "image": "/assets/images/gallery/agriculture/papaya-tree.jpg",
+                "alt": "A papaya tree heavy with large green papayas",
+                "caption": "Papayas heavy on the tree"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/melon-harvest.jpg",
+                "alt": "A young visitor smiling as he carries a large melon from the garden",
+                "caption": "A melon from the garden"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/sweet-potatoes.jpg",
+                "alt": "A large pile of freshly dug sweet potatoes",
+                "caption": "Sweet potatoes, freshly dug"
+              },
+              {
+                "image": "/assets/images/gallery/agriculture/cassava.jpg",
+                "alt": "A crate full of freshly harvested cassava roots",
+                "caption": "Cassava from the harvest"
+              }
+            ]
+          }
         ]
       },
       {
-        "anchor": "woodworking", "icon": "tools", "title": "Woodworking", "text": "Custom-built furniture made by our residents.",
+        "anchor": "woodworking",
+        "icon": "tools",
+        "title": "Woodworking",
+        "text": "Custom-built furniture made by our residents.",
         "photos": [
-          { "image": "/assets/images/gallery/woodworking/plant-stands.jpg", "alt": "Wooden X-shaped plant stands holding potted plants", "caption": "Plant stands" },
-          { "image": "/assets/images/gallery/woodworking/wooden-shelves.jpg", "alt": "Three handmade wooden shelves, two stained and one natural", "caption": "Handmade wooden shelves" },
-          { "image": "/assets/images/gallery/woodworking/three-tier-shelf.jpg", "alt": "A three-tier wooden shelf unit", "caption": "Three-tier shelf" }
-        ]
+          {
+            "image": "/assets/images/gallery/woodworking/plant-stands.jpg",
+            "alt": "Wooden X-shaped plant stands holding potted plants",
+            "caption": "Plant stands"
+          },
+          {
+            "image": "/assets/images/gallery/woodworking/wooden-shelves.jpg",
+            "alt": "Three handmade wooden shelves, two stained and one natural",
+            "caption": "Handmade wooden shelves"
+          },
+          {
+            "image": "/assets/images/gallery/woodworking/three-tier-shelf.jpg",
+            "alt": "A three-tier wooden shelf unit",
+            "caption": "Three-tier shelf"
+          }
+        ],
+        "stages": []
       },
       {
-        "anchor": "masonry", "icon": "house", "title": "Masonry", "text": "Small building projects by skilled residents.",
+        "anchor": "masonry",
+        "icon": "house",
+        "title": "Masonry",
+        "text": "Small building projects by skilled residents.",
         "photos": [
-          { "image": "/assets/images/gallery/masonry/plastering-block-wall.jpg", "alt": "A resident plastering a concrete block wall", "caption": "Plastering a block wall" },
-          { "image": "/assets/images/gallery/masonry/pouring-concrete-floor.jpg", "alt": "A concrete floor being poured under a covered building", "caption": "Pouring a concrete floor" },
-          { "image": "/assets/images/gallery/masonry/raising-block-walls.jpg", "alt": "Concrete block walls going up, with steel rebar showing", "caption": "Raising the block walls" }
-        ]
+          {
+            "image": "/assets/images/gallery/masonry/plastering-block-wall.jpg",
+            "alt": "A resident plastering a concrete block wall",
+            "caption": "Plastering a block wall"
+          },
+          {
+            "image": "/assets/images/gallery/masonry/pouring-concrete-floor.jpg",
+            "alt": "A concrete floor being poured under a covered building",
+            "caption": "Pouring a concrete floor"
+          },
+          {
+            "image": "/assets/images/gallery/masonry/raising-block-walls.jpg",
+            "alt": "Concrete block walls going up, with steel rebar showing",
+            "caption": "Raising the block walls"
+          }
+        ],
+        "stages": []
       },
       {
-        "anchor": "welding", "icon": "flame", "title": "Welding", "text": "Grills and metalwork made to order.",
+        "anchor": "welding",
+        "icon": "flame",
+        "title": "Welding",
+        "text": "Grills and metalwork made to order.",
         "photos": [
-          { "image": "/assets/images/gallery/welding/steel-wood-chair.jpg", "alt": "A black steel chair with a wooden seat and backrest", "caption": "Steel and wood chair" },
-          { "image": "/assets/images/gallery/welding/bunk-bed-frame.jpg", "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats", "caption": "Bunk bed frame in progress" },
-          { "image": "/assets/images/gallery/welding/welded-chair-frames.jpg", "alt": "Two welded steel chair frames waiting for their seats", "caption": "Chair frames, welded by residents" }
-        ]
+          {
+            "image": "/assets/images/gallery/welding/steel-wood-chair.jpg",
+            "alt": "A black steel chair with a wooden seat and backrest",
+            "caption": "Steel and wood chair"
+          },
+          {
+            "image": "/assets/images/gallery/welding/bunk-bed-frame.jpg",
+            "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats",
+            "caption": "Bunk bed frame in progress"
+          },
+          {
+            "image": "/assets/images/gallery/welding/welded-chair-frames.jpg",
+            "alt": "Two welded steel chair frames waiting for their seats",
+            "caption": "Chair frames, welded by residents"
+          }
+        ],
+        "stages": []
       },
       {
-        "anchor": "events", "icon": "calendar", "title": "Events", "text": "Gatherings, visits and celebrations.",
+        "anchor": "events",
+        "icon": "calendar",
+        "title": "Events",
+        "text": "Gatherings, visits and celebrations.",
         "photos": [
-          { "image": "", "alt": "", "caption": "Events (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Events (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Events (photo coming soon)" }
-        ]
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Events (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Events (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Events (photo coming soon)"
+          }
+        ],
+        "stages": []
       },
       {
-        "anchor": "community-building", "icon": "people", "title": "Community Building", "text": "Fellowship, working together and building community.",
+        "anchor": "community-building",
+        "icon": "people",
+        "title": "Community Building",
+        "text": "Fellowship, working together and building community.",
         "photos": [
-          { "image": "", "alt": "", "caption": "Community building (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Community building (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Community building (photo coming soon)" }
-        ]
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Community building (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Community building (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Community building (photo coming soon)"
+          }
+        ],
+        "stages": []
       },
       {
-        "anchor": "journey-to-freedom", "icon": "heart", "title": "Journey to Freedom", "text": "Moments from our residents' journey to a new life.",
+        "anchor": "journey-to-freedom",
+        "icon": "heart",
+        "title": "Journey to Freedom",
+        "text": "Moments from our residents' journey to a new life.",
         "photos": [
-          { "image": "", "alt": "", "caption": "Journey to Freedom (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Journey to Freedom (photo coming soon)" },
-          { "image": "", "alt": "", "caption": "Journey to Freedom (photo coming soon)" }
-        ]
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Journey to Freedom (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Journey to Freedom (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
+            "caption": "Journey to Freedom (photo coming soon)"
+          }
+        ],
+        "stages": []
       },
       {
-        "anchor": "the-house", "icon": "bed", "title": "The house", "text": "Our home in Louisville, Corozal District.",
+        "anchor": "the-house",
+        "icon": "bed",
+        "title": "The house",
+        "text": "Our home in Louisville, Corozal District.",
         "photos": [
-          { "image": "/assets/images/gallery/the-house/first-house.jpg", "alt": "The Believe in Them house, a long building with blue doors and a covered porch", "caption": "Our house in Louisville, Corozal District" }
-        ]
+          {
+            "image": "/assets/images/gallery/the-house/first-house.jpg",
+            "alt": "The Believe in Them house, a long building with blue doors and a covered porch",
+            "caption": "Our house in Louisville, Corozal District"
+          }
+        ],
+        "stages": []
       }
     ]
   },
