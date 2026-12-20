@@ -164,6 +164,43 @@ collections:
               - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. It is cropped to 4:3, so keep the subject in the middle." }
               - { label: "Photo Description", name: "imageAlt", widget: "string", hint: "Describe the photo for people using screen readers." }
               - { label: "Photo Caption", name: "imageCaption", widget: "string", required: false, hint: "Small italic text under the photo. Leave empty to hide." }
+          - label: "Top Section Story Film"
+            name: "film"
+            widget: "object"
+            hint: "The silent slideshow that plays on the right of the top section, in place of the photo above. It plays the logo video, then each scene below, then the whole board (from the Our Board page), then the end of the logo video, and repeats."
+            fields:
+              - { label: "Show the story film?", name: "show", widget: "boolean", default: true, hint: "Turn off to show the Top Section photo and caption instead." }
+              - { label: "Description for screen readers", name: "description", widget: "string", hint: "One short line, e.g. The story of Believe in Them in photos." }
+              - { label: "Logo Video", name: "video", widget: "file", required: false, hint: "MP4 video, silent, under 4 MB. It opens the film, and its last few seconds close it. Leave empty to skip it." }
+              - label: "Scenes"
+                name: "scenes"
+                widget: "list"
+                summary: "{{fields.heading}}"
+                hint: "One scene for each step of the story, in order. Each scene shows its photos with the words. 2 photos sit side by side with the words beside them; 3 photos sit in a row under the words; 4 or more pop in one by one as a collage beside the words (good for the verse)."
+                fields:
+                  - { label: "Small Line", name: "label", widget: "string", required: false, hint: "Small capital letters above the heading, e.g. Building." }
+                  - { label: "Heading", name: "heading", widget: "string", hint: "A few words, e.g. Block by block." }
+                  - { label: "Text", name: "text", widget: "text", required: false, hint: "One short sentence." }
+                  - { label: "Bible Verse", name: "verse", widget: "text", required: false, hint: "Optional. Shown in italics under the text. Best with 4 or more photos." }
+                  - { label: "Verse Reference", name: "verseRef", widget: "string", required: false, hint: "e.g. Isaiah 61:11 (NKJV)" }
+                  - label: "Photos"
+                    name: "photos"
+                    widget: "list"
+                    summary: "{{fields.alt}}"
+                    min: 2
+                    hint: "Two or more photos. JPG about 1000 px on the long side, under 300 KB."
+                    fields:
+                      - { label: "Photo", name: "image", widget: "image", hint: "JPG about 1000 px on the long side, under 300 KB. Photos are cropped to fit their frame, so keep the subject in the middle." }
+                      - { label: "Photo Description", name: "alt", widget: "string", hint: "Describe the photo for people using screen readers." }
+              - label: "Board Scene"
+                name: "board"
+                widget: "object"
+                hint: "The last scene shows every board member together, using the photos, names and roles from the Our Board page."
+                fields:
+                  - { label: "Show the board scene?", name: "show", widget: "boolean", default: true }
+                  - { label: "Small Line", name: "label", widget: "string", required: false }
+                  - { label: "Heading", name: "heading", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
           - label: "Question Band (dark)"
             name: "question"
             widget: "object"

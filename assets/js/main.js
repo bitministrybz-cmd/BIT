@@ -240,6 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initPhotoRotators();
 	initReveal();
 	initStoryCrossfades();
+	initHeroFilm();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -630,4 +631,161 @@ function initStoryCrossfades() {
 			}, 4800);
 		}, 1600 * (n % 3));
 	});
+}
+
+/* Homepage story film. Plays the logo video, then each story scene, then the board, then the
+   end of the logo video (the drawn house), and loops. Silent. Each scene's photos load just
+   before it plays. Pauses when off screen or in a hidden tab; hover or focus shows the
+   previous / next / pause buttons; arrow keys and swipes work too. Less motion when asked. */
+function initHeroFilm() {
+	const film = document.querySelector('[data-hero-film]');
+	if (!film) return;
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const slides = Array.from(film.querySelectorAll('.film-slide'));
+	const N = slides.length;
+	if (!N) return;
+	const intro = film.querySelector('.film-intro video');
+	const outroSlide = film.querySelector('.film-outro');
+	const outro = outroSlide && outroSlide.querySelector('video');
+	const bar = film.querySelector('.film-bar i');
+	const leak = film.querySelector('.film-leak');
+	const playBtn = film.querySelector('.film-play');
+	const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', PLAY = '<path d="M7 4v16l13-8z"/>';
+	const OUTRO_TAIL = 4.5; // seconds of the logo video replayed at the end
+	const PATHS = [[1.04, 1.16, -2, 2, 1, -1], [1.16, 1.04, 2, -2, -1, 1], [1.05, 1.18, 1.5, -1.5, 2, -1], [1.18, 1.06, -1.5, 1, -1.5, 1.5], [1.06, 1.15, 0, 0, 2, -2], [1.15, 1.05, -2.5, 2, 0, 0]];
+	let n = 0;
+	film.querySelectorAll('.film-card img').forEach((img) => { img.kb = PATHS[n++ % PATHS.length]; });
+	let idx = 0, prev = -1, elapsed = 0, playing = true, userPaused = false, inView = true, last = performance.now();
+
+	const dur = (i) => +slides[i].dataset.dur || 10000;
+	const lerp = (a, b, t) => a + (b - a) * t;
+	const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+	const load = (i) => {
+		const s = slides[(i + N) % N];
+		s.querySelectorAll('[data-src]').forEach((el) => { if (el.tagName === 'VIDEO') el.preload = 'auto'; el.src = el.dataset.src; el.removeAttribute('data-src'); });
+	};
+	const videoOf = (s) => (s.classList.contains('film-intro') ? intro : s === outroSlide ? outro : null);
+	const startVideo = (v, from) => {
+		if (!v) return;
+		const go = () => { try { v.currentTime = from(); } catch (e) { /* not ready */ } if (playing) v.play().catch(() => {}); };
+		v.readyState >= 1 ? go() : v.addEventListener('loadedmetadata', go, { once: true });
+	};
+	function show(i) {
+		slides.forEach((s) => s.classList.remove('is-leaving'));
+		if (prev >= 0) slides[idx].classList.add('is-leaving');
+		prev = idx;
+		slides[idx].classList.remove('is-on', 'text-in', 'text-out');
+		slides[idx].setAttribute('aria-hidden', 'true');
+		idx = (i + N) % N; elapsed = 0;
+		const s = slides[idx];
+		load(idx); load(idx + 1);
+		s.classList.add('is-on'); s.removeAttribute('aria-hidden');
+		if (!still && !s.classList.contains('film-video') && leak && /film-(duo|grow)/.test(s.className) && idx % 3 === 1) {
+			leak.classList.remove('is-go'); void leak.offsetWidth; leak.classList.add('is-go');
+		}
+		[intro, outro].forEach((v) => v && v.pause());
+		if (s.classList.contains('film-intro')) startVideo(intro, () => 0);
+		if (s === outroSlide) startVideo(outro, () => Math.max(0, (outro.duration || 10) - OUTRO_TAIL));
+	}
+	function sync() {
+		playing = !userPaused && inView && !document.hidden;
+		const v = videoOf(slides[idx]);
+		if (v) playing ? v.play().catch(() => {}) : v.pause();
+	}
+	function setUserPaused(p) {
+		userPaused = p;
+		playBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+		playBtn.querySelector('svg').innerHTML = p ? PLAY : PAUSE;
+		sync();
+	}
+	if (intro) intro.addEventListener('loadedmetadata', () => {
+		if (isFinite(intro.duration) && intro.duration > 1) slides[0].dataset.dur = Math.round(intro.duration * 1000) + 900;
+	});
+	function kb(s, t) {
+		if (still) return;
+		const e = ease(Math.max(0, Math.min(1, t)));
+		s.querySelectorAll('.film-card img').forEach((img) => {
+			const [s0, s1, x0, x1, y0, y1] = img.kb;
+			img.style.transform = `scale(${lerp(s0, s1, e).toFixed(4)}) translate(${lerp(x0, x1, e).toFixed(3)}%, ${lerp(y0, y1, e).toFixed(3)}%)`;
+		});
+	}
+
+	// soft dust and a few drifting leaves over the film
+	const fx = (() => {
+		const c = film.querySelector('.film-fx');
+		if (!c || still) return { draw() {} };
+		const g = c.getContext('2d');
+		const COLORS = ['#c98a5e', '#5b7062', '#a85a34', '#9fae9c'];
+		let W = 0, H = 0, motes = [], leaves = [];
+		const leafAt = (x, y) => ({ x, y, s: 5 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.01, vx: (x > W / 2 ? -1 : 1) * (0.08 + Math.random() * 0.15), vy: 0.1 + Math.random() * 0.15, sway: Math.random() * 6.28, col: COLORS[(Math.random() * 4) | 0] });
+		const size = () => {
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+			motes = Array.from({ length: W < 560 ? 18 : 32 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6, vx: -0.05 + Math.random() * 0.1, vy: -0.06 - Math.random() * 0.12, a: 0.25 + Math.random() * 0.4, p: Math.random() * 6.28 }));
+			leaves = Array.from({ length: W < 560 ? 3 : 4 }, (_, i) => leafAt(i % 2 ? W : 0, Math.random() * H * 0.5));
+		};
+		window.addEventListener('resize', size); size();
+		return {
+			draw(k) {
+				g.clearRect(0, 0, W, H);
+				motes.forEach((m) => {
+					m.x += m.vx * k; m.y += m.vy * k; m.p += 0.02 * k;
+					if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; }
+					g.globalAlpha = m.a * (0.6 + 0.4 * Math.sin(m.p)); g.fillStyle = '#d9b08c';
+					g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.28); g.fill();
+				});
+				leaves.forEach((l, i) => {
+					l.sway += 0.015 * k; l.x += (l.vx + Math.sin(l.sway) * 0.25) * k; l.y += l.vy * k; l.rot += l.vr * k;
+					if (l.y > H + 20 || l.x < -30 || l.x > W + 30) leaves[i] = leafAt(Math.random() < 0.5 ? -10 : W + 10, Math.random() * H * 0.3);
+					g.save(); g.globalAlpha = 0.5; g.translate(l.x, l.y); g.rotate(l.rot); g.fillStyle = l.col;
+					g.beginPath(); g.ellipse(0, 0, l.s, l.s * 0.38, 0, 0, 6.28); g.fill(); g.restore();
+				});
+				g.globalAlpha = 1;
+			}
+		};
+	})();
+
+	function frame(now) {
+		const dt = Math.min(now - last, 100); last = now;
+		if (playing) {
+			elapsed += dt;
+			const d = dur(idx), s = slides[idx];
+			if (elapsed > 900) s.classList.add('text-in');
+			if (elapsed > d - 1300) s.classList.add('text-out');
+			if (elapsed >= d) show(idx + 1);
+			kb(slides[idx], elapsed / (dur(idx) + 1600));
+			if (prev >= 0 && prev !== idx) kb(slides[prev], (dur(prev) + Math.min(elapsed, 1600)) / (dur(prev) + 1600));
+			let total = 0, done = 0;
+			for (let j = 0; j < N; j++) { total += dur(j); if (j < idx) done += dur(j); }
+			if (bar) bar.style.width = (((done + Math.min(elapsed, d)) / total) * 100).toFixed(3) + '%';
+			fx.draw(dt / 16.7);
+		}
+		requestAnimationFrame(frame);
+	}
+
+	film.querySelector('.film-prev').addEventListener('click', () => show(idx - 1));
+	film.querySelector('.film-next').addEventListener('click', () => show(idx + 1));
+	playBtn.addEventListener('click', () => setUserPaused(!userPaused));
+	film.addEventListener('keydown', (e) => {
+		if (e.target !== film) return;
+		if (e.key === 'ArrowLeft') show(idx - 1);
+		else if (e.key === 'ArrowRight') show(idx + 1);
+		else if (e.key === ' ' || e.key === 'k') { e.preventDefault(); setUserPaused(!userPaused); }
+	});
+	let x0 = null;
+	film.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; film.classList.add('show-ctl'); }, { passive: true });
+	film.addEventListener('touchend', (e) => {
+		if (x0 === null) return;
+		const dx = e.changedTouches[0].clientX - x0; x0 = null;
+		if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+		setTimeout(() => film.classList.remove('show-ctl'), 2500);
+	});
+	document.addEventListener('visibilitychange', sync);
+	if ('IntersectionObserver' in window) {
+		new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(film);
+	}
+	slides[0].classList.add('is-on'); slides[0].removeAttribute('aria-hidden');
+	load(0); load(1);
+	if (slides[0].classList.contains('film-intro')) startVideo(intro, () => 0);
+	requestAnimationFrame(frame);
 }

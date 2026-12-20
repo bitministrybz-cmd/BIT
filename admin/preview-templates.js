@@ -65,6 +65,22 @@ function ctaBand(o, label) {
       btn(o.buttonLabel, "btn btn-primary")));
 }
 
+/* The story film plays only on the site; the preview lists its scenes with their photos. */
+function filmPreview(props, f) {
+  return h("div", { style: { background: "#fff", border: "1px solid #e5ddd0", borderRadius: "16px", padding: "16px" } },
+    h("p", { className: "preview-note", style: { margin: "0 0 12px" } }, "Story film (plays on the site): logo video, the scenes below, the board, then the end of the logo video."),
+    arr(f.scenes).map(function (sc, i) {
+      return h("div", { key: i, style: { padding: "10px 0", borderTop: i ? "1px solid #eee" : "0" } },
+        h("span", { className: "label" }, sc.label || ""),
+        h("p", { style: { fontFamily: "'Playfair Display', serif", fontSize: "1.2rem", margin: "2px 0" } }, or(sc.heading, "Heading")),
+        sc.text ? h("p", { style: { fontSize: ".9rem", margin: "0 0 6px" } }, sc.text) : null,
+        sc.verse ? h("p", { style: { fontStyle: "italic", fontSize: ".85rem", margin: "0 0 6px" } }, sc.verse + (sc.verseRef ? " (" + sc.verseRef + ")" : "")) : null,
+        h("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } }, arr(sc.photos).map(function (ph, k) {
+          return h("img", { key: k, src: img(props, ph.image), alt: ph.alt || "", style: { width: "72px", height: "54px", objectFit: "cover", borderRadius: "6px" } });
+        })));
+    }),
+    f.board && f.board.show !== false ? h("p", { style: { marginTop: "10px", fontSize: ".9rem" } }, "Last scene: " + (f.board.heading || "the board") + " (photos from the Our Board page).") : null);
+}
 /* ---------- Homepage ---------- */
 var HomePreview = createClass({
   render: function () {
@@ -78,7 +94,7 @@ var HomePreview = createClass({
           h("h1", {}, or(hero.heading, "Big Title")),
           h("p", { className: "hero-text" }, hero.text || ""),
           h("div", { className: "button-row" }, btn(hero.primaryLabel, "btn btn-primary"), btn(hero.secondaryLabel, "btn btn-outline"))),
-        h("div", {}, figure(p, hero, "hero-photo")))),
+        h("div", {}, hidden(d.film) || !arr((d.film || {}).scenes).length ? figure(p, hero, "hero-photo") : filmPreview(p, d.film)))),
       hidden(q) ? hiddenNote("question band") : h("section", { className: "section-tight bg-slate question-band on-dark" },
         h("div", { className: "wrap" }, h("h2", {}, q.heading || ""), h("p", {}, q.text || ""))),
       h("section", { className: "section" }, h("div", { className: "wrap two-col top" },

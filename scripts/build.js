@@ -214,6 +214,55 @@ const icon = (name) => `<img class="icon" src="${UP}assets/images/icons/${ICONS.
 const button = (label, link, cls, suffix = '') => (label && link)
 	? `<a class="${cls}" href="${attr(href(link))}">${esc(label)}${suffix}</a>` : '';
 
+// The homepage story film: the logo video, then one scene per entry in film.scenes
+// (2 photos = side by side, 3 = a row, 4 or more = a collage with the verse),
+// then every board member together, then the end of the logo video.
+// Photos use data-src: main.js loads each scene just before it plays.
+const heroFilm = (f, board) => {
+	const video = f.video ? attr(asset(f.video)) : '';
+	const text = (o, cls) => [
+		`\t\t<div class="film-story">`,
+		o.label ? `\t\t\t<span class="film-k">${esc(o.label)}</span>` : '',
+		o.heading ? `\t\t\t<span class="film-t">${esc(o.heading)}</span>` : '',
+		o.text ? `\t\t\t<span class="film-b">${esc(o.text)}</span>` : '',
+		o.verse ? `\t\t\t<span class="film-v">${esc(o.verse)}${o.verseRef ? `<cite>${esc(o.verseRef)}</cite>` : ''}</span>` : '',
+		'\t\t</div>'
+	].filter(Boolean);
+	const out = [`<div class="hero-film" data-hero-film tabindex="0" role="region" aria-roledescription="slideshow" aria-label="${attr(f.description || 'Our story in photos')}">`];
+	if (video) out.push('\t<div class="film-slide film-video film-intro" data-dur="11000">', `\t\t<video src="${video}" muted playsinline preload="auto" aria-hidden="true"></video>`, '\t</div>');
+	let duo = 0;
+	needArray(f.scenes, 'film.scenes').forEach((sc, i) => {
+		const photos = needArray(sc.photos, `film.scenes[${i}].photos`).filter((p) => p && p.image);
+		const n = photos.length;
+		const layout = n >= 4 ? 'film-grow' : n === 3 ? 'film-trio' : `film-duo${duo++ % 2 ? ' flip' : ''}`;
+		out.push(`\t<div class="film-slide ${layout}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`);
+		photos.forEach((p, k) => out.push(`\t\t<div class="film-card fc${k + 1}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"></div>`));
+		out.push(...text(sc), '\t</div>');
+	});
+	const b = f.board || {};
+	const members = (board && Array.isArray(board.members) ? board.members : []).filter((m) => m && m.name);
+	if (b.show !== false && members.length) {
+		out.push('\t<div class="film-slide film-board" data-dur="11500" aria-hidden="true">', ...text(b), '\t\t<div class="film-members">');
+		members.forEach((m) => out.push(
+			'\t\t\t<div class="film-member">',
+			`\t\t\t\t<div class="film-member-photo">${m.photo ? `<img data-src="${attr(asset(m.photo))}" alt="${attr(m.name)}">` : ''}</div>`,
+			`\t\t\t\t<span class="film-member-name">${esc(m.name)}</span>`,
+			m.role ? `\t\t\t\t<span class="film-member-role">${esc(m.role)}</span>` : '',
+			'\t\t\t</div>'));
+		out.push('\t\t</div>', '\t</div>');
+	}
+	if (video) out.push('\t<div class="film-slide film-video film-outro" data-dur="9000" aria-hidden="true">', `\t\t<video data-src="${video}" muted playsinline preload="none" aria-hidden="true"></video>`, '\t</div>');
+	out.push(
+		'\t<div class="film-leak" aria-hidden="true"></div>',
+		'\t<canvas class="film-fx" aria-hidden="true"></canvas>',
+		'\t<button type="button" class="film-ctl film-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>',
+		'\t<button type="button" class="film-ctl film-next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>',
+		'\t<button type="button" class="film-ctl film-play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>',
+		'\t<div class="film-bar" aria-hidden="true"><i></i></div>',
+		'</div>');
+	return out;
+};
+
 // <figure> with photo + optional caption, from an object with image / imageAlt / imageCaption keys.
 const figure = (o, cls, lazy) => {
 	if (!o || !o.image) return [];
@@ -351,7 +400,11 @@ const BLOCKS = {
 			button(h.secondaryLabel, h.secondaryLink, 'btn btn-outline')
 		].filter(Boolean);
 	},
-	'home-hero-image'({ d }) { return figure(d.hero, 'hero-photo', false); },
+	'home-hero-image'({ d, all }) {
+		const f = d.film || {};
+		if (f.show === false || !needArray(f.scenes, 'film.scenes').length) return figure(d.hero, 'hero-photo', false);
+		return heroFilm(f, all('board'));
+	},
 	'provide-cards'({ d }) {
 		return needArray(d.provide && d.provide.items, 'provide.items').map((c) => [
 			'<article class="pillar">',

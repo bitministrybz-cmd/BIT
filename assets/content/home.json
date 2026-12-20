@@ -15,6 +15,241 @@
     "imageAlt": "The Believe in Them halfway house in Louisville, Corozal District",
     "imageCaption": "Our first house in Louisville, Corozal District"
   },
+  "film": {
+    "show": true,
+    "description": "The story of Believe in Them in photos",
+    "video": "/assets/video/logo-intro.mp4",
+    "scenes": [
+      {
+        "label": "Our story",
+        "heading": "It began with one small house",
+        "text": "People leaving rehab and prison needed a safe next step. Friends made a little house in Louisville ready, by hand.",
+        "photos": [
+          {
+            "image": "/assets/images/story/first-house.jpg",
+            "alt": "The small blue first house in Louisville"
+          },
+          {
+            "image": "/assets/images/story/making-furniture.jpg",
+            "alt": "Friends building wooden furniture on the porch of the first house"
+          }
+        ]
+      },
+      {
+        "label": "Coming together",
+        "heading": "Support began to grow",
+        "text": "Friends, neighbours and churches came to listen, pray and help.",
+        "photos": [
+          {
+            "image": "/assets/images/story/outdoor-service.jpg",
+            "alt": "An outdoor service in front of the first house"
+          },
+          {
+            "image": "/assets/images/story/tent-meeting.jpg",
+            "alt": "A meeting under a tent beside the first house"
+          },
+          {
+            "image": "/assets/images/story/house-meeting.jpg",
+            "alt": "Supporters meeting inside the first house"
+          }
+        ]
+      },
+      {
+        "label": "A new chapter",
+        "heading": "Then came the land",
+        "text": "Board members and friends walked every corner of it.",
+        "photos": [
+          {
+            "image": "/assets/images/story/clearing-the-land.jpg",
+            "alt": "A grader clearing the white ground for the new house"
+          },
+          {
+            "image": "/assets/images/story/measuring-the-land.jpg",
+            "alt": "Board members walking and measuring the cleared land"
+          },
+          {
+            "image": "/assets/images/story/friends-on-the-land.jpg",
+            "alt": "Two friends smiling on the cleared land"
+          }
+        ]
+      },
+      {
+        "label": "Side by side",
+        "heading": "Friends in the work",
+        "text": "Hot sun, white ground and plenty of smiles.",
+        "photos": [
+          {
+            "image": "/assets/images/story/friends-selfie.jpg",
+            "alt": "Three friends smiling together on the building site"
+          },
+          {
+            "image": "/assets/images/story/group-in-the-field.jpg",
+            "alt": "A group of friends standing together by the field"
+          }
+        ]
+      },
+      {
+        "label": "Building",
+        "heading": "Block by block",
+        "text": "A foundation, a floor and many long, happy days.",
+        "photos": [
+          {
+            "image": "/assets/images/story/blocks-and-sand.jpg",
+            "alt": "Concrete blocks and sand delivered to the site"
+          },
+          {
+            "image": "/assets/images/story/block-foundation.jpg",
+            "alt": "The block foundation of the new house"
+          },
+          {
+            "image": "/assets/images/story/cutting-rebar.jpg",
+            "alt": "Cutting steel for the floor beside the new house"
+          }
+        ]
+      },
+      {
+        "label": "Building",
+        "heading": "Walls began to rise",
+        "text": "Board members and friends put up the walls and the roof together.",
+        "photos": [
+          {
+            "image": "/assets/images/story/framing-walls.jpg",
+            "alt": "Men framing a wooden wall"
+          },
+          {
+            "image": "/assets/images/story/building-walls-and-roof.jpg",
+            "alt": "Board members and friends building the walls and roof of the house"
+          }
+        ]
+      },
+      {
+        "label": "The house",
+        "heading": "A place to begin again",
+        "text": "Seven rooms, an office, a kitchen and a garden.",
+        "photos": [
+          {
+            "image": "/assets/images/story/house-on-the-land.jpg",
+            "alt": "The new house standing on the cleared land"
+          },
+          {
+            "image": "/assets/images/story/finished-house.jpg",
+            "alt": "The finished house with its row of blue doors"
+          }
+        ]
+      },
+      {
+        "label": "Ready",
+        "heading": "Ready for every new arrival",
+        "text": "A room to rest, and a desk to plan the way forward.",
+        "photos": [
+          {
+            "image": "/assets/images/story/resident-room.jpg",
+            "alt": "A made bed in one of the rooms"
+          },
+          {
+            "image": "/assets/images/story/office-desk.jpg",
+            "alt": "The desk in the office"
+          }
+        ]
+      },
+      {
+        "label": "Welcomed in",
+        "heading": "No one walks alone",
+        "text": "Everyone who comes is welcomed, encouraged and prayed with.",
+        "photos": [
+          {
+            "image": "/assets/images/story/office-gathering.jpg",
+            "alt": "People gathered and talking in the office"
+          },
+          {
+            "image": "/assets/images/story/office-reading.jpg",
+            "alt": "People reading and writing in the office"
+          },
+          {
+            "image": "/assets/images/story/sharing-a-meal.jpg",
+            "alt": "Sharing a meal around the table"
+          }
+        ]
+      },
+      {
+        "label": "Together",
+        "heading": "More than a house, a family",
+        "text": "Families come together again, and broken lives are made whole.",
+        "photos": [
+          {
+            "image": "/assets/images/story/family-on-the-porch.jpg",
+            "alt": "Families gathered at a long table on the porch"
+          },
+          {
+            "image": "/assets/images/story/families-gathered.jpg",
+            "alt": "Children and families listening together on the porch"
+          },
+          {
+            "image": "/assets/images/story/group-on-the-porch.jpg",
+            "alt": "A group standing together on the porch"
+          }
+        ]
+      },
+      {
+        "label": "Opening day",
+        "heading": "A day to celebrate",
+        "text": "Our founding members cut the ribbon and opened the doors.",
+        "photos": [
+          {
+            "image": "/assets/images/story/opening-ceremony.jpg",
+            "alt": "Guests gathered under a tent for the opening ceremony"
+          },
+          {
+            "image": "/assets/images/story/ribbon-cutting.jpg",
+            "alt": "The founding members cutting the ribbon"
+          }
+        ]
+      },
+      {
+        "label": "From the soil",
+        "heading": "And life began to grow",
+        "text": "A seed was planted in people, and life rose out of barren ground. This is what happens when we believe in them.",
+        "verse": "For as the earth brings forth its bud, as the garden causes the things that are sown in it to spring forth, so the Lord God will cause righteousness and praise to spring forth before all the nations.",
+        "verseRef": "Isaiah 61:11 (NKJV)",
+        "photos": [
+          {
+            "image": "/assets/images/story/barren-ground.jpg",
+            "alt": "Bare ground before planting"
+          },
+          {
+            "image": "/assets/images/story/barren-edge.jpg",
+            "alt": "Where the white ground meets the dark soil"
+          },
+          {
+            "image": "/assets/images/story/planting-beds.jpg",
+            "alt": "Preparing planting beds with drip lines"
+          },
+          {
+            "image": "/assets/images/story/sweet-potato-rows.jpg",
+            "alt": "Rows of green crops growing"
+          },
+          {
+            "image": "/assets/images/story/cassava-rows.jpg",
+            "alt": "Green rows of crops beside the field"
+          },
+          {
+            "image": "/assets/images/story/papaya.jpg",
+            "alt": "Papaya growing on the tree"
+          },
+          {
+            "image": "/assets/images/story/plant-nursery.jpg",
+            "alt": "Young plants in the nursery"
+          }
+        ]
+      }
+    ],
+    "board": {
+      "show": true,
+      "label": "Our board",
+      "heading": "The hearts behind the house",
+      "text": "Five people who chose to believe, and keep believing, in every life that comes through the door."
+    }
+  },
   "question": {
     "show": true,
     "heading": "Do you believe in them?",
