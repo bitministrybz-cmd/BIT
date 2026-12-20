@@ -118,8 +118,8 @@ const PAGES = {
 	},
 	'gallery/index.html': {
 		data: 'gallery',
-		blocks: [...COMMON, 'video-list', 'photo-categories', 'cta-button'],
-		hide: [['videos', '#videos'], ['photos', '#photos']]
+		blocks: [...COMMON, 'photo-categories', 'cta-button'],
+		hide: [['photos', '#photos']]
 	},
 	'partners/index.html': {
 		data: 'partners',

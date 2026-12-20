@@ -458,14 +458,7 @@ CMS.registerPreviewTemplate("resources", createClass({
             h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
         })),
         h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
-      hidden(bk) ? hiddenNote("Books") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(bk),
-        h("div", { className: "book-list" }, arr(bk.items).map(function (b, i) {
-          return h("article", { key: i, className: "book-card" },
-            b.cover ? h("img", { className: "book-cover", src: img(p, b.cover), alt: "" }) : h("div", { className: "book-cover book-cover-empty" }, icon("book")),
-            h("div", {}, h("h3", {}, b.title || ""), b.subtitle ? h("p", { className: "book-subtitle" }, b.subtitle) : null, b.author ? h("p", { className: "board-role" }, b.author) : null,
-              b.text ? h("p", {}, b.text) : null, b.link ? btn(b.buttonLabel ? b.buttonLabel + " ↗" : "", "text-link") : null));
-        })))),
-      hidden(v) ? hiddenNote("Documentaries") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(v),
+      hidden(v) ? hiddenNote("Documentaries") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(v),
         h("div", { className: "video-grid" }, arr(v.items).map(function (x, i) {
           var id = ytId(x.youtube), poster = x.poster ? img(p, x.poster) : (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
           return h("article", { key: i, className: "video-card" },
@@ -477,11 +470,18 @@ CMS.registerPreviewTemplate("resources", createClass({
               id && v.watchLabel ? h("span", { className: "text-link" }, v.watchLabel + " ↗") : null,
               id ? null : h("p", { className: "preview-note" }, "Paste a YouTube link to show the video.")));
         })))),
-      h("section", { className: "section" }, h("div", { className: "wrap" },
+      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
         h("div", { className: "section-head" }, h("span", { className: "label" }, dl.label || ""), h("h2", {}, dl.heading || ""), h("p", {}, dl.intro || "")),
         h("div", { className: "give-cards" }, arr(dl.items).map(function (r, i) {
           return h("article", { key: i, className: "give-card" }, icon(r.icon), h("h3", {}, r.title || ""), h("p", {}, r.text || ""),
             r.file ? h("span", { className: "text-link" }, (r.linkLabel || "Download") + " ↓") : h("span", { className: "tag tag-muted card-tag" }, dl.comingSoon || "Coming soon"));
+        })))),
+      hidden(bk) ? hiddenNote("Books") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(bk),
+        h("div", { className: "book-list" }, arr(bk.items).map(function (b, i) {
+          return h("article", { key: i, className: "book-card" },
+            b.cover ? h("img", { className: "book-cover", src: img(p, b.cover), alt: "" }) : h("div", { className: "book-cover book-cover-empty" }, icon("book")),
+            h("div", {}, h("h3", {}, b.title || ""), b.subtitle ? h("p", { className: "book-subtitle" }, b.subtitle) : null, b.author ? h("p", { className: "board-role" }, b.author) : null,
+              b.text ? h("p", {}, b.text) : null, b.link ? btn(b.buttonLabel ? b.buttonLabel + " ↗" : "", "text-link") : null));
         })))),
       newCta(d.cta));
   }
@@ -504,12 +504,11 @@ function previewVideos(p, v) {
 }
 CMS.registerPreviewTemplate("gallery", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), v = d.videos || {}, ph = d.photos || {};
+    var p = this.props, d = previewData(p.entry), ph = d.photos || {};
     function head(o) { return h("div", { className: "section-head center" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")); }
     return h("main", {},
       pageHero(d.hero),
-      hidden(v) ? hiddenNote("Videos") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(v), previewVideos(p, v))),
-      hidden(ph) ? hiddenNote("Photos") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(ph),
+      hidden(ph) ? hiddenNote("Photos") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(ph),
         h("div", { className: "action-groups" }, arr(ph.categories).map(function (c, i) {
           var n = arr(c.photos).filter(function (x) { return x.image; }).length;
           return h("div", { key: i, className: "action-group photo-category" },

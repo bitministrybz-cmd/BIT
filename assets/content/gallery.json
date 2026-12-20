@@ -1,22 +1,12 @@
 {
   "seo": {
     "title": "Gallery | Believe in Them Halfway House Ministry",
-    "description": "Videos and photos of Believe in Them: the house, our residents' work in agriculture, woodworking, masonry and welding, and our events."
+    "description": "Photos of Believe in Them: the house, our residents' work in agriculture, woodworking, masonry and welding, and our events."
   },
   "hero": {
     "label": "Gallery",
     "heading": "See the life being rebuilt",
-    "text": "Videos and photos from the house in Louisville, Corozal District, and the work our residents do every day."
-  },
-  "videos": {
-    "show": true,
-    "label": "Videos",
-    "heading": "Watch",
-    "intro": "Press play to watch without leaving the page.",
-    "watchLabel": "Watch on YouTube",
-    "items": [
-      { "title": "Believe in Them on Belize Watch", "source": "Belize Watch", "date": "August 18, 2026", "text": "They did a documentary on what the Believe in Them Ministry is about.", "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo", "poster": "" }
-    ]
+    "text": "Photos from the house in Louisville, Corozal District, and the work our residents do every day."
   },
   "photos": {
     "show": true,

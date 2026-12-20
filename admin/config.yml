@@ -676,28 +676,7 @@ collections:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Big Title", name: "heading", widget: "string" }
               - { label: "Text Under Title", name: "text", widget: "text" }
-          - label: "Videos (top of the page)"
-            name: "videos"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
-              - { label: "YouTube Link Words", name: "watchLabel", widget: "string", required: false, hint: "Link under each video that opens it on YouTube. Leave empty to hide." }
-              - label: "Videos"
-                name: "items"
-                widget: "list"
-                summary: "{{fields.title}}"
-                hint: "Two per row, in this order (drag to reorder)."
-                fields:
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Made By", name: "source", widget: "string", required: false }
-                  - { label: "Date", name: "date", widget: "string", required: false, hint: "As you want it shown, e.g. August 18, 2026" }
-                  - { label: "Description", name: "text", widget: "text", required: false }
-                  - { label: "YouTube Link", name: "youtube", widget: "string", hint: "Paste the video's address from YouTube (Share > Copy link)." }
-                  - { label: "Cover Picture (optional)", name: "poster", widget: "image", required: false, hint: "Leave empty to use YouTube's own picture. Otherwise landscape 16:9, about 1280 x 720 px, JPG under 300 KB." }
-          - label: "Photos (below the videos)"
+          - label: "Photos"
             name: "photos"
             widget: "object"
             fields:
