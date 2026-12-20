@@ -166,17 +166,24 @@ function readJson(name) {
 // which is how GitHub Pages gives extensionless addresses. Home stays at the root (/).
 const pageUrl = (page) => '/' + page.replace(/index\.html$/, '');
 
+// Links and paths in the CMS are written from the site root ("/give/#bank", "/assets/x.jpg").
+// In the built page they are written relative to that page ("../give/#bank" inside about/), so
+// the site works both at believeinthem.org and in a sub-folder such as github.io/BIT/.
+// UP is set by buildPage for the page being built: "" for root pages, "../" one folder down.
+let UP = '';
+const rel = (v) => (/^\/(?!\/)/.test(v) ? (UP + v.slice(1)) || './' : v);
+
 // Links typed in the CMS the old way still work: "give.html#bank" becomes "/give/#bank".
 const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/our-story/' };
 const href = (h) => {
 	const v = String(h || '').trim();
 	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);
-	if (!m) return v;
+	if (!m) return rel(v);
 	const file = m[1].toLowerCase();
-	return (OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || '');
+	return rel((OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || ''));
 };
-// Pages live in folders, so photo and file paths must start at the site root: "assets/x.jpg" -> "/assets/x.jpg".
-const asset = (p) => { const v = String(p || '').trim(); return /^assets\//.test(v) ? '/' + v : v; };
+// Photo and file paths: "assets/x.jpg" and "/assets/x.jpg" both become "../assets/x.jpg" inside a folder.
+const asset = (p) => { const v = String(p || '').trim(); return rel(/^assets\//.test(v) ? '/' + v : v); };
 
 const siteDomain = () => { try { return fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim(); } catch (e) { return ''; } };
 
@@ -191,7 +198,7 @@ const needArray = (value, label) => {
 
 // Line icons live in assets/images/icons/<name>.svg. Editors pick the name from a drop-down.
 const ICONS = ['house', 'heart', 'tools', 'people', 'sprout', 'bed', 'bank', 'globe', 'handshake', 'phone', 'mail', 'pin', 'calendar'];
-const icon = (name) => `<img class="icon" src="/assets/images/icons/${ICONS.includes(name) ? name : 'heart'}.svg" alt="" width="44" height="44">`;
+const icon = (name) => `<img class="icon" src="${UP}assets/images/icons/${ICONS.includes(name) ? name : 'heart'}.svg" alt="" width="44" height="44">`;
 
 // A button-style link. Returns '' when the label or link is empty, so the CMS can hide a button by clearing it.
 const button = (label, link, cls, suffix = '') => (label && link)
@@ -622,6 +629,7 @@ const indentAll = (text, indent) => text.split('\n').map((l) => (l ? indent + l 
 function buildPage(page, cfg, cache) {
 	const all = (name) => (cache[name] = cache[name] || readJson(name));
 	const d = all(cfg.data);
+	UP = '../'.repeat(page.split('/').length - 1);
 	const file = path.join(ROOT, page);
 	const raw = fs.readFileSync(file, 'utf8');
 	const usesCrlf = raw.includes('\r\n');

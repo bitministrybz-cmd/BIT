@@ -36,7 +36,7 @@ Every placeholder on the site starts with **[Placeholder** or **[Sample**, so yo
 - [ ] Verify believeinthem.org in GitHub account Settings > Pages; set Custom domain in the repo's Settings > Pages
 - [ ] Namecheap DNS: 4 A records, `www` CNAME to `bitministrybz-cmd.github.io.`, verification TXT; parking records removed
 - [ ] Enforce HTTPS
-- [ ] Check the site at **believeinthem.org** (not at bitministrybz-cmd.github.io/BIT/): with clean URLs every page loads its styles and photos from the site root, so the github.io/BIT address shows unstyled pages until the custom domain is attached
+- [ ] After the domain is attached, check the site at **believeinthem.org** (it also works at bitministrybz-cmd.github.io/BIT/ until then; only the 404 page needs the real domain for its styles)
 - [ ] Cloudflare Worker deployed (`worker/index.js`); GitHub OAuth App created; Worker variables + secret set
 - [ ] Put the Worker address in `admin/config.yml` (`base_url`) and push
 - [ ] EmailJS service + template created; IDs entered in Site Settings > Contact Form Service; allowed origin set to believeinthem.org

@@ -75,7 +75,7 @@ worker/                Cloudflare Worker source (CMS login) — reference copy
 ```
 
 ## Page addresses (clean URLs)
-Links in the CMS are written as page addresses: `/` for home, `/about/`, `/give/#bank` and so on. Old-style links such as `give.html` are converted automatically, so nothing breaks if someone types one. Photo and file paths start at the site root (`/assets/...`), which is why the site must be viewed at its own domain (believeinthem.org) or at the root of a local server, not in a sub-folder such as `username.github.io/BIT/`.
+Links in the CMS are written as page addresses: `/` for home, `/about/`, `/give/#bank` and so on. Old-style links such as `give.html` are converted automatically, so nothing breaks if someone types one. Photo and file paths are written from the site root too (`/assets/...`). The build script and `main.js` turn every link and path into one relative to the page (`../assets/...` inside a folder), so the site works both at believeinthem.org and in a sub-folder such as `bitministrybz-cmd.github.io/BIT/`. Only the 404 page needs the real domain to show its styles.
 To add a page: create `newpage/index.html`, add `'newpage/index.html'` to `PAGES` in `scripts/build.js`, a JSON file and a CMS collection.
 
 ## How pages get their content

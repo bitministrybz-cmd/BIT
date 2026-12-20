@@ -47,23 +47,32 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
 const tel = (p) => String(p || '').replace(/[^\d+]/g, '');
 
-/* CLEAN URLS: pages live in folders (about/index.html is served at /about/), so links and
-   image paths start at the site root. Older-style values typed in the CMS still work:
-   "give.html#bank" becomes "/give/#bank" and "assets/x.jpg" becomes "/assets/x.jpg". */
+/* CLEAN URLS: pages live in folders (about/index.html is served at /about/). Links and photo
+   paths in the CMS are written from the site root ("/give/#bank", "/assets/x.jpg"); here they are
+   turned into full addresses based on where this script was loaded from, so the site works both
+   at believeinthem.org and in a sub-folder such as bitministrybz-cmd.github.io/BIT/.
+   Older-style values still work: "give.html#bank" -> "/give/#bank", "assets/x.jpg" -> "/assets/x.jpg". */
+const SITE_ROOT = (() => {
+	const s = document.querySelector('script[src*="assets/js/main.js"]');
+	return s ? s.src.replace(/assets\/js\/main\.js.*$/, '') : location.origin + '/';
+})();
+const ROOT_PATH = new URL(SITE_ROOT).pathname; // "/" on the real domain, "/BIT/" on github.io
+const fromRoot = (v) => (/^\/(?!\/)/.test(v) ? SITE_ROOT + v.slice(1) : v);
 const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/our-story/' };
 function cleanHref(h) {
 	const v = String(h || '').trim();
 	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);
-	if (!m) return v;
+	if (!m) return fromRoot(v);
 	const file = m[1].toLowerCase();
-	return (OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || '');
+	return fromRoot((OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || ''));
 }
-const asset = (p) => { const v = String(p || '').trim(); return /^assets\//.test(v) ? '/' + v : v; };
+const asset = (p) => { const v = String(p || '').trim(); return fromRoot(/^assets\//.test(v) ? '/' + v : v); };
 
-/* Which menu link is the current page? "/about/", "/about" and "/about/index.html" all count as "/about/". */
+/* Which menu link is the current page? "/about/", "/about" and "/about/index.html" all count as "/about/"
+   (measured from the site root, so "/BIT/about/" on github.io is "/about/" too). */
 function normalPath(p) {
-	let v = String(p || '/').split('#')[0].split('?')[0].replace(/index\.html$/, '');
-	if (!v.startsWith('/')) v = '/' + v;
+	let v = new URL(String(p || '/'), location.href).pathname.replace(/index\.html$/, '');
+	if (v.startsWith(ROOT_PATH)) v = '/' + v.slice(ROOT_PATH.length);
 	if (!v.endsWith('/')) v += '/';
 	return v;
 }
@@ -88,7 +97,7 @@ function buildHeader() {
 	<a class="skip-link" href="#main">Skip to content</a>
 	<header class="site-header">
 		<nav class="site-nav" aria-label="Main">
-			<a href="/" class="brand">
+			<a href="${attr(SITE_ROOT)}" class="brand">
 				<img src="${attr(asset(SITE.logo))}" alt="" width="52" height="50">
 				<span class="brand-text">
 					${SITE.logoEyebrow ? `<span class="brand-eyebrow">${esc(SITE.logoEyebrow)}</span>` : ''}
