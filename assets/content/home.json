@@ -23,6 +23,8 @@
       {
         "label": "Our story",
         "heading": "It began with one small house",
+        "big": false,
+        "frame": "soft",
         "text": "People leaving rehab and prison needed a safe next step. Friends made a little house in Louisville ready, by hand.",
         "photos": [
           {
@@ -38,6 +40,8 @@
       {
         "label": "Coming together",
         "heading": "Support began to grow",
+        "big": false,
+        "frame": "soft",
         "text": "Friends, neighbours and churches came to listen, pray and help.",
         "photos": [
           {
@@ -57,6 +61,8 @@
       {
         "label": "A new chapter",
         "heading": "Then came the land",
+        "big": false,
+        "frame": "soft",
         "text": "Board members and friends walked every corner of it.",
         "photos": [
           {
@@ -76,6 +82,8 @@
       {
         "label": "Side by side",
         "heading": "Friends in the work",
+        "big": true,
+        "frame": "soft",
         "text": "Hot sun, white ground and plenty of smiles.",
         "photos": [
           {
@@ -95,6 +103,8 @@
       {
         "label": "Building",
         "heading": "Block by block",
+        "big": false,
+        "frame": "soft",
         "text": "A foundation, a floor and many long, happy days.",
         "photos": [
           {
@@ -114,6 +124,8 @@
       {
         "label": "Building",
         "heading": "Walls began to rise",
+        "big": true,
+        "frame": "soft",
         "text": "Board members and friends put up the walls and the roof together.",
         "photos": [
           {
@@ -123,46 +135,35 @@
           {
             "image": "/assets/images/story/building-walls-and-roof.jpg",
             "alt": "Board members and friends building the walls and roof of the house"
-          }
-        ]
-      },
-      {
-        "label": "Building",
-        "heading": "Strong walls, solid floors",
-        "text": "Concrete poured, blocks raised and every wall finished with care.",
-        "photos": [
+          },
           {
             "image": "/assets/images/story/pouring-concrete-floor.jpg",
-            "alt": "Friends pouring the concrete floor"
-          },
-          {
-            "image": "/assets/images/story/raising-block-walls.jpg",
-            "alt": "Raising the block walls"
-          },
-          {
-            "image": "/assets/images/story/plastering-block-wall.jpg",
-            "alt": "Plastering a block wall smooth"
+            "alt": "Friends pouring the concrete floor of the porch"
           }
         ]
       },
       {
         "label": "The house",
         "heading": "A place to begin again",
+        "big": true,
+        "frame": "soft",
         "text": "Seven rooms, an office, a kitchen and a garden.",
         "photos": [
           {
-            "image": "/assets/images/story/house-on-the-land.jpg",
-            "alt": "The new house standing on the cleared land"
-          },
-          {
             "image": "/assets/images/story/finished-house.jpg",
             "alt": "The finished house with its row of blue doors"
+          },
+          {
+            "image": "/assets/images/story/house-on-the-land.jpg",
+            "alt": "The new house standing on the cleared land"
           }
         ]
       },
       {
         "label": "Ready",
         "heading": "Ready for every new arrival",
+        "big": true,
+        "frame": "soft",
         "text": "A room to rest, and a desk to plan the way forward.",
         "photos": [
           {
@@ -178,6 +179,8 @@
       {
         "label": "Welcomed in",
         "heading": "No one walks alone",
+        "big": true,
+        "frame": "soft",
         "text": "Everyone who comes is welcomed, encouraged and prayed with.",
         "photos": [
           {
@@ -197,6 +200,8 @@
       {
         "label": "Together",
         "heading": "More than a house, a family",
+        "big": false,
+        "frame": "soft",
         "text": "Families come together again, and broken lives are made whole.",
         "photos": [
           {
@@ -216,6 +221,8 @@
       {
         "label": "Opening day",
         "heading": "A day to celebrate",
+        "big": true,
+        "frame": "border",
         "text": "Our founding members cut the ribbon and opened the doors.",
         "photos": [
           {
@@ -235,6 +242,8 @@
       {
         "label": "From the soil",
         "heading": "And life began to grow",
+        "big": true,
+        "frame": "soft",
         "text": "A seed was planted in people, and life rose out of barren ground. This is what happens when we believe in them.",
         "verse": "For as the earth brings forth its bud, as the garden causes the things that are sown in it to spring forth, so the Lord God will cause righteousness and praise to spring forth before all the nations.",
         "verseRef": "Isaiah 61:11 (NKJV)",
@@ -272,6 +281,8 @@
       {
         "label": "From the soil",
         "heading": "Growing our own food",
+        "big": false,
+        "frame": "soft",
         "text": "Beds planted, tended and harvested together.",
         "photos": [
           {
@@ -311,6 +322,8 @@
       {
         "label": "Learning by doing",
         "heading": "Skills for a new start",
+        "big": false,
+        "frame": "soft",
         "text": "Welding and woodwork, one project at a time.",
         "photos": [
           {

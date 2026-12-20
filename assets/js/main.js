@@ -670,11 +670,18 @@ function initHeroFilm() {
 	   splitting the photos, in order, into rows, and keeps the one that shows the photos biggest. */
 	function layout(box) {
 		const cards = Array.from(box.querySelectorAll('.film-card'));
+		const slide = box.parentNode, big = slide.classList.contains('is-big');
+		const story = slide.querySelector('.film-story');
+		box.style.top = '';
+		if (big && story && box.offsetTop > story.offsetTop && story.offsetLeft < box.offsetLeft + box.offsetWidth && story.offsetLeft + story.offsetWidth > box.offsetLeft) {
+			// words sit above the photos: start the photos just under the words
+			box.style.top = story.offsetTop + story.offsetHeight + Math.round(film.clientHeight * 0.03) + 'px';
+		}
 		const W = box.clientWidth, H = box.clientHeight;
-		if (!cards.length || !W || !H) return;
+		if (!cards.length || !W || !H) return 0;
 		const ar = cards.map((c) => +c.dataset.ar || 1.333);
 		const pad = parseFloat(getComputedStyle(cards[0]).paddingLeft) || 0;
-		const gap = Math.max(12, Math.round(W * 0.03));
+		const gap = big ? Math.max(10, Math.round(W * 0.02)) : Math.max(12, Math.round(W * 0.03));
 		const N = cards.length;
 		let best = null;
 		for (let mask = 0; mask < 1 << (N - 1); mask++) {
@@ -686,12 +693,17 @@ function initHeroFilm() {
 			const sum = hs.reduce((t, h) => t + h, 0);
 			if (sum + fixed > H) hs = hs.map((h) => (h * (H - fixed)) / sum);
 			if (hs.some((h) => h <= 0)) continue;
-			const area = rows.reduce((t, r, k) => t + r.reduce((u, i) => u + hs[k] * hs[k] * ar[i], 0), 0);
+			let area = rows.reduce((t, r, k) => t + r.reduce((u, i) => u + hs[k] * hs[k] * ar[i], 0), 0);
+			// in bigger-photo scenes (not collages) the first photo listed is the main one: it must show largest
+			if (big && !slide.classList.contains('film-grow')) {
+				const size = (i) => { const k = rows.findIndex((r) => r.includes(i)); return hs[k] * hs[k] * ar[i]; };
+				if (cards.some((c, i) => i && size(i) > size(0) * 1.001)) area *= 0.6;
+			}
 			if (!best || area > best.area * 1.0001) best = { rows, hs, area };
 		}
-		if (!best) return;
+		if (!best) return 0;
 		// leave a little room so the photos can sit at staggered heights, some higher and some lower
-		const stagger = Math.round(H * 0.05);
+		const stagger = Math.round(H * (big ? 0.025 : 0.05));
 		let totalH = best.hs.reduce((t, h) => t + h + 2 * pad, 0) + gap * (best.rows.length - 1);
 		if (H - totalH < stagger * 2) {
 			const fit = (H - stagger * 2 - best.rows.length * 2 * pad - gap * (best.rows.length - 1)) / best.hs.reduce((t, h) => t + h, 0);
@@ -715,8 +727,17 @@ function initHeroFilm() {
 			});
 			y += h + 2 * pad + gap + between;
 		});
+		return best.rows.reduce((t, r, k) => t + r.reduce((u, i) => u + best.hs[k] * best.hs[k] * ar[i], 0), 0);
 	}
-	const layoutAll = () => film.querySelectorAll('.film-photos').forEach(layout);
+	// in bigger-photo scenes with 2 or 3 photos, try the words above and the words beside, and keep whichever shows the photos bigger
+	const layoutAll = () => film.querySelectorAll('.film-photos').forEach((box) => {
+		const slide = box.parentNode;
+		slide.classList.remove('words-side');
+		const above = layout(box);
+		if (!slide.classList.contains('is-big') || slide.classList.contains('film-grow') || film.clientWidth <= 560) return;
+		slide.classList.add('words-side');
+		if (layout(box) <= above * 1.05) { slide.classList.remove('words-side'); layout(box); }
+	});
 	layoutAll();
 	if ('ResizeObserver' in window) new ResizeObserver(layoutAll).observe(film);
 	else window.addEventListener('resize', layoutAll);

@@ -250,7 +250,8 @@ const heroFilm = (f, board) => {
 		const photos = needArray(sc.photos, `film.scenes[${i}].photos`).filter((p) => p && p.image);
 		const n = photos.length;
 		const layout = n >= 4 ? 'film-grow' : n === 3 ? 'film-trio' : `film-duo${duo++ % 2 ? ' flip' : ''}`;
-		out.push(`\t<div class="film-slide ${layout}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`, '\t\t<div class="film-photos">');
+		const look = (sc.big ? ' is-big' : '') + (sc.frame === 'border' ? ' frame-border' : '');
+		out.push(`\t<div class="film-slide ${layout}${look}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`, '\t\t<div class="film-photos">');
 		photos.forEach((p, k) => out.push(`\t\t\t<div class="film-card fc${k + 1}" data-ar="${photoRatio(p.image)}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"></div>`));
 		out.push('\t\t</div>', ...text(sc), '\t</div>');
 	});
@@ -261,7 +262,7 @@ const heroFilm = (f, board) => {
 	if (b.show !== false && (hearts.photo || members.length)) {
 		out.push('\t<div class="film-slide film-board" data-dur="11500" aria-hidden="true">', ...text(b), '\t\t<div class="film-founders">');
 		if (hearts.photo) out.push(`\t\t\t<div class="film-founders-frame" style="aspect-ratio:${photoRatio(hearts.photo)};--fr:${photoRatio(hearts.photo)}"><img data-src="${attr(asset(hearts.photo))}" alt="${attr(hearts.photoAlt || '')}"></div>`);
-		if (members.length) out.push(`\t\t\t<p class="film-names">${members.map((m) => `<span>${esc(m.name)}</span>`).join('')}</p>`);
+		if (members.length) out.push(`\t\t\t<p class="film-names">${members.map((m) => `<span>${esc(m.name)}${m.role ? `<small>${esc(m.role)}</small>` : ''}</span>`).join('')}</p>`);
 		out.push('\t\t</div>', '\t</div>');
 	}
 	if (video) out.push('\t<div class="film-slide film-video film-outro" data-dur="9000" aria-hidden="true">', `\t\t<video data-src="${video}" muted playsinline preload="none" aria-hidden="true"></video>`, `\t\t<video class="film-vbg" data-src="${video}" muted playsinline preload="none" aria-hidden="true"></video>`, '\t</div>');

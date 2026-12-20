@@ -183,6 +183,8 @@ collections:
                   - { label: "Text", name: "text", widget: "text", required: false, hint: "One short sentence." }
                   - { label: "Bible Verse", name: "verse", widget: "text", required: false, hint: "Optional. Shown in italics under the text. Best with 4 or more photos." }
                   - { label: "Verse Reference", name: "verseRef", widget: "string", required: false, hint: "e.g. Isaiah 61:11 (NKJV)" }
+                  - { label: "Bigger photos?", name: "big", widget: "boolean", default: false, required: false, hint: "Turn on to make this scene's photos as big as they can be (the words move above or beside them, whichever leaves more room). The first photo in the list is shown largest. Photos always show whole." }
+                  - { label: "Photo edges", name: "frame", widget: "select", default: "soft", required: false, options: [{ label: "Soft faded edges", value: "soft" }, { label: "White border", value: "border" }], hint: "Soft faded edges blend the photos into the slide. White border puts each photo in a white frame." }
                   - label: "Photos"
                     name: "photos"
                     widget: "list"
