@@ -218,6 +218,21 @@ const button = (label, link, cls, suffix = '') => (label && link)
 // (2 photos = side by side, 3 = a row, 4 or more = a collage with the verse),
 // then every board member together, then the end of the logo video.
 // Photos use data-src: main.js loads each scene just before it plays.
+// Width / height of a JPG or PNG in the repo, so the film can show every photo whole (never cropped).
+const photoRatio = (src) => {
+	try {
+		const b = fs.readFileSync(path.join(ROOT, String(src).replace(/^\//, '')));
+		if (b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') return +(b.readUInt32BE(16) / b.readUInt32BE(20)).toFixed(4);
+		for (let i = 2; i < b.length - 9;) {
+			if (b[i] !== 0xff) { i++; continue; }
+			const m = b[i + 1];
+			if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return +(b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5)).toFixed(4);
+			i += 2 + b.readUInt16BE(i + 2);
+		}
+	} catch (e) { /* missing or unreadable: fall back below */ }
+	return 1.3333;
+};
+
 const heroFilm = (f, board) => {
 	const video = f.video ? attr(asset(f.video)) : '';
 	const text = (o, cls) => [
@@ -229,29 +244,27 @@ const heroFilm = (f, board) => {
 		'\t\t</div>'
 	].filter(Boolean);
 	const out = [`<div class="hero-film" data-hero-film tabindex="0" role="region" aria-roledescription="slideshow" aria-label="${attr(f.description || 'Our story in photos')}">`];
-	if (video) out.push('\t<div class="film-slide film-video film-intro" data-dur="11000">', `\t\t<video src="${video}" muted playsinline preload="auto" aria-hidden="true"></video>`, '\t</div>');
+	if (video) out.push('\t<div class="film-slide film-video film-intro" data-dur="11000">', `\t\t<video src="${video}" muted playsinline preload="auto" aria-hidden="true"></video>`, `\t\t<video class="film-vbg" src="${video}" muted playsinline preload="auto" aria-hidden="true"></video>`, '\t</div>');
 	let duo = 0;
 	needArray(f.scenes, 'film.scenes').forEach((sc, i) => {
 		const photos = needArray(sc.photos, `film.scenes[${i}].photos`).filter((p) => p && p.image);
 		const n = photos.length;
 		const layout = n >= 4 ? 'film-grow' : n === 3 ? 'film-trio' : `film-duo${duo++ % 2 ? ' flip' : ''}`;
-		out.push(`\t<div class="film-slide ${layout}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`);
-		photos.forEach((p, k) => out.push(`\t\t<div class="film-card fc${k + 1}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"></div>`));
-		out.push(...text(sc), '\t</div>');
+		out.push(`\t<div class="film-slide ${layout}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`, '\t\t<div class="film-photos">');
+		photos.forEach((p, k) => out.push(`\t\t\t<div class="film-card fc${k + 1}" data-ar="${photoRatio(p.image)}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"></div>`));
+		out.push('\t\t</div>', ...text(sc), '\t</div>');
 	});
 	const b = f.board || {};
 	const members = (board && Array.isArray(board.members) ? board.members : []).filter((m) => m && m.name);
-	if (b.show !== false && members.length) {
-		out.push('\t<div class="film-slide film-board" data-dur="11500" aria-hidden="true">', ...text(b), '\t\t<div class="film-members">');
-		members.forEach((m) => out.push(
-			'\t\t\t<div class="film-member">',
-			`\t\t\t\t<div class="film-member-photo">${m.photo ? `<img data-src="${attr(asset(m.photo))}" alt="${attr(m.name)}">` : ''}</div>`,
-			`\t\t\t\t<span class="film-member-name">${esc(m.name)}</span>`,
-			m.role ? `\t\t\t\t<span class="film-member-role">${esc(m.role)}</span>` : '',
-			'\t\t\t</div>'));
+	// last scene: the founding members photo from the Our Board page, whole, with every board member's name under it
+	const hearts = (board && board.hearts) || {};
+	if (b.show !== false && (hearts.photo || members.length)) {
+		out.push('\t<div class="film-slide film-board" data-dur="11500" aria-hidden="true">', ...text(b), '\t\t<div class="film-founders">');
+		if (hearts.photo) out.push(`\t\t\t<div class="film-founders-frame" style="aspect-ratio:${photoRatio(hearts.photo)};--fr:${photoRatio(hearts.photo)}"><img data-src="${attr(asset(hearts.photo))}" alt="${attr(hearts.photoAlt || '')}"></div>`);
+		if (members.length) out.push(`\t\t\t<p class="film-names">${members.map((m) => `<span>${esc(m.name)}</span>`).join('')}</p>`);
 		out.push('\t\t</div>', '\t</div>');
 	}
-	if (video) out.push('\t<div class="film-slide film-video film-outro" data-dur="9000" aria-hidden="true">', `\t\t<video data-src="${video}" muted playsinline preload="none" aria-hidden="true"></video>`, '\t</div>');
+	if (video) out.push('\t<div class="film-slide film-video film-outro" data-dur="9000" aria-hidden="true">', `\t\t<video data-src="${video}" muted playsinline preload="none" aria-hidden="true"></video>`, `\t\t<video class="film-vbg" data-src="${video}" muted playsinline preload="none" aria-hidden="true"></video>`, '\t</div>');
 	out.push(
 		'\t<div class="film-leak" aria-hidden="true"></div>',
 		'\t<canvas class="film-fx" aria-hidden="true"></canvas>',

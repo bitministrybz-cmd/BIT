@@ -83,8 +83,12 @@
             "alt": "Three friends smiling together on the building site"
           },
           {
-            "image": "/assets/images/story/group-in-the-field.jpg",
-            "alt": "A group of friends standing together by the field"
+            "image": "/assets/images/story/dump-truck.jpg",
+            "alt": "A truck bringing white fill along the new road"
+          },
+          {
+            "image": "/assets/images/story/road-grader.jpg",
+            "alt": "A grader levelling the white ground"
           }
         ]
       },
@@ -119,6 +123,25 @@
           {
             "image": "/assets/images/story/building-walls-and-roof.jpg",
             "alt": "Board members and friends building the walls and roof of the house"
+          }
+        ]
+      },
+      {
+        "label": "Building",
+        "heading": "Strong walls, solid floors",
+        "text": "Concrete poured, blocks raised and every wall finished with care.",
+        "photos": [
+          {
+            "image": "/assets/images/story/pouring-concrete-floor.jpg",
+            "alt": "Friends pouring the concrete floor"
+          },
+          {
+            "image": "/assets/images/story/raising-block-walls.jpg",
+            "alt": "Raising the block walls"
+          },
+          {
+            "image": "/assets/images/story/plastering-block-wall.jpg",
+            "alt": "Plastering a block wall smooth"
           }
         ]
       },
@@ -196,12 +219,16 @@
         "text": "Our founding members cut the ribbon and opened the doors.",
         "photos": [
           {
-            "image": "/assets/images/story/opening-ceremony.jpg",
-            "alt": "Guests gathered under a tent for the opening ceremony"
-          },
-          {
             "image": "/assets/images/story/ribbon-cutting.jpg",
             "alt": "The founding members cutting the ribbon"
+          },
+          {
+            "image": "/assets/images/story/opening-worship.jpg",
+            "alt": "Friends and guests worshipping together under the tent on opening day"
+          },
+          {
+            "image": "/assets/images/story/opening-ceremony.jpg",
+            "alt": "Guests gathered under a tent for the opening ceremony"
           }
         ]
       },
@@ -241,13 +268,83 @@
             "alt": "Young plants in the nursery"
           }
         ]
+      },
+      {
+        "label": "From the soil",
+        "heading": "Growing our own food",
+        "text": "Beds planted, tended and harvested together.",
+        "photos": [
+          {
+            "image": "/assets/images/story/shade-nursery.jpg",
+            "alt": "Seedlings growing in the shade nursery"
+          },
+          {
+            "image": "/assets/images/story/tomato-rows.jpg",
+            "alt": "Rows of young plants in the garden"
+          },
+          {
+            "image": "/assets/images/story/cherry-tomatoes.jpg",
+            "alt": "Fruit ripening on the vine"
+          },
+          {
+            "image": "/assets/images/story/cilantro-bed.jpg",
+            "alt": "A green bed of fresh herbs"
+          },
+          {
+            "image": "/assets/images/story/sweet-potatoes.jpg",
+            "alt": "A fresh harvest from the garden"
+          },
+          {
+            "image": "/assets/images/story/cassava.jpg",
+            "alt": "Tall plants growing in the field"
+          },
+          {
+            "image": "/assets/images/story/papaya-tree.jpg",
+            "alt": "Fruit growing on a young tree"
+          },
+          {
+            "image": "/assets/images/story/melon-harvest.jpg",
+            "alt": "A harvest gathered from the field"
+          }
+        ]
+      },
+      {
+        "label": "Learning by doing",
+        "heading": "Skills for a new start",
+        "text": "Welding and woodwork, one project at a time.",
+        "photos": [
+          {
+            "image": "/assets/images/story/welded-chair-frames.jpg",
+            "alt": "Welded chair frames ready for finishing"
+          },
+          {
+            "image": "/assets/images/story/bunk-bed-frame.jpg",
+            "alt": "A welded bunk bed frame"
+          },
+          {
+            "image": "/assets/images/story/steel-wood-chair.jpg",
+            "alt": "A finished chair of steel and wood"
+          },
+          {
+            "image": "/assets/images/story/plant-stands.jpg",
+            "alt": "Wooden plant stands"
+          },
+          {
+            "image": "/assets/images/story/wooden-shelves.jpg",
+            "alt": "Handmade wooden shelves"
+          },
+          {
+            "image": "/assets/images/story/three-tier-shelf.jpg",
+            "alt": "A three tier wooden shelf"
+          }
+        ]
       }
     ],
     "board": {
       "show": true,
-      "label": "Our board",
-      "heading": "The hearts behind the house",
-      "text": "Five people who chose to believe, and keep believing, in every life that comes through the door."
+      "label": "Our founding members",
+      "heading": "",
+      "text": ""
     }
   },
   "question": {

@@ -79,7 +79,7 @@ function filmPreview(props, f) {
           return h("img", { key: k, src: img(props, ph.image), alt: ph.alt || "", style: { width: "72px", height: "54px", objectFit: "cover", borderRadius: "6px" } });
         })));
     }),
-    f.board && f.board.show !== false ? h("p", { style: { marginTop: "10px", fontSize: ".9rem" } }, "Last scene: " + (f.board.heading || "the board") + " (photos from the Our Board page).") : null);
+    f.board && f.board.show !== false ? h("p", { style: { marginTop: "10px", fontSize: ".9rem" } }, "Last scene: " + (f.board.label || f.board.heading || "the board") + ", the founding members photo and the names from the Our Board page.") : null);
 }
 /* ---------- Homepage ---------- */
 var HomePreview = createClass({

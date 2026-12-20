@@ -644,17 +644,82 @@ function initHeroFilm() {
 	const slides = Array.from(film.querySelectorAll('.film-slide'));
 	const N = slides.length;
 	if (!N) return;
-	const intro = film.querySelector('.film-intro video');
+	const intro = film.querySelector('.film-intro video:not(.film-vbg)');
 	const outroSlide = film.querySelector('.film-outro');
-	const outro = outroSlide && outroSlide.querySelector('video');
+	const outro = outroSlide && outroSlide.querySelector('video:not(.film-vbg)');
+	// the soft full-frame copy behind each logo video follows the main one
+	film.querySelectorAll('.film-vbg').forEach((bg) => {
+		const v = bg.parentNode.querySelector('video:not(.film-vbg)');
+		const follow = () => { if (bg.readyState >= 1 && Math.abs(bg.currentTime - v.currentTime) > 0.25) bg.currentTime = v.currentTime; };
+		v.addEventListener('play', () => { follow(); bg.play().catch(() => {}); });
+		v.addEventListener('pause', () => bg.pause());
+		v.addEventListener('seeked', follow);
+		v.addEventListener('ended', () => bg.pause());
+	});
 	const bar = film.querySelector('.film-bar i');
 	const leak = film.querySelector('.film-leak');
 	const playBtn = film.querySelector('.film-play');
 	const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', PLAY = '<path d="M7 4v16l13-8z"/>';
 	const OUTRO_TAIL = 4.5; // seconds of the logo video replayed at the end
-	const PATHS = [[1.04, 1.16, -2, 2, 1, -1], [1.16, 1.04, 2, -2, -1, 1], [1.05, 1.18, 1.5, -1.5, 2, -1], [1.18, 1.06, -1.5, 1, -1.5, 1.5], [1.06, 1.15, 0, 0, 2, -2], [1.15, 1.05, -2.5, 2, 0, 0]];
+	// gentle drift of each whole frame (the photo inside is never zoomed or cut): [scale from, to, x from, to, y from, to] in px
+	const PATHS = [[1, 1.035, -4, 4, 2, -2], [1.035, 1, 4, -4, -2, 2], [1, 1.03, 3, -3, 3, -2], [1.03, 1, -3, 2, -2, 3], [1, 1.035, 0, 0, 3, -3], [1.035, 1, -4, 3, 0, 0]];
 	let n = 0;
-	film.querySelectorAll('.film-card img').forEach((img) => { img.kb = PATHS[n++ % PATHS.length]; });
+	film.querySelectorAll('.film-card').forEach((c) => { c.kb = PATHS[n++ % PATHS.length]; });
+
+	/* Lay out each scene's frames so every photo shows whole and nothing overlaps. Tries every way of
+	   splitting the photos, in order, into rows, and keeps the one that shows the photos biggest. */
+	function layout(box) {
+		const cards = Array.from(box.querySelectorAll('.film-card'));
+		const W = box.clientWidth, H = box.clientHeight;
+		if (!cards.length || !W || !H) return;
+		const ar = cards.map((c) => +c.dataset.ar || 1.333);
+		const pad = parseFloat(getComputedStyle(cards[0]).paddingLeft) || 0;
+		const gap = Math.max(12, Math.round(W * 0.03));
+		const N = cards.length;
+		let best = null;
+		for (let mask = 0; mask < 1 << (N - 1); mask++) {
+			const rows = [[0]];
+			for (let i = 1; i < N; i++) (mask >> (i - 1)) & 1 ? rows.push([i]) : rows[rows.length - 1].push(i);
+			if (rows.some((r) => r.length > 4)) continue;
+			let hs = rows.map((r) => (W - gap * (r.length - 1) - 2 * pad * r.length) / r.reduce((t, i) => t + ar[i], 0));
+			const fixed = rows.length * 2 * pad + gap * (rows.length - 1);
+			const sum = hs.reduce((t, h) => t + h, 0);
+			if (sum + fixed > H) hs = hs.map((h) => (h * (H - fixed)) / sum);
+			if (hs.some((h) => h <= 0)) continue;
+			const area = rows.reduce((t, r, k) => t + r.reduce((u, i) => u + hs[k] * hs[k] * ar[i], 0), 0);
+			if (!best || area > best.area * 1.0001) best = { rows, hs, area };
+		}
+		if (!best) return;
+		// leave a little room so the photos can sit at staggered heights, some higher and some lower
+		const stagger = Math.round(H * 0.05);
+		let totalH = best.hs.reduce((t, h) => t + h + 2 * pad, 0) + gap * (best.rows.length - 1);
+		if (H - totalH < stagger * 2) {
+			const fit = (H - stagger * 2 - best.rows.length * 2 * pad - gap * (best.rows.length - 1)) / best.hs.reduce((t, h) => t + h, 0);
+			best.hs = best.hs.map((h) => h * Math.min(1, fit));
+			totalH = best.hs.reduce((t, h) => t + h + 2 * pad, 0) + gap * (best.rows.length - 1);
+		}
+		// spare height goes between the rows; each photo then moves up or down within that space, never into another
+		const R = best.rows.length, spare = Math.max(0, H - totalH);
+		const between = R > 1 ? spare / (R + 1) : 0;
+		const room = R > 1 ? Math.max(0, Math.min(stagger, (gap + between) / 2 - 3, between)) : Math.min(stagger, spare / 2);
+		let y = R > 1 ? between : spare / 2, flip = 0;
+		best.rows.forEach((r, k) => {
+			const h = best.hs[k];
+			const rowW = r.reduce((t, i) => t + h * ar[i] + 2 * pad, 0) + gap * (r.length - 1);
+			let x = (W - rowW) / 2;
+			r.forEach((i) => {
+				const w = h * ar[i];
+				const dy = r.length > 1 ? (flip++ % 2 ? room : -room) : 0;
+				Object.assign(cards[i].style, { left: x + 'px', top: y + dy + 'px', width: w + 2 * pad + 'px', height: h + 2 * pad + 'px' });
+				x += w + 2 * pad + gap;
+			});
+			y += h + 2 * pad + gap + between;
+		});
+	}
+	const layoutAll = () => film.querySelectorAll('.film-photos').forEach(layout);
+	layoutAll();
+	if ('ResizeObserver' in window) new ResizeObserver(layoutAll).observe(film);
+	else window.addEventListener('resize', layoutAll);
 	let idx = 0, prev = -1, elapsed = 0, playing = true, userPaused = false, inView = true, last = performance.now();
 
 	const dur = (i) => +slides[i].dataset.dur || 10000;
@@ -704,9 +769,10 @@ function initHeroFilm() {
 	function kb(s, t) {
 		if (still) return;
 		const e = ease(Math.max(0, Math.min(1, t)));
-		s.querySelectorAll('.film-card img').forEach((img) => {
-			const [s0, s1, x0, x1, y0, y1] = img.kb;
-			img.style.transform = `scale(${lerp(s0, s1, e).toFixed(4)}) translate(${lerp(x0, x1, e).toFixed(3)}%, ${lerp(y0, y1, e).toFixed(3)}%)`;
+		s.querySelectorAll('.film-card').forEach((c) => {
+			const [s0, s1, x0, x1, y0, y1] = c.kb;
+			c.style.scale = lerp(s0, s1, e).toFixed(4);
+			c.style.translate = `${lerp(x0, x1, e).toFixed(2)}px ${lerp(y0, y1, e).toFixed(2)}px`;
 		});
 	}
 

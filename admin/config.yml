@@ -195,12 +195,12 @@ collections:
               - label: "Board Scene"
                 name: "board"
                 widget: "object"
-                hint: "The last scene shows every board member together, using the photos, names and roles from the Our Board page."
+                hint: "The last scene shows the founding members photo from the bottom of the Our Board page, whole, with every board member's name listed under it. Change that photo or the names on the Our Board page."
                 fields:
                   - { label: "Show the board scene?", name: "show", widget: "boolean", default: true }
-                  - { label: "Small Line", name: "label", widget: "string", required: false }
-                  - { label: "Heading", name: "heading", widget: "string" }
-                  - { label: "Text", name: "text", widget: "text", required: false }
+                  - { label: "Small Line", name: "label", widget: "string", required: false, hint: "Small capital letters above the photo, e.g. Our founding members." }
+                  - { label: "Heading", name: "heading", widget: "string", required: false, hint: "Optional. Leave empty to show only the small line, the photo and the names." }
+                  - { label: "Text", name: "text", widget: "text", required: false, hint: "Optional. One short sentence." }
           - label: "Question Band (dark)"
             name: "question"
             widget: "object"
