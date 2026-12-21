@@ -298,7 +298,7 @@ function initSubMenus(menu) {
 	// Close the mobile menu after choosing a section link on the same page (e.g. /entrepreneurship/#woodworking).
 	menu.addEventListener('click', (e) => {
 		const a = e.target.closest('a[href*="#"]');
-		if (!a || window.innerWidth > 960) return;
+		if (!a || window.innerWidth > 1080) return;
 		menu.classList.remove('is-open');
 		const t = document.getElementById('nav-toggle');
 		if (t) t.setAttribute('aria-expanded', 'false');

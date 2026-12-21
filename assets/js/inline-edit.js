@@ -159,8 +159,12 @@
 		var full = el('a', 'bit-edit-full', 'Photos and lists: full editor');
 		var entry = meta('cms-entry');
 		full.href = (window.BIT_SITE_ROOT || '/') + 'admin/' + (entry ? '#/collections/' + entry : '');
+		var history = el('button', 'bit-edit-history', 'History');
+		history.type = 'button';
+		history.addEventListener('click', openHistory);
 		bar.appendChild(msg);
 		var actions = el('div', 'bit-edit-actions');
+		actions.appendChild(history);
 		actions.appendChild(full);
 		actions.appendChild(cancel);
 		actions.appendChild(save);
@@ -284,6 +288,150 @@
 		document.body.appendChild(t);
 		setTimeout(function () { t.remove(); }, 7000);
 	}
+
+	/* ---------- History: every save is kept on GitHub; any earlier version can be put back ----------
+	   Restoring never deletes anything: it saves the old words again as a NEW version, so a restore
+	   can itself be undone from this same list. */
+	var COMMITS = 'https://api.github.com/repos/' + REPO + '/commits';
+	var panel = null;
+
+	function when(iso) {
+		var d = new Date(iso);
+		return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) +
+			' at ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+	}
+
+	function fileAt(file, sha) {
+		return api(API + file + '?ref=' + sha).then(function (got) { return JSON.parse(fromBase64(got.content)); })
+			.catch(function (e) { if (e.status === 404) return {}; throw e; });
+	}
+
+	/* Every piece of text in the file, by its place: {"hero.heading": "It all began...", ...} */
+	function texts(obj, base, out) {
+		out = out || {};
+		if (typeof obj === 'string') { out[base] = obj; return out; }
+		if (obj && typeof obj === 'object') {
+			Object.keys(obj).forEach(function (k) { texts(obj[k], Array.isArray(obj) ? base + '[' + k + ']' : (base ? base + '.' + k : k), out); });
+		}
+		return out;
+	}
+
+	function differences(before, after) {
+		var a = texts(before, ''), b = texts(after, '');
+		var keys = Object.keys(a).concat(Object.keys(b).filter(function (k) { return !(k in a); }));
+		return keys.filter(function (k) { return a[k] !== b[k]; }).map(function (k) { return { before: a[k], after: b[k] }; });
+	}
+
+	function closeHistory() { if (panel) { panel.remove(); panel = null; } }
+
+	function openHistory() {
+		closeHistory();
+		var file = meta('cms-data');
+		panel = el('div', 'bit-history');
+		panel.setAttribute('role', 'dialog');
+		panel.setAttribute('aria-label', 'Page history');
+		var card = el('div', 'bit-history-card');
+		var head = el('div', 'bit-history-head');
+		head.appendChild(el('h2', '', 'History of this page'));
+		var x = el('button', 'bit-history-close', 'Close');
+		x.type = 'button';
+		x.addEventListener('click', closeHistory);
+		head.appendChild(x);
+		card.appendChild(head);
+		card.appendChild(el('p', 'bit-history-intro', 'Every save is kept. Press Restore to put this page back the way it was at that time. Nothing is ever deleted: a restore is saved as a new version, so you can undo it here too.'));
+		var list = el('ol', 'bit-history-list');
+		var status = el('p', 'bit-history-status', 'Loading…');
+		card.appendChild(status);
+		card.appendChild(list);
+		panel.appendChild(card);
+		panel.addEventListener('click', function (e) { if (e.target === panel) closeHistory(); });
+		document.body.appendChild(panel);
+
+		api(COMMITS + '?sha=' + BRANCH + '&per_page=30&path=' + encodeURIComponent(file)).then(function (commits) {
+			status.remove();
+			if (!commits.length) { list.appendChild(el('li', '', 'No saved versions yet.')); return; }
+			commits.forEach(function (c, i) {
+				var li = el('li', 'bit-history-item');
+				var who = (c.commit.author && c.commit.author.name) || (c.author && c.author.login) || 'Someone';
+				var top = el('div', 'bit-history-top');
+				var info = el('div');
+				info.appendChild(el('strong', '', when(c.commit.author.date)));
+				info.appendChild(el('span', 'bit-history-who', ' by ' + who + (i === 0 ? ' (what the page shows now)' : '')));
+				info.appendChild(el('p', 'bit-history-msg', c.commit.message.split('\n')[0]));
+				top.appendChild(info);
+				var btns = el('div', 'bit-history-btns');
+				var show = el('button', 'bit-history-show', 'What changed');
+				show.type = 'button';
+				btns.appendChild(show);
+				if (i > 0) {
+					var restore = el('button', 'bit-history-restore', 'Restore');
+					restore.type = 'button';
+					restore.addEventListener('click', function () { restoreVersion(file, c, restore); });
+					btns.appendChild(restore);
+				}
+				top.appendChild(btns);
+				li.appendChild(top);
+				var box = el('div', 'bit-history-diff');
+				box.hidden = true;
+				li.appendChild(box);
+				show.addEventListener('click', function () {
+					if (!box.hidden) { box.hidden = true; return; }
+					box.hidden = false;
+					if (box.dataset.loaded) return;
+					box.textContent = 'Loading…';
+					var parent = c.parents && c.parents[0] && c.parents[0].sha;
+					Promise.all([parent ? fileAt(file, parent) : Promise.resolve({}), fileAt(file, c.sha)]).then(function (v) {
+						box.textContent = '';
+						box.dataset.loaded = '1';
+						var d = differences(v[0], v[1]);
+						if (!d.length) { box.appendChild(el('p', '', 'No words changed in this save (it may have changed a photo, a link or a setting).')); return; }
+						d.slice(0, 12).forEach(function (ch) {
+							var row = el('div', 'bit-history-change');
+							row.appendChild(el('p', 'bit-history-before', ch.before === undefined ? '(new)' : ch.before || '(empty)'));
+							row.appendChild(el('p', 'bit-history-after', ch.after === undefined ? '(removed)' : ch.after || '(empty)'));
+							box.appendChild(row);
+						});
+						if (d.length > 12) box.appendChild(el('p', '', 'and ' + (d.length - 12) + ' more changes.'));
+					}).catch(function () { box.textContent = 'Could not load the changes. Check your internet connection.'; });
+				});
+				list.appendChild(li);
+			});
+		}).catch(function (e) {
+			status.textContent = e.status === 401 ? 'Your login has expired. Open the full editor, log in again, then come back.' : 'Could not load the history. Check your internet connection.';
+		});
+	}
+
+	function restoreVersion(file, c, btn) {
+		var label = when(c.commit.author.date);
+		if (editing && changed().length && !confirm('You have changes on this page that are not saved. Restoring will throw them away. Continue?')) return;
+		if (!confirm('Put this page back the way it was on ' + label + '?\n\nThe current version stays in History, so you can undo this.')) return;
+		btn.disabled = true;
+		btn.textContent = 'Restoring…';
+		fileAt(file, c.sha).then(function (old) {
+			return api(API + file + '?ref=' + BRANCH).then(function (cur) {
+				var title = (document.title.split('|')[0] || 'page').trim();
+				return api(API + file, {
+					method: 'PUT',
+					body: JSON.stringify({
+						message: 'Restore ' + title + ' to the version from ' + label,
+						content: toBase64(JSON.stringify(old, null, 2) + '\n'),
+						sha: cur.sha,
+						branch: BRANCH
+					})
+				});
+			});
+		}).then(function () {
+			closeHistory();
+			if (editing) { fields.forEach(function (f) { f.el.innerHTML = f.html; }); stop(); }
+			showToast('Restored to the version from ' + label + '. The live page updates in about 1 to 2 minutes.');
+		}).catch(function (e) {
+			btn.disabled = false;
+			btn.textContent = 'Restore';
+			alert(e.status === 403 || e.status === 404 ? 'Your GitHub account is not allowed to change this website.' : 'Not restored: ' + e.message + '. Please try again.');
+		});
+	}
+
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeHistory(); });
 
 	window.addEventListener('beforeunload', function (e) {
 		if (editing && changed().length) { e.preventDefault(); e.returnValue = ''; }

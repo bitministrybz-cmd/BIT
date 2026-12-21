@@ -118,9 +118,11 @@
     var files = input.files;
     if (!files || files.length === 0) return;
 
-    // Only intercept image-picking inputs (Decap's file/document widget
-    // uses this same input type but a different `accept` value).
-    if ((input.accept || "").indexOf("image") === -1) return;
+    // Only intercept when at least one chosen file is a photo. (Checking the
+    // input's `accept` value is not enough: the main "Media" page's Upload
+    // button accepts any file type, and photos uploaded there must shrink too.)
+    var anyImage = Array.prototype.some.call(files, function (f) { return f.type && f.type.indexOf("image/") === 0; });
+    if (!anyImage) return;
 
     // This is our own synthetic re-fire (see below) — let it pass through to
     // Decap untouched. A flag is used instead of marking the file itself,

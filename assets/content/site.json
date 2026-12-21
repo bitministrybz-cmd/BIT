@@ -9,9 +9,7 @@
       { "label": "About Us", "href": "/about/" },
       { "label": "Our Story", "href": "/our-story/" },
       { "label": "Our Mission", "href": "/mission/" },
-      { "label": "Our Board", "href": "/board/" },
-      { "label": "Events", "href": "/events/" },
-      { "label": "Gallery", "href": "/gallery/" }
+      { "label": "Our Board", "href": "/board/" }
     ] },
     { "label": "Programs", "href": "/programs/", "children": [
       { "label": "Overview", "href": "/programs/" },
@@ -26,6 +24,10 @@
       { "label": "Apply for Housing", "href": "/apply/" },
       { "label": "House Policies", "href": "/admissions/#policies" },
       { "label": "Questions", "href": "/admissions/#faq" }
+    ] },
+    { "label": "Events", "href": "/events/", "children": [
+      { "label": "Events", "href": "/events/" },
+      { "label": "Gallery", "href": "/gallery/" }
     ] },
     { "label": "Get Involved", "href": "/get-involved/", "children": [
       { "label": "Ways to Help", "href": "/get-involved/" },

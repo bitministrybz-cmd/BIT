@@ -8,7 +8,7 @@
    All page styles live in this one file so the CMS preview (admin/preview-
    templates.js loads this file) always matches the live pages.
    Keep the class hooks used by assets/js/main.js.
-   Breakpoints: 1120 (compact menu) / 1024 / 960 (menu collapses; was 860 before the drop-down menu was added) / 768 (columns stack) / 420.
+   Breakpoints: 1120 (compact menu) / 1080 (menu collapses; was 960 before Events returned to the menu, 860 before the drop-down menu was added) / 768 (columns stack) / 420.
    ========================================================================== */
 
 :root {
@@ -98,7 +98,7 @@ p + p { margin-top: 1em; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
 	.nav-toggle { display: block; }
 	.nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 20px; box-shadow: var(--shadow-soft); }
 	.nav-menu.is-open { display: flex; }
@@ -319,9 +319,9 @@ p + p { margin-top: 1em; }
 .sub-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* keeps the menu open while the pointer moves down */
 .sub-menu a { padding: 9px 14px; border-radius: 6px; white-space: nowrap; font-size: .95rem; }
 .sub-menu a:hover, .sub-menu a[aria-current="page"] { background: var(--cream); }
-@media (hover: hover) and (min-width: 961px) { .has-sub:hover > .sub-menu { opacity: 1; visibility: visible; transform: none; } }
+@media (hover: hover) and (min-width: 1081px) { .has-sub:hover > .sub-menu { opacity: 1; visibility: visible; transform: none; } }
 .has-sub:focus-within > .sub-menu, .has-sub.is-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
 	.nav-menu.is-open { max-height: calc(100vh - 80px); overflow-y: auto; }
 	.nav-menu .has-sub { display: grid; grid-template-columns: 1fr 52px; align-items: stretch; }
 	.nav-menu .has-sub > a { padding-right: 8px; }
@@ -475,9 +475,9 @@ p + p { margin-top: 1em; }
 	.lightbox-thumbs button { width: 56px; height: 42px; }
 }
 .has-sub.force-closed:not(.is-open) > .sub-menu { opacity: 0; visibility: hidden; }
-@media (max-width: 960px) { .has-sub.force-closed:not(.is-open) > .sub-menu { display: none; } }
+@media (max-width: 1080px) { .has-sub.force-closed:not(.is-open) > .sub-menu { display: none; } }
 /* Between tablet and wide desktop the longer menu is set a little tighter so it stays on one line. */
-@media (min-width: 961px) and (max-width: 1120px) {
+@media (min-width: 1081px) and (max-width: 1260px) {
 	.site-nav { gap: 14px; }
 	.nav-menu { gap: 0; }
 	.nav-menu a { padding: 8px 9px; font-size: .93rem; }
@@ -874,9 +874,9 @@ p + p { margin-top: 1em; }
 .nav-menu a { white-space: nowrap; }
 .brand { flex-shrink: 0; }
 .brand-text, .brand-name, .brand-eyebrow, .brand-sub { white-space: nowrap; }
-@media (min-width: 961px) { .site-nav { max-width: 1340px; } .nav-menu .has-sub > a { padding-right: 4px; } .sub-toggle { width: 24px; } }
-@media (min-width: 961px) and (max-width: 1279px) { .brand-sub { display: none; } }
-@media (min-width: 961px) and (max-width: 1100px) {
+@media (min-width: 1081px) { .site-nav { max-width: 1340px; } .nav-menu .has-sub > a { padding-right: 4px; } .sub-toggle { width: 24px; } }
+@media (min-width: 1081px) and (max-width: 1279px) { .brand-sub { display: none; } }
+@media (min-width: 1081px) and (max-width: 1100px) {
 	.site-nav { gap: 14px; }
 	.nav-menu { gap: 0; }
 	.nav-menu a { padding: 8px 10px; font-size: .95rem; }
@@ -1026,7 +1026,7 @@ p + p { margin-top: 1em; }
 .apply-success { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 48px 36px; text-align: center; box-shadow: var(--shadow-soft); }
 .apply-success .icon { margin: 0 auto 16px; }
 .apply-success p { margin: 14px auto 26px; max-width: 560px; }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
 	.apply-layout { grid-template-columns: 1fr; }
 	.apply-side { position: static; }
 }
@@ -1056,7 +1056,7 @@ p + p { margin-top: 1em; }
 .ent-steps h3 { margin-bottom: 22px; }
 .ent-steps .path-num { box-shadow: 0 0 0 6px var(--cream); }
 .ent-steps .path-step h3 { margin: 10px 0 6px; }
-@media (max-width: 960px) { #entrepreneurship .two-col { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 1080px) { #entrepreneurship .two-col { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 520px) { .ent-routes { grid-template-columns: 1fr; } .ent-steps { padding: 26px 22px; } }
 
 /* Admissions: soft note under Who we serve (the house is for men). */
@@ -1101,3 +1101,37 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-edit-full { color: #fff; opacity: .85; font-size: .88rem; margin-right: 6px; }
 .bit-edit-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 210; background: var(--slate); color: #fff; padding: 14px 22px; border-radius: 12px; box-shadow: var(--shadow); font-weight: 700; max-width: calc(100% - 32px); }
 @media print { .bit-edit-bar, .bit-edit-toast { display: none; } }
+
+/* Gallery photos fit their tile automatically: the whole photo is shown (no one cut off), and any
+   leftover space is filled with a soft blurred copy of the same photo. --photo is set by build.js. */
+.gallery-item a, .stage-photo a { position: relative; isolation: isolate; overflow: hidden; background: var(--sage-soft); }
+.gallery-item a::before, .stage-photo a::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: var(--photo) center / cover no-repeat; filter: blur(18px) saturate(1.05); opacity: .6; }
+.gallery-item img { object-fit: contain; }
+.stage-photo img { object-fit: contain; }
+
+/* Page history (inline-edit.js), only for logged-in editors. */
+.bit-edit-history { background: rgba(255,255,255,.15); color: #fff; }
+.bit-history { position: fixed; inset: 0; z-index: 220; background: rgba(30, 36, 40, .55); display: flex; justify-content: flex-end; }
+.bit-history-card { background: var(--paper, #fbf8f3); width: min(560px, 100%); height: 100%; overflow-y: auto; padding: 26px 26px 40px; box-shadow: -10px 0 40px rgba(0,0,0,.2); color: var(--ink); }
+.bit-history-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bit-history-head h2 { margin: 0; font-size: 1.6rem; }
+.bit-history-close { border: 0; background: var(--slate); color: #fff; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.bit-history-intro { color: var(--muted); font-size: .95rem; margin: 10px 0 18px; }
+.bit-history-list { list-style: none; margin: 0; padding: 0; }
+.bit-history-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.bit-history-item:first-child { border-color: var(--sage); }
+.bit-history-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.bit-history-who { color: var(--muted); }
+.bit-history-msg { margin: 4px 0 0; font-size: .9rem; color: var(--muted); }
+.bit-history-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.bit-history-btns button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; color: var(--slate); }
+.bit-history-btns .bit-history-restore { background: var(--heart); border-color: var(--heart); color: #fff; }
+.bit-history-btns button:disabled { opacity: .6; cursor: wait; }
+.bit-history-diff { margin-top: 12px; font-size: .9rem; }
+.bit-history-change { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+.bit-history-change p { margin: 2px 0; padding: 4px 8px; border-radius: 6px; }
+.bit-history-before { background: #fbe9e7; text-decoration: line-through; color: #7a2d25; }
+.bit-history-before::before { content: 'Before: '; font-weight: 700; text-decoration: none; display: inline-block; margin-right: 4px; }
+.bit-history-after { background: #e8efe6; color: #2f4a36; }
+.bit-history-after::before { content: 'After: '; font-weight: 700; }
+@media print { .bit-history { display: none; } }

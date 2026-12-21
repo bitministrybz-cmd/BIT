@@ -403,6 +403,14 @@ const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 // Photo grid. Photos open in a larger view (lightbox in main.js). An item without a photo
 // shows a soft "photo coming soon" tile, so a gallery can be laid out before the photos arrive.
+// Gallery tiles show the WHOLE photo (never cropped, whatever its shape). The space around a tall or
+// wide photo is filled with a soft, blurred copy of the same photo (CSS .gallery-item a::before).
+// The url is written relative to assets/css/main.css, because that is where the browser resolves it.
+const photoFill = (src) => {
+	const v = String(src || '').trim();
+	const u = /^(https?:)?\/\//.test(v) ? v : '../../' + v.replace(/^\//, '');
+	return ` style="--photo:url(${attr(JSON.stringify(u))})"`;
+};
 const gallery = (list, fallbackIcon, group) => {
 	const items = Array.isArray(list) ? list : [];
 	if (!items.length) return [];
@@ -411,7 +419,7 @@ const gallery = (list, fallbackIcon, group) => {
 		...items.map((g) => (g.image
 			? [
 				'\t<figure class="gallery-item">',
-				`\t\t<a href="${attr(asset(g.image))}" data-lightbox="${attr(group)}"${g.caption ? ` data-caption="${attr(g.caption)}"` : ''}>`,
+				`\t\t<a href="${attr(asset(g.image))}" data-lightbox="${attr(group)}"${g.caption ? ` data-caption="${attr(g.caption)}"` : ''}${photoFill(g.image)}>`,
 				`\t\t\t<img src="${attr(asset(g.image))}" alt="${attr(g.alt || g.caption || '')}" loading="lazy">`,
 				'\t\t</a>',
 				g.caption ? `\t\t<figcaption>${esc(g.caption)}</figcaption>` : '',
@@ -913,7 +921,7 @@ const BLOCKS = {
 							`\t\t<div class="stage-photos"${pics.length > 1 ? ' data-crossfade' : ''}>`,
 							...(pics.length ? pics.map((p, k) => [
 								`\t\t\t<figure class="stage-photo${k === 0 ? ' is-active' : ''}">`,
-								`\t\t\t\t<a href="${attr(asset(p.image))}" data-lightbox="${attr(id)}"><img src="${attr(asset(p.image))}" alt="${attr(p.alt || p.caption || '')}" loading="lazy"></a>`,
+								`\t\t\t\t<a href="${attr(asset(p.image))}" data-lightbox="${attr(id)}"${photoFill(p.image)}><img src="${attr(asset(p.image))}" alt="${attr(p.alt || p.caption || '')}" loading="lazy"></a>`,
 								'\t\t\t</figure>'
 							].filter(Boolean).join('\n')) : [`\t\t\t<div class="gallery-placeholder">${icon(c.icon)}</div>`]),
 							'\t\t</div>',
