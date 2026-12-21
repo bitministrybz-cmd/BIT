@@ -869,22 +869,21 @@ p + p { margin-top: 1em; }
    Programs, Admissions and Application pages (added with the Programs and Admissions menus)
    ========================================================================== */
 
-/* The menu has nine entries now: menu words never wrap, the header may use a little more width than
-   the page content, and the tighter spacing is used on every desktop width. Below 1240 px only the house
-   icon of the logo is shown, so everything stays on one line until the phone menu takes over (960 px). */
+/* Header: six menu entries + Donate. Menu words and the logo never wrap; the address line under the
+   logo shows only on wide screens, and between 961 and 1100 px the spacing is a little tighter. */
 .nav-menu a { white-space: nowrap; }
-@media (min-width: 961px) { .site-nav { max-width: 1340px; } }
-@media (min-width: 961px) {
+.brand { flex-shrink: 0; }
+.brand-text, .brand-name, .brand-eyebrow, .brand-sub { white-space: nowrap; }
+@media (min-width: 961px) { .site-nav { max-width: 1340px; } .nav-menu .has-sub > a { padding-right: 4px; } .sub-toggle { width: 24px; } }
+@media (min-width: 961px) and (max-width: 1279px) { .brand-sub { display: none; } }
+@media (min-width: 961px) and (max-width: 1100px) {
 	.site-nav { gap: 14px; }
 	.nav-menu { gap: 0; }
-	.nav-menu a { padding: 8px 8px; font-size: .93rem; }
-	.nav-menu .has-sub > a { padding-right: 1px; }
-	.sub-toggle { width: 22px; margin-right: 2px; }
+	.nav-menu a { padding: 8px 10px; font-size: .95rem; }
 	.nav-menu .nav-cta { margin-left: 6px; }
 	.nav-menu .nav-cta a { padding: 9px 18px; }
-	.brand-sub { display: none; }
+	.brand-name { font-size: 1.4rem; }
 }
-@media (min-width: 961px) and (max-width: 1240px) { .brand-text { display: none; } }
 
 /* ---------- Our Programs: photo cards linking to each program ---------- */
 .intro-body { margin-top: 22px; }

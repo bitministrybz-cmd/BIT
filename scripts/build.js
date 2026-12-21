@@ -1209,6 +1209,12 @@ const BLOCKS = {
 const SLOT_RE = /<!--cms:([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[\d+\])*)(?:\|(\w+))?-->([\s\S]*?)<!--\/cms-->/g;
 const BLOCK_RE = /^([ \t]*)<!--cms-block:([\w-]+)-->[\s\S]*?<!--\/cms-block:\2-->/gm;
 
+const assetVersions = {};
+function assetVersion(p) {
+	if (!assetVersions[p]) assetVersions[p] = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, p))).digest('hex').slice(0, 8);
+	return assetVersions[p];
+}
+
 const indentAll = (text, indent) => text.split('\n').map((l) => (l ? indent + l : l)).join('\n');
 
 function buildPage(page, cfg, cache) {
@@ -1236,6 +1242,9 @@ function buildPage(page, cfg, cache) {
 	cfg.blocks.forEach((name) => {
 		if (!seen.has(name)) throw new Error(`${page}: expected marker <!--cms-block:${name}--> not found in the HTML`);
 	});
+
+	// 1b) Cache busting: main.css / main.js get ?v=<content hash>, so browsers load the new styles after each publish.
+	html = html.replace(/(assets\/(?:css\/main\.css|js\/main\.js))(?:\?v=\w+)?"/g, (m, p) => `${p}?v=${assetVersion(p)}"`);
 
 	// 2) Inline text slots
 	html = html.replace(SLOT_RE, (match, p, filter) => {

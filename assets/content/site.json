@@ -9,14 +9,16 @@
       { "label": "About Us", "href": "/about/" },
       { "label": "Our Story", "href": "/our-story/" },
       { "label": "Our Mission", "href": "/mission/" },
-      { "label": "Our Board", "href": "/board/" }
+      { "label": "Our Board", "href": "/board/" },
+      { "label": "Events", "href": "/events/" },
+      { "label": "Gallery", "href": "/gallery/" }
     ] },
     { "label": "Programs", "href": "/programs/", "children": [
       { "label": "Overview", "href": "/programs/" },
       { "label": "Prison Ministry", "href": "/programs/prison-ministry/" },
       { "label": "Residential Program", "href": "/programs/residential/" },
       { "label": "Skills and Work Training", "href": "/programs/skills-training/" },
-      { "label": "Entrepreneurship", "href": "/programs/#entrepreneurship" },
+      { "label": "Entrepreneurship", "href": "/entrepreneurship/" },
       { "label": "Family Reconnection", "href": "/programs/family/" }
     ] },
     { "label": "Admissions", "href": "/admissions/", "children": [
@@ -25,20 +27,10 @@
       { "label": "House Policies", "href": "/admissions/#policies" },
       { "label": "Questions", "href": "/admissions/#faq" }
     ] },
-    { "label": "Entrepreneurship", "href": "/entrepreneurship/", "children": [
-      { "label": "What Our Men Make", "href": "/entrepreneurship/" },
-      { "label": "Agriculture", "href": "/entrepreneurship/#agriculture" },
-      { "label": "Woodworking", "href": "/entrepreneurship/#woodworking" },
-      { "label": "Masonry", "href": "/entrepreneurship/#masonry" },
-      { "label": "Welding", "href": "/entrepreneurship/#welding" }
-    ] },
-    { "label": "Events", "href": "/events/", "children": [
-      { "label": "Events", "href": "/events/" },
-      { "label": "Gallery", "href": "/gallery/" }
-    ] },
     { "label": "Get Involved", "href": "/get-involved/", "children": [
       { "label": "Ways to Help", "href": "/get-involved/" },
       { "label": "Ways to Give", "href": "/give/" },
+      { "label": "Offer Work or a Project", "href": "/get-involved/#work" },
       { "label": "Opportunities", "href": "/get-involved/#opportunities" },
       { "label": "Resource Center", "href": "/resources/" },
       { "label": "Partners & Supporters", "href": "/partners/" }
