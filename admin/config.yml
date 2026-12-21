@@ -20,6 +20,11 @@ local_backend: true
 media_folder: "assets/images/uploads"
 public_folder: "/assets/images/uploads"
 
+# One simple column: editors only see the boxes they type into, no side-by-side page preview.
+# After saving, they check the real page on the site (or use the "Edit this page" button there).
+editor:
+  preview: false
+
 site_url: https://believeinthem.org
 display_url: https://believeinthem.org
 logo_url: /assets/images/logos/logo-mark.svg
