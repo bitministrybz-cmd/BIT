@@ -5,7 +5,7 @@
   },
   "hero": {
     "eyebrow": "Half Way House · Louisville, Corozal District, Belize",
-    "heading": "Restoring broken lives to build a better society",
+    "heading": "Restoring broken lives to build a better society TEST",
     "text": "Believe in Them is a halfway house for people leaving prison or completing rehab. A place that offers not just shelter, but stability. Not just a bed, but a chance.",
     "primaryLabel": "Ways to Give",
     "primaryLink": "/give/",
@@ -376,10 +376,26 @@
     "label": "What We Provide",
     "heading": "More than a place to stay",
     "items": [
-      { "icon": "house", "title": "Safe transitional housing", "text": "A safe, stable place to live while starting over, completely free: no rent, with food and daily needs provided." },
-      { "icon": "heart", "title": "Emotional and spiritual support", "text": "Encouragement and care for the whole person, not just a roof overhead." },
-      { "icon": "tools", "title": "Skills training and mentorship", "text": "Guidance and practical skills that prepare residents for work and independence." },
-      { "icon": "people", "title": "Assistance with community reintegration", "text": "A bridge between old patterns and a new life in the community." }
+      {
+        "icon": "house",
+        "title": "Safe transitional housing",
+        "text": "A safe, stable place to live while starting over, completely free: no rent, with food and daily needs provided."
+      },
+      {
+        "icon": "heart",
+        "title": "Emotional and spiritual support",
+        "text": "Encouragement and care for the whole person, not just a roof overhead."
+      },
+      {
+        "icon": "tools",
+        "title": "Skills training and mentorship",
+        "text": "Guidance and practical skills that prepare residents for work and independence."
+      },
+      {
+        "icon": "people",
+        "title": "Assistance with community reintegration",
+        "text": "A bridge between old patterns and a new life in the community."
+      }
     ]
   },
   "story": {
@@ -400,10 +416,22 @@
     "heading": "Your support can make a life-changing difference",
     "intro": "By contributing, you're not just meeting physical needs. You're planting seeds of hope. You're helping to:",
     "items": [
-      { "icon": "house", "text": "Expand our space so we never have to turn anyone away." },
-      { "icon": "bed", "text": "Provide beds, clothing and food for people who arrive from prison, rehab or a broken home with almost nothing." },
-      { "icon": "tools", "text": "Offer skills training and mentorship to prepare residents for jobs and independence." },
-      { "icon": "sprout", "text": "Create a safe, stable environment where healing can truly begin." }
+      {
+        "icon": "house",
+        "text": "Expand our space so we never have to turn anyone away."
+      },
+      {
+        "icon": "bed",
+        "text": "Provide beds, clothing and food for people who arrive from prison, rehab or a broken home with almost nothing."
+      },
+      {
+        "icon": "tools",
+        "text": "Offer skills training and mentorship to prepare residents for jobs and independence."
+      },
+      {
+        "icon": "sprout",
+        "text": "Create a safe, stable environment where healing can truly begin."
+      }
     ],
     "closing": "Every act of generosity, big or small, helps restore dignity, rebuild confidence and rewrite someone's story."
   },
@@ -413,9 +441,27 @@
     "heading": "Stand with us",
     "intro": "Whether monthly, one-time or in-kind, there is a way for everyone to be part of this vision.",
     "cards": [
-      { "icon": "bank", "title": "Bank transfer in Belize", "text": "Give directly to our Atlantic Bank account.", "linkLabel": "See account details", "link": "/give/#bank" },
-      { "icon": "globe", "title": "Give online through EMMC", "text": "Donate by card on the EMMC donation page and choose Belize: Halfway House Ministry.", "linkLabel": "How to give online", "link": "/give/#online" },
-      { "icon": "handshake", "title": "Make a pledge", "text": "Pledge monthly, one-time or in-kind support. Let us know how you'd like to stand with us.", "linkLabel": "Make a pledge", "link": "/give/#pledge" }
+      {
+        "icon": "bank",
+        "title": "Bank transfer in Belize",
+        "text": "Give directly to our Atlantic Bank account.",
+        "linkLabel": "See account details",
+        "link": "/give/#bank"
+      },
+      {
+        "icon": "globe",
+        "title": "Give online through EMMC",
+        "text": "Donate by card on the EMMC donation page and choose Belize: Halfway House Ministry.",
+        "linkLabel": "How to give online",
+        "link": "/give/#online"
+      },
+      {
+        "icon": "handshake",
+        "title": "Make a pledge",
+        "text": "Pledge monthly, one-time or in-kind support. Let us know how you'd like to stand with us.",
+        "linkLabel": "Make a pledge",
+        "link": "/give/#pledge"
+      }
     ]
   },
   "cta": {
