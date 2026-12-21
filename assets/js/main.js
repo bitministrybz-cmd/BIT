@@ -1221,16 +1221,37 @@ function makeApplicationPdf(form, opts, btn) {
 	}).finally(() => { btn.disabled = false; btn.innerHTML = label; });
 }
 
-/* "Edit this page": shown only to someone logged in to the CMS on this browser (Decap keeps the
-   login in localStorage). Opens this page's own entry in the editor. Visitors never see it. */
+/* "Edit this page": shown only to someone logged in to the website editor on this browser (Decap keeps
+   the login in localStorage). It makes this page's words typeable right on the page (assets/js/inline-edit.js,
+   downloaded only for them). Pages without in-page editing get a link to the full editor instead.
+   Visitors never see the button. */
 (() => {
 	let user = null;
 	try { user = localStorage.getItem('decap-cms-user') || localStorage.getItem('netlify-cms-user'); } catch (e) { /* storage blocked */ }
 	if (!user) return;
-	const meta = document.querySelector('meta[name="cms-entry"]');
-	const a = document.createElement('a');
-	a.className = 'cms-edit-button';
-	a.href = SITE_ROOT + 'admin/' + (meta ? '#/collections/' + meta.content : '');
-	a.textContent = meta ? 'Edit this page' : 'Open the editor';
-	document.body.appendChild(a);
+	window.BIT_SITE_ROOT = SITE_ROOT;
+	const entry = document.querySelector('meta[name="cms-entry"]');
+	const data = document.querySelector('meta[name="cms-data"]');
+	if (!data) {
+		const a = document.createElement('a');
+		a.className = 'cms-edit-button';
+		a.href = SITE_ROOT + 'admin/' + (entry ? '#/collections/' + entry.content : '');
+		a.textContent = 'Open the editor';
+		document.body.appendChild(a);
+		return;
+	}
+	const btn = document.createElement('button');
+	btn.type = 'button';
+	btn.className = 'cms-edit-button';
+	btn.textContent = 'Edit this page';
+	btn.addEventListener('click', () => {
+		if (window.BITInlineEditor) { window.BITInlineEditor.start(); return; }
+		btn.disabled = true;
+		const s = document.createElement('script');
+		s.src = SITE_ROOT + 'assets/js/inline-edit.js?t=' + Date.now();
+		s.onload = () => { btn.disabled = false; window.BITInlineEditor.start(); };
+		s.onerror = () => { btn.disabled = false; alert('The editor could not load. Check your internet connection and try again.'); };
+		document.head.appendChild(s);
+	});
+	document.body.appendChild(btn);
 })();

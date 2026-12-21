@@ -303,6 +303,7 @@ collections:
       - file: "assets/content/about.json"
         label: "Our Story page"
         name: "about"
+        preview_path: "our-story/"
         fields:
           - *seo
           - label: "Top Section"
@@ -389,6 +390,7 @@ collections:
       - file: "assets/content/aboutus.json"
         label: "About Us page"
         name: "aboutus"
+        preview_path: "about/"
         fields:
           - *seo
           - label: "Top Section"
@@ -457,6 +459,7 @@ collections:
       - file: "assets/content/mission.json"
         label: "Our Mission page"
         name: "mission"
+        preview_path: "mission/"
         fields:
           - *seo
           - label: "Top Section"
@@ -535,6 +538,7 @@ collections:
       - file: "assets/content/board.json"
         label: "Our Board page"
         name: "board"
+        preview_path: "board/"
         fields:
           - *seo
           - label: "Top Section"
@@ -581,6 +585,7 @@ collections:
       - file: "assets/content/products.json"
         label: "Entrepreneurship page (what our men make)"
         name: "products"
+        preview_path: "entrepreneurship/"
         fields:
           - *seo
           - label: "Top Section"
@@ -673,6 +678,7 @@ collections:
       - file: "assets/content/events.json"
         label: "Events & Gallery page"
         name: "events"
+        preview_path: "events/"
         fields:
           - *seo
           - label: "Top Section"
@@ -740,6 +746,7 @@ collections:
       - file: "assets/content/gallery.json"
         label: "Gallery page"
         name: "gallery"
+        preview_path: "gallery/"
         fields:
           - *seo
           - label: "Top Section"
@@ -802,6 +809,7 @@ collections:
       - file: "assets/content/involved.json"
         label: "Get Involved page"
         name: "involved"
+        preview_path: "get-involved/"
         fields:
           - *seo
           - label: "Top Section"
@@ -951,6 +959,7 @@ collections:
       - file: "assets/content/resources.json"
         label: "Resource Center page"
         name: "resources"
+        preview_path: "resources/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1067,6 +1076,7 @@ collections:
       - file: "assets/content/partners.json"
         label: "Partners & Supporters page"
         name: "partners"
+        preview_path: "partners/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1115,6 +1125,7 @@ collections:
       - file: "assets/content/programs.json"
         label: "Our Programs (overview page)"
         name: "programs"
+        preview_path: "programs/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1239,6 +1250,7 @@ collections:
       - file: "assets/content/residential.json"
         label: "Residential Program"
         name: "residential"
+        preview_path: "programs/residential/"
         fields: &programFields
           - *seo
           - label: "Top Section"
@@ -1372,14 +1384,17 @@ collections:
       - file: "assets/content/prison.json"
         label: "Prison Ministry"
         name: "prison"
+        preview_path: "programs/prison-ministry/"
         fields: *programFields
       - file: "assets/content/skills.json"
         label: "Skills and Work Training"
         name: "skills"
+        preview_path: "programs/skills-training/"
         fields: *programFields
       - file: "assets/content/family.json"
         label: "Family Reconnection"
         name: "family"
+        preview_path: "programs/family/"
         fields: *programFields
 
   # ---------- ADMISSIONS ----------
@@ -1389,6 +1404,7 @@ collections:
       - file: "assets/content/admissions.json"
         label: "Admissions page"
         name: "admissions"
+        preview_path: "admissions/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1518,6 +1534,7 @@ collections:
       - file: "assets/content/apply.json"
         label: "Application page (the form)"
         name: "apply"
+        preview_path: "apply/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1608,6 +1625,7 @@ collections:
       - file: "assets/content/give.json"
         label: "Ways to Give page"
         name: "give"
+        preview_path: "give/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1706,6 +1724,7 @@ collections:
       - file: "assets/content/contact.json"
         label: "Contact page"
         name: "contact"
+        preview_path: "contact/"
         fields:
           - *seo
           - label: "Top Section"
@@ -1766,6 +1785,7 @@ collections:
       - file: "assets/content/privacy.json"
         label: "Privacy Policy"
         name: "privacy"
+        preview_path: "privacy/"
         fields: &legalFields
           - *seo
           - label: "Top Section"
@@ -1787,10 +1807,12 @@ collections:
       - file: "assets/content/terms.json"
         label: "Terms of Use"
         name: "terms"
+        preview_path: "terms/"
         fields: *legalFields
       - file: "assets/content/disclaimer.json"
         label: "Disclaimer (what we are not, emergencies)"
         name: "disclaimer"
+        preview_path: "disclaimer/"
         fields:
           - *seo
           - label: "Top Section"

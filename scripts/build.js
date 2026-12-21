@@ -187,6 +187,9 @@ const PAGES = {
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Inside a "double-quoted" attribute: quotes too.
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
+// Marks a piece of text as editable in place on the live page (see assets/js/inline-edit.js).
+// The value is the path inside the page's JSON file, e.g. story.chapters[0].heading.
+const ed = (p) => (p ? ` data-cms="${attr(p)}"` : '');
 // JSON safe to drop inside <script type="application/json">.
 const jsonForScript = (o) => JSON.stringify(o)
 	.replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
@@ -352,8 +355,8 @@ const contactLines = (c) => [
 ].filter(Boolean);
 
 // Paragraph list ([{ text }]) -> <p> tags; the first one can be the larger "lead" paragraph.
-const paragraphs = (list, label, leadFirst) => needArray(list, label)
-	.map((p, i) => `<p${leadFirst && i === 0 ? ' class="lead"' : ''}>${esc(p.text)}</p>`);
+const paragraphs = (list, label, leadFirst, base) => needArray(list, label)
+	.map((p, i) => `<p${leadFirst && i === 0 ? ' class="lead"' : ''}${base ? ed(`${base}[${i}].text`) : ''}>${esc(p.text)}</p>`);
 
 // Card with icon, title, text and an optional "Learn more →" link (same look as the Ways to Give cards).
 const linkCards = (list, label) => needArray(list, label).map((c) => [
@@ -435,6 +438,7 @@ const BLOCKS = {
 		out.push('<meta property="og:type" content="website">');
 		const entry = cmsEntry(PAGES[page].data);
 		if (entry) out.push(`<meta name="cms-entry" content="${attr(entry)}">`);
+		if (entry) out.push(`<meta name="cms-data" content="assets/content/${attr(PAGES[page].data)}.json">`);
 		const domain = siteDomain();
 		if (domain) {
 			out.push(`<link rel="canonical" href="https://${domain}${pageUrl(page)}">`);
@@ -502,33 +506,33 @@ const BLOCKS = {
 			'<article class="chapter reveal">',
 			`\t<span class="chapter-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
 			'\t<div class="chapter-body">',
-			c.label ? `\t\t<span class="label">${esc(c.label)}</span>` : '',
-			`\t\t<h2>${esc(c.heading)}</h2>`,
-			...paragraphs(c.paragraphs, `${c.heading || 'chapter'}: paragraphs`).map((x) => '\t\t' + x),
+			c.label ? `\t\t<span class="label"${ed(`story.chapters[${i}].label`)}>${esc(c.label)}</span>` : '',
+			`\t\t<h2${ed(`story.chapters[${i}].heading`)}>${esc(c.heading)}</h2>`,
+			...paragraphs(c.paragraphs, `${c.heading || 'chapter'}: paragraphs`, false, `story.chapters[${i}].paragraphs`).map((x) => '\t\t' + x),
 			'\t</div>',
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},
 	'journey-steps'({ d }) {
 		const j = d.journey || {};
-		return needArray(j.steps, 'journey.steps').map((st) => [
+		return needArray(j.steps, 'journey.steps').map((st, i) => [
 			'<li class="journey-step reveal">',
 			st.image ? '\t<figure class="journey-photo">' : '\t<figure class="journey-photo is-placeholder">',
 			st.image
 				? `\t\t<a href="${attr(asset(st.image))}" data-lightbox="journey"${st.caption ? ` data-caption="${attr(st.caption)}"` : ''}><img src="${attr(asset(st.image))}" alt="${attr(st.alt || st.caption || st.title || '')}" loading="lazy"></a>`
 				: `\t\t<div class="gallery-placeholder">${icon('house')}</div>`,
-			st.caption ? `\t\t<figcaption>${esc(st.caption)}</figcaption>` : '',
+			st.caption ? `\t\t<figcaption${ed(`journey.steps[${i}].caption`)}>${esc(st.caption)}</figcaption>` : '',
 			'\t</figure>',
 			'\t<div class="journey-text">',
-			st.label ? `\t\t<span class="journey-label">${esc(st.label)}</span>` : '',
-			`\t\t<h3>${esc(st.title)}</h3>`,
-			st.text ? `\t\t<p>${esc(st.text)}</p>` : '',
+			st.label ? `\t\t<span class="journey-label"${ed(`journey.steps[${i}].label`)}>${esc(st.label)}</span>` : '',
+			`\t\t<h3${ed(`journey.steps[${i}].title`)}>${esc(st.title)}</h3>`,
+			st.text ? `\t\t<p${ed(`journey.steps[${i}].text`)}>${esc(st.text)}</p>` : '',
 			'\t</div>',
 			'</li>'
 		].filter(Boolean).join('\n'));
 	},
 	'provide-list'({ d }) {
-		return needArray(d.mission && d.mission.provide, 'mission.provide').map((p) => `<li>${esc(p.item)}</li>`);
+		return needArray(d.mission && d.mission.provide, 'mission.provide').map((p, i) => `<li${ed(`mission.provide[${i}].item`)}>${esc(p.item)}</li>`);
 	},
 	'about-vision-button'({ d }) { return [button(d.vision && d.vision.buttonLabel, d.vision && d.vision.buttonLink, 'btn btn-primary')].filter(Boolean); },
 
