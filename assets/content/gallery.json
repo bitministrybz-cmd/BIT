@@ -28,8 +28,8 @@
             "text": "It started with empty, cleared ground. Residents broke the soil, laid drip lines and shaped the first beds by hand.",
             "photos": [
               {
-                "image": "/assets/images/uploads/gallery-test-photo-change-mxwrqnzdk0o.jpg",
-                "alt": "TEST photo change"
+                "image": "/assets/images/gallery/agriculture/barren-ground.jpg",
+                "alt": "Bare, cleared ground under a wide blue sky"
               },
               {
                 "image": "/assets/images/gallery/agriculture/preparing-beds.jpg",
@@ -110,10 +110,6 @@
           {
             "image": "/assets/images/gallery/woodworking/three-tier-shelf.jpg",
             "alt": "A three-tier wooden shelf unit"
-          },
-          {
-            "image": "/assets/images/uploads/gallery-test-photo-add-mxwrqnzdlu9.jpg",
-            "alt": "TEST photo add"
           }
         ],
         "stages": []
