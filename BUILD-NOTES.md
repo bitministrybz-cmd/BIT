@@ -132,6 +132,15 @@ This is what the site owner really wanted: you're on the real page, click Edit, 
   values. After 2 minutes it says "still publishing"; after 6 minutes it calmly says the change is
   saved and will appear on its own. Editors never need to look at GitHub.
 
+* **Rules of the homepage film (Justine, 2026-12-21):** (1) on every slide the WORDS come in first,
+  then the photos (CSS: `.film-slide.text-in { --lead: 1.2s }`; cards only show on `.is-on.text-in`,
+  each card's delay is `--d + --lead`; tested on all slides, playing and paused, phone and desktop,
+  including slides made in the slideshow editor). (2) It must keep flowing: when paused with the
+  pause button, stepping with the arrows still brings in the words, then the photos, and the leaves
+  keep falling (the slide just doesn't advance). (3) Falling leaves: 4 in front (original) plus 12
+  (6 on phones) down the left and right edges on a canvas behind the photos and words
+  (`.film-fx-back`, z-index 1), and a second leaf branch at the bottom left (`.film-slide::after`).
+
 ---
 
 ## 7. Versioning

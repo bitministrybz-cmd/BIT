@@ -739,6 +739,7 @@ p + p { margin-top: 1em; }
 .film-slide.is-on { opacity: 1; visibility: visible; transition: opacity 1.6s ease, visibility 0s; }
 .film-slide.is-leaving { visibility: visible; }
 .film-slide:not(.film-video)::before { content: ""; position: absolute; width: 36%; aspect-ratio: 1; right: -8%; top: -14%; background: url(../images/leaves.svg) no-repeat center / contain; opacity: .2; transform: rotate(18deg); }
+.film-slide:not(.film-video)::after { content: ""; position: absolute; width: 30%; aspect-ratio: 1; left: -8%; bottom: -14%; background: url(../images/leaves.svg) no-repeat center / contain; opacity: .18; transform: scaleX(-1) rotate(-8deg); pointer-events: none; }
 .film-video { background: #f1f1ef; }
 /* The logo video fills the whole frame: a soft enlarged copy covers the frame edge to edge, and the
    sharp video sits on top, enlarged so the drawing and the name fill the height (only plain margin is trimmed). */
@@ -752,11 +753,13 @@ p + p { margin-top: 1em; }
    and lays the frames out inside .film-photos without overlapping. */
 .film-photos { position: absolute; z-index: 2; }
 .film-card { position: absolute; left: 0; top: 0;
-	opacity: 0; transform: translateY(30px) rotate(var(--r, 0deg)); transition: opacity 1.1s ease var(--d, 0s), transform 1.6s cubic-bezier(.2, .75, .2, 1) var(--d, 0s); }
+	opacity: 0; transform: translateY(30px) rotate(var(--r, 0deg)); transition: opacity 1.1s ease calc(var(--d, 0s) + var(--lead, 0s)), transform 1.6s cubic-bezier(.2, .75, .2, 1) calc(var(--d, 0s) + var(--lead, 0s)); }
 /* no border: soft faded edges like the founding members photo on the Our Board page (only the outer edge fades) */
 .film-card img { display: block; width: 100%; height: 100%; object-fit: contain;
 	-webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3.5%, #000 96.5%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3.5%, #000 96.5%, transparent); mask-composite: intersect; }
-.film-slide.is-on .film-card { opacity: 1; transform: rotate(var(--r, 0deg)); }
+/* Rule of the film (Justine): on every slide the words come in first, then the photos. */
+.film-slide.text-in { --lead: 1.2s; }
+.film-slide.is-on.text-in .film-card { opacity: 1; transform: rotate(var(--r, 0deg)); }
 
 .film-story { position: absolute; z-index: 3; color: var(--ink); }
 .film-story > span { display: block; opacity: 0; transform: translateY(14px); transition: opacity 1.1s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
@@ -784,7 +787,7 @@ p + p { margin-top: 1em; }
 /* four or more photos: they pop in one by one beside the words and the verse */
 .film-grow .film-story { left: 4.5%; width: 33%; top: 50%; transform: translateY(-50%); }
 .film-grow .film-photos { left: 40%; right: 3%; top: 5%; bottom: 5%; }
-.film-grow .film-card { transform: scale(.55) rotate(var(--r, 0deg)); transition: opacity .7s ease var(--d), transform 1s cubic-bezier(.3, 1.5, .5, 1) var(--d); }
+.film-grow .film-card { transform: scale(.55) rotate(var(--r, 0deg)); transition: opacity .7s ease calc(var(--d) + var(--lead, 0s)), transform 1s cubic-bezier(.3, 1.5, .5, 1) calc(var(--d) + var(--lead, 0s)); }
 .film-grow .fc1 { --d: .6s; } .film-grow .fc2 { --d: 1.3s; } .film-grow .fc3 { --d: 2s; } .film-grow .fc4 { --d: 2.7s; }
 .film-grow .fc5 { --d: 3.4s; } .film-grow .fc6 { --d: 4.1s; } .film-grow .fc7 { --d: 4.8s; } .film-grow .fc8 { --d: 5.5s; } .film-grow .fc9 { --d: 6.2s; } .film-grow .fc10 { --d: 6.9s; }
 /* bigger photos: the words go above (or narrower beside) and the photos use the rest of the frame */
@@ -809,12 +812,12 @@ p + p { margin-top: 1em; }
 	-webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in;
 	mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 .film-founders-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.film-slide.is-on .film-founders-frame { opacity: 1; transform: none; }
+.film-slide.is-on.text-in .film-founders-frame { opacity: 1; transform: none; transition-delay: 1.2s; }
 .film-names { display: flex; flex-wrap: wrap; justify-content: center; gap: .8em 0; margin: 0; max-width: 96%; }
 .film-names span { font-family: var(--font-display); font-size: max(11px, 1.5cqw); color: var(--ink); white-space: nowrap; opacity: 0; transform: translateY(10px); transition: opacity 1s ease, transform 1.2s ease; }
 .film-names span { display: inline-flex; flex-direction: column; align-items: center; padding: 0 .75em; line-height: 1.25; }
 .film-names small { margin-top: .35em; font-family: var(--font-body); font-size: max(8.5px, .95cqw); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); }
-.film-slide.is-on .film-names span { opacity: 1; transform: none; }
+.film-slide.is-on.text-in .film-names span { opacity: 1; transform: none; }
 .film-names span:nth-child(1) { transition-delay: 1.2s; } .film-names span:nth-child(2) { transition-delay: 1.5s; } .film-names span:nth-child(3) { transition-delay: 1.8s; }
 .film-names span:nth-child(4) { transition-delay: 2.1s; } .film-names span:nth-child(5) { transition-delay: 2.4s; } .film-names span:nth-child(n+6) { transition-delay: 2.7s; }
 
@@ -823,6 +826,8 @@ p + p { margin-top: 1em; }
 .film-leak.is-go { animation: film-leak 3.2s ease-out; }
 @keyframes film-leak { 0% { opacity: 0; transform: translateX(-12%); } 35% { opacity: .7; } 100% { opacity: 0; transform: translateX(12%); } }
 .film-fx { position: absolute; inset: 0; z-index: 5; pointer-events: none; width: 100%; height: 100%; }
+/* extra leaves falling along the edges, behind the photos (z 2) and words (z 3) */
+.film-fx-back { position: absolute; inset: 0; z-index: 1; pointer-events: none; width: 100%; height: 100%; }
 
 .film-ctl { position: absolute; z-index: 8; border: 0; cursor: pointer; color: #fff; background: rgba(32, 39, 43, .4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; opacity: 0; transition: opacity .4s ease, background .3s ease; padding: 0; }
 .film-ctl:hover { background: rgba(32, 39, 43, .62); }

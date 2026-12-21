@@ -835,12 +835,24 @@ function initHeroFilm() {
 		const c = film.querySelector('.film-fx');
 		if (!c || still) return { draw() {} };
 		const g = c.getContext('2d');
+		// a second layer behind the photos and words: more leaves falling down the left and right edges
+		const back = document.createElement('canvas');
+		back.className = 'film-fx-back';
+		back.setAttribute('aria-hidden', 'true');
+		film.insertBefore(back, film.querySelector('.film-leak') || c);
+		const gb = back.getContext('2d');
 		const COLORS = ['#c98a5e', '#5b7062', '#a85a34', '#9fae9c'];
-		let W = 0, H = 0, motes = [], leaves = [];
+		let W = 0, H = 0, motes = [], leaves = [], edge = [];
+		const edgeLeaf = (i, top) => {
+			const band = W * 0.16, left = i % 2 === 0;
+			return { x: left ? Math.random() * band : W - Math.random() * band, y: top ? -15 - Math.random() * H * 0.3 : Math.random() * H, s: 5 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.012, vy: 0.18 + Math.random() * 0.22, sway: Math.random() * 6.28, sw: 0.2 + Math.random() * 0.25, a: 0.35 + Math.random() * 0.25, col: COLORS[(Math.random() * 4) | 0], left };
+		};
 		const leafAt = (x, y) => ({ x, y, s: 5 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.01, vx: (x > W / 2 ? -1 : 1) * (0.08 + Math.random() * 0.15), vy: 0.1 + Math.random() * 0.15, sway: Math.random() * 6.28, col: COLORS[(Math.random() * 4) | 0] });
 		const size = () => {
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
 			W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+			back.width = W * dpr; back.height = H * dpr; gb.setTransform(dpr, 0, 0, dpr, 0, 0);
+			edge = Array.from({ length: W < 560 ? 6 : 12 }, (_, i) => edgeLeaf(i, false));
 			motes = Array.from({ length: W < 560 ? 18 : 32 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6, vx: -0.05 + Math.random() * 0.1, vy: -0.06 - Math.random() * 0.12, a: 0.25 + Math.random() * 0.4, p: Math.random() * 6.28 }));
 			leaves = Array.from({ length: W < 560 ? 3 : 4 }, (_, i) => leafAt(i % 2 ? W : 0, Math.random() * H * 0.5));
 		};
@@ -861,15 +873,30 @@ function initHeroFilm() {
 					g.beginPath(); g.ellipse(0, 0, l.s, l.s * 0.38, 0, 0, 6.28); g.fill(); g.restore();
 				});
 				g.globalAlpha = 1;
+				gb.clearRect(0, 0, W, H);
+				edge.forEach((l, i) => {
+					l.sway += 0.014 * k; l.x += Math.sin(l.sway) * l.sw * k; l.y += l.vy * k; l.rot += l.vr * k;
+					if (l.y > H + 20) edge[i] = edgeLeaf(i, true);
+					gb.save(); gb.globalAlpha = l.a; gb.translate(l.x, l.y); gb.rotate(l.rot); gb.fillStyle = l.col;
+					gb.beginPath(); gb.ellipse(0, 0, l.s, l.s * 0.38, 0, 0, 6.28); gb.fill(); gb.restore();
+				});
+				gb.globalAlpha = 1;
 			}
 		};
 	})();
 
 	function frame(now) {
 		const dt = Math.min(now - last, 100); last = now;
-		if (playing) {
-			elapsed += dt;
+		// Paused (by the pause button) but on screen: the slide stays, but its words still come in and
+		// the photos and leaves keep their gentle movement, just like while it plays.
+		const alive = inView && !document.hidden;
+		if (playing || (userPaused && alive)) {
 			const d = dur(idx), s = slides[idx];
+			if (playing) elapsed += dt;
+			else {
+				if (s.classList.contains('text-out')) { s.classList.remove('text-out'); elapsed = Math.min(elapsed, d - 1400); }
+				elapsed = Math.max(elapsed, Math.min(elapsed + dt, d - 1400));
+			}
 			if (elapsed > 900) s.classList.add('text-in');
 			if (elapsed > d - 1300) s.classList.add('text-out');
 			if (elapsed >= d) show(idx + 1);
