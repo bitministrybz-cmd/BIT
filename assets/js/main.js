@@ -1220,3 +1220,17 @@ function makeApplicationPdf(form, opts, btn) {
 		if (status) { status.textContent = 'The PDF could not be made right now. Please check your internet connection and try again.'; status.classList.add('is-error'); }
 	}).finally(() => { btn.disabled = false; btn.innerHTML = label; });
 }
+
+/* "Edit this page": shown only to someone logged in to the CMS on this browser (Decap keeps the
+   login in localStorage). Opens this page's own entry in the editor. Visitors never see it. */
+(() => {
+	let user = null;
+	try { user = localStorage.getItem('decap-cms-user') || localStorage.getItem('netlify-cms-user'); } catch (e) { /* storage blocked */ }
+	if (!user) return;
+	const meta = document.querySelector('meta[name="cms-entry"]');
+	const a = document.createElement('a');
+	a.className = 'cms-edit-button';
+	a.href = SITE_ROOT + 'admin/' + (meta ? '#/collections/' + meta.content : '');
+	a.textContent = meta ? 'Edit this page' : 'Open the editor';
+	document.body.appendChild(a);
+})();

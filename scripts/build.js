@@ -228,6 +228,24 @@ const href = (h) => {
 // Photo and file paths: "assets/x.jpg" and "/assets/x.jpg" both become "../assets/x.jpg" inside a folder.
 const asset = (p) => { const v = String(p || '').trim(); return rel(/^assets\//.test(v) ? '/' + v : v); };
 
+// Which CMS entry edits each content file: "assets/content/about.json" -> "about/entries/about".
+// Read from admin/config.yml (file collections), so the "Edit this page" button opens the right editor.
+let CMS_ENTRIES = null;
+function cmsEntry(dataName) {
+	if (!CMS_ENTRIES) {
+		CMS_ENTRIES = {};
+		let collection = null, file = null;
+		const lines = fs.readFileSync(path.join(ROOT, 'admin', 'config.yml'), 'utf8').split(/\r?\n/);
+		for (const line of lines) {
+			let m;
+			if ((m = line.match(/^  - name: "([\w-]+)"/))) { collection = m[1]; file = null; }
+			else if ((m = line.match(/^      - file: "assets\/content\/([\w-]+)\.json"/))) file = m[1];
+			else if (file && (m = line.match(/^        name: "([\w-]+)"/))) { CMS_ENTRIES[file] = `${collection}/entries/${m[1]}`; file = null; }
+		}
+	}
+	return CMS_ENTRIES[dataName] || '';
+}
+
 const siteDomain = () => { try { return fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim(); } catch (e) { return ''; } };
 
 const needArray = (value, label) => {
@@ -415,6 +433,8 @@ const BLOCKS = {
 		out.push(`<meta property="og:title" content="${attr(d.seo.title)}">`);
 		if (d.seo.description) out.push(`<meta property="og:description" content="${attr(d.seo.description)}">`);
 		out.push('<meta property="og:type" content="website">');
+		const entry = cmsEntry(PAGES[page].data);
+		if (entry) out.push(`<meta name="cms-entry" content="${attr(entry)}">`);
 		const domain = siteDomain();
 		if (domain) {
 			out.push(`<link rel="canonical" href="https://${domain}${pageUrl(page)}">`);

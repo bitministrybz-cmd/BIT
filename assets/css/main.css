@@ -1074,3 +1074,9 @@ main { overflow-x: clip; }
 .emergency-list a { font-weight: 700; font-size: 1.25rem; color: var(--heart); text-decoration: none; white-space: nowrap; }
 .emergency-note { margin-top: 10px; font-size: .95rem; color: var(--muted); }
 .not-card { margin-top: 10px; }
+
+/* "Edit this page" button, only for people logged in to the CMS (see main.js). */
+.cms-edit-button { position: fixed; left: 18px; bottom: 18px; z-index: 150; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--slate); color: #fff; font-weight: 700; font-size: .92rem; text-decoration: none; box-shadow: var(--shadow); }
+.cms-edit-button::before { content: '\270E'; font-size: 1rem; }
+.cms-edit-button:hover { background: var(--terracotta); color: #fff; }
+@media print { .cms-edit-button { display: none; } }

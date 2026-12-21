@@ -8,8 +8,9 @@
 #   4. the site is deployed
 # If a content file is invalid, step 2 fails and the live site is left as-is.
 #
-# Publishing several times in a row is safe: only the newest run keeps going
-# (older ones show as "Cancelled" - that is expected, not an error).
+# Publishing several times in a row is safe: runs wait in a queue and go one at a
+# time (a run that was still waiting may be skipped as "Cancelled" when a newer one
+# replaces it; that is expected, not an error).
 # Commits made by this workflow do not start the workflow again (no loop).
 name: Build and deploy to Pages
 
@@ -25,7 +26,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:

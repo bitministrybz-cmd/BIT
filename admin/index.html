@@ -16,6 +16,16 @@
   <base href="/">
   <!-- <base> would otherwise send Decap's config lookup to /config.yml, so pin it. -->
   <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+  <!-- Believe in Them login screen: our colours, a short welcome and one clear "Log in" button. -->
+  <style>
+    body { background: #f4efe6; }
+    .bit-login-intro { text-align: center; font-family: Lato, system-ui, sans-serif; color: #333f46; margin: 6px auto 22px; max-width: 420px; padding: 0 16px; }
+    .bit-login-intro h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 30px; margin: 0 0 8px; }
+    .bit-login-intro p { font-size: 15px; line-height: 1.5; margin: 0; color: #5d676c; }
+    .bit-login-help { text-align: center; font-family: Lato, system-ui, sans-serif; font-size: 13px; color: #5d676c; margin-top: 14px; max-width: 360px; }
+    button.bit-login-button { background: #b93a2e !important; color: #fff !important; border-radius: 999px !important; padding: 0 30px !important; height: 46px !important; font-size: 16px !important; }
+    button.bit-login-button:hover { background: #9a2f25 !important; }
+  </style>
 </head>
 <body>
   <!-- Decap CMS: free, open-source, Git-based editor. Commits straight to the repo on Publish. -->
@@ -24,5 +34,29 @@
   <script src="/admin/image-compress.js"></script>
   <!-- Makes the editor preview look like the real pages. Must load AFTER decap-cms.js. -->
   <script src="/admin/preview-templates.js"></script>
+  <!-- Adds the welcome text and renames the button on Decap's login screen (no other change). -->
+  <script>
+    (function () {
+      function brand() {
+        var buttons = document.querySelectorAll('button');
+        for (var i = 0; i < buttons.length; i++) {
+          var b = buttons[i];
+          if (b.classList.contains('bit-login-button') || !/Login with GitHub/i.test(b.textContent)) continue;
+          b.classList.add('bit-login-button');
+          var walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+          var n; while ((n = walker.nextNode())) { if (/Login with GitHub/i.test(n.nodeValue)) n.nodeValue = 'Log in'; }
+          var intro = document.createElement('div');
+          intro.className = 'bit-login-intro';
+          intro.innerHTML = '<h1>Believe in Them</h1><p>Website editor. Log in to update the pages, photos and forms.</p>';
+          b.parentNode.insertBefore(intro, b);
+          var help = document.createElement('p');
+          help.className = 'bit-login-help';
+          help.textContent = 'You log in with your GitHub account. Ask the site administrator to add you if you do not have access yet.';
+          b.parentNode.insertBefore(help, b.nextSibling);
+        }
+      }
+      new MutationObserver(brand).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
 </body>
 </html>
