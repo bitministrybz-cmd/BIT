@@ -22,10 +22,10 @@
     "scenes": [
       {
         "label": "Our story",
-        "heading": "It began with one small house",
+        "heading": "It began with one small house TEST",
         "big": false,
         "frame": "soft",
-        "text": "People leaving rehab and prison needed a safe next step. Friends made a little house in Louisville ready, by hand.",
+        "text": "TEST text",
         "photos": [
           {
             "image": "/assets/images/story/first-house.jpg",
@@ -45,8 +45,8 @@
         "text": "Friends, neighbours and churches came to listen, pray and help.",
         "photos": [
           {
-            "image": "/assets/images/story/outdoor-service.jpg",
-            "alt": "An outdoor service in front of the first house"
+            "image": "/assets/images/uploads/home-test-change-mxws5emwbdx.jpg",
+            "alt": "TEST change"
           },
           {
             "image": "/assets/images/story/tent-meeting.jpg",
@@ -55,27 +55,27 @@
           {
             "image": "/assets/images/story/house-meeting.jpg",
             "alt": "Supporters meeting inside the first house"
+          },
+          {
+            "image": "/assets/images/uploads/home-test-add-mxws5emw5mu.jpg",
+            "alt": "TEST add"
           }
         ]
       },
       {
-        "label": "A new chapter",
-        "heading": "Then came the land",
+        "label": "",
+        "heading": "TEST new slide",
         "big": false,
         "frame": "soft",
-        "text": "Board members and friends walked every corner of it.",
+        "text": "",
         "photos": [
           {
-            "image": "/assets/images/story/clearing-the-land.jpg",
-            "alt": "A grader clearing the white ground for the new house"
+            "image": "/assets/images/uploads/home-test-a-mxws5emwbmv.jpg",
+            "alt": "TEST a"
           },
           {
-            "image": "/assets/images/story/measuring-the-land.jpg",
-            "alt": "Board members walking and measuring the cleared land"
-          },
-          {
-            "image": "/assets/images/story/friends-on-the-land.jpg",
-            "alt": "Two friends smiling on the cleared land"
+            "image": "/assets/images/uploads/home-test-b-mxws5emwgzj.jpg",
+            "alt": "TEST b"
           }
         ]
       },
@@ -101,6 +101,27 @@
         ]
       },
       {
+        "label": "A new chapter",
+        "heading": "Then came the land",
+        "big": false,
+        "frame": "soft",
+        "text": "Board members and friends walked every corner of it.",
+        "photos": [
+          {
+            "image": "/assets/images/story/clearing-the-land.jpg",
+            "alt": "A grader clearing the white ground for the new house"
+          },
+          {
+            "image": "/assets/images/story/measuring-the-land.jpg",
+            "alt": "Board members walking and measuring the cleared land"
+          },
+          {
+            "image": "/assets/images/story/friends-on-the-land.jpg",
+            "alt": "Two friends smiling on the cleared land"
+          }
+        ]
+      },
+      {
         "label": "Building",
         "heading": "Block by block",
         "big": false,
@@ -122,6 +143,23 @@
         ]
       },
       {
+        "label": "The house",
+        "heading": "A place to begin again",
+        "big": true,
+        "frame": "soft",
+        "text": "Seven rooms, an office, a kitchen and a garden.",
+        "photos": [
+          {
+            "image": "/assets/images/story/finished-house.jpg",
+            "alt": "The finished house with its row of blue doors"
+          },
+          {
+            "image": "/assets/images/story/house-on-the-land.jpg",
+            "alt": "The new house standing on the cleared land"
+          }
+        ]
+      },
+      {
         "label": "Building",
         "heading": "Walls began to rise",
         "big": true,
@@ -139,23 +177,6 @@
           {
             "image": "/assets/images/story/pouring-concrete-floor.jpg",
             "alt": "Friends pouring the concrete floor of the porch"
-          }
-        ]
-      },
-      {
-        "label": "The house",
-        "heading": "A place to begin again",
-        "big": true,
-        "frame": "soft",
-        "text": "Seven rooms, an office, a kitchen and a garden.",
-        "photos": [
-          {
-            "image": "/assets/images/story/finished-house.jpg",
-            "alt": "The finished house with its row of blue doors"
-          },
-          {
-            "image": "/assets/images/story/house-on-the-land.jpg",
-            "alt": "The new house standing on the cleared land"
           }
         ]
       },
@@ -316,39 +337,6 @@
           {
             "image": "/assets/images/story/melon-harvest.jpg",
             "alt": "A harvest gathered from the field"
-          }
-        ]
-      },
-      {
-        "label": "Learning by doing",
-        "heading": "Skills for a new start",
-        "big": false,
-        "frame": "soft",
-        "text": "Welding and woodwork, one project at a time.",
-        "photos": [
-          {
-            "image": "/assets/images/story/welded-chair-frames.jpg",
-            "alt": "Welded chair frames ready for finishing"
-          },
-          {
-            "image": "/assets/images/story/bunk-bed-frame.jpg",
-            "alt": "A welded bunk bed frame"
-          },
-          {
-            "image": "/assets/images/story/steel-wood-chair.jpg",
-            "alt": "A finished chair of steel and wood"
-          },
-          {
-            "image": "/assets/images/story/plant-stands.jpg",
-            "alt": "Wooden plant stands"
-          },
-          {
-            "image": "/assets/images/story/wooden-shelves.jpg",
-            "alt": "Handmade wooden shelves"
-          },
-          {
-            "image": "/assets/images/story/three-tier-shelf.jpg",
-            "alt": "A three tier wooden shelf"
           }
         ]
       }
