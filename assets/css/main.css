@@ -1436,3 +1436,10 @@ html.board-ov-open { overflow: hidden; }
 html.bit-editing .event-meta .is-empty { display: inline-flex; }
 .bit-date-input { font: inherit; color: var(--text); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-width: 11rem; }
 .bit-date-input:focus { outline: 2px solid var(--terracotta); outline-offset: 1px; }
+
+/* Documentaries: the YouTube link box shows only while editing the page. */
+.video-url-edit { display: none; }
+html.bit-editing .video-url-edit { display: block; margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--paper); font-size: .9rem; word-break: break-all; }
+html.bit-editing .video-url-edit:empty::before { content: "Paste the YouTube link here (https://youtu.be/...)"; color: var(--muted); }
+html.bit-editing .video-url-edit::before { content: "YouTube link: "; font-weight: 700; color: var(--muted); }
+html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste it here (https://youtu.be/...)"; font-weight: 400; }

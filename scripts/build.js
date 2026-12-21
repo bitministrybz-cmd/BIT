@@ -936,6 +936,7 @@ const BLOCKS = {
 				meta ? `\t\t<p class="video-meta">${meta}</p>` : '',
 				`\t\t<h3>${esc(x.title)}</h3>`,
 				x.text ? `\t\t<p>${esc(x.text)}</p>` : '',
+				`\t\t<p class="video-url-edit" data-cms="videos.items[${i}].youtube">${rawEsc(x.youtube)}</p>`,
 				id && v.watchLabel ? `\t\t<a class="text-link" href="https://www.youtube.com/watch?v=${attr(id)}" target="_blank" rel="noopener">${esc(v.watchLabel)} ↗</a>` : '',
 				'\t</div>',
 				'</article>'
@@ -947,6 +948,7 @@ const BLOCKS = {
 			'\t<div class="video-body">',
 			'\t\t<h3 data-cms="title">New documentary</h3>',
 			'\t\t<p data-cms="text"></p>',
+			'\t\t<p class="video-url-edit" data-cms="youtube"></p>',
 			'\t</div>',
 			'</article>'
 		].join('\n'));
