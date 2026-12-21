@@ -1,0 +1,84 @@
+{
+  "seo": {
+    "title": "Family Reconnection | Believe in Them Halfway House Ministry",
+    "description": "Believe in Them helps residents reconnect with their families: day trips home, families welcomed at the house, and care for the whole family."
+  },
+  "hero": {
+    "label": "Family Reconnection",
+    "heading": "Bringing families back together",
+    "text": "A man's recovery is stronger when the people he loves are part of it."
+  },
+  "intro": {
+    "label": "Why family matters",
+    "heading": "We look after the family, not just the resident",
+    "paragraphs": [
+      { "text": "Prison, addiction and broken homes pull families apart. Many of our residents have children, parents and partners they have not seen in a long time, and relationships that need healing." },
+      { "text": "So we try our best to bring them together. We take residents to visit their families, we welcome families to the house, and where we can, we care for the family too." }
+    ],
+    "image": "/assets/images/story/family-on-the-porch.jpg",
+    "imageAlt": "Families and residents seated together on the porch",
+    "imageCaption": ""
+  },
+  "cards": {
+    "show": true,
+    "label": "How we do it",
+    "heading": "Ways we help families reconnect",
+    "text": "",
+    "items": [
+      { "icon": "globe", "title": "Day trips home", "text": "We drive residents to spend the day with their families, and bring them back to the house in the evening.", "link": "", "linkLabel": "" },
+      { "icon": "house", "title": "Families welcome at the house", "text": "Families are invited to visit the house and spend the day with their loved one. We do our best to make them welcome.", "link": "", "linkLabel": "" },
+      { "icon": "heart", "title": "Care for the family", "text": "We pray with families, keep them informed and, where we can, help them in practical ways.", "link": "", "linkLabel": "" },
+      { "icon": "calendar", "title": "Gatherings", "text": "Open days, services and celebrations at the house bring residents, families and supporters together.", "link": "/events/", "linkLabel": "See our events" }
+    ]
+  },
+  "steps": {
+    "show": false,
+    "label": "",
+    "heading": "",
+    "text": "",
+    "items": []
+  },
+  "list": {
+    "show": false,
+    "label": "",
+    "heading": "",
+    "text": "",
+    "items": []
+  },
+  "more": {
+    "show": true,
+    "label": "For families",
+    "heading": "Is your loved one at the house?",
+    "paragraphs": [
+      { "text": "If you would like to visit, or to arrange a day for him to come home, please contact us first so we can plan the day together." },
+      { "text": "If someone you love is in prison or in rehab and needs a place to go, you can apply on his behalf." }
+    ],
+    "quote": "Families come together again, and broken lives are made whole."
+  },
+  "team": {
+    "show": false,
+    "label": "",
+    "heading": "",
+    "text": "",
+    "members": []
+  },
+  "photos": {
+    "show": true,
+    "label": "Together",
+    "heading": "Families at the house",
+    "text": "",
+    "items": [
+      { "image": "/assets/images/story/families-gathered.jpg", "alt": "Families gathered at long tables on the porch", "caption": "Families gathered at the house" },
+      { "image": "/assets/images/story/family-on-the-porch.jpg", "alt": "Families and residents seated together on the porch", "caption": "A visit on the porch" },
+      { "image": "/assets/images/story/tent-meeting.jpg", "alt": "Visitors seated under a tent outside the house", "caption": "A gathering outside the house" }
+    ]
+  },
+  "cta": {
+    "heading": "Apply for a loved one",
+    "text": "Family members can apply on behalf of a son, brother, husband or father who needs a place to start again.",
+    "buttonLabel": "Apply for Housing",
+    "buttonLink": "/admissions/",
+    "secondLabel": "Contact us",
+    "secondLink": "/contact/"
+  }
+}

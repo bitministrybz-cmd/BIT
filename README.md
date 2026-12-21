@@ -17,7 +17,7 @@ browser-based Content Manager (CMS) at `believeinthem.org/admin`, so most edits 
 | CMS login proxy | Cloudflare Worker that completes GitHub OAuth for the CMS | `worker/index.js` (deployed on Cloudflare, not part of the site) |
 | Hosting | GitHub Pages. On every push to `main` the workflow builds the pages, commits updated HTML, then deploys | `.github/workflows/static.yml` |
 | Domain | Registered at Namecheap; A records + `www` CNAME point to GitHub Pages; custom domain set in Settings → Pages | Namecheap → Advanced DNS |
-| Contact form | EmailJS (IDs editable in the CMS → Site Settings) | `assets/content/site.json` |
+| Contact form and housing application | FormSubmit (formsubmit.co, free, no account): both send to the Email in Site Settings → Contact Information (bitministrybz@gmail.com). Each address is activated once by clicking the link in FormSubmit's first email. EmailJS is used instead only if its IDs are filled in. | `assets/js/main.js` (`sendByEmail`) |
 | Error page | `404.html` is shown for any missing URL | repo root |
 
 ## Editing with the CMS (no coding needed)
@@ -33,12 +33,14 @@ browser-based Content Manager (CMS) at `believeinthem.org/admin`, so most edits 
 | About Us | who we are, photo, Registered NGO box, Learn more cards, closing call to action |
 | Our Mission | mission statement, What it means cards, Why it matters, What guides us, Our vision |
 | Our Board | board members: name, role, photo and short bio (also shown on Our Story) |
-| Our Products | intro, and each product area (Agriculture, Woodworking, Masonry): text, highlights, contact button and photo gallery; add more areas with **Add Product Areas** |
+| Our Programs | the overview page (with its Entrepreneurship section, linking to the Entrepreneurship page), and the four program pages (Prison Ministry, Residential, Skills and Work Training, Family Reconnection), which share the same sections: intro with photo, cards, numbered steps, icon list, text + quote, board members, photos, closing buttons. Switch any section off with **Show this section?** |
+| Admissions | the Admissions page (who we serve, how to apply, house policies and full house rules, disclaimers, FAQ) and the **Application page**: every question of the online form (add, change, reorder or remove questions and sections; answer types include Yes / No with a details box). The PDF application is drawn from the same questions automatically, with the logo. |
+| Entrepreneurship (what our men make; the old Our Products page) | intro, and each product area (Agriculture, Woodworking, Masonry): text, highlights, contact button and photo gallery; add more areas with **Add Product Areas** |
 | Events & Gallery | events (upcoming or past, date, place, description, their own photos) and the general photo gallery |
-| Get Involved | intro, Ways to Help cards, Give in Kind, Opportunities (open positions), closing call to action |
+| Get Involved | intro, Ways to Help cards, Offer Work, a Project or a Contract, Give in Kind, Opportunities (open positions), closing call to action |
 | Resource Center | downloadable documents (upload a PDF) and visiting trainers and counselors |
 | Privacy & Terms | the Privacy Policy and Terms of Use pages |
-| Ways to Give | intro, bank / EMMC / pledge option text, EMMC steps, What your gift helps do, vision photo + text |
+| Ways to Give | intro, Sponsor a Resident (cost of care and giving levels), bank / EMMC / pledge option text, EMMC steps, What your gift helps do, vision photo + text |
 | Contact | intro, message box, office hours, map place, closing call to action |
 
 Buttons that say things like "Order custom furniture" or "Offer your skills" open the contact form with the right reason already picked. The reason must match one of the Reasons for Contact in Site Settings.
@@ -64,7 +66,7 @@ Icons are simple line drawings in `assets/images/icons/` (editors choose them fr
 
 ## Project structure
 ```
-index.html (/)   about/ (About Us)   our-story/   mission/   board/   products/   events/   get-involved/   give/   resources/
+index.html (/)   about/ (About Us)   our-story/   mission/   board/   programs/ (+ residential/, prison-ministry/, skills-training/, family/)   admissions/   apply/   entrepreneurship/   products/ (redirects to entrepreneurship/)   events/   get-involved/   give/   resources/
 gallery/   partners/   contact/   privacy/   terms/   each folder holds that page's index.html        404.html   error page
 give.html, contact.html   tiny redirect pages so the old addresses keep working        robots.txt, sitemap.xml (generated)
 scripts/build.js       writes JSON into the pages        scripts/validate-cms.py   consistency check
@@ -113,7 +115,7 @@ Never commit private keys or the OAuth client secret.
 | Published but site didn't change | Actions tab: wait for green check (a newer run may cancel an older one), hard-refresh |
 | Failed build (red X) | open the run; `BUILD FAILED: …` names the JSON file or marker; fix it — the live site is unaffected |
 | Photo looks cropped | wrong shape for that slot — see photo sizes |
-| Contact form not sending | EmailJS dashboard: quota, service/template active, allowed origins |
+| Contact form or application not arriving | FormSubmit: was the "Activate Form" email clicked? Check spam. The address used is Site Settings → Contact Information → Email (changing it needs a new activation). |
 | Domain not working / HTTPS greyed out | DNS A records + www CNAME at Namecheap; Settings → Pages DNS check |
 
 Built by Kismet Code Digital.

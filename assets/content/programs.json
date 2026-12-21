@@ -1,0 +1,157 @@
+{
+  "seo": {
+    "title": "Our Programs | Believe in Them Halfway House Ministry",
+    "description": "The work of Believe in Them in Belize: our prison ministry, and the life every resident shares at the house: daily living, counsel and fellowship, skills and work, entrepreneurship and family reconnection."
+  },
+  "hero": {
+    "label": "Our Programs",
+    "heading": "How we walk with each man",
+    "text": "Our ministry reaches into the prison, and everything at the house is part of every resident's life. Here is what that looks like."
+  },
+  "intro": {
+    "label": "One ministry",
+    "heading": "From behind prison walls to a life of his own",
+    "paragraphs": [
+      {
+        "text": "Our work begins with the prison ministry: we go to the Belize Central Prison to minister to the men inside, and many of them come to live at the house when they are released."
+      },
+      {
+        "text": "Once a man lives at the house, all of the programs below are simply part of his life there. Nobody signs up for one or picks between them. He shares in daily life, counsel and fellowship, work and skills training, the entrepreneurship program and time with his family, all at no cost to him."
+      }
+    ]
+  },
+  "programs": {
+    "label": "Learn more",
+    "heading": "What we do",
+    "items": [
+      {
+        "icon": "handshake",
+        "title": "Prison Ministry",
+        "text": "Our outreach: we go to the Belize Central Prison to minister to the men inside, and many come to the house when they are released.",
+        "image": "/assets/images/story/outdoor-service.jpg",
+        "imageAlt": "Men gathered outdoors for a time of worship and teaching",
+        "link": "/programs/prison-ministry/",
+        "linkLabel": "About the prison ministry"
+      },
+      {
+        "icon": "house",
+        "title": "Residential Program",
+        "text": "Daily life at the house: a home, meals, routine and care, with counselors, invited speakers and men's fellowship.",
+        "image": "/assets/images/story/group-on-the-porch.jpg",
+        "imageAlt": "Residents and board members standing together on the porch of the house",
+        "link": "/programs/residential/",
+        "linkLabel": "About life at the house"
+      },
+      {
+        "icon": "tools",
+        "title": "Skills and Work Training",
+        "text": "Every resident works on the farm, in the workshop or on building projects, earns wages and goes on training outings.",
+        "image": "/assets/images/story/making-furniture.jpg",
+        "imageAlt": "Residents building furniture outside the house",
+        "link": "/programs/skills-training/",
+        "linkLabel": "About skills and work"
+      },
+      {
+        "icon": "people",
+        "title": "Family Reconnection",
+        "text": "Day trips to see family, families welcomed at the house, and care for the people our residents love.",
+        "image": "/assets/images/story/families-gathered.jpg",
+        "imageAlt": "Families gathered at long tables on the porch of the house",
+        "link": "/programs/family/",
+        "linkLabel": "About family reconnection"
+      }
+    ],
+    "workLabel": "Have work, a project or a contract our men could take on? Tell us",
+    "workLink": "/get-involved/#work"
+  },
+  "entrepreneurship": {
+    "show": true,
+    "label": "Entrepreneurship",
+    "heading": "Building a trade of his own",
+    "paragraphs": [
+      {
+        "text": "A man with a record often finds the door to a job closed. A trade of his own opens another door. At the house, every resident can learn not only how to do the work, but how to turn it into a living."
+      },
+      {
+        "text": "He learns on real work and real orders, in one of two areas: agriculture, or building and construction. What our men grow and build is for sale or made to order, and every sale pays wages and keeps the work going."
+      }
+    ],
+    "routes": [
+      {
+        "icon": "sprout",
+        "title": "Agriculture",
+        "text": "Growing vegetables, fruit and plants, running a plant nursery, and selling what he grows.",
+        "link": "/entrepreneurship/#agriculture",
+        "linkLabel": "See the produce"
+      },
+      {
+        "icon": "house",
+        "title": "Building and construction",
+        "text": "Masonry, woodworking and welding, from small repairs to furniture and building jobs.",
+        "link": "/entrepreneurship/#masonry",
+        "linkLabel": "See the building work"
+      }
+    ],
+    "stepsHeading": "What he can take part in",
+    "steps": [
+      {
+        "title": "Learn the trade",
+        "text": "The skills of agriculture or building, learned on real work at the house, alongside people who know it well."
+      },
+      {
+        "title": "Learn the business",
+        "text": "How to price a job or a crop, buy materials, keep simple records, and treat customers well."
+      },
+      {
+        "title": "Work on real orders",
+        "text": "He helps fill real orders and sales, and earns wages from what he makes."
+      },
+      {
+        "title": "Plan his next step",
+        "text": "Before he leaves, we help him plan how he will earn a living: steady work, or a small business of his own."
+      }
+    ],
+    "buttonLabel": "See what our men have made",
+    "buttonLink": "/entrepreneurship/"
+  },
+  "free": {
+    "show": true,
+    "label": "Always free",
+    "heading": "What every resident receives, at no cost",
+    "text": "No resident is ever charged. Every service below is carried by our supporters.",
+    "items": [
+      {
+        "icon": "bed",
+        "text": "A bed and a safe place to live."
+      },
+      {
+        "icon": "heart",
+        "text": "Daily meals, clothing and personal essentials."
+      },
+      {
+        "icon": "people",
+        "text": "Counselors, trainers, invited speakers and men's fellowship."
+      },
+      {
+        "icon": "pin",
+        "text": "Rides to the hospital or clinic for check-ups and care."
+      },
+      {
+        "icon": "tools",
+        "text": "Work, skills training, the entrepreneurship program and wages from what they make."
+      },
+      {
+        "icon": "house",
+        "text": "Family visits, at the house or back home for the day."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Do you know someone who needs a place to start again?",
+    "text": "Men can apply for themselves, or a family member, pastor, prison officer or rehab centre can apply on their behalf.",
+    "buttonLabel": "Apply for Housing",
+    "buttonLink": "/admissions/",
+    "secondLabel": "Support a resident",
+    "secondLink": "/give/"
+  }
+}

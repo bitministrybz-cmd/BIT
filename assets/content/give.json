@@ -12,6 +12,33 @@
     "heading": "Ways to give",
     "text": "Our residents live at the house free of charge. The home is sustained by their own work, through the products they make and sell, and by supporters like you. Choose the way to give that works best for you. If you have any questions, or would like to tell us about your gift, please get in touch."
   },
+  "care": {
+    "show": true,
+    "label": "Sponsor a resident",
+    "heading": "What it takes to care for one man",
+    "text": "It costs about BZD $500 a month (about USD $250) to care for one resident, and that cost is carried by supporters, never by the resident. It covers his bed, meals, clothing, transport to the clinic and to see his family, training and everything else he needs to start again.",
+    "levels": [
+      {
+        "amount": "BZD $500",
+        "period": "a month",
+        "usd": "about USD $250",
+        "text": "Sponsors one resident's full care."
+      },
+      {
+        "amount": "BZD $125",
+        "period": "a week",
+        "usd": "about USD $62.50",
+        "text": "About a week of one resident's care."
+      },
+      {
+        "amount": "BZD $25",
+        "period": "a day",
+        "usd": "about USD $12.50",
+        "text": "Helps cover a day of care."
+      }
+    ],
+    "note": "Any amount helps. To sponsor a resident every month, choose one of the options below and let us know so we can thank you."
+  },
   "bank": {
     "label": "Option 1",
     "heading": "Bank transfer in Belize",

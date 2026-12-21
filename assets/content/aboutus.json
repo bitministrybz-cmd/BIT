@@ -33,7 +33,7 @@
       { "icon": "heart", "title": "Our Story", "text": "How a painful pattern of people returning to prison and rehab sparked the vision for Believe in Them.", "linkLabel": "Read our story", "link": "/our-story/" },
       { "icon": "sprout", "title": "Our Mission", "text": "What we set out to do, and what our mission means in daily life at the house.", "linkLabel": "Read our mission", "link": "/mission/" },
       { "icon": "people", "title": "Our Board", "text": "Meet the people who lead the ministry and guide its work.", "linkLabel": "Meet the board", "link": "/board/" },
-      { "icon": "tools", "title": "Our Products", "text": "Crops, custom-built furniture, masonry and welding: the work our residents do with their hands.", "linkLabel": "See our products", "link": "/products/" }
+      { "icon": "tools", "title": "Entrepreneurship", "text": "Crops, custom-built furniture, masonry and welding: the trades our residents learn, and the work they sell.", "linkLabel": "See what they make", "link": "/entrepreneurship/" }
     ]
   },
   "cta": {

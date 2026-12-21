@@ -241,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initReveal();
 	initStoryCrossfades();
 	initHeroFilm();
+	initApplication();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
 	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
@@ -294,7 +295,7 @@ function initSubMenus(menu) {
 			openLi.querySelector('.sub-toggle').focus();
 		}
 	});
-	// Close the mobile menu after choosing a section link on the same page (e.g. /products/#woodworking).
+	// Close the mobile menu after choosing a section link on the same page (e.g. /entrepreneurship/#woodworking).
 	menu.addEventListener('click', (e) => {
 		const a = e.target.closest('a[href*="#"]');
 		if (!a || window.innerWidth > 960) return;
@@ -389,25 +390,51 @@ function initContactModal() {
 		e.preventDefault();
 		if (!form.reportValidity()) return;
 		if (form.website.value) return; // honeypot filled -> silently drop
-		if (typeof emailjs === 'undefined') {
-			statusEl.textContent = 'The contact form is not available right now. Please call or email us directly.';
+		const done = () => {
+			form.reset(); initialView.hidden = true; success.hidden = false;
+			success.querySelector('h2').focus();
+		};
+		const fail = (err) => {
+			submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
+			statusEl.textContent = 'Something went wrong. Please try again, or email us directly.';
 			statusEl.classList.add('is-error');
-			return;
-		}
+			console.error('Contact form error:', err);
+		};
 		submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
 		statusEl.textContent = ''; statusEl.classList.remove('is-error');
-		emailjs.sendForm(SITE.emailjs.serviceId, SITE.emailjs.templateId, form)
-			.then(() => {
-				form.reset(); initialView.hidden = true; success.hidden = false;
-				success.querySelector('h2').focus();
-			})
-			.catch((err) => {
-				submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
-				statusEl.textContent = 'Something went wrong. Please try again, or email us directly.';
-				statusEl.classList.add('is-error');
-				console.error('EmailJS error:', err);
-			});
+		// EmailJS is used only if its IDs are filled in (Site Settings). Otherwise the message goes
+		// through FormSubmit straight to the Contact Information email address: nothing to set up.
+		if (typeof emailjs !== 'undefined') {
+			emailjs.sendForm(SITE.emailjs.serviceId, SITE.emailjs.templateId, form).then(done).catch(fail);
+			return;
+		}
+		sendByEmail({
+			_subject: `Website message: ${form.contact_reason.value} (${form.from_name.value})`,
+			_replyto: form.reply_to.value,
+			Name: form.from_name.value,
+			Email: form.reply_to.value,
+			Phone: form.phone_number.value,
+			'Reason for contact': form.contact_reason.value,
+			Message: form.message.value
+		}).then(done).catch(fail);
 	});
+}
+
+/* Sends a form to the Email in Site Settings > Contact Information, through FormSubmit
+   (formsubmit.co): free, no account, no keys. The very first time, FormSubmit emails that
+   address an "Activate Form" link; once it is clicked, every message arrives in the inbox.
+   `fields` = { 'Question': 'answer', ... } in the order they should appear in the email. */
+function sendByEmail(fields) {
+	const to = (SITE.contact.email || '').trim();
+	if (!to) return Promise.reject(new Error('No contact email address in Site Settings'));
+	return fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+		body: JSON.stringify({ _template: 'table', _captcha: 'false', ...fields })
+	}).then((r) => r.json().catch(() => ({})).then((j) => {
+		if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || `FormSubmit answered ${r.status}`);
+		return j;
+	}));
 }
 
 function initGiveModal() {
@@ -875,4 +902,317 @@ function initHeroFilm() {
 	load(0); load(1);
 	if (slides[0].classList.contains('film-intro')) startVideo(intro, () => 0);
 	requestAnimationFrame(frame);
+}
+
+/* ---------- Application for Housing (/apply/) ----------
+   The questions are built from the CMS (Admissions > Application page) by scripts/build.js.
+   Here: sections that only apply when someone else fills out the form, "If yes, please explain"
+   boxes, checking that required questions are answered, sending the answers by email
+   (sendByEmail above), and drawing the printable PDF from the very same questions. */
+function initApplication() {
+	const form = document.getElementById('application-form');
+	if (!form) return;
+	const settings = (() => { try { return JSON.parse(document.getElementById('apply-settings').textContent); } catch (e) { return {}; } })();
+	const status = form.querySelector('.apply-status');
+	const submitBtn = form.querySelector('button[type="submit"]');
+	const submitText = submitBtn.textContent;
+	const success = document.querySelector('.apply-success');
+	const sections = Array.from(form.querySelectorAll('.app-section'));
+	const fieldsOf = (sec) => Array.from(sec.querySelectorAll('[data-type]'));
+	const controls = (field) => Array.from(field.querySelectorAll('input, select, textarea')).filter((c) => !c.closest('.details-box'));
+	const valueOf = (field) => {
+		const type = field.dataset.type;
+		const cs = controls(field);
+		if (type === 'radio' || type === 'yesno' || type === 'checkboxes' || type === 'agree') return cs.filter((c) => c.checked).map((c) => c.value).join(', ');
+		return cs.length ? cs[0].value.trim() : '';
+	};
+
+	// Sections shown only for one answer, e.g. "About you, the person helping" -> "Someone else, on his behalf".
+	const refresh = () => {
+		sections.forEach((sec) => {
+			const q = sec.dataset.showWhen;
+			if (!q) return;
+			const field = fieldsOf(form).find((f) => f.dataset.label === q);
+			const on = field ? valueOf(field) === sec.dataset.showValue : true;
+			sec.hidden = !on;
+			sec.querySelectorAll('input, select, textarea').forEach((c) => { c.disabled = !on; });
+		});
+		// Number only the sections that are showing (1, 2, 3 ... with no gaps).
+		sections.filter((sec) => !sec.hidden).forEach((sec, i) => { const n = sec.querySelector('.app-num'); if (n) n.textContent = String(i + 1); });
+		form.querySelectorAll('[data-details]').forEach((f) => {
+			const box = f.querySelector('.details-box');
+			if (box) box.hidden = valueOf(f) !== 'Yes';
+		});
+	};
+	form.addEventListener('change', (e) => {
+		refresh();
+		const f = e.target.closest('[data-type]');
+		if (f) clearError(f);
+	});
+	form.addEventListener('input', (e) => { const f = e.target.closest('[data-type]'); if (f) clearError(f); });
+	refresh();
+
+	function clearError(f) {
+		f.classList.remove('is-invalid');
+		const m = f.querySelector('.field-error');
+		if (m) m.remove();
+	}
+	function setError(f, text) {
+		clearError(f);
+		f.classList.add('is-invalid');
+		const m = document.createElement('p');
+		m.className = 'field-error';
+		m.textContent = text;
+		f.appendChild(m);
+	}
+	function validate() {
+		let first = null;
+		sections.filter((s) => !s.hidden).forEach((sec) => fieldsOf(sec).forEach((f) => {
+			clearError(f);
+			const v = valueOf(f);
+			const c = controls(f)[0];
+			let msg = '';
+			if (f.hasAttribute('data-required') && !v) msg = f.dataset.type === 'agree' ? 'Please tick this box to continue.' : 'Please answer this question.';
+			else if (v && c && c.type === 'email' && !c.checkValidity()) msg = 'Please check this email address.';
+			if (msg) { setError(f, msg); first = first || f; }
+		}));
+		return first;
+	}
+
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		status.textContent = ''; status.classList.remove('is-error');
+		const bad = validate();
+		if (bad) {
+			status.textContent = 'Some questions still need an answer. They are marked in red.';
+			status.classList.add('is-error');
+			bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			const c = controls(bad)[0];
+			if (c) setTimeout(() => c.focus({ preventScroll: true }), 400);
+			return;
+		}
+		const showDone = () => {
+			form.hidden = true; success.hidden = false;
+			success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			success.querySelector('h2').focus({ preventScroll: true });
+		};
+		if (form._honey && form._honey.value) { showDone(); return; } // a bot filled the hidden box
+
+		// The email lists every answer under its question, section by section.
+		const data = {};
+		let applicant = '', replyTo = '';
+		sections.filter((s) => !s.hidden).forEach((sec, i) => {
+			const title = sec.querySelector('legend').textContent.replace(/^\d+/, '').trim();
+			let headed = false;
+			fieldsOf(sec).forEach((f) => {
+				const v = valueOf(f);
+				if (!v) return;
+				if (!headed) { data[`${i + 1}. ${title.toUpperCase()}`] = '────────'; headed = true; }
+				data[(controls(f)[0] || {}).name || f.dataset.label] = v;
+				const d = f.querySelector('.details-box:not([hidden]) textarea');
+				if (d && d.value.trim()) data[`${f.dataset.label} (details)`] = d.value.trim();
+				if (!applicant && f.dataset.label === 'Full name') applicant = v;
+				if (!replyTo && f.dataset.type === 'email') replyTo = v;
+			});
+		});
+		const payload = { _subject: `${settings.subject || 'New housing application'}${applicant ? ': ' + applicant : ''}`, ...data };
+		if (replyTo) payload._replyto = replyTo;
+		submitBtn.disabled = true; submitBtn.textContent = settings.sendingLabel || 'Sending…';
+		sendByEmail(payload)
+			.then(showDone)
+			.catch((err) => {
+				console.error('Application form error:', err);
+				submitBtn.disabled = false; submitBtn.textContent = submitText;
+				status.textContent = settings.errorText || 'We could not send the application. Please try again, or download the PDF.';
+				status.classList.add('is-error');
+			});
+	});
+
+	// "Download the application (PDF)"
+	const pdfBtn = document.querySelector('[data-make-pdf]');
+	if (pdfBtn) pdfBtn.addEventListener('click', () => makeApplicationPdf(form, settings.pdf || {}, pdfBtn));
+	// /apply/#download (the Admissions page button) starts the download straight away.
+	if (location.hash === '#download') {
+		const dl = document.getElementById('download');
+		if (dl) setTimeout(() => dl.click(), 300);
+	}
+}
+
+/* Loads jsPDF (only when someone asks for the PDF), then draws the paper application from the
+   questions on the page: letterhead with the logo, every section and question, lines to write on,
+   boxes to tick, and the contact details for returning it. */
+function loadJsPdf() {
+	if (window.jspdf) return Promise.resolve(window.jspdf);
+	return new Promise((resolve, reject) => {
+		const s = document.createElement('script');
+		s.src = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js';
+		s.onload = () => (window.jspdf ? resolve(window.jspdf) : reject(new Error('jsPDF did not load')));
+		s.onerror = () => reject(new Error('jsPDF could not be downloaded'));
+		document.head.appendChild(s);
+	});
+}
+function imageData(src) {
+	return fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('logo missing')))).then((b) => new Promise((res) => {
+		const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b);
+	})).catch(() => null);
+}
+function makeApplicationPdf(form, opts, btn) {
+	const status = document.querySelector('.pdf-status');
+	const label = btn.innerHTML;
+	btn.disabled = true; btn.textContent = 'Preparing the PDF…';
+	if (status) { status.textContent = ''; status.classList.remove('is-error'); }
+	Promise.all([loadJsPdf(), imageData(SITE_ROOT + 'assets/images/logos/logo-letterhead.jpg')]).then(([lib, logo]) => {
+		const doc = new lib.jsPDF({ unit: 'pt', format: 'letter' });
+		const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+		const M = 50, CW = W - 2 * M, BOTTOM = H - 56;
+		const SLATE = [51, 63, 70], TERRA = [168, 90, 52], MUTED = [100, 109, 113], LINE = [190, 182, 168], CREAM = [246, 241, 232];
+		const clean = (t) => String(t || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/\s+/g, ' ').trim();
+		const c = SITE.contact;
+		let y = M;
+
+		const letterhead = () => {
+			if (logo) doc.addImage(logo, 'JPEG', M, M - 6, 50, 48);
+			doc.setTextColor(...SLATE);
+			doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5);
+			doc.text(clean(SITE.logoEyebrow || 'Half Way House').toUpperCase(), M + 62, M + 6, { charSpace: 1.2 });
+			doc.setFont('times', 'normal'); doc.setFontSize(22);
+			doc.text(clean(SITE.siteName), M + 62, M + 27);
+			doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...MUTED);
+			doc.text(clean(SITE.logoSubline), M + 62, M + 40);
+			const right = [c.person, c.phone, c.email].filter(Boolean).map(clean);
+			right.forEach((t, i) => doc.text(t, W - M, M + 10 + i * 12, { align: 'right' }));
+			doc.setDrawColor(...TERRA); doc.setLineWidth(1.2); doc.line(M, M + 54, W - M, M + 54);
+			y = M + 82;
+		};
+		const newPage = () => { doc.addPage(); y = M + 10; };
+		const need = (h) => { if (y + h > BOTTOM) newPage(); };
+		const wrap = (t, w, size, style = 'normal', font = 'helvetica') => { doc.setFont(font, style); doc.setFontSize(size); return doc.splitTextToSize(clean(t), w); };
+		const writeLines = (lines, x, size, color, style = 'normal', lh = size * 1.35, font = 'helvetica') => {
+			doc.setFont(font, style); doc.setFontSize(size); doc.setTextColor(...color);
+			lines.forEach((l) => { doc.text(l, x, y); y += lh; });
+		};
+		const box = (x, yy) => { doc.setDrawColor(...SLATE); doc.setLineWidth(.8); doc.rect(x, yy - 8.5, 9, 9); };
+		const ruled = (x, w, n, gap = 22) => {
+			doc.setDrawColor(...LINE); doc.setLineWidth(.6);
+			for (let i = 0; i < n; i++) { y += gap; doc.line(x, y, x + w, y); }
+			y += 10;
+		};
+		const choiceRow = (opts, x, w) => {
+			doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...SLATE);
+			let cx = x; y += 14;
+			opts.forEach((o) => {
+				const t = clean(o); const ow = 16 + doc.getTextWidth(t) + 18;
+				if (cx + ow > x + w && cx > x) { cx = x; y += 16; need(16); }
+				box(cx, y); doc.text(t, cx + 14, y); cx += ow;
+			});
+			y += 12;
+		};
+
+		letterhead();
+		doc.setTextColor(...SLATE); doc.setFont('times', 'normal'); doc.setFontSize(20);
+		doc.text(clean(opts.title || 'Application for Housing'), M, y); y += 18;
+		writeLines(wrap(opts.intro || '', CW, 9.5), M, 9.5, MUTED);
+		// The "Before you begin" notices from the page
+		const notices = Array.from(document.querySelectorAll('.apply-side .notice-list li')).map((li) => li.textContent);
+		if (notices.length) {
+			const lines = notices.map((n) => wrap(n, CW - 34, 9));
+			const h = lines.reduce((a, l) => a + l.length * 12.5 + 4, 0) + 20;
+			y += 4; need(h);
+			doc.setFillColor(...CREAM); doc.roundedRect(M, y, CW, h, 6, 6, 'F');
+			doc.setFillColor(...TERRA); doc.rect(M, y, 3, h, 'F');
+			y += 16;
+			lines.forEach((l) => { doc.setFillColor(...TERRA); doc.circle(M + 16, y - 3, 1.8, 'F'); writeLines(l, M + 26, 9, SLATE, 'normal', 12.5); y += 4; });
+			y += 6;
+		}
+
+		form.querySelectorAll('.app-section').forEach((sec, si) => {
+			const title = sec.querySelector('legend').textContent.replace(/^\d+/, '').trim();
+			need(150); // a section heading never sits alone at the bottom of a page
+			y += 14;
+			doc.setFillColor(...SLATE); doc.circle(M + 9, y - 4, 9, 'F');
+			doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+			doc.text(String(si + 1), M + 9, y - 0.8, { align: 'center' });
+			doc.setTextColor(...SLATE); doc.setFont('times', 'bold'); doc.setFontSize(14);
+			doc.text(clean(title), M + 26, y); y += 6;
+			doc.setDrawColor(...LINE); doc.setLineWidth(.6); doc.line(M, y, W - M, y); y += 14;
+			if (sec.dataset.showWhen) writeLines(wrap(`Only fill this in if the answer to "${sec.dataset.showWhen}" is "${sec.dataset.showValue}".`, CW, 8.5, 'italic'), M, 8.5, MUTED, 'italic');
+			const intro = sec.querySelector('.app-intro');
+			if (intro) { writeLines(wrap(intro.textContent, CW, 9), M, 9, MUTED); y += 2; }
+
+			const fields = Array.from(sec.querySelectorAll('[data-type]'));
+			for (let i = 0; i < fields.length; i++) {
+				const f = fields[i];
+				const type = f.dataset.type;
+				const q = clean(f.dataset.label) + (f.hasAttribute('data-required') ? ' *' : '');
+				const hintEl = f.querySelector('.field-hint');
+				const hint = hintEl ? hintEl.textContent : '';
+				const short = (x) => x && x.classList.contains('half') && ['text', 'email', 'tel', 'date', 'number'].includes(x.dataset.type);
+				if (short(f)) {
+					// short questions get one line each, two side by side
+					const both = short(fields[i + 1]) ? [f, fields[i + 1]] : [f];
+					const colW = (CW - 24) / 2;
+					const labels = both.map((x) => wrap(clean(x.dataset.label) + (x.hasAttribute('data-required') ? ' *' : ''), colW, 9.5, 'bold'));
+					const rows = Math.max(...labels.map((l) => l.length));
+					need(rows * 12 + 34);
+					const y0 = y;
+					labels.forEach((l, k) => { y = y0; writeLines(l, M + k * (colW + 24), 9.5, SLATE, 'bold', 12); });
+					y = y0 + rows * 12 + 12;
+					doc.setDrawColor(...LINE); doc.setLineWidth(.6);
+					both.forEach((x, k) => doc.line(M + k * (colW + 24), y, M + k * (colW + 24) + colW, y));
+					y += 16;
+					if (both.length === 2) i++;
+					continue;
+				}
+				const ql = wrap(q, CW, 9.5, 'bold');
+				const hintH = hint ? 13 : 0;
+				const space = type === 'textarea' ? 80 : type === 'agree' ? 8
+					: ['radio', 'checkboxes', 'select', 'yesno'].includes(type) ? 48 + (f.dataset.details ? 58 : 0) : 30;
+				need(ql.length * 12 + hintH + space);
+				if (type === 'agree') {
+					const al = wrap(q, CW - 18, 9.5, 'normal');
+					need(al.length * 12 + 8);
+					box(M, y); writeLines(al, M + 16, 9.5, SLATE, 'normal', 12); y += 6;
+					continue;
+				}
+				writeLines(ql, M, 9.5, SLATE, 'bold', 12);
+				if (hint) { y -= 2; writeLines(wrap(hint, CW, 8.5, 'italic'), M, 8.5, MUTED, 'italic', 11); }
+				if (type === 'textarea') ruled(M, CW, 3);
+				else if (type === 'radio' || type === 'checkboxes' || type === 'select' || type === 'yesno') {
+					const optsList = type === 'select'
+						? Array.from(f.querySelectorAll('option')).map((o) => o.textContent).filter((t) => t && t !== 'Choose…')
+						: Array.from(f.querySelectorAll('.choices input')).map((x) => x.value);
+					choiceRow(optsList, M, CW);
+					y += 6;
+					if (f.dataset.details) {
+						writeLines(wrap(`If yes: ${f.dataset.details}`, CW, 9, 'italic'), M, 9, MUTED, 'italic', 11);
+						y -= 8; ruled(M, CW, 2);
+					} else y += 4;
+				} else ruled(M, CW, 1, 18);
+			}
+		});
+
+		// Signature and how to return it
+		need(130);
+		y += 18;
+		doc.setDrawColor(...SLATE); doc.setLineWidth(.6);
+		doc.line(M, y + 20, M + 260, y + 20); doc.line(M + 300, y + 20, W - M, y + 20);
+		doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...MUTED);
+		doc.text('Signature of the person filling out this form', M, y + 32); doc.text('Signature of the applicant (if different)', M + 300, y + 32);
+		y += 60;
+		writeLines(wrap(opts.returnText || 'Return the completed application to:', CW, 9.5, 'bold'), M, 9.5, SLATE, 'bold', 13);
+		writeLines([c.person, c.phone, c.email, c.address].filter(Boolean).map(clean), M, 9.5, SLATE, 'normal', 13);
+
+		// Footer on every page
+		const pages = doc.getNumberOfPages();
+		for (let p = 1; p <= pages; p++) {
+			doc.setPage(p);
+			doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
+			doc.text(`${clean(SITE.siteName)} Halfway House Ministry  |  ${clean(opts.title || 'Application for Housing')}`, M, H - 30);
+			doc.text(`Page ${p} of ${pages}`, W - M, H - 30, { align: 'right' });
+		}
+		doc.save('Believe-in-Them-Application-for-Housing.pdf');
+	}).catch((err) => {
+		console.error(err);
+		if (status) { status.textContent = 'The PDF could not be made right now. Please check your internet connection and try again.'; status.classList.add('is-error'); }
+	}).finally(() => { btn.disabled = false; btn.innerHTML = label; });
 }

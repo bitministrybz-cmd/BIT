@@ -58,6 +58,12 @@ const CHECK_ONLY = process.argv.includes('--check');
  */
 const COMMON = ['head', 'site-data', 'visibility'];
 
+// Shared by the program pages (Residential, Prison Ministry, Skills and Work Training, Family Reconnection).
+const PROGRAM_BLOCKS = [...COMMON, 'prog-intro-paragraphs', 'prog-intro-photo', 'prog-cards', 'prog-steps', 'prog-list', 'prog-more-paragraphs',
+	'prog-team', 'prog-photos', 'prog-cta-buttons'];
+const PROGRAM_HIDE = [['cards', '#cards-section'], ['steps', '#steps-section'], ['list', '#list-section'], ['more', '#more-section'],
+	['team', '#team-section'], ['photos', '#photos-section']];
+
 const PAGES = {
 	'index.html': {
 		data: 'home',
@@ -72,8 +78,8 @@ const PAGES = {
 	},
 	'give/index.html': {
 		data: 'give',
-		blocks: [...COMMON, 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'impact-list', 'give-vision-image'],
-		hide: [['impact', '#impact-section'], ['vision', '#vision-section']]
+		blocks: [...COMMON, 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'impact-list', 'give-vision-image'],
+		hide: [['care', '#care-section'], ['impact', '#impact-section'], ['vision', '#vision-section']]
 	},
 	'contact/index.html': {
 		data: 'contact',
@@ -95,7 +101,7 @@ const PAGES = {
 		blocks: [...COMMON, 'board-cards', 'hearts-paragraphs', 'hearts-photo', 'cta-button'],
 		hide: [['hearts', '#hearts-section']]
 	},
-	'products/index.html': {
+	'entrepreneurship/index.html': {
 		data: 'products',
 		blocks: [...COMMON, 'product-jump', 'promise-cards', 'product-areas', 'cta-button'],
 		hide: [['promise', '#promise']]
@@ -112,9 +118,9 @@ const PAGES = {
 	},
 	'get-involved/index.html': {
 		data: 'involved',
-		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'action-groups', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
+		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'work-paragraphs', 'work-list', 'work-button', 'action-groups', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
 			'opportunity-list', 'cta-button'],
-		hide: [['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities']]
+		hide: [['work', '#work'], ['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities']]
 	},
 	'gallery/index.html': {
 		data: 'gallery',
@@ -134,6 +140,28 @@ const PAGES = {
 	'terms/index.html': {
 		data: 'terms',
 		blocks: [...COMMON, 'legal-sections'],
+		hide: []
+	},
+	'programs/index.html': {
+		data: 'programs',
+		blocks: [...COMMON, 'programs-intro-paragraphs', 'programs-cards', 'programs-work-link', 'ent-paragraphs', 'ent-routes', 'ent-steps', 'ent-button',
+			'programs-free-list', 'prog-cta-buttons'],
+		hide: [['entrepreneurship', '#entrepreneurship'], ['free', '#free-section']]
+	},
+	// The program pages share one layout (same HTML, same CMS fields, their own JSON file).
+	'programs/residential/index.html': { data: 'residential', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
+	'programs/prison-ministry/index.html': { data: 'prison', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
+	'programs/skills-training/index.html': { data: 'skills', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
+	'programs/family/index.html': { data: 'family', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
+	'admissions/index.html': {
+		data: 'admissions',
+		blocks: [...COMMON, 'adm-hero-buttons', 'adm-serve-yes', 'adm-serve-no', 'adm-men-note', 'adm-steps', 'adm-behalf-paragraphs', 'adm-expect-list',
+			'adm-forbid-list', 'adm-rules', 'adm-disclaimers', 'adm-faq', 'prog-cta-buttons'],
+		hide: [['behalf', '#behalf-section'], ['policies', '#policies'], ['faq', '#faq']]
+	},
+	'apply/index.html': {
+		data: 'apply',
+		blocks: [...COMMON, 'apply-notice', 'apply-paper-button', 'apply-contact', 'apply-settings', 'apply-form', 'apply-success-button'],
 		hide: []
 	},
 	// The error page only needs the site-wide settings baked in (header/footer/modals).
@@ -909,6 +937,268 @@ const BLOCKS = {
 			...richText(s.body).map((x) => indentAll(x, '\t')),
 			'</section>'
 		].join('\n'));
+	},
+	/* ----- Get Involved: offer work, a project or a contract ----- */
+	'work-paragraphs'({ d }) { return paragraphs(d.work && d.work.paragraphs, 'work.paragraphs', true); },
+	'work-list'({ d }) { return needArray(d.work && d.work.items, 'work.items').map((x) => `<li>${esc(x.item)}</li>`); },
+	'work-button'({ d }) { const w = d.work || {}; return [contactButton(w.buttonLabel, '', w.reason, 'btn btn-primary')].filter(Boolean); },
+
+	/* ----- Our Programs (overview page) ----- */
+	'programs-intro-paragraphs'({ d }) { return paragraphs(d.intro && d.intro.paragraphs, 'intro.paragraphs', true); },
+	// One card per program: photo on top (or a soft icon tile), title, text and a link to the program page.
+	'programs-cards'({ d }) {
+		return needArray(d.programs && d.programs.items, 'programs.items').map((c) => [
+			`<a class="program-card" href="${attr(href(c.link))}">`,
+			c.image
+				? `\t<div class="program-photo"><img src="${attr(asset(c.image))}" alt="${attr(c.imageAlt || '')}" loading="lazy"></div>`
+				: `\t<div class="program-photo is-placeholder"><div class="gallery-placeholder">${icon(c.icon)}</div></div>`,
+			'\t<div class="program-body">',
+			`\t\t${icon(c.icon)}`,
+			`\t\t<h3>${esc(c.title)}</h3>`,
+			c.text ? `\t\t<p>${esc(c.text)}</p>` : '',
+			`\t\t<span class="text-link">${esc(c.linkLabel || 'Learn more')} →</span>`,
+			'\t</div>',
+			'</a>'
+		].filter(Boolean).join('\n'));
+	},
+	'programs-work-link'({ d }) { const p = d.programs || {}; return [button(p.workLabel, p.workLink, 'text-link', ' →')].filter(Boolean); },
+	// Entrepreneurship: a section on the overview page (what a man learns and takes part in), linking to Our Products.
+	'ent-paragraphs'({ d }) { return paragraphs(d.entrepreneurship && d.entrepreneurship.paragraphs, 'entrepreneurship.paragraphs', true); },
+	'ent-routes'({ d }) {
+		return needArray(d.entrepreneurship && d.entrepreneurship.routes, 'entrepreneurship.routes').map((c) => [
+			'<article class="pillar">',
+			`\t${icon(c.icon)}`,
+			`\t<h3>${esc(c.title)}</h3>`,
+			c.text ? `\t<p>${esc(c.text)}</p>` : '',
+			c.link ? `\t<a class="text-link" href="${attr(href(c.link))}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'ent-steps'({ d }) {
+		return needArray(d.entrepreneurship && d.entrepreneurship.steps, 'entrepreneurship.steps').map((s, i) => [
+			'<li class="path-step">',
+			`\t<span class="path-num" aria-hidden="true">${i + 1}</span>`,
+			'\t<div>',
+			`\t\t<h3>${esc(s.title)}</h3>`,
+			s.text ? `\t\t<p>${esc(s.text)}</p>` : '',
+			'\t</div>',
+			'</li>'
+		].filter(Boolean).join('\n'));
+	},
+	'ent-button'({ d }) { const e = d.entrepreneurship || {}; return [button(e.buttonLabel, e.buttonLink, 'btn btn-primary')].filter(Boolean); },
+	'programs-free-list'({ d }) { return iconList(d.free && d.free.items, 'free.items'); },
+	// Closing dark band on the program pages and Admissions: up to two buttons.
+	'prog-cta-buttons'({ d }) {
+		const c = d.cta || {};
+		return [button(c.buttonLabel, c.buttonLink, 'btn btn-primary'), button(c.secondLabel, c.secondLink, 'btn btn-ghost')].filter(Boolean);
+	},
+
+	/* ----- Program pages (Residential, Prison Ministry, Skills and Work Training, Family Reconnection) ----- */
+	'prog-intro-paragraphs'({ d }) { return paragraphs(d.intro && d.intro.paragraphs, 'intro.paragraphs', true); },
+	'prog-intro-photo'({ d }) {
+		const t = d.intro || {};
+		if (!t.image) return [];
+		return figure(t, 'story-photo', false);
+	},
+	'prog-cards'({ d }) {
+		return needArray(d.cards && d.cards.items, 'cards.items').map((c) => [
+			'<article class="pillar">',
+			`\t${icon(c.icon)}`,
+			`\t<h3>${esc(c.title)}</h3>`,
+			c.text ? `\t<p>${esc(c.text)}</p>` : '',
+			c.link ? `\t<a class="text-link" href="${attr(href(c.link))}">${esc(c.linkLabel || 'Learn more')} →</a>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	// Numbered steps down the page: a day at the house, a prison visit, the road from prison to the house.
+	'prog-steps'({ d }) {
+		return needArray(d.steps && d.steps.items, 'steps.items').map((s, i) => [
+			'<li class="path-step">',
+			`\t<span class="path-num" aria-hidden="true">${esc(s.marker || String(i + 1))}</span>`,
+			'\t<div>',
+			`\t\t<h3>${esc(s.title)}</h3>`,
+			s.text ? `\t\t<p>${esc(s.text)}</p>` : '',
+			'\t</div>',
+			'</li>'
+		].filter(Boolean).join('\n'));
+	},
+	'prog-list'({ d }) { return iconList(d.list && d.list.items, 'list.items'); },
+	'prog-more-paragraphs'({ d }) { return paragraphs(d.more && d.more.paragraphs, 'more.paragraphs', true); },
+	// The people who carry the work: board members picked by name from the Our Board page.
+	'prog-team'({ d, all }) {
+		const t = d.team || {};
+		const wanted = needArray(t.members || [], 'team.members').map((m) => String(m.name || '').trim().toLowerCase()).filter(Boolean);
+		const board = (all('board').members || []).filter((m) => m && m.name);
+		const people = wanted.length ? wanted.map((n) => board.find((m) => m.name.trim().toLowerCase() === n)).filter(Boolean) : board;
+		return people.map((m) => [
+			'<article class="board-card">',
+			'\t<div class="board-photo">',
+			m.photo
+				? `\t\t<img src="${attr(asset(m.photo))}" alt="${attr(m.name)}" width="400" height="400" loading="lazy">`
+				: `\t\t<div class="member-initials" aria-hidden="true">${esc(initials(m.name))}</div>`,
+			'\t</div>',
+			`\t<h3>${esc(m.name)}</h3>`,
+			m.role ? `\t<p class="board-role">${esc(m.role)}</p>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
+	},
+	'prog-photos'({ d }) { return gallery(d.photos && d.photos.items, 'heart', 'program'); },
+
+	/* ----- Admissions ----- */
+	'adm-hero-buttons'({ d }) {
+		const h = d.hero || {};
+		return [button(h.primaryLabel, h.primaryLink, 'btn btn-primary'), button(h.secondaryLabel, h.secondaryLink, 'btn btn-outline')].filter(Boolean);
+	},
+	'adm-serve-yes'({ d }) { return needArray(d.serve && d.serve.yes, 'serve.yes').map((x) => `<li>${esc(x.item)}</li>`); },
+	// A soft box under the two lists, e.g. that the house is for men. Empty = no box.
+	'adm-men-note'({ d }) { const n = d.serve && d.serve.menNote; return n ? [`<p class="soft-note">${esc(n)}</p>`] : []; },
+	'adm-serve-no'({ d }) { return needArray(d.serve && d.serve.no, 'serve.no').map((x) => `<li>${esc(x.item)}</li>`); },
+	'adm-steps'({ d }) {
+		return needArray(d.steps && d.steps.items, 'steps.items').map((s, i) => [
+			'<li class="path-step">',
+			`\t<span class="path-num" aria-hidden="true">${i + 1}</span>`,
+			'\t<div>',
+			`\t\t<h3>${esc(s.title)}</h3>`,
+			s.text ? `\t\t<p>${esc(s.text)}</p>` : '',
+			'\t</div>',
+			'</li>'
+		].filter(Boolean).join('\n'));
+	},
+	'adm-behalf-paragraphs'({ d }) { return paragraphs(d.behalf && d.behalf.paragraphs, 'behalf.paragraphs', false); },
+	'adm-expect-list'({ d }) { return needArray(d.policies && d.policies.expect, 'policies.expect').map((x) => `<li>${esc(x.item)}</li>`); },
+	'adm-forbid-list'({ d }) { return needArray(d.policies && d.policies.forbid, 'policies.forbid').map((x) => `<li>${esc(x.item)}</li>`); },
+	// The full house rules, one fold-out per topic. Text: blank line = new paragraph, "- " lines = bullets.
+	'adm-rules'({ d }) {
+		return needArray(d.policies && d.policies.rules, 'policies.rules').map((r) => [
+			'<details class="fold">',
+			`\t<summary>${esc(r.heading)}</summary>`,
+			'\t<div class="fold-body">',
+			...richText(r.body).map((x) => indentAll(x, '\t\t')),
+			'\t</div>',
+			'</details>'
+		].join('\n'));
+	},
+	'adm-disclaimers'({ d }) { return needArray(d.disclaimers && d.disclaimers.items, 'disclaimers.items').map((x) => `<li>${esc(x.text)}</li>`); },
+	'adm-faq'({ d }) {
+		return needArray(d.faq && d.faq.items, 'faq.items').map((q) => [
+			'<details class="fold">',
+			`\t<summary>${esc(q.question)}</summary>`,
+			'\t<div class="fold-body">',
+			...richText(q.answer).map((x) => indentAll(x, '\t\t')),
+			'\t</div>',
+			'</details>'
+		].join('\n'));
+	},
+
+	/* ----- Application form ----- */
+	'apply-notice'({ d }) { return needArray(d.notice && d.notice.items, 'notice.items').map((x) => `<li>${esc(x.text)}</li>`); },
+	// "Download the application (PDF)": an uploaded PDF if there is one, otherwise main.js draws the PDF
+	// from the questions on this page (so the paper form always asks the same questions as the online one).
+	'apply-paper-button'({ d }) {
+		const p = d.paper || {};
+		const label = p.buttonLabel || 'Download the application (PDF)';
+		if (p.file) return [`<a class="btn btn-outline" id="download" href="${attr(asset(p.file))}" download>${esc(label)} ↓</a>`];
+		return [`<button type="button" class="btn btn-outline" id="download" data-make-pdf>${esc(label)} ↓</button>`];
+	},
+	// Words main.js needs while sending the form and drawing the PDF.
+	'apply-settings'({ d }) {
+		const f = d.form || {};
+		return [`<script type="application/json" id="apply-settings">${jsonForScript({ subject: f.subject || 'New housing application', sendingLabel: f.sendingLabel || 'Sending…', errorText: f.errorText || '', pdf: d.pdf || {} })}</script>`];
+	},
+	'apply-success-button'({ d }) { return [button(d.success && d.success.buttonLabel, d.success && d.success.buttonLink, 'btn btn-primary')].filter(Boolean); },
+	'apply-contact'({ all }) { return contactLines(all('site').contact || {}); },
+	// The whole form is built from apply.json, so questions can be added, changed or removed in the CMS.
+	// Each answer is sent under its question's words; main.js sends the form by email (FormSubmit)
+	// and also builds the printable PDF from this same markup, so the two always ask the same questions.
+	'apply-form'({ d }) {
+		const f = d.form || {};
+		const used = new Set();
+		const nameFor = (label, section) => {
+			let n = String(label || 'Answer').trim();
+			if (used.has(n)) n = `${n} (${section})`;
+			let k = 2; const base = n;
+			while (used.has(n)) n = `${base} ${k++}`;
+			used.add(n);
+			return n;
+		};
+		const TYPES = ['text', 'email', 'tel', 'date', 'number', 'textarea', 'select', 'radio', 'checkboxes', 'yesno', 'agree'];
+		return needArray(f.sections, 'form.sections').map((s, si) => {
+			const sid = `s${si + 1}`;
+			let when = '';
+			const sw = String(s.showWhen || '').trim();
+			if (sw.includes('=')) {
+				const at = sw.lastIndexOf('=');
+				when = ` data-show-when="${attr(sw.slice(0, at).trim())}" data-show-value="${attr(sw.slice(at + 1).trim())}"`;
+			}
+			const fields = needArray(s.fields || [], `${s.title || 'section'}: fields`).map((q, qi) => {
+				const type = TYPES.includes(q.type) ? q.type : 'text';
+				const id = `${sid}-q${qi + 1}`;
+				const name = nameFor(q.label, s.title);
+				const req = q.required ? ' required' : '';
+				const star = q.required ? '<span class="req" aria-hidden="true">*</span>' : '';
+				const hint = q.hint ? `<p class="field-hint" id="${id}-hint">${esc(q.hint)}</p>` : '';
+				const desc = q.hint ? ` aria-describedby="${id}-hint"` : '';
+				const opts = (q.options || []).map((o) => String((o && o.option) || o || '').trim()).filter(Boolean);
+				const wide = q.width === 'half' && !['textarea', 'radio', 'checkboxes', 'yesno', 'agree'].includes(type) ? ' half' : '';
+				const meta = `data-type="${type}" data-label="${attr(q.label)}"${q.required ? ' data-required' : ''}`;
+				if (type === 'radio' || type === 'checkboxes' || type === 'yesno') {
+					const kind = type === 'checkboxes' ? 'checkbox' : 'radio';
+					const list = type === 'yesno' ? ['Yes', 'No'] : opts;
+					const out = [
+						`<fieldset class="form-field choice-field" ${meta}${q.details ? ` data-details="${attr(q.details)}"` : ''}>`,
+						`\t<legend>${esc(q.label)}${star}</legend>`,
+						hint ? `\t${hint}` : '',
+						`\t<div class="choices${type === 'yesno' ? ' inline' : ''}">`,
+						...list.map((o, oi) => `\t\t<label class="choice"><input type="${kind}" name="${attr(name)}" value="${attr(o)}"${kind === 'radio' && oi === 0 ? req : ''}${desc}> <span>${esc(o)}</span></label>`),
+						'\t</div>'
+					];
+					if (q.details) {
+						out.push(`\t<div class="details-box" hidden><label for="${id}-d">${esc(q.details)}</label><textarea id="${id}-d" name="${attr(nameFor(name + ': details', s.title))}" rows="3"></textarea></div>`);
+					}
+					out.push('</fieldset>');
+					return out.filter(Boolean).join('\n');
+				}
+				if (type === 'agree') {
+					return [
+						`<div class="form-field agree-field" ${meta}>`,
+						`\t<label class="choice"><input type="checkbox" id="${id}" name="${attr(name)}" value="Yes, I agree"${req}${desc}> <span>${esc(q.label)}${star}</span></label>`,
+						hint ? `\t${hint}` : '',
+						'</div>'
+					].filter(Boolean).join('\n');
+				}
+				let control;
+				if (type === 'textarea') control = `<textarea id="${id}" name="${attr(name)}" rows="${q.rows || 3}"${req}${desc}></textarea>`;
+				else if (type === 'select') control = `<select id="${id}" name="${attr(name)}"${req}${desc}><option value="">Choose…</option>${opts.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
+				else control = `<input type="${type}" id="${id}" name="${attr(name)}"${req}${desc}>`;
+				return [
+					`<div class="form-field${wide}" ${meta}>`,
+					`\t<label for="${id}">${esc(q.label)}${star}</label>`,
+					hint ? `\t${hint}` : '',
+					`\t${control}`,
+					'</div>'
+				].filter(Boolean).join('\n');
+			});
+			return [
+				`<fieldset class="app-section" id="${sid}"${when}>`,
+				`\t<legend><span class="app-num" aria-hidden="true">${si + 1}</span>${esc(s.title)}</legend>`,
+				s.intro ? `\t<p class="app-intro">${esc(s.intro)}</p>` : '',
+				'\t<div class="app-grid">',
+				...fields.map((x) => indentAll(x, '\t\t')),
+				'\t</div>',
+				'</fieldset>'
+			].filter(Boolean).join('\n');
+		});
+	},
+
+	/* ----- Ways to Give: what it costs to care for one resident ----- */
+	'care-levels'({ d }) {
+		return needArray(d.care && d.care.levels, 'care.levels').map((l) => [
+			'<article class="give-card care-card">',
+			`\t<p class="care-amount">${esc(l.amount)}<span>${esc(l.period)}</span></p>`,
+			l.usd ? `\t<p class="care-usd">${esc(l.usd)}</p>` : '',
+			l.text ? `\t<p>${esc(l.text)}</p>` : '',
+			'</article>'
+		].filter(Boolean).join('\n'));
 	}
 };
 

@@ -13,7 +13,7 @@
   "sections": [
     {
       "heading": "Information we collect",
-      "body": "We only collect the information we need to respond to you and to run the ministry.\n\n- Contact form: your name, email address, phone number (optional), the reason you are contacting us and your message.\n- Donations and pledges: if you give by bank transfer, pledge or contact us about a gift, we may keep your name, contact details and the amount and date of your gift so we can thank you and keep accurate records.\n- Volunteers, partners and employers: details you share with us when you offer to train, mentor, volunteer, partner or employ a resident.\n- Basic technical data: like most websites, our hosting provider may record standard technical information such as your IP address, browser type and the pages you visit, for security and to keep the site running."
+      "body": "We only collect the information we need to respond to you and to run the ministry.\n\n- Contact form: your name, email address, phone number (optional), the reason you are contacting us and your message.\n- Housing applications: the details asked on the application form, which can include sensitive information such as legal history, health and alcohol or drug history. We use it only to consider the application and to care for the resident, and share it only with the references and officers the application allows us to contact.\n- Donations and pledges: if you give by bank transfer, pledge or contact us about a gift, we may keep your name, contact details and the amount and date of your gift so we can thank you and keep accurate records.\n- Volunteers, partners and employers: details you share with us when you offer to train, mentor, volunteer, partner or employ a resident.\n- Basic technical data: like most websites, our hosting provider may record standard technical information such as your IP address, browser type and the pages you visit, for security and to keep the site running."
     },
     {
       "heading": "How we use your information",
@@ -25,7 +25,7 @@
     },
     {
       "heading": "Services we use",
-      "body": "This website uses a small number of trusted services to work:\n\n- GitHub Pages hosts the website.\n- EmailJS delivers messages sent through our contact form to our inbox.\n- Google Fonts provides the typefaces, and Google Maps shows our location on the Contact page.\n\nThese services may process limited technical information, such as your IP address, when you use the site. Each has its own privacy policy."
+      "body": "This website uses a small number of trusted services to work:\n\n- GitHub Pages hosts the website.\n- FormSubmit delivers messages sent through our contact form and housing applications to our inbox.\n- Google Fonts provides the typefaces, and Google Maps shows our location on the Contact page.\n\nThese services may process limited technical information, such as your IP address, when you use the site. Each has its own privacy policy."
     },
     {
       "heading": "Cookies",
@@ -61,7 +61,7 @@
     },
     {
       "heading": "Contact us",
-      "body": "If you have any questions about this policy or your personal information, please contact us. You can reach us at mcbelieveinthem@gmail.com or +501 610-9345, or write to us at Believe in Them, Louisville, Corozal District, Belize."
+      "body": "If you have any questions about this policy or your personal information, please contact us. You can reach us at bitministrybz@gmail.com or +501 610-9345, or write to us at Believe in Them, Louisville, Corozal District, Belize."
     }
   ]
 }

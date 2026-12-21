@@ -1,0 +1,1032 @@
+{
+  "seo": {
+    "title": "Application for Housing | Believe in Them Halfway House Ministry",
+    "description": "Apply for a place at Believe in Them, a free halfway house for men leaving prison or rehab in Louisville, Corozal District, Belize. Apply online or download the PDF."
+  },
+  "hero": {
+    "label": "Admissions",
+    "heading": "Application for housing",
+    "text": "For a man applying for himself, or for someone applying on his behalf. It takes about 20 minutes. Questions marked * must be answered."
+  },
+  "notice": {
+    "heading": "Before you begin",
+    "items": [
+      {
+        "text": "Believe in Them is a halfway house for men. We are not a rehab, detox, medical or psychiatric facility, and we do not provide medical care or prescribed treatment."
+      },
+      {
+        "text": "There is no cost to the resident. Housing, food, and every service are provided free."
+      },
+      {
+        "text": "Applying is not acceptance. Every application is reviewed, a place depends on space, and we may decline any application."
+      },
+      {
+        "text": "Please answer honestly. Your answers are kept private and used only to consider this application."
+      }
+    ]
+  },
+  "paper": {
+    "heading": "Prefer paper?",
+    "text": "Download the application, print it and fill it in by hand. This works well for a man who is still in prison. Then bring it to us, or send clear photos of every page by email or WhatsApp.",
+    "buttonLabel": "Download the application (PDF)",
+    "file": ""
+  },
+  "form": {
+    "heading": "Apply online",
+    "subject": "New housing application",
+    "submitLabel": "Send application",
+    "sendingLabel": "Sending…",
+    "errorText": "We could not send the application. Please check your internet connection and try again. If it still does not work, download the PDF or call us.",
+    "sections": [
+      {
+        "title": "About this application",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Who is filling out this form?",
+            "type": "radio",
+            "required": true,
+            "options": [
+              {
+                "option": "I am the person applying"
+              },
+              {
+                "option": "Someone else, on his behalf"
+              }
+            ],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "About you, the person helping",
+        "intro": "Tell us who you are, so we can contact you about this application.",
+        "showWhen": "Who is filling out this form? = Someone else, on his behalf",
+        "fields": [
+          {
+            "label": "Your full name",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Your relationship to the applicant",
+            "type": "select",
+            "required": true,
+            "options": [
+              {
+                "option": "Mother"
+              },
+              {
+                "option": "Father"
+              },
+              {
+                "option": "Wife or partner"
+              },
+              {
+                "option": "Brother or sister"
+              },
+              {
+                "option": "Son or daughter"
+              },
+              {
+                "option": "Other family member"
+              },
+              {
+                "option": "Friend"
+              },
+              {
+                "option": "Pastor or chaplain"
+              },
+              {
+                "option": "Prison officer"
+              },
+              {
+                "option": "Probation or parole officer"
+              },
+              {
+                "option": "Rehab centre staff"
+              },
+              {
+                "option": "Social worker"
+              },
+              {
+                "option": "Other"
+              }
+            ],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Your organisation, if any",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "For example the prison, a church or a rehab centre.",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Your phone",
+            "type": "tel",
+            "required": true,
+            "options": [],
+            "hint": "Include the country code if you are outside Belize.",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Your email",
+            "type": "email",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Does the applicant know about this application and want to come?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "The applicant",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Other names or nickname",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Date of birth",
+            "type": "date",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Nationality",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "For example Belizean.",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Social security number, if known",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": false,
+            "options": [],
+            "hint": "If he has one. Example: 610-1234",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "District",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "option": "Belize"
+              },
+              {
+                "option": "Cayo"
+              },
+              {
+                "option": "Corozal"
+              },
+              {
+                "option": "Orange Walk"
+              },
+              {
+                "option": "Stann Creek"
+              },
+              {
+                "option": "Toledo"
+              },
+              {
+                "option": "Outside Belize"
+              }
+            ],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Current address or facility",
+            "type": "textarea",
+            "required": true,
+            "options": [],
+            "hint": "Village or town and district, or the name of the prison, rehab centre or hospital where he is now.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Languages he speaks",
+            "type": "checkboxes",
+            "required": false,
+            "options": [
+              {
+                "option": "English"
+              },
+              {
+                "option": "Spanish"
+              },
+              {
+                "option": "Kriol"
+              },
+              {
+                "option": "Low German (Plautdietsch)"
+              },
+              {
+                "option": "Garifuna"
+              },
+              {
+                "option": "Maya"
+              },
+              {
+                "option": "Other"
+              }
+            ],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "ID documents he has",
+            "type": "checkboxes",
+            "required": false,
+            "options": [
+              {
+                "option": "Social security card"
+              },
+              {
+                "option": "Birth certificate"
+              },
+              {
+                "option": "Passport"
+              },
+              {
+                "option": "Voter ID card"
+              },
+              {
+                "option": "Driver's licence"
+              },
+              {
+                "option": "None at the moment"
+              }
+            ],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Next of kin or emergency contact",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Next of kin: name",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Next of kin: relationship",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Next of kin: phone",
+            "type": "tel",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Next of kin: village or town",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Current situation",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Where is he now?",
+            "type": "radio",
+            "required": true,
+            "options": [
+              {
+                "option": "In prison"
+              },
+              {
+                "option": "In a rehab centre"
+              },
+              {
+                "option": "In police custody or on remand"
+              },
+              {
+                "option": "At home with family"
+              },
+              {
+                "option": "With friends, moving from place to place"
+              },
+              {
+                "option": "On the street, with no fixed home"
+              },
+              {
+                "option": "Other"
+              }
+            ],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Name of the prison, rehab centre or place he is staying",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Expected release or completion date",
+            "type": "date",
+            "required": false,
+            "options": [],
+            "hint": "Leave empty if not known.",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "When would he like to move in?",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "How did you hear about Believe in Them?",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "option": "Prison ministry visit"
+              },
+              {
+                "option": "Family or friend"
+              },
+              {
+                "option": "Church or pastor"
+              },
+              {
+                "option": "Rehab centre"
+              },
+              {
+                "option": "Probation or parole officer"
+              },
+              {
+                "option": "Facebook or our website"
+              },
+              {
+                "option": "Other"
+              }
+            ],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Legal history",
+        "intro": "Please be honest. A criminal record does not stop a man from applying. We need to know so we can keep every resident safe.",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Main offence or offences for his current or most recent sentence",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Length of sentence, and release or parole date",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Other past convictions, with the years",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "As far as you know.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Is he on parole or probation?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Officer's name, phone number and the conditions he must keep"
+          },
+          {
+            "label": "Does he have any charges or court cases still pending?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "What, and when is the next court date?"
+          },
+          {
+            "label": "Has he ever been convicted of a sexual offence?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Please explain"
+          },
+          {
+            "label": "Has he ever been convicted of a violent offence?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "For example wounding, assault, robbery, manslaughter or murder.",
+            "width": "full",
+            "details": "Please explain"
+          },
+          {
+            "label": "Is there a protection order or other court order we should know about?",
+            "type": "yesno",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Please explain"
+          }
+        ]
+      },
+      {
+        "title": "Alcohol and drug history",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Which has he used?",
+            "type": "checkboxes",
+            "required": false,
+            "options": [
+              {
+                "option": "Alcohol"
+              },
+              {
+                "option": "Marijuana"
+              },
+              {
+                "option": "Cocaine or crack"
+              },
+              {
+                "option": "Glue or solvents"
+              },
+              {
+                "option": "Pills not prescribed to him"
+              },
+              {
+                "option": "Other"
+              },
+              {
+                "option": "None"
+              }
+            ],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "For how long?",
+            "type": "text",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "When did he last drink or use drugs?",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Has he been to a rehab program before?",
+            "type": "yesno",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Where and when, and did he finish it?"
+          },
+          {
+            "label": "Is he clean and sober now?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Does he need detox or medical help to stop drinking or using?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "We are not a detox centre. A man who needs detox must complete it before he comes.",
+            "width": "full",
+            "details": "Please explain"
+          }
+        ]
+      },
+      {
+        "title": "Health",
+        "intro": "This helps us care for him and take him to the right clinic when needed. It does not automatically rule anyone out.",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Medical conditions",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "For example diabetes, high blood pressure, asthma, epilepsy or HIV. Write None if there are none.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Medications he takes now, with the dose",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "Write None if he takes none.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Can he take his own medication without help?",
+            "type": "yesno",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Has he ever been diagnosed with a mental health condition?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Please describe it, including any hospital stays"
+          },
+          {
+            "label": "Has he ever tried to harm himself?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "When, and is he getting any help now?"
+          },
+          {
+            "label": "Does he have a disability or anything that limits the work he can do?",
+            "type": "yesno",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Please explain"
+          },
+          {
+            "label": "Can he look after himself day to day: wash, dress, eat and keep his space clean?",
+            "type": "yesno",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "Please explain what help he needs"
+          }
+        ]
+      },
+      {
+        "title": "Work, skills and education",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Highest level of school",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "option": "None"
+              },
+              {
+                "option": "Primary school"
+              },
+              {
+                "option": "Some high school"
+              },
+              {
+                "option": "Finished high school"
+              },
+              {
+                "option": "Sixth form or junior college"
+              },
+              {
+                "option": "Vocational or ITVET"
+              },
+              {
+                "option": "University"
+              }
+            ],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Can he read and write?",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "option": "Yes"
+              },
+              {
+                "option": "A little"
+              },
+              {
+                "option": "No"
+              }
+            ],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Trades and skills",
+            "type": "checkboxes",
+            "required": false,
+            "options": [
+              {
+                "option": "Farming"
+              },
+              {
+                "option": "Carpentry or woodwork"
+              },
+              {
+                "option": "Masonry"
+              },
+              {
+                "option": "Welding"
+              },
+              {
+                "option": "Mechanic"
+              },
+              {
+                "option": "Electrical"
+              },
+              {
+                "option": "Plumbing"
+              },
+              {
+                "option": "Cooking"
+              },
+              {
+                "option": "Driving"
+              },
+              {
+                "option": "Other"
+              }
+            ],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "The kinds of work he has done, and where.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "What would he like to learn while at the house?",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Family and support",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Does he have children?",
+            "type": "yesno",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": "How many, their ages, and who they live with"
+          },
+          {
+            "label": "Who supports him now?",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "Family, a church, friends or anyone else.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Who would he like to reconnect with?",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "His goals",
+        "intro": "",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Why does he want to come to Believe in Them?",
+            "type": "textarea",
+            "required": true,
+            "options": [],
+            "hint": "If he can, let him answer in his own words.",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "What does he hope to do after leaving the house?",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Is there anything else we should know?",
+            "type": "textarea",
+            "required": false,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "References",
+        "intro": "Two people who know him and can speak for him, for example a pastor, an employer, a prison officer or a family friend. Please do not list the person filling out this form.",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "Reference 1: name",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Reference 1: how they know him",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Reference 1: phone",
+            "type": "tel",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Reference 2: name",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Reference 2: how they know him",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Reference 2: phone",
+            "type": "tel",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Agreements",
+        "intro": "Please read each statement and tick the box.",
+        "showWhen": "",
+        "fields": [
+          {
+            "label": "I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted.",
+            "type": "agree",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "I understand that Believe in Them is a halfway house: not a rehab, detox, medical or psychiatric facility. It does not provide medical care or prescribed treatment.",
+            "type": "agree",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "I understand that applying is not acceptance. Every application is reviewed, a place depends on space being available, and the ministry may decline any application.",
+            "type": "agree",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "I give permission for Believe in Them to contact the references, prison, probation or parole officers and rehab centres named in this application.",
+            "type": "agree",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "The information in this application is true and complete, as far as I know.",
+            "type": "agree",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
+          {
+            "label": "Full name of the person filling out this form",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "hint": "Typing your name here is your signature.",
+            "width": "half",
+            "details": ""
+          },
+          {
+            "label": "Today's date",
+            "type": "date",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "half",
+            "details": ""
+          }
+        ]
+      }
+    ]
+  },
+  "success": {
+    "heading": "Application received",
+    "text": "Thank you. We have received the application and will be in touch, usually by phone. Remember that applying is not acceptance: every application is reviewed and a place depends on space.",
+    "buttonLabel": "Back to Admissions",
+    "buttonLink": "/admissions/"
+  },
+  "pdf": {
+    "title": "Application for Housing",
+    "intro": "Please print clearly and answer every question as fully as you can. Use extra paper if you need more space. Questions marked * must be answered.",
+    "returnText": "Return the completed application by hand, or send clear photos of every page by email or WhatsApp to:"
+  }
+}

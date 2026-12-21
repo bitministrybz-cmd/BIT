@@ -1,0 +1,85 @@
+{
+  "seo": {
+    "title": "Prison Ministry | Believe in Them Halfway House Ministry",
+    "description": "Believe in Them ministers to the men inside the Belize Central Prison, and many of them come to the halfway house in Louisville, Corozal District, when they are released."
+  },
+  "hero": {
+    "label": "Prison Ministry",
+    "heading": "We go to them first",
+    "text": "Our care reaches behind prison walls, so that no man has to walk out of prison alone."
+  },
+  "intro": {
+    "label": "Why we go",
+    "heading": "Where many of our residents first meet us",
+    "paragraphs": [
+      { "text": "Since the halfway house opened, our board members have gone to the Belize Central Prison to minister to the men inside and show them that someone believes in them." },
+      { "text": "That is why many of the men who come to the house after their release already know us. They have prayed with us, studied the Word with us and talked with us about what life could look like on the outside. When release day comes, they are not starting from nothing: they have a place to go and people waiting for them." }
+    ],
+    "image": "/assets/images/story/outdoor-service.jpg",
+    "imageAlt": "Men gathered outdoors for a time of worship and teaching",
+    "imageCaption": ""
+  },
+  "cards": {
+    "show": true,
+    "label": "On a visit",
+    "heading": "What happens when we go in",
+    "text": "",
+    "items": [
+      { "icon": "book", "title": "Sharing the Word", "text": "We share the Gospel and teach from the Bible, and we leave encouragement the men can hold on to.", "link": "", "linkLabel": "" },
+      { "icon": "heart", "title": "Prayer", "text": "We pray with the men, for them and for their families, and we carry their requests home with us.", "link": "", "linkLabel": "" },
+      { "icon": "people", "title": "Listening", "text": "Many men have no visitors at all. We sit with them, listen and treat them with dignity.", "link": "", "linkLabel": "" },
+      { "icon": "house", "title": "A plan for release", "text": "For men who want a fresh start, we talk about the halfway house and help them apply before they are released.", "link": "/admissions/", "linkLabel": "How admissions work" }
+    ]
+  },
+  "steps": {
+    "show": true,
+    "label": "From prison to the house",
+    "heading": "The road to release day",
+    "text": "",
+    "items": [
+      { "marker": "", "title": "We meet him inside", "text": "Through our visits a man gets to know us, and we get to know him." },
+      { "marker": "", "title": "He, or someone for him, applies", "text": "He fills in the application, or a family member, chaplain or prison officer does it with him. Paper applications are fine." },
+      { "marker": "", "title": "We prepare together", "text": "We review the application, speak with his references and with the prison or probation officer, and plan for his release date." },
+      { "marker": "", "title": "He comes home to the house", "text": "When he is released and a place is available, he moves into the house and begins the residential program." }
+    ]
+  },
+  "list": {
+    "show": false,
+    "label": "",
+    "heading": "",
+    "text": "",
+    "items": []
+  },
+  "more": {
+    "show": true,
+    "label": "When and how often",
+    "heading": "Our visits",
+    "paragraphs": [
+      { "text": "[Placeholder: how often the team visits the Belize Central Prison, for example every second Saturday, and which part of the prison or which programs you work with.]" },
+      { "text": "All visits are made with the permission of the prison and follow its rules." }
+    ],
+    "quote": "I was in prison and you came to visit me. (Matthew 25:36)"
+  },
+  "team": {
+    "show": true,
+    "label": "Who carries it",
+    "heading": "The men who go in",
+    "text": "Our board members lead the prison ministry.",
+    "members": []
+  },
+  "photos": {
+    "show": false,
+    "label": "Photos",
+    "heading": "From the prison ministry",
+    "text": "",
+    "items": []
+  },
+  "cta": {
+    "heading": "Stand with the prison ministry",
+    "text": "Churches and volunteers can join us in prayer, send encouragement, help with transport, or give so that every man released has a place to go.",
+    "buttonLabel": "Become a prayer or church partner",
+    "buttonLink": "/get-involved/#prayer",
+    "secondLabel": "Give",
+    "secondLink": "/give/"
+  }
+}

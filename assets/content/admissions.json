@@ -1,0 +1,252 @@
+{
+  "seo": {
+    "title": "Admissions | Believe in Them Halfway House Ministry",
+    "description": "How to apply for a place at Believe in Them, a free halfway house for men leaving prison or rehab in Louisville, Corozal District, Belize. Who we serve, house policies and FAQs."
+  },
+  "hero": {
+    "label": "Admissions",
+    "heading": "Apply for housing",
+    "text": "Believe in Them is a halfway house for men leaving prison or rehab in Belize. Men can apply for themselves, or someone can apply on their behalf.",
+    "primaryLabel": "Apply for Housing",
+    "primaryLink": "/apply/",
+    "secondaryLabel": "Download the application (PDF)",
+    "secondaryLink": "/apply/#download"
+  },
+  "free": {
+    "heading": "There is no cost to the resident.",
+    "text": "Housing, food, and every service are provided free. A resident's care is carried by our supporters and by the work residents do, never by the resident or his family."
+  },
+  "serve": {
+    "label": "Is this the right place?",
+    "heading": "Who we serve",
+    "yesHeading": "We welcome applications from",
+    "yes": [
+      {
+        "item": "Men leaving the Belize Central Prison or another place of detention."
+      },
+      {
+        "item": "Men who have completed, or are completing, a drug or alcohol rehab program."
+      },
+      {
+        "item": "Men coming from a broken home, or with nowhere safe to go."
+      },
+      {
+        "item": "Men who want to change and are willing to work, follow the house rules and live in community."
+      }
+    ],
+    "noHeading": "We are not able to help men who",
+    "no": [
+      {
+        "item": "Need medical detox, or are still withdrawing from alcohol or drugs."
+      },
+      {
+        "item": "Need hospital, nursing or psychiatric care, or supervision around the clock."
+      },
+      {
+        "item": "Are not willing to stay free of alcohol and drugs."
+      },
+      {
+        "item": "Would put other residents, staff or neighbours in danger."
+      }
+    ],
+    "menNote": "Believe in Them is a halfway house for men. We don't yet have a facility for women, though we hope to expand one day.",
+    "note": "Every application is read and considered on its own."
+  },
+  "steps": {
+    "label": "How to apply",
+    "heading": "Three steps",
+    "items": [
+      {
+        "title": "Fill out the application",
+        "text": "Apply online, or download the PDF, print it and fill it in by hand. A family member, pastor, prison officer or rehab centre can fill it in on someone's behalf."
+      },
+      {
+        "title": "We review it and talk with you",
+        "text": "We read every application, call the applicant or the person who applied for him, and speak with his references and, where there is one, his prison, probation or parole officer."
+      },
+      {
+        "title": "We decide together, and he moves in",
+        "text": "If we can help and a place is available, we agree on a move-in date. He agrees to the house rules, and his new start begins."
+      }
+    ]
+  },
+  "behalf": {
+    "show": true,
+    "label": "For families and officers",
+    "heading": "Applying for someone else?",
+    "paragraphs": [
+      {
+        "text": "You can apply for a son, brother, husband, father or friend, or for a man in your care as a pastor, prison officer, probation officer or rehab worker. The form asks for your details first, then his."
+      },
+      {
+        "text": "Please talk with him before you apply. A man does best here when coming is his own choice. If he is in prison, the paper application can be filled in with him on a visit."
+      }
+    ]
+  },
+  "policies": {
+    "show": true,
+    "label": "House policies",
+    "heading": "What we expect, and what we do not tolerate",
+    "text": "These policies keep the house safe for everyone. Every resident agrees to them before he moves in.",
+    "expectHeading": "We expect every resident to",
+    "expect": [
+      {
+        "item": "Stay free of alcohol and drugs, at the house and away from it."
+      },
+      {
+        "item": "Treat every resident, staff member, volunteer and visitor with respect."
+      },
+      {
+        "item": "Take part in the daily routine: chores, work, devotions and house meetings."
+      },
+      {
+        "item": "Keep the curfew and tell house leaders where he is going and when he will be back."
+      },
+      {
+        "item": "Be honest, and keep any conditions of parole, probation or court orders."
+      },
+      {
+        "item": "Look after the house, the tools and other people's belongings."
+      }
+    ],
+    "forbidHeading": "We do not tolerate",
+    "forbid": [
+      {
+        "item": "Alcohol, drugs or drug paraphernalia on the property, or coming back under the influence."
+      },
+      {
+        "item": "Weapons of any kind."
+      },
+      {
+        "item": "Violence, threats, fighting or bullying."
+      },
+      {
+        "item": "Stealing, or selling or trading things belonging to the house or to others."
+      },
+      {
+        "item": "Criminal activity of any kind."
+      },
+      {
+        "item": "Bringing visitors onto the property without permission."
+      }
+    ],
+    "rulesHeading": "The full house rules",
+    "rules": [
+      {
+        "heading": "Alcohol and drugs",
+        "body": "The house is completely free of alcohol and drugs. This applies on the property and away from it, including on day trips and family visits.\n\n- No alcohol, drugs or drug paraphernalia may be brought onto the property.\n- Prescribed medicine must be declared to the house leaders when you arrive.\n- A resident may be asked to take an alcohol or drug test at any time.\n- Using alcohol or drugs may lead to a resident being asked to leave."
+      },
+      {
+        "heading": "Respect and conduct",
+        "body": "We live as a family, so every resident is expected to treat others the way he would want to be treated.\n\n- No violence, threats, fighting, bullying or abusive language.\n- No weapons of any kind.\n- Respect the privacy and belongings of other residents.\n- Follow the directions of house leaders and board members."
+      },
+      {
+        "heading": "Daily routine, chores and work",
+        "body": "- Rooms are kept clean and beds made every morning.\n- Every resident shares the chores on the house rota.\n- Residents take part in the work of the house: the farm, the workshop and building projects.\n- Residents take part in devotions, house meetings and mentorship."
+      },
+      {
+        "heading": "Curfew, outings and visitors",
+        "body": "- Residents keep the house curfew.\n- A resident tells the house leaders before leaving the property, where he is going and when he will return.\n- Visitors are welcome when arranged with the house leaders beforehand.\n- Overnight stays away from the house must be agreed in advance."
+      },
+      {
+        "heading": "Legal conditions",
+        "body": "Residents on parole, probation or under a court order must keep all of its conditions. We work with officers and may share information with them about a resident's progress."
+      },
+      {
+        "heading": "Leaving the program",
+        "body": "A resident may choose to leave at any time. We ask that he talks with us first so we can help him plan.\n\nA resident who breaks the house rules may be given a warning, or may be asked to leave straight away if he has put others in danger. The board makes the final decision."
+      }
+    ]
+  },
+  "disclaimers": {
+    "label": "Please understand",
+    "heading": "Important to know before you apply",
+    "items": [
+      {
+        "text": "Believe in Them is a halfway house. We are not a rehab centre, not a detox centre, and not a medical or psychiatric facility."
+      },
+      {
+        "text": "We do not provide medical care, prescribed treatment or supervision of medication. Residents who need care are taken to local hospitals and clinics."
+      },
+      {
+        "text": "Applying is not acceptance. Every application is reviewed, and a place depends on space being available."
+      },
+      {
+        "text": "We may decline any application, and a resident who breaks the house rules may be asked to leave."
+      },
+      {
+        "text": "We may contact the references, prison, probation or parole officers and rehab centres named in an application."
+      },
+      {
+        "text": "The information in an application is kept private and used only to consider the application and care for the resident."
+      }
+    ]
+  },
+  "faq": {
+    "show": true,
+    "label": "Questions",
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "question": "Does it cost anything to stay at the house?",
+        "answer": "No. There is no cost to the resident. Housing, food, and every service are provided free."
+      },
+      {
+        "question": "Can I apply for someone else?",
+        "answer": "Yes. A family member, pastor, chaplain, prison officer, probation or parole officer, or rehab centre can apply on a man's behalf. Please talk with him first: he needs to want to come."
+      },
+      {
+        "question": "Can he apply while he is still in prison?",
+        "answer": "Yes, and we encourage it. Applying before the release date gives us time to review the application and plan for release day. The paper application can be filled in during a visit."
+      },
+      {
+        "question": "Can he apply while he is still in rehab?",
+        "answer": "Yes. Many men come to us straight from a rehab program. Please include the name of the program and when he expects to finish."
+      },
+      {
+        "question": "Is this a rehab or detox centre?",
+        "answer": "No. Believe in Them is a halfway house: a safe, structured home for men who have left prison or rehab. We do not provide detox, medical care or treatment. A man who needs detox must complete it before he comes."
+      },
+      {
+        "question": "What if he takes medication or has a health condition?",
+        "answer": "He can still apply. Please list every condition and medication on the form. Residents are responsible for their own medication, and we take residents to local hospitals and clinics when they need care."
+      },
+      {
+        "question": "What if he has a mental health condition?",
+        "answer": "Please tell us about it on the form. We will look at whether the house is the right place for him. We are not a psychiatric facility, so we may not be able to help men who need specialist care."
+      },
+      {
+        "question": "How long does it take to hear back?",
+        "answer": "[Placeholder: how soon you usually call back after an application arrives, for example within one week.]"
+      },
+      {
+        "question": "How long can a resident stay?",
+        "answer": "[Placeholder: the usual length of stay.] As a resident grows stronger, we help him plan his next step."
+      },
+      {
+        "question": "What should he bring?",
+        "answer": "Any ID he has, such as his social security card, birth certificate or passport, any prescriptions and medication, and clothes if he has them. If he has almost nothing, he should come anyway: we will help."
+      },
+      {
+        "question": "Can his family visit?",
+        "answer": "Yes. Families are welcome when a visit is arranged with us first, and we also take residents to spend the day with their families."
+      },
+      {
+        "question": "Will he be able to work?",
+        "answer": "Yes. Residents work on the farm, in the workshop and on building projects, and earn wages from what they make and sell."
+      },
+      {
+        "question": "Is Believe in Them a Christian ministry?",
+        "answer": "Yes. Prayer, devotions and fellowship are part of daily life at the house."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Ready to apply?",
+    "text": "It takes about 20 minutes. If you get stuck or have a question, call or message us.",
+    "buttonLabel": "Apply for Housing",
+    "buttonLink": "/apply/",
+    "secondLabel": "Contact us",
+    "secondLink": "/contact/"
+  }
+}

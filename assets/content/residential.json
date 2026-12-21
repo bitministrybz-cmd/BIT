@@ -1,0 +1,182 @@
+{
+  "seo": {
+    "title": "Residential Program | Believe in Them Halfway House Ministry",
+    "description": "Daily life at the Believe in Them halfway house in Louisville, Corozal District, Belize: housing, meals, routine, counselors, speakers, men's fellowship and care, all free to the resident."
+  },
+  "hero": {
+    "label": "Residential Program",
+    "heading": "Life at the house",
+    "text": "A safe home with structure, purpose and people who care, for men coming out of prison or rehab."
+  },
+  "intro": {
+    "label": "What it looks like",
+    "heading": "A home, not an institution",
+    "paragraphs": [
+      {
+        "text": "Residents live together at the house in Louisville, Corozal District. They share meals, share the work, and share a daily routine that gives each day a shape and a purpose."
+      },
+      {
+        "text": "Most men arrive with almost nothing. We provide housing, food, clothing and every service on this page free of charge. What we ask in return is honesty, effort and respect for the house and the people in it."
+      }
+    ],
+    "image": "/assets/images/story/sharing-a-meal.jpg",
+    "imageAlt": "Residents and visitors sharing a meal around a table",
+    "imageCaption": ""
+  },
+  "cards": {
+    "show": true,
+    "label": "What the house provides",
+    "heading": "Everything a man needs to begin again",
+    "text": "All of it is free to the resident.",
+    "items": [
+      {
+        "icon": "bed",
+        "title": "Housing",
+        "text": "A bed of his own in a clean, safe house, with a place to keep his belongings.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "heart",
+        "title": "Meals and essentials",
+        "text": "Daily meals, clothing, toiletries and the basic things he arrived without.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "pin",
+        "title": "Health care visits",
+        "text": "We take residents to the hospital or clinic for check-ups and when they are unwell. We are not a medical facility, so care is given by local doctors and nurses.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "tools",
+        "title": "Work and wages",
+        "text": "Residents work on the farm, in the workshop and on projects, and earn wages from what they make and sell.",
+        "link": "/programs/skills-training/",
+        "linkLabel": "Skills and work training"
+      }
+    ]
+  },
+  "steps": {
+    "show": true,
+    "label": "Daily life",
+    "heading": "A day at the house",
+    "text": "Every day has a rhythm. The details change with the seasons and the work, but the shape stays the same.",
+    "items": [
+      {
+        "marker": "AM",
+        "title": "Morning",
+        "text": "Up early, beds made and rooms tidied. Morning devotion and prayer together, then breakfast."
+      },
+      {
+        "marker": "AM",
+        "title": "Work",
+        "text": "Residents head to their work for the day: the fields, the plant nursery, the workshop or a building project."
+      },
+      {
+        "marker": "PM",
+        "title": "Midday meal",
+        "text": "Lunch together and a rest in the heat of the day."
+      },
+      {
+        "marker": "PM",
+        "title": "Afternoon",
+        "text": "More work, training, mentorship meetings, or a trip into town for an appointment or a check-up."
+      },
+      {
+        "marker": "PM",
+        "title": "Evening",
+        "text": "Shared chores and dinner, then time to talk, read, pray, call family or rest before lights out."
+      }
+    ]
+  },
+  "list": {
+    "show": true,
+    "label": "Counsel and fellowship",
+    "heading": "Growing in heart, mind and faith",
+    "text": "Every resident takes part. This is where much of the real change happens.",
+    "items": [
+      {
+        "icon": "people",
+        "text": "Counselors come to the house to run training sessions with the residents."
+      },
+      {
+        "icon": "book",
+        "text": "We invite speakers to teach and train residents, on life, work and faith."
+      },
+      {
+        "icon": "handshake",
+        "text": "Men's fellowship: residents meet together to share, pray and encourage one another."
+      },
+      {
+        "icon": "globe",
+        "text": "We take residents to fellowship programs at churches and ministries outside the house."
+      },
+      {
+        "icon": "heart",
+        "text": "Board members and mentors spend one-on-one time with each resident."
+      },
+      {
+        "icon": "calendar",
+        "text": "Morning devotions and prayer are part of every day."
+      }
+    ]
+  },
+  "more": {
+    "show": true,
+    "label": "Moving on",
+    "heading": "How long residents stay, and what comes next",
+    "paragraphs": [
+      {
+        "text": "[Placeholder: how long a resident usually stays, for example 6 to 12 months, and whether it can be extended.]"
+      },
+      {
+        "text": "As a resident grows stronger, we help him plan the next step: steady work, a place of his own, or going home to his family. Some of our skilled residents have been offered jobs, and we stay in touch after they leave."
+      },
+      {
+        "text": "Every resident agrees to the house rules before he moves in. You can read them on the Admissions page."
+      }
+    ],
+    "quote": "The goal is not that they stay with us forever. The goal is that they leave ready."
+  },
+  "team": {
+    "show": false,
+    "label": "",
+    "heading": "",
+    "text": "",
+    "members": []
+  },
+  "photos": {
+    "show": true,
+    "label": "Around the house",
+    "heading": "Photos from daily life",
+    "text": "",
+    "items": [
+      {
+        "image": "/assets/images/story/resident-room.jpg",
+        "alt": "A resident's bedroom with a made bed",
+        "caption": "A resident's room"
+      },
+      {
+        "image": "/assets/images/story/house-meeting.jpg",
+        "alt": "Residents meeting with house leaders in the living room",
+        "caption": "A house meeting"
+      },
+      {
+        "image": "/assets/images/story/office-reading.jpg",
+        "alt": "A resident reading in the office with a mentor",
+        "caption": "Time with a mentor"
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Know a man who needs a fresh start?",
+    "text": "There is no cost to the resident. Apply for yourself or on behalf of someone you love.",
+    "buttonLabel": "Apply for Housing",
+    "buttonLink": "/admissions/",
+    "secondLabel": "Sponsor a resident",
+    "secondLink": "/give/#care"
+  }
+}
