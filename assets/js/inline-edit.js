@@ -49,6 +49,8 @@
 			var n = o.node.nextSibling;
 			while (n && !(n.nodeType === 8 && n.nodeValue.trim() === '/cms')) { nodes.push(n); n = n.nextSibling; }
 			if (!n) return;
+			// Choices in a drop-down cannot be typed over on the page; those stay in the full editor.
+			if (o.node.parentNode.closest && o.node.parentNode.closest('select, option, textarea, script, style, title')) return;
 			var span = document.createElement('span');
 			span.className = 'bit-edit-slot';
 			span.setAttribute('data-cms-slot', o.path);

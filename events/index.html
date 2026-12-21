@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<!-- Fonts: keep this URL identical in admin/preview-templates.js -->
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/main.css?v=2365dec5">
+	<link rel="stylesheet" href="../assets/css/main.css?v=ce5a29d0">
 	<!--cms-block:visibility-->
 	<!--/cms-block:visibility-->
 	<!--cms-block:site-data-->
@@ -56,14 +56,14 @@
 						<div class="event-head">
 							<div>
 								<span class="tag">Upcoming</span>
-								<h3>[Sample event: replace or delete]</h3>
+								<h3><!--cms:events.items[0].title-->[Sample event: replace or delete]<!--/cms--></h3>
 							</div>
 							<p class="event-meta">
-								<span><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="44" height="44">[Date to be announced]</span>
-								<span><img class="icon" src="../assets/images/icons/pin.svg" alt="" width="44" height="44">Louisville, Corozal District</span>
+								<span><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="44" height="44"><!--cms:events.items[0].date-->[Date to be announced]<!--/cms--></span>
+								<span><img class="icon" src="../assets/images/icons/pin.svg" alt="" width="44" height="44"><!--cms:events.items[0].location-->Louisville, Corozal District<!--/cms--></span>
 							</p>
 						</div>
-						<p>[Placeholder: describe the event in two or three sentences: what it is, who it is for and how to take part.]</p>
+						<p><!--cms:events.items[0].text-->[Placeholder: describe the event in two or three sentences: what it is, who it is for and how to take part.]<!--/cms--></p>
 					</article>
 					<!--/cms-block:event-list-->
 				</div>
@@ -83,13 +83,13 @@
 						<a href="../assets/images/photos/first-house.jpg" data-lightbox="gallery" data-caption="Our house in Louisville, Corozal District">
 							<img src="../assets/images/photos/first-house.jpg" alt="The Believe in Them house, a long building with blue doors and a covered porch" loading="lazy">
 						</a>
-						<figcaption>Our house in Louisville, Corozal District</figcaption>
+						<figcaption><!--cms:gallery.photos[0].caption-->Our house in Louisville, Corozal District<!--/cms--></figcaption>
 					</figure>
 				</div>
 				<!--/cms-block:events-gallery-->
 				<div class="button-row center-row">
 					<!--cms-block:events-gallery-link-->
-					<a class="btn btn-outline" href="../gallery/">View the full gallery</a>
+					<a class="btn btn-outline" href="../gallery/"><!--cms:gallery.linkLabel-->View the full gallery<!--/cms--></a>
 					<!--/cms-block:events-gallery-link-->
 				</div>
 			</div>
@@ -101,7 +101,7 @@
 				<h2><!--cms:cta.heading-->Would you like to host or support an event?<!--/cms--></h2>
 				<p><!--cms:cta.text-->Churches, groups and businesses can partner with us on events that raise support for the house. Get in touch and let us plan something together.<!--/cms--></p>
 				<!--cms-block:cta-button-->
-				<a class="btn btn-primary" href="../contact/">Contact Us</a>
+				<a class="btn btn-primary" href="../contact/"><!--cms:cta.buttonLabel-->Contact Us<!--/cms--></a>
 				<!--/cms-block:cta-button-->
 			</div>
 		</section>
@@ -109,6 +109,6 @@
 
 	<div id="site-footer"></div>
 	<div id="site-modal"></div>
-	<script src="../assets/js/main.js?v=e8e030d7"></script>
+	<script src="../assets/js/main.js?v=75648f60"></script>
 </body>
 </html>

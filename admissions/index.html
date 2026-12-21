@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<!-- Fonts: keep this URL identical in admin/preview-templates.js -->
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/main.css?v=2365dec5">
+	<link rel="stylesheet" href="../assets/css/main.css?v=ce5a29d0">
 	<!--cms-block:visibility-->
 	<!--/cms-block:visibility-->
 	<!--cms-block:site-data-->
@@ -42,8 +42,8 @@
 				<p><!--cms:hero.text-->Believe in Them is a halfway house for men leaving prison or rehab in Belize. Men can apply for themselves, or someone can apply on their behalf.<!--/cms--></p>
 				<div class="button-row center-row">
 					<!--cms-block:adm-hero-buttons-->
-					<a class="btn btn-primary" href="../apply/">Apply for Housing</a>
-					<a class="btn btn-outline" href="../apply/#download">Download the application (PDF)</a>
+					<a class="btn btn-primary" href="../apply/"><!--cms:hero.primaryLabel-->Apply for Housing<!--/cms--></a>
+					<a class="btn btn-outline" href="../apply/#download"><!--cms:hero.secondaryLabel-->Download the application (PDF)<!--/cms--></a>
 					<!--/cms-block:adm-hero-buttons-->
 				</div>
 			</div>
@@ -70,11 +70,11 @@
 						<h3><!--cms:serve.yesHeading-->We welcome applications from<!--/cms--></h3>
 						<ul class="check-list">
 							<!--cms-block:adm-serve-yes-->
-							<li>Men aged 18 or older. Someone else may apply for him, but the man who would live at the house must be at least 18.</li>
-							<li>Men leaving the Belize Central Prison or another place of detention.</li>
-							<li>Men who have completed, or are completing, a drug or alcohol rehab program.</li>
-							<li>Men coming from a broken home, or with nowhere safe to go.</li>
-							<li>Men who want to change and are willing to work, follow the house rules and live in community.</li>
+							<li><!--cms:serve.yes[0].item-->Men aged 18 or older. Someone else may apply for him, but the man who would live at the house must be at least 18.<!--/cms--></li>
+							<li><!--cms:serve.yes[1].item-->Men leaving the Belize Central Prison or another place of detention.<!--/cms--></li>
+							<li><!--cms:serve.yes[2].item-->Men who have completed, or are completing, a drug or alcohol rehab program.<!--/cms--></li>
+							<li><!--cms:serve.yes[3].item-->Men coming from a broken home, or with nowhere safe to go.<!--/cms--></li>
+							<li><!--cms:serve.yes[4].item-->Men who want to change and are willing to work, follow the house rules and live in community.<!--/cms--></li>
 							<!--/cms-block:adm-serve-yes-->
 						</ul>
 					</div>
@@ -82,16 +82,16 @@
 						<h3><!--cms:serve.noHeading-->We are not able to help men who<!--/cms--></h3>
 						<ul class="cross-list">
 							<!--cms-block:adm-serve-no-->
-							<li>Need medical detox, or are still withdrawing from alcohol or drugs.</li>
-							<li>Need hospital, nursing or psychiatric care, or supervision around the clock.</li>
-							<li>Are not willing to stay free of alcohol and drugs.</li>
-							<li>Would put other residents, staff or neighbours in danger.</li>
+							<li><!--cms:serve.no[0].item-->Need medical detox, or are still withdrawing from alcohol or drugs.<!--/cms--></li>
+							<li><!--cms:serve.no[1].item-->Need hospital, nursing or psychiatric care, or supervision around the clock.<!--/cms--></li>
+							<li><!--cms:serve.no[2].item-->Are not willing to stay free of alcohol and drugs.<!--/cms--></li>
+							<li><!--cms:serve.no[3].item-->Would put other residents, staff or neighbours in danger.<!--/cms--></li>
 							<!--/cms-block:adm-serve-no-->
 						</ul>
 					</div>
 				</div>
 				<!--cms-block:adm-men-note-->
-				<p class="soft-note">Believe in Them is a halfway house for men aged 18 and over. We don't yet have a facility for women, though we hope to expand one day.</p>
+				<p class="soft-note"><!--cms:serve.menNote-->Believe in Them is a halfway house for men aged 18 and over. We don't yet have a facility for women, though we hope to expand one day.<!--/cms--></p>
 				<!--/cms-block:adm-men-note-->
 				<p class="serve-note"><!--cms:serve.note-->Every application is read and considered on its own.<!--/cms--></p>
 			</div>
@@ -108,22 +108,22 @@
 					<li class="path-step">
 						<span class="path-num" aria-hidden="true">1</span>
 						<div>
-							<h3>Fill out the application</h3>
-							<p>Apply online, or download the PDF, print it and fill it in by hand. A family member, pastor, prison officer or rehab centre can fill it in on someone's behalf.</p>
+							<h3><!--cms:steps.items[0].title-->Fill out the application<!--/cms--></h3>
+							<p><!--cms:steps.items[0].text-->Apply online, or download the PDF, print it and fill it in by hand. A family member, pastor, prison officer or rehab centre can fill it in on someone's behalf.<!--/cms--></p>
 						</div>
 					</li>
 					<li class="path-step">
 						<span class="path-num" aria-hidden="true">2</span>
 						<div>
-							<h3>We review it and talk with you</h3>
-							<p>We read every application, call the applicant or the person who applied for him, and speak with his references and, where there is one, his prison, probation or parole officer.</p>
+							<h3><!--cms:steps.items[1].title-->We review it and talk with you<!--/cms--></h3>
+							<p><!--cms:steps.items[1].text-->We read every application, call the applicant or the person who applied for him, and speak with his references and, where there is one, his prison, probation or parole officer.<!--/cms--></p>
 						</div>
 					</li>
 					<li class="path-step">
 						<span class="path-num" aria-hidden="true">3</span>
 						<div>
-							<h3>We decide together, and he moves in</h3>
-							<p>If we can help and a place is available, we agree on a move-in date. He agrees to the house rules, and his new start begins.</p>
+							<h3><!--cms:steps.items[2].title-->We decide together, and he moves in<!--/cms--></h3>
+							<p><!--cms:steps.items[2].text-->If we can help and a place is available, we agree on a move-in date. He agrees to the house rules, and his new start begins.<!--/cms--></p>
 						</div>
 					</li>
 					<!--/cms-block:adm-steps-->
@@ -139,8 +139,8 @@
 						<span class="label"><!--cms:behalf.label-->For families and officers<!--/cms--></span>
 						<h2><!--cms:behalf.heading-->Applying for someone else?<!--/cms--></h2>
 						<!--cms-block:adm-behalf-paragraphs-->
-						<p>You can apply for a son, brother, husband, father or friend, or for a man in your care as a pastor, prison officer, probation officer or rehab worker. The form asks for your details first, then his.</p>
-						<p>Please talk with him before you apply. A man does best here when coming is his own choice. If he is in prison, the paper application can be filled in with him on a visit.</p>
+						<p><!--cms:behalf.paragraphs[0].text-->You can apply for a son, brother, husband, father or friend, or for a man in your care as a pastor, prison officer, probation officer or rehab worker. The form asks for your details first, then his.<!--/cms--></p>
+						<p><!--cms:behalf.paragraphs[1].text-->Please talk with him before you apply. A man does best here when coming is his own choice. If he is in prison, the paper application can be filled in with him on a visit.<!--/cms--></p>
 						<!--/cms-block:adm-behalf-paragraphs-->
 					</div>
 				</div>
@@ -159,12 +159,12 @@
 						<h3><!--cms:policies.expectHeading-->We expect every resident to<!--/cms--></h3>
 						<ul class="check-list">
 							<!--cms-block:adm-expect-list-->
-							<li>Stay free of alcohol and drugs, at the house and away from it.</li>
-							<li>Treat every resident, staff member, volunteer and visitor with respect.</li>
-							<li>Take part in the daily routine: chores, work, devotions and house meetings.</li>
-							<li>Keep the curfew and tell house leaders where he is going and when he will be back.</li>
-							<li>Be honest, and keep any conditions of parole, probation or court orders.</li>
-							<li>Look after the house, the tools and other people's belongings.</li>
+							<li><!--cms:policies.expect[0].item-->Stay free of alcohol and drugs, at the house and away from it.<!--/cms--></li>
+							<li><!--cms:policies.expect[1].item-->Treat every resident, staff member, volunteer and visitor with respect.<!--/cms--></li>
+							<li><!--cms:policies.expect[2].item-->Take part in the daily routine: chores, work, devotions and house meetings.<!--/cms--></li>
+							<li><!--cms:policies.expect[3].item-->Keep the curfew and tell house leaders where he is going and when he will be back.<!--/cms--></li>
+							<li><!--cms:policies.expect[4].item-->Be honest, and keep any conditions of parole, probation or court orders.<!--/cms--></li>
+							<li><!--cms:policies.expect[5].item-->Look after the house, the tools and other people's belongings.<!--/cms--></li>
 							<!--/cms-block:adm-expect-list-->
 						</ul>
 					</div>
@@ -172,12 +172,12 @@
 						<h3><!--cms:policies.forbidHeading-->We do not tolerate<!--/cms--></h3>
 						<ul class="cross-list">
 							<!--cms-block:adm-forbid-list-->
-							<li>Alcohol, drugs or drug paraphernalia on the property, or coming back under the influence.</li>
-							<li>Weapons of any kind.</li>
-							<li>Violence, threats, fighting or bullying.</li>
-							<li>Stealing, or selling or trading things belonging to the house or to others.</li>
-							<li>Criminal activity of any kind.</li>
-							<li>Bringing visitors onto the property without permission.</li>
+							<li><!--cms:policies.forbid[0].item-->Alcohol, drugs or drug paraphernalia on the property, or coming back under the influence.<!--/cms--></li>
+							<li><!--cms:policies.forbid[1].item-->Weapons of any kind.<!--/cms--></li>
+							<li><!--cms:policies.forbid[2].item-->Violence, threats, fighting or bullying.<!--/cms--></li>
+							<li><!--cms:policies.forbid[3].item-->Stealing, or selling or trading things belonging to the house or to others.<!--/cms--></li>
+							<li><!--cms:policies.forbid[4].item-->Criminal activity of any kind.<!--/cms--></li>
+							<li><!--cms:policies.forbid[5].item-->Bringing visitors onto the property without permission.<!--/cms--></li>
 							<!--/cms-block:adm-forbid-list-->
 						</ul>
 					</div>
@@ -187,7 +187,7 @@
 					<div class="folds">
 						<!--cms-block:adm-rules-->
 						<details class="fold">
-							<summary>Alcohol and drugs</summary>
+							<summary><!--cms:policies.rules[0].heading-->Alcohol and drugs<!--/cms--></summary>
 							<div class="fold-body">
 								<p>The house is completely free of alcohol and drugs. This applies on the property and away from it, including on day trips and family visits.</p>
 								<ul>
@@ -199,7 +199,7 @@
 							</div>
 						</details>
 						<details class="fold">
-							<summary>Respect and conduct</summary>
+							<summary><!--cms:policies.rules[1].heading-->Respect and conduct<!--/cms--></summary>
 							<div class="fold-body">
 								<p>We live as a family, so every resident is expected to treat others the way he would want to be treated.</p>
 								<ul>
@@ -211,7 +211,7 @@
 							</div>
 						</details>
 						<details class="fold">
-							<summary>Daily routine, chores and work</summary>
+							<summary><!--cms:policies.rules[2].heading-->Daily routine, chores and work<!--/cms--></summary>
 							<div class="fold-body">
 								<ul>
 									<li>Rooms are kept clean and beds made every morning.</li>
@@ -222,7 +222,7 @@
 							</div>
 						</details>
 						<details class="fold">
-							<summary>Curfew, outings and visitors</summary>
+							<summary><!--cms:policies.rules[3].heading-->Curfew, outings and visitors<!--/cms--></summary>
 							<div class="fold-body">
 								<ul>
 									<li>Residents keep the house curfew.</li>
@@ -233,13 +233,13 @@
 							</div>
 						</details>
 						<details class="fold">
-							<summary>Legal conditions</summary>
+							<summary><!--cms:policies.rules[4].heading-->Legal conditions<!--/cms--></summary>
 							<div class="fold-body">
-								<p>Residents on parole, probation or under a court order must keep all of its conditions. We work with officers and may share information with them about a resident's progress.</p>
+								<p><!--cms:policies.rules[4].body-->Residents on parole, probation or under a court order must keep all of its conditions. We work with officers and may share information with them about a resident's progress.<!--/cms--></p>
 							</div>
 						</details>
 						<details class="fold">
-							<summary>Leaving the program</summary>
+							<summary><!--cms:policies.rules[5].heading-->Leaving the program<!--/cms--></summary>
 							<div class="fold-body">
 								<p>A resident may choose to leave at any time. We ask that he talks with us first so we can help him plan.</p>
 								<p>A resident who breaks the house rules may be given a warning, or may be asked to leave straight away if he has put others in danger. The board makes the final decision.</p>
@@ -258,12 +258,12 @@
 					<h2><!--cms:disclaimers.heading-->Important to know before you apply<!--/cms--></h2>
 					<ul class="notice-list">
 						<!--cms-block:adm-disclaimers-->
-						<li>Believe in Them is a halfway house. We are not a rehab centre, not a detox centre, and not a medical or psychiatric facility.</li>
-						<li>We do not provide medical care, prescribed treatment or supervision of medication. Residents who need care are taken to local hospitals and clinics.</li>
-						<li>Applying is not acceptance. Every application is reviewed, and a place depends on space being available.</li>
-						<li>We may decline any application, and a resident who breaks the house rules may be asked to leave.</li>
-						<li>We may contact the references, prison, probation or parole officers and rehab centres named in an application.</li>
-						<li>The information in an application is kept private and used only to consider the application and care for the resident.</li>
+						<li><!--cms:disclaimers.items[0].text-->Believe in Them is a halfway house. We are not a rehab centre, not a detox centre, and not a medical or psychiatric facility.<!--/cms--></li>
+						<li><!--cms:disclaimers.items[1].text-->We do not provide medical care, prescribed treatment or supervision of medication. Residents who need care are taken to local hospitals and clinics.<!--/cms--></li>
+						<li><!--cms:disclaimers.items[2].text-->Applying is not acceptance. Every application is reviewed, and a place depends on space being available.<!--/cms--></li>
+						<li><!--cms:disclaimers.items[3].text-->We may decline any application, and a resident who breaks the house rules may be asked to leave.<!--/cms--></li>
+						<li><!--cms:disclaimers.items[4].text-->We may contact the references, prison, probation or parole officers and rehab centres named in an application.<!--/cms--></li>
+						<li><!--cms:disclaimers.items[5].text-->The information in an application is kept private and used only to consider the application and care for the resident.<!--/cms--></li>
 						<!--/cms-block:adm-disclaimers-->
 					</ul>
 				</div>
@@ -279,81 +279,81 @@
 				<div class="folds">
 					<!--cms-block:adm-faq-->
 					<details class="fold">
-						<summary>Does it cost anything to stay at the house?</summary>
+						<summary><!--cms:faq.items[0].question-->Does it cost anything to stay at the house?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>No. There is no cost to the resident. Housing, food, and every service are provided free.</p>
+							<p><!--cms:faq.items[0].answer-->No. There is no cost to the resident. Housing, food, and every service are provided free.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Can I apply for someone else?</summary>
+						<summary><!--cms:faq.items[1].question-->Can I apply for someone else?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Yes. A family member, pastor, chaplain, prison officer, probation or parole officer, or rehab centre can apply on a man's behalf. Please talk with him first: he needs to want to come. The man who would live at the house must be 18 or older.</p>
+							<p><!--cms:faq.items[1].answer-->Yes. A family member, pastor, chaplain, prison officer, probation or parole officer, or rehab centre can apply on a man's behalf. Please talk with him first: he needs to want to come. The man who would live at the house must be 18 or older.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Can he apply while he is still in prison?</summary>
+						<summary><!--cms:faq.items[2].question-->Can he apply while he is still in prison?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Yes, and we encourage it. Applying before the release date gives us time to review the application and plan for release day. The paper application can be filled in during a visit.</p>
+							<p><!--cms:faq.items[2].answer-->Yes, and we encourage it. Applying before the release date gives us time to review the application and plan for release day. The paper application can be filled in during a visit.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Can he apply while he is still in rehab?</summary>
+						<summary><!--cms:faq.items[3].question-->Can he apply while he is still in rehab?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Yes. Many men come to us straight from a rehab program. Please include the name of the program and when he expects to finish.</p>
+							<p><!--cms:faq.items[3].answer-->Yes. Many men come to us straight from a rehab program. Please include the name of the program and when he expects to finish.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Is this a rehab or detox centre?</summary>
+						<summary><!--cms:faq.items[4].question-->Is this a rehab or detox centre?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>No. Believe in Them is a halfway house: a safe, structured home for men who have left prison or rehab. We do not provide detox, medical care or treatment. A man who needs detox must complete it before he comes.</p>
+							<p><!--cms:faq.items[4].answer-->No. Believe in Them is a halfway house: a safe, structured home for men who have left prison or rehab. We do not provide detox, medical care or treatment. A man who needs detox must complete it before he comes.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>What if he takes medication or has a health condition?</summary>
+						<summary><!--cms:faq.items[5].question-->What if he takes medication or has a health condition?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>He can still apply. Please list every condition and medication on the form. Residents are responsible for their own medication, and we take residents to local hospitals and clinics when they need care.</p>
+							<p><!--cms:faq.items[5].answer-->He can still apply. Please list every condition and medication on the form. Residents are responsible for their own medication, and we take residents to local hospitals and clinics when they need care.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>What if he has a mental health condition?</summary>
+						<summary><!--cms:faq.items[6].question-->What if he has a mental health condition?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Please tell us about it on the form. We will look at whether the house is the right place for him. We are not a psychiatric facility, so we may not be able to help men who need specialist care.</p>
+							<p><!--cms:faq.items[6].answer-->Please tell us about it on the form. We will look at whether the house is the right place for him. We are not a psychiatric facility, so we may not be able to help men who need specialist care.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>How long does it take to hear back?</summary>
+						<summary><!--cms:faq.items[7].question-->How long does it take to hear back?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>[Placeholder: how soon you usually call back after an application arrives, for example within one week.]</p>
+							<p><!--cms:faq.items[7].answer-->[Placeholder: how soon you usually call back after an application arrives, for example within one week.]<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>How long can a resident stay?</summary>
+						<summary><!--cms:faq.items[8].question-->How long can a resident stay?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>[Placeholder: the usual length of stay.] As a resident grows stronger, we help him plan his next step.</p>
+							<p><!--cms:faq.items[8].answer-->[Placeholder: the usual length of stay.] As a resident grows stronger, we help him plan his next step.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>What should he bring?</summary>
+						<summary><!--cms:faq.items[9].question-->What should he bring?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Any ID he has, such as his social security card, birth certificate or passport, any prescriptions and medication, and clothes if he has them. If he has almost nothing, he should come anyway: we will help.</p>
+							<p><!--cms:faq.items[9].answer-->Any ID he has, such as his social security card, birth certificate or passport, any prescriptions and medication, and clothes if he has them. If he has almost nothing, he should come anyway: we will help.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Can his family visit?</summary>
+						<summary><!--cms:faq.items[10].question-->Can his family visit?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Yes. Families are welcome when a visit is arranged with us first, and we also take residents to spend the day with their families.</p>
+							<p><!--cms:faq.items[10].answer-->Yes. Families are welcome when a visit is arranged with us first, and we also take residents to spend the day with their families.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Will he be able to work?</summary>
+						<summary><!--cms:faq.items[11].question-->Will he be able to work?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Yes. Residents work on the farm, in the workshop and on building projects, and earn wages from what they make and sell.</p>
+							<p><!--cms:faq.items[11].answer-->Yes. Residents work on the farm, in the workshop and on building projects, and earn wages from what they make and sell.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold">
-						<summary>Is Believe in Them a Christian ministry?</summary>
+						<summary><!--cms:faq.items[12].question-->Is Believe in Them a Christian ministry?<!--/cms--></summary>
 						<div class="fold-body">
-							<p>Yes. Prayer, devotions and fellowship are part of daily life at the house.</p>
+							<p><!--cms:faq.items[12].answer-->Yes. Prayer, devotions and fellowship are part of daily life at the house.<!--/cms--></p>
 						</div>
 					</details>
 					<!--/cms-block:adm-faq-->
@@ -368,8 +368,8 @@
 				<p><!--cms:cta.text-->It takes about 20 minutes. If you get stuck or have a question, call or message us.<!--/cms--></p>
 				<div class="button-row center-row">
 					<!--cms-block:prog-cta-buttons-->
-					<a class="btn btn-primary" href="../apply/">Apply for Housing</a>
-					<a class="btn btn-ghost" href="../contact/">Contact us</a>
+					<a class="btn btn-primary" href="../apply/"><!--cms:cta.buttonLabel-->Apply for Housing<!--/cms--></a>
+					<a class="btn btn-ghost" href="../contact/"><!--cms:cta.secondLabel-->Contact us<!--/cms--></a>
 					<!--/cms-block:prog-cta-buttons-->
 				</div>
 			</div>
@@ -378,6 +378,6 @@
 
 	<div id="site-footer"></div>
 	<div id="site-modal"></div>
-	<script src="../assets/js/main.js?v=e8e030d7"></script>
+	<script src="../assets/js/main.js?v=75648f60"></script>
 </body>
 </html>
