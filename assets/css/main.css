@@ -1379,17 +1379,14 @@ html.bit-editing .board-bio-wrap { max-height: none; } html.bit-editing .board-b
 .board-cards[data-cms-list="members"] > .board-card:nth-child(n) .board-photo,
 .board-ov .board-ov-photo {
 	width: 100%; max-width: 240px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto 18px; padding: 0; overflow: hidden;
-	border: 0; border-radius: 0; background: transparent; box-shadow: none !important; transform: none !important;
-	-webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 54%, transparent 100%);
-	mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 54%, transparent 100%);
+	border: 0; border-radius: 10px; background: transparent; box-shadow: none !important; transform: none !important;
+	-webkit-mask-image: none; mask-image: none; /* sharp photo, no blur or faded edges (Justine and her husband) */
 }
 .board-cards[data-cms-list="members"] > .board-card:nth-child(n) .board-photo img,
 .board-ov .board-ov-photo img {
 	display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: var(--cms-focal, center 20%);
 	filter: none; opacity: 1; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none;
 }
-/* Editing: the photo buttons sit inside the frame, so the feather is switched off there. */
-html.bit-editing .board-cards[data-cms-list="members"] > .board-card:nth-child(n) .board-photo { -webkit-mask-image: none; mask-image: none; }
 .board-cards[data-cms-list="members"] > .board-card:nth-child(n) h3 { margin-top: 0; font-size: 1.45rem; line-height: 1.2; }
 .board-cards[data-cms-list="members"] > .board-card:nth-child(n) .board-role { margin-top: 4px; }
 .board-cards[data-cms-list="members"] > .board-card:nth-child(n) .board-bio-wrap { max-height: none; overflow: visible; width: 100%; }
