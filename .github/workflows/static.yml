@@ -82,8 +82,14 @@ jobs:
         continue-on-error: true
         run: |
           base=$(git describe --tags --abbrev=0 --match 'site-*' HEAD 2>/dev/null || echo "${{ github.event.before }}")
-          if git rev-parse -q --verify "$base^{commit}" >/dev/null && [ -z "$(git diff --name-only --diff-filter=AM "$base" HEAD -- '*.jpg' '*.jpeg' '*.png' '*.JPG' '*.JPEG' '*.PNG')" ]; then
+          if ! git rev-parse -q --verify "$base^{commit}" >/dev/null; then base=""; fi
+          if [ -n "$base" ] && [ -z "$(git diff --name-only --diff-filter=AM "$base" HEAD -- '*.jpg' '*.jpeg' '*.png' '*.JPG' '*.JPEG' '*.PNG')" ]; then
             echo "No new or changed photos since $base."
+            exit 0
+          fi
+          # Photos from "Edit this page" arrive already shrunk; only install ImageMagick if one still needs it.
+          if [ -z "$(node scripts/needs-shrink.js "$base")" ]; then
+            echo "All new photos are already small enough (1600 px, under 500 KB)."
             exit 0
           fi
           command -v mogrify >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)

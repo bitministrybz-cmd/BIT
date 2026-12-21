@@ -159,6 +159,9 @@ This is what the site owner really wanted: you're on the real page, click Edit, 
 * **Fast text saves:** the photo step compares against the last `site-*` snapshot (so photos
   from a skipped run are still caught) and only installs ImageMagick when a photo actually changed.
   Ubuntu runners no longer ship ImageMagick, and installing it took 8 to 27 s per run.
+  GOTCHA: on one run `apt-get update` alone took 5 min 20 s, so a photo save took 6 minutes to go
+  live. `scripts/needs-shrink.js` (plain node, reads JPEG/PNG sizes) now lists only photos over 1600 px
+  or 500 KB; photos from "Edit this page" are already shrunk in the browser, so the install is skipped.
 * **Saves seconds apart are safe (tested live: 23 save+restore pairs 4 s apart, 0 failures):** each
   save is its own commit; GitHub keeps one run going and one waiting and marks older waiting runs
   grey "Cancelled" (a skip, not a failure). The newest run builds from the newest content, so every
