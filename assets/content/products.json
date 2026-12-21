@@ -238,7 +238,17 @@
     "eyebrow": "Made on their own",
     "heading": "Creative Initiative",
     "body": "Beyond our core trade programs, residents lead Creative Initiative projects to earn honest income on their own. From turning harvested produce into fresh juice to making fudge, cooking, bracelets, frames, and other small goods, they take their work into town to sell and build practical independence.",
-    "photos": []
+    "photos": [
+      {
+        "image": "/assets/images/uploads/entrepreneurship-mxxmmh7901z.jpg"
+      },
+      {
+        "image": "/assets/images/uploads/entrepreneurship-mxxmmh79o57.jpg"
+      },
+      {
+        "image": "/assets/images/uploads/entrepreneurship-mxxmmh79vs7.jpg"
+      }
+    ]
   },
   "cta": {
     "heading": "Interested?",
