@@ -274,12 +274,62 @@
 		saveToGitHub(file, changes).then(function () {
 			list.forEach(function (f) { f.original = textOf(f); f.html = f.el.innerHTML; });
 			stop();
-			showToast('Saved. The live page updates for everyone in about 1 to 2 minutes.');
+			watchLive(file, function (live) {
+				return changes.every(function (ch) { return getPath(live, ch.path) === ch.value; });
+			}, 'Saved.');
 		}).catch(function (e) {
 			if (e.status === 401) say('Your login has expired. Open the full editor, log in again, then come back and save.', 'error');
 			else if (e.status === 403 || e.status === 404) say('Your GitHub account is not allowed to change this website. Ask the site administrator to add you.', 'error');
 			else say('Not saved: ' + e.message + '. Check your internet connection and press Save again.', 'error');
 		}).then(function () { saveBtn.disabled = false; });
+	}
+
+	function getPath(obj, p) {
+		return splitPath(p).reduce(function (o, k) { return o === undefined || o === null ? undefined : o[k]; }, obj);
+	}
+
+	/* After a save: tell the editor when the change is really on the live site. The published copy of
+	   the page's content file is checked every 5 seconds (the ?t= makes sure it is not an old cached copy). */
+	var liveBox = null;
+	var liveTimer = null;
+	function watchLive(file, isLive, firstWords) {
+		clearTimeout(liveTimer);
+		if (liveBox) liveBox.remove();
+		liveBox = el('div', 'bit-live is-going');
+		liveBox.setAttribute('role', 'status');
+		var text = el('span', 'bit-live-text', firstWords + ' Going live on the website…');
+		var close = el('button', 'bit-live-close', '×');
+		close.type = 'button';
+		close.setAttribute('aria-label', 'Close');
+		liveBox.appendChild(el('span', 'bit-live-dot'));
+		liveBox.appendChild(text);
+		liveBox.appendChild(close);
+		document.body.appendChild(liveBox);
+		var box = liveBox;
+		close.addEventListener('click', function () { clearTimeout(liveTimer); box.remove(); });
+		var started = Date.now();
+		var url = (window.BIT_SITE_ROOT || '/') + file;
+		(function check() {
+			fetch(url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+				.catch(function () { return null; })
+				.then(function (live) {
+					if (!box.isConnected) return;
+					var secs = Math.round((Date.now() - started) / 1000);
+					if (live && isLive(live)) {
+						box.className = 'bit-live is-live';
+						text.textContent = 'Live now. Everyone can see your change (took ' + secs + ' seconds).';
+						liveTimer = setTimeout(function () { box.remove(); }, 15000);
+						return;
+					}
+					if (secs > 360) {
+						box.className = 'bit-live is-slow';
+						text.textContent = 'Your change is saved. The website is taking longer than usual to publish it, but it will appear on its own. You do not need to save again.';
+						return;
+					}
+					if (secs > 120) text.textContent = firstWords + ' Still publishing (other changes may be ahead in line)…';
+					liveTimer = setTimeout(check, 5000);
+				});
+		})();
 	}
 
 	function showToast(text) {
@@ -407,7 +457,9 @@
 		if (!confirm('Put this page back the way it was on ' + label + '?\n\nThe current version stays in History, so you can undo this.')) return;
 		btn.disabled = true;
 		btn.textContent = 'Restoring…';
-		fileAt(file, c.sha).then(function (old) {
+		var old;
+		fileAt(file, c.sha).then(function (o) {
+			old = o;
 			return api(API + file + '?ref=' + BRANCH).then(function (cur) {
 				var title = (document.title.split('|')[0] || 'page').trim();
 				return api(API + file, {
@@ -423,7 +475,7 @@
 		}).then(function () {
 			closeHistory();
 			if (editing) { fields.forEach(function (f) { f.el.innerHTML = f.html; }); stop(); }
-			showToast('Restored to the version from ' + label + '. The live page updates in about 1 to 2 minutes.');
+			watchLive(file, function (live) { return JSON.stringify(live) === JSON.stringify(old); }, 'Restored to the version from ' + label + '.');
 		}).catch(function (e) {
 			btn.disabled = false;
 			btn.textContent = 'Restore';

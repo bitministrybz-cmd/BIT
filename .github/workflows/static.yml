@@ -74,12 +74,20 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # Compares with the last snapshot that went live (not just the previous push), so photos from a
+      # save whose run was skipped in the queue are still shrunk. ImageMagick is only installed when a
+      # photo actually changed, which keeps an ordinary text save fast (no install, about 10 s saved).
       - name: Shrink new or changed photos
         if: github.event_name == 'push'
         continue-on-error: true
         run: |
+          base=$(git describe --tags --abbrev=0 --match 'site-*' HEAD 2>/dev/null || echo "${{ github.event.before }}")
+          if git rev-parse -q --verify "$base^{commit}" >/dev/null && [ -z "$(git diff --name-only --diff-filter=AM "$base" HEAD -- '*.jpg' '*.jpeg' '*.png' '*.JPG' '*.JPEG' '*.PNG')" ]; then
+            echo "No new or changed photos since $base."
+            exit 0
+          fi
           command -v mogrify >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
-          bash scripts/compress-images.sh "${{ github.event.before }}" "${{ github.sha }}"
+          bash scripts/compress-images.sh "$base" HEAD
 
       - name: Build pages from CMS content and commit them
         run: |

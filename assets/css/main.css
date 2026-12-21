@@ -1135,3 +1135,14 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-history-after { background: #e8efe6; color: #2f4a36; }
 .bit-history-after::before { content: 'After: '; font-weight: 700; }
 @media print { .bit-history { display: none; } }
+
+/* "Going live" / "Live now" note after a save (inline-edit.js). */
+.bit-live { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 215; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); width: max-content; padding: 13px 16px 13px 18px; border-radius: 14px; background: var(--slate); color: #fff; font-weight: 700; box-shadow: var(--shadow); }
+.bit-live-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #f2c14e; animation: bit-pulse 1.2s ease-in-out infinite; }
+.bit-live.is-live { background: #2f5d45; }
+.bit-live.is-live .bit-live-dot { background: #8fe3a8; animation: none; }
+.bit-live.is-slow .bit-live-dot { animation: none; }
+.bit-live-close { flex: none; border: 0; background: rgba(255,255,255,.15); color: #fff; width: 28px; height: 28px; border-radius: 50%; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+@keyframes bit-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .bit-live-dot { animation: none; } }
+@media print { .bit-live { display: none; } }
