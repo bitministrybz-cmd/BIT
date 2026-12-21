@@ -946,28 +946,114 @@ function initHeroFilm() {
    Here: sections that only apply when someone else fills out the form, "If yes, please explain"
    boxes, checking that required questions are answered, sending the answers by email
    (sendByEmail above), and drawing the printable PDF from the very same questions. */
-/* Our Board: long bios show their first lines; "Read full bio" opens the rest in place (and "Show less" closes it).
-   Short bios show whole, with no link. */
+/* Our Board: each bio shows three lines; "Read more" (or a click on the member) grows the full bio out of
+   that member's card into a cream panel. Short bios show whole, with no link. Editors get the page as it is. */
 function initBoardBios() {
-	const wraps = document.querySelectorAll('.board-bio-wrap');
-	if (!wraps.length) return;
-	const check = () => wraps.forEach((w) => {
-		const btn = w.nextElementSibling && w.nextElementSibling.classList.contains('board-more') ? w.nextElementSibling : null;
-		if (!btn || w.classList.contains('is-open')) return;
-		const long = w.scrollHeight > w.clientHeight + 4;
-		w.classList.toggle('is-long', long);
+	const cards = Array.from(document.querySelectorAll('.board-card[data-cms-item]'));
+	if (!cards.length) return;
+	const editing = () => document.documentElement.classList.contains('bit-editing') || document.body.classList.contains('is-editing');
+	const calm = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const check = () => cards.forEach((c) => {
+		const bio = c.querySelector('.board-bio');
+		const btn = c.querySelector('.board-more');
+		if (!bio || !btn) return;
+		const long = bio.scrollHeight > bio.clientHeight + 1;
 		btn.hidden = !long;
+		c.classList.toggle('has-more', long);
 	});
-	wraps.forEach((w) => {
-		const btn = w.nextElementSibling;
-		if (!btn || !btn.classList.contains('board-more')) return;
-		btn.addEventListener('click', () => {
-			const open = !w.classList.contains('is-open');
-			w.classList.toggle('is-open', open);
-			btn.textContent = open ? 'Show less' : 'Read full bio';
-			btn.setAttribute('aria-expanded', String(open));
-			if (!open) w.closest('.board-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-		});
+	let open = null;
+	const close = (instant) => {
+		if (!open) return;
+		const { ov, panel, card, btn, prevPad } = open;
+		open = null;
+		document.removeEventListener('keydown', onKey, true);
+		const done = () => {
+			ov.remove();
+			document.documentElement.classList.remove('board-ov-open');
+			document.documentElement.style.paddingRight = prevPad;
+			if (btn && btn.isConnected) btn.focus({ preventScroll: true });
+		};
+		if (instant || calm() || !panel.animate) return done();
+		const r = card.getBoundingClientRect(), f = panel.getBoundingClientRect();
+		const dx = r.left + r.width / 2 - (f.left + f.width / 2), dy = r.top + r.height / 2 - (f.top + f.height / 2);
+		const k = Math.min(1, r.width / f.width);
+		ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
+		panel.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(${k})`, opacity: 0 }], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = done;
+	};
+	function onKey(e) {
+		if (!open) return;
+		if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+		if (e.key !== 'Tab') return;
+		const f = Array.from(open.panel.querySelectorAll('button'));
+		const i = f.indexOf(document.activeElement);
+		e.preventDefault();
+		f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+	}
+	const show = (card, btn) => {
+		if (open || editing()) return;
+		const photo = card.querySelector('.board-photo');
+		const img = photo && !photo.classList.contains('is-empty') ? photo.querySelector('img[src]') : null;
+		const name = card.querySelector('h3'), role = card.querySelector('.board-role'), bio = card.querySelector('.board-bio');
+		const ov = document.createElement('div');
+		ov.className = 'board-ov';
+		const panel = document.createElement('div');
+		panel.className = 'board-ov-panel' + (img ? '' : ' no-photo');
+		panel.setAttribute('role', 'dialog');
+		panel.setAttribute('aria-modal', 'true');
+		const title = document.createElement('h3');
+		title.id = 'board-ov-title';
+		title.textContent = name ? name.textContent.trim() : '';
+		panel.setAttribute('aria-labelledby', title.id);
+		if (img) {
+			const pic = document.createElement('div');
+			pic.className = 'board-ov-photo';
+			const im = document.createElement('img');
+			im.src = img.currentSrc || img.src;
+			im.alt = img.alt || '';
+			if (img.style.objectPosition) im.style.objectPosition = img.style.objectPosition;
+			pic.appendChild(im);
+			panel.appendChild(pic);
+		}
+		const body = document.createElement('div');
+		body.className = 'board-ov-body';
+		body.appendChild(title);
+		if (role) { const rl = document.createElement('p'); rl.className = 'board-role'; rl.textContent = role.textContent.trim(); body.appendChild(rl); }
+		const text = document.createElement('p');
+		text.className = 'board-ov-text';
+		text.textContent = bio ? bio.textContent.trim() : '';
+		body.appendChild(text);
+		const done = document.createElement('button');
+		done.type = 'button'; done.className = 'board-ov-done'; done.textContent = 'Close';
+		body.appendChild(done);
+		const x = document.createElement('button');
+		x.type = 'button'; x.className = 'board-ov-close'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+		panel.append(x, body);
+		ov.appendChild(panel);
+		const root = document.documentElement;
+		const prevPad = root.style.paddingRight;
+		const gutter = window.innerWidth - root.clientWidth;
+		root.classList.add('board-ov-open');
+		if (gutter > 0) root.style.paddingRight = gutter + 'px';
+		document.body.appendChild(ov);
+		open = { ov, panel, card, btn, prevPad };
+		document.addEventListener('keydown', onKey, true);
+		ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+		x.addEventListener('click', () => close());
+		done.addEventListener('click', () => close());
+		if (!calm() && panel.animate) {
+			const r = card.getBoundingClientRect(), f = panel.getBoundingClientRect();
+			const dx = r.left + r.width / 2 - (f.left + f.width / 2), dy = r.top + r.height / 2 - (f.top + f.height / 2);
+			const k = Math.min(1, r.width / f.width);
+			ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+			panel.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+		}
+		x.focus({ preventScroll: true });
+	};
+	cards.forEach((c) => {
+		const btn = c.querySelector('.board-more');
+		if (!btn) return;
+		btn.addEventListener('click', (e) => { e.stopPropagation(); show(c, btn); });
+		c.addEventListener('click', (e) => { if (c.classList.contains('has-more') && !editing() && !e.target.closest('.board-more')) show(c, btn); });
 	});
 	check();
 	window.addEventListener('load', check);
