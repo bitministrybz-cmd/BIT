@@ -163,20 +163,24 @@ p + p { margin-top: 1em; }
 
 /* ---------- Icon cards (What We Provide / Ways to Give / contact) ---------- */
 .icon { width: 44px; height: 44px; }
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+/* Auto-reflow: same look as the old fixed-column grid at today's card counts (the :has() pin below
+   restores the exact column count the design was built for), but 1, 2, or 6+ cards now balance
+   across the row instead of leaving an empty trailing cell. See CMS-ENGINE.md. */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px; }
 .pillar, .give-card, .contact-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; box-shadow: var(--shadow-soft); }
 .pillar .icon, .give-card .icon, .contact-card .icon { margin-bottom: 18px; }
 .pillar h3, .give-card h3, .contact-card h3 { margin-bottom: 8px; }
 .pillar p, .give-card p, .contact-card p { font-size: .98rem; }
-.give-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.give-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
 .give-card { display: flex; flex-direction: column; }
 .give-card .text-link { margin-top: auto; padding-top: 16px; }
-.contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px; }
 .contact-card a { font-weight: 700; word-break: break-word; }
-@media (max-width: 1024px) { .pillars, .contact-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1025px) { .pillars:has(> :nth-child(4):last-child), .contact-cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 521px) and (max-width: 1024px) { .pillars:has(> :nth-child(4):last-child), .contact-cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 769px) { .give-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 768px) { .give-cards { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .contact-cards { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .contact-cards:has(> :nth-child(4):last-child), .pillars:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
 
 /* ---------- Story teaser / photos ---------- */
 .story-photo img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -401,6 +405,23 @@ p + p { margin-top: 1em; }
 @media (max-width: 768px) { .gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; } }
 @media (max-width: 420px) { .gallery { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .gallery-item img { transition: none; } }
+
+/* ---------- Shared optional-photo card slot (data-cms-media, see CMS-ENGINE.md) ----------
+   A card's photo is optional: on the public site an unset photo is fully collapsed (zero gap,
+   zero broken-image icon), so mixed rows (one card with a photo, one without) still align their
+   text at the top. In Edit Mode the slot always reappears at the top of the card so an editor can
+   add a photo to a card that never had one. object-position defaults to center; a focal point
+   saved per photo (--cms-focal, "x% y%") shifts the crop without ever stretching the image. */
+.cms-opt-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
+.cms-opt-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cms-focal, 50% 50%); display: block; }
+html.bit-editing .cms-opt-media { order: -1; }
+/* Any optional-photo wrapper, whatever its own class (board-photo, book-cover, partner-logo, ...):
+   marked data-cms-opt, collapses to nothing when empty on the public site, reappears as a dashed
+   upload slot in Edit Mode. Its own class keeps all of its normal (non-empty) styling untouched. */
+[data-cms-opt].is-empty { display: none; }
+html.bit-editing [data-cms-opt].is-empty { display: flex; align-items: center; justify-content: center; background: var(--sage-soft); border: 1px dashed #c4cdbf; }
+/* A photo row that is still empty: in edit mode it stays the normal grid, so "+ Add a photo" sits in it. */
+html.bit-editing .gallery[data-cms-opt].is-empty { display: grid; background: none; border: 0; min-height: 0; }
 
 /* Events */
 .event-list { display: grid; gap: 28px; }
@@ -1176,6 +1197,27 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-gallery-tools button:hover { background: var(--heart); color: #fff; }
 .bit-gallery-add { min-height: 180px; border: 3px dashed var(--terracotta); border-radius: var(--radius); background: rgba(255,255,255,.6); color: var(--terracotta); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
 .bit-gallery-add:hover { background: #fff; }
+
+/* ---------- Generic card list tools (data-cms-list, see CMS-ENGINE.md) ---------- */
+:where(.bit-card-host) { position: relative; }
+.bit-card-tools { position: absolute; top: 10px; right: 10px; z-index: 6; }
+.bit-card-tools .bit-card-remove { border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255,255,255,.95); color: var(--slate); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.bit-card-tools .bit-card-remove:hover { background: var(--heart); color: #fff; }
+.bit-card-add { min-height: 140px; width: 100%; margin-top: 16px; border: 3px dashed var(--terracotta); border-radius: var(--radius); background: rgba(255,255,255,.6); color: var(--terracotta); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.bit-card-add:hover { background: #fff; }
+
+/* ---------- "X out" hide / restore bar (data-cms-hide, see CMS-ENGINE.md) ---------- */
+.bit-hide-bar { display: none; }
+html.bit-editing .bit-hide-host { position: relative; }
+html.bit-editing .bit-hide-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px dashed #c4cdbf; font-size: .82rem; }
+html.bit-editing .bit-hide-pending { opacity: .4; filter: grayscale(.6); }
+html.bit-editing .bit-hide-pending .bit-hide-bar { opacity: 1; filter: none; background: #fff2e6; border-color: var(--terracotta-soft); }
+.bit-hide-toggle { border: 0; background: none; padding: 2px 8px; font: inherit; font-weight: 700; color: var(--terracotta); cursor: pointer; }
+.bit-hide-toggle:hover { color: var(--ink); }
+
+/* ---------- Logo "Remove" button sits beside "Change logo" (see CMS-ENGINE.md) ---------- */
+.bit-logo-remove { left: auto !important; right: 10px; }
+
 .bit-editing .photo-rotator.is-rotating .gallery-item.is-off { display: block; }
 .bit-editing .photo-rotator .gallery-item { order: 0 !important; }
 .bit-photo-dialog { position: fixed; inset: 0; z-index: 230; background: rgba(30, 36, 40, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -1196,6 +1238,9 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-film-open { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9; border: 0; border-radius: 999px; padding: 11px 20px; background: var(--heart); color: #fff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.3); white-space: nowrap; }
 .bit-film-open::before { content: '🎞 '; }
 .bit-film-open:hover { background: var(--heart-dark); }
+/* The whole film is clickable while editing, so the slides never look locked or text-only. */
+html.bit-editing [data-hero-film] { cursor: pointer; }
+html.bit-editing [data-hero-film] .bit-film-open { cursor: pointer; }
 .bit-editing [data-hero-film] { outline: 3px dashed rgba(185, 58, 46, .55); outline-offset: -3px; }
 html.bit-film-open-page { overflow: hidden; }
 .bit-film-modal { position: fixed; inset: 0; z-index: 220; background: rgba(30, 36, 40, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -1258,6 +1303,9 @@ html.bit-film-open-page { overflow: hidden; }
 .bit-film-ptools { display: flex; gap: 4px; }
 .bit-film-ptools .is-change { flex: 1; }
 .bit-film-alt { margin-top: 0; font-size: .85rem; padding: 7px 9px; }
+.bit-film-pos { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--slate); }
+.bit-film-pos select { flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; font-size: .85rem; }
+.bit-film-pos select:focus { outline: 2px solid var(--heart); outline-offset: 0; border-color: transparent; }
 .bit-film-padd button { width: 100%; aspect-ratio: 4 / 3; border: 3px dashed var(--terracotta); border-radius: 10px; background: rgba(255,255,255,.6); color: var(--terracotta); font: inherit; font-weight: 700; cursor: pointer; }
 .bit-film-padd button:hover { background: #fff; }
 .bit-film-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 12px 22px; background: var(--slate); color: #fff; }
@@ -1283,29 +1331,39 @@ html.bit-film-open-page { overflow: hidden; }
 }
 
 /* Our Board: one member at a time down a long, airy page, photo alternating left and right,
-   blended into the page with soft faded edges (no circle, no frame), branches between members.
+   blended into the page with soft faded edges (no circle, no frame, no shadow, no branches).
    (Justine, 2026-12-21: layout copied from her reference image.) */
 .board-cards { display: flex; flex-direction: column; gap: 0; max-width: 860px; margin: 0 auto; }
-.board-cards > .board-card { flex: none; position: relative; display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; align-items: start; text-align: left; padding: 40px 0 70px; }
+.board-cards > .board-card { flex: none; position: relative; display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto auto 1fr; column-gap: 44px; align-items: start; text-align: left; padding: 40px 0 70px; grid-template-rows: auto auto auto 1fr; }
 .board-cards > .board-card > * { grid-column: 2; }
-.board-cards > .board-card .board-photo { grid-column: 1; grid-row: 1 / 4; width: 250px; height: 290px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.board-cards > .board-card .board-photo { grid-column: 1; grid-row: 1 / 5; width: 250px; height: 290px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .board-cards > .board-card .board-photo img { border-radius: 0; object-fit: cover; object-position: center 22%; filter: none; opacity: 1;
-	-webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); -webkit-mask-composite: source-in;
-	mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); mask-composite: intersect; }
+	mix-blend-mode: multiply; /* light photo backgrounds melt into the page colour */
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 62%, transparent); -webkit-mask-composite: source-in;
+	mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 62%, transparent); mask-composite: intersect; }
+/* no shadows anywhere on the board photos (Justine) */
+.board-cards .board-photo, .board-cards .board-card:hover .board-photo, .board-cards .board-card:focus-within .board-photo { box-shadow: none !important; filter: none; transform: none; }
 .board-cards > .board-card:hover .board-photo { transform: none; box-shadow: none; }
 .board-cards > .board-card h3 { font-size: 1.75rem; margin-top: 46px; }
-.board-cards > .board-card .board-bio { max-width: 440px; margin-left: 0; margin-right: 0; font-size: 1rem; }
+.board-cards > .board-card .board-bio { max-width: 440px; margin-left: 0; margin-right: 0; font-size: 1rem; white-space: pre-line; }
+/* Long bios: about 7 lines show; "Read full bio" (small, under the text) opens the rest in place. */
+.board-bio-wrap { position: relative; max-height: 11.5em; overflow: hidden; transition: max-height .6s ease; }
+.board-bio-wrap.is-long:not(.is-open)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em; background: linear-gradient(to bottom, rgba(251, 249, 245, 0), var(--paper)); pointer-events: none; }
+.board-bio-wrap.is-open { max-height: none; }
+.board-more { margin-top: 10px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); border-bottom: 1px solid currentColor; }
+.board-more:hover { color: var(--ink); }
+.board-cards > .board-card .board-more { justify-self: start; }
+.board-cards > .board-card:nth-child(even) .board-more { justify-self: end; }
+html.bit-editing .board-bio-wrap { max-height: none; } html.bit-editing .board-bio-wrap::after, html.bit-editing .board-more { display: none; }
 .board-cards > .board-card:nth-child(even) { grid-template-columns: 1fr 250px; text-align: right; }
 .board-cards > .board-card:nth-child(even) > * { grid-column: 1; }
 .board-cards > .board-card:nth-child(even) .board-photo { grid-column: 2; }
 .board-cards > .board-card:nth-child(even) .board-bio { margin-left: auto; }
-.board-cards > .board-card:not(:last-child)::after { content: ""; position: absolute; width: 110px; height: 140px; bottom: -40px; left: 70px; background: url(../images/leaves.svg) no-repeat center / contain; opacity: .45; transform: rotate(-12deg); pointer-events: none; }
-.board-cards > .board-card:nth-child(even):not(:last-child)::after { left: auto; right: 70px; transform: scaleX(-1) rotate(-12deg); }
 @media (max-width: 640px) {
 	.board-cards > .board-card, .board-cards > .board-card:nth-child(even) { grid-template-columns: 1fr; text-align: center; padding: 24px 0 56px; }
 	.board-cards > .board-card > *, .board-cards > .board-card:nth-child(even) > * { grid-column: 1; }
 	.board-cards > .board-card .board-photo, .board-cards > .board-card:nth-child(even) .board-photo { grid-column: 1; grid-row: auto; width: 220px; height: 250px; margin: 0 auto 6px; }
 	.board-cards > .board-card h3 { margin-top: 0; }
+	.board-cards > .board-card .board-more, .board-cards > .board-card:nth-child(even) .board-more { justify-self: center; }
 	.board-cards > .board-card .board-bio, .board-cards > .board-card:nth-child(even) .board-bio { margin: 12px auto 0; }
-	.board-cards > .board-card:not(:last-child)::after, .board-cards > .board-card:nth-child(even):not(:last-child)::after { left: 50%; right: auto; bottom: -34px; width: 80px; height: 100px; transform: translateX(-50%) rotate(90deg); }
 }

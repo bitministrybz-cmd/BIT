@@ -55,7 +55,9 @@
         "title": "The Belize Project and Hope Gala",
         "text": "The Belize Project walks alongside ministries across Belize, including halfway houses. Its Hope Gala website features Believe in Them and the support it has given.",
         "url": "https://hopegala.bz",
-        "linkLabel": "Visit hopegala.bz"
+        "linkLabel": "Visit hopegala.bz",
+        "logo": "",
+        "logoAlt": ""
       },
       {
         "tag": "Useful link",
@@ -63,7 +65,9 @@
         "title": "EMMC",
         "text": "The Evangelical Mennonite Mission Conference lists our ministry on its donation page. Choose Belize: Halfway House Ministry to give online.",
         "url": "https://www.emmc.ca/donate",
-        "linkLabel": "Visit EMMC"
+        "linkLabel": "Visit EMMC",
+        "logo": "",
+        "logoAlt": ""
       }
     ]
   },
@@ -98,7 +102,9 @@
       {
         "name": "Mr. Wayne Moody",
         "focus": "Minister of Transformation",
-        "text": "Mr. Moody is a life coach that provides training sessions with the residents."
+        "text": "Mr. Moody is a life coach that provides training sessions with the residents.",
+        "photo": "",
+        "photoAlt": ""
       }
     ],
     "buttonLabel": "Offer your skills",

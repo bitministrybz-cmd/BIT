@@ -67,6 +67,9 @@ function cleanHref(h) {
 	return fromRoot((OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || ''));
 }
 const asset = (p) => { const v = String(p || '').trim(); return fromRoot(/^assets\//.test(v) ? '/' + v : v); };
+/* The logo icon is optional (Site Settings > Logo Icon can be left empty): render nothing rather than
+   a broken image. siteName / eyebrow / subline still show normally either way. */
+const logoImg = (w, h) => (SITE.logo ? `<img src="${attr(asset(SITE.logo))}" alt="" width="${w}" height="${h}">` : '');
 
 /* Which menu link is the current page? "/about/", "/about" and "/about/index.html" all count as "/about/"
    (measured from the site root, so "/BIT/about/" on github.io is "/about/" too). */
@@ -98,7 +101,7 @@ function buildHeader() {
 	<header class="site-header">
 		<nav class="site-nav" aria-label="Main">
 			<a href="${attr(SITE_ROOT)}" class="brand">
-				<img src="${attr(asset(SITE.logo))}" alt="" width="52" height="50">
+				${logoImg(52, 50)}
 				<span class="brand-text">
 					${SITE.logoEyebrow ? `<span class="brand-eyebrow">${esc(SITE.logoEyebrow)}</span>` : ''}
 					<span class="brand-name">${esc(SITE.siteName)}</span>
@@ -124,7 +127,7 @@ function buildFooter() {
 	<footer class="site-footer">
 		<div class="footer-grid">
 			<div class="footer-brand">
-				<img src="${attr(asset(SITE.logo))}" alt="" width="56" height="54">
+				${logoImg(56, 54)}
 				<p class="footer-name">${esc(SITE.siteName)}</p>
 				<p>${esc(f.blurb)}</p>
 			</div>
@@ -241,6 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initReveal();
 	initStoryCrossfades();
 	initHeroFilm();
+	initBoardBios();
 	initApplication();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
@@ -942,6 +946,34 @@ function initHeroFilm() {
    Here: sections that only apply when someone else fills out the form, "If yes, please explain"
    boxes, checking that required questions are answered, sending the answers by email
    (sendByEmail above), and drawing the printable PDF from the very same questions. */
+/* Our Board: long bios show their first lines; "Read full bio" opens the rest in place (and "Show less" closes it).
+   Short bios show whole, with no link. */
+function initBoardBios() {
+	const wraps = document.querySelectorAll('.board-bio-wrap');
+	if (!wraps.length) return;
+	const check = () => wraps.forEach((w) => {
+		const btn = w.nextElementSibling && w.nextElementSibling.classList.contains('board-more') ? w.nextElementSibling : null;
+		if (!btn || w.classList.contains('is-open')) return;
+		const long = w.scrollHeight > w.clientHeight + 4;
+		w.classList.toggle('is-long', long);
+		btn.hidden = !long;
+	});
+	wraps.forEach((w) => {
+		const btn = w.nextElementSibling;
+		if (!btn || !btn.classList.contains('board-more')) return;
+		btn.addEventListener('click', () => {
+			const open = !w.classList.contains('is-open');
+			w.classList.toggle('is-open', open);
+			btn.textContent = open ? 'Show less' : 'Read full bio';
+			btn.setAttribute('aria-expanded', String(open));
+			if (!open) w.closest('.board-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		});
+	});
+	check();
+	window.addEventListener('load', check);
+	window.addEventListener('resize', check);
+}
+
 function initApplication() {
 	const form = document.getElementById('application-form');
 	if (!form) return;
