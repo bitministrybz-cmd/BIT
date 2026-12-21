@@ -1061,3 +1061,6 @@ p + p { margin-top: 1em; }
 
 /* Admissions: soft note under Who we serve (the house is for men). */
 .soft-note { max-width: 760px; margin: 30px auto 0; padding: 18px 24px; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); text-align: center; color: var(--ink); }
+
+/* Slide-in photos start a little off to the side; never let that make the page scroll sideways. */
+main { overflow-x: clip; }
