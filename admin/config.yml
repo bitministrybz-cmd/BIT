@@ -1206,6 +1206,23 @@ collections:
                 fields:
                   - *icon
                   - { label: "Text", name: "text", widget: "text" }
+          - label: "What We Are Not"
+            name: "not"
+            widget: "object"
+            hint: "Near the bottom of the page. The link goes to the full Disclaimer page."
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text", required: false }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.item}}"
+                fields:
+                  - { label: "Item", name: "item", widget: "text" }
+              - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+              - { label: "Link", name: "linkLink", widget: "string", required: false, hint: "Currently: /disclaimer/" }
           - &cta2
             label: "Closing Call to Action (dark)"
             name: "cta"
@@ -1769,3 +1786,39 @@ collections:
         label: "Terms of Use"
         name: "terms"
         fields: *legalFields
+      - file: "assets/content/disclaimer.json"
+        label: "Disclaimer (what we are not, emergencies)"
+        name: "disclaimer"
+        fields:
+          - *seo
+          - label: "Top Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Big Title", name: "heading", widget: "string" }
+              - { label: "Text Under Title", name: "text", widget: "text" }
+          - { label: "Last Updated Line", name: "updated", widget: "string", hint: "Change the date whenever you change the text." }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - label: "Emergency Box"
+            name: "emergency"
+            widget: "object"
+            fields:
+              - { label: "Show this box?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text", required: false }
+              - label: "Numbers"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.label}}: {{fields.number}}"
+                fields:
+                  - { label: "Who to call", name: "label", widget: "string" }
+                  - { label: "Number", name: "number", widget: "string", hint: "Tapping it on a phone dials it." }
+              - { label: "Note Under the Numbers", name: "note", widget: "string", required: false }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "body", widget: "text", hint: "Leave a blank line between paragraphs. Start lines with a dash and a space (- ) to make a bulleted list." }

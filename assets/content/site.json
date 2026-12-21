@@ -78,7 +78,8 @@
     "legal": [
       { "label": "Partners & Supporters", "href": "/partners/" },
       { "label": "Privacy Policy", "href": "/privacy/" },
-      { "label": "Terms of Use", "href": "/terms/" }
+      { "label": "Terms of Use", "href": "/terms/" },
+      { "label": "Disclaimer", "href": "/disclaimer/" }
     ],
     "social": []
   },

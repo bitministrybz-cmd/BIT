@@ -146,6 +146,31 @@
       }
     ]
   },
+  "not": {
+    "show": true,
+    "label": "Please know",
+    "heading": "What we are not",
+    "text": "Believe in Them is a home, not a clinic. We walk alongside each man, but some kinds of help have to come from professionals.",
+    "items": [
+      {
+        "item": "We are not a rehab or addiction treatment centre."
+      },
+      {
+        "item": "We are not a detox centre. A man who needs detox must complete it before he comes."
+      },
+      {
+        "item": "We are not a hospital, clinic or medical facility, and we do not give medical care or manage medication."
+      },
+      {
+        "item": "We are not a psychiatric or psychological service."
+      },
+      {
+        "item": "Our mentors and visiting counselors offer guidance, spiritual support and training, but we do not provide clinical or licensed therapy."
+      }
+    ],
+    "linkLabel": "Read our full disclaimer, including what to do in an emergency",
+    "linkLink": "/disclaimer/"
+  },
   "cta": {
     "heading": "Do you know someone who needs a place to start again?",
     "text": "Men can apply for themselves, or a family member, pastor, prison officer or rehab centre can apply on their behalf.",

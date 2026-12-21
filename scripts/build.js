@@ -137,6 +137,11 @@ const PAGES = {
 		blocks: [...COMMON, 'legal-sections'],
 		hide: []
 	},
+	'disclaimer/index.html': {
+		data: 'disclaimer',
+		blocks: [...COMMON, 'disc-emergency', 'legal-sections'],
+		hide: []
+	},
 	'terms/index.html': {
 		data: 'terms',
 		blocks: [...COMMON, 'legal-sections'],
@@ -145,8 +150,8 @@ const PAGES = {
 	'programs/index.html': {
 		data: 'programs',
 		blocks: [...COMMON, 'programs-intro-paragraphs', 'programs-cards', 'programs-work-link', 'ent-paragraphs', 'ent-routes', 'ent-steps', 'ent-button',
-			'programs-free-list', 'prog-cta-buttons'],
-		hide: [['entrepreneurship', '#entrepreneurship'], ['free', '#free-section']]
+			'programs-free-list', 'not-list', 'not-link', 'prog-cta-buttons'],
+		hide: [['entrepreneurship', '#entrepreneurship'], ['free', '#free-section'], ['not', '#not-section']]
 	},
 	// The program pages share one layout (same HTML, same CMS fields, their own JSON file).
 	'programs/residential/index.html': { data: 'residential', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
@@ -938,6 +943,25 @@ const BLOCKS = {
 			'</section>'
 		].join('\n'));
 	},
+	/* ----- Disclaimer page: emergency numbers box ----- */
+	'disc-emergency'({ d }) {
+		const e = d.emergency || {};
+		if (e.show === false) return [];
+		const items = needArray(e.items || [], 'emergency.items');
+		return [[
+			'<aside class="emergency-box" role="note">',
+			`\t<h2>${esc(e.heading || '')}</h2>`,
+			e.text ? `\t<p>${esc(e.text)}</p>` : '',
+			'\t<ul class="emergency-list">',
+			...items.map((x) => `\t\t<li><span>${esc(x.label)}</span> <a href="tel:${attr(String(x.number || '').replace(/[^0-9+]/g, ''))}">${esc(x.number)}</a></li>`),
+			'\t</ul>',
+			e.note ? `\t<p class="emergency-note">${esc(e.note)}</p>` : '',
+			'</aside>'
+		].filter(Boolean).join('\n')];
+	},
+	/* ----- Programs overview: what we are not ----- */
+	'not-list'({ d }) { return needArray(d.not && d.not.items, 'not.items').map((x) => `<li>${esc(x.item)}</li>`); },
+	'not-link'({ d }) { const n = d.not || {}; return [button(n.linkLabel, n.linkLink, 'text-link', ' →')].filter(Boolean); },
 	/* ----- Get Involved: offer work, a project or a contract ----- */
 	'work-paragraphs'({ d }) { return paragraphs(d.work && d.work.paragraphs, 'work.paragraphs', true); },
 	'work-list'({ d }) { return needArray(d.work && d.work.items, 'work.items').map((x) => `<li>${esc(x.item)}</li>`); },

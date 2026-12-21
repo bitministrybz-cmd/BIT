@@ -1,0 +1,59 @@
+{
+  "seo": {
+    "title": "Disclaimer | Believe in Them Halfway House Ministry",
+    "description": "What Believe in Them is and is not: a halfway house for men in Belize, not a rehab, detox, medical, psychiatric or therapy service. What to do in an emergency."
+  },
+  "hero": {
+    "label": "Disclaimer",
+    "heading": "What we are, and what we are not",
+    "text": "Please read this before you apply, refer someone, or rely on anything on this website."
+  },
+  "updated": "Last updated: December 2026",
+  "intro": "Believe in Them is a halfway house ministry for men aged 18 and over in Louisville, Corozal District, Belize. We offer a safe home and a fresh start, but we are not a professional treatment service. This page explains what that means.",
+  "emergency": {
+    "show": true,
+    "heading": "In an emergency, get help now",
+    "text": "If someone is in danger, badly hurt, or thinking about ending his life, do not wait to hear from us.",
+    "items": [
+      {
+        "label": "Police, fire or ambulance",
+        "number": "911"
+      },
+      {
+        "label": "Ministry of Health and Wellness toll-free line (0-800-MOH-CARE)",
+        "number": "0-800-664-2273"
+      }
+    ],
+    "note": "Or go straight to the emergency department of the nearest hospital."
+  },
+  "sections": [
+    {
+      "heading": "What we are",
+      "body": "A safe, structured home where men leaving prison or rehab, or with nowhere safe to go, can live, work and rebuild their lives, at no cost to them. We offer housing, meals, daily routine, work and skills training, mentorship, Christian fellowship and help reconnecting with family."
+    },
+    {
+      "heading": "What we are not",
+      "body": "- We are not a rehab or addiction treatment centre.\n- We are not a detox centre, and we cannot help anyone through withdrawal from alcohol or drugs.\n- We are not a hospital, clinic or medical facility.\n- We are not a psychiatric or psychological service. Our staff and volunteers are not doctors, nurses, psychiatrists or psychologists.\n- We do not provide clinical or licensed therapy. Our mentors and visiting counselors offer guidance, spiritual support and training sessions."
+    },
+    {
+      "heading": "Medical care and medication",
+      "body": "We do not provide medical care, prescribe or supervise medication, or give medical advice. Residents are responsible for their own medication. When a resident needs care, we take him to local hospitals and clinics."
+    },
+    {
+      "heading": "Who should seek help elsewhere first",
+      "body": "The house is not the right place, for now, for a man who:\n\n- needs medical detox, or is still withdrawing from alcohol or drugs;\n- needs hospital, nursing or psychiatric care, or supervision around the clock;\n- is not willing to stay free of alcohol and drugs; or\n- would put other residents, staff or neighbours in danger.\n\nIf that describes someone you care about, please contact a doctor, hospital or treatment centre first. We are glad to talk about whether the house could help later."
+    },
+    {
+      "heading": "Applying and staying",
+      "body": "Applying is not acceptance. Every application is reviewed, a place depends on space being available, and we may decline any application. A resident who breaks the house rules may be asked to leave."
+    },
+    {
+      "heading": "Information on this website",
+      "body": "Everything on this website is general information about our ministry. It is not medical, legal or professional advice, and it should not take the place of help from a qualified professional."
+    },
+    {
+      "heading": "Questions",
+      "body": "If you are not sure whether the house is the right place for someone, please contact us. We are happy to talk it through."
+    }
+  ]
+}

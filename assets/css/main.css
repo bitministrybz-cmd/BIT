@@ -1064,3 +1064,13 @@ p + p { margin-top: 1em; }
 
 /* Slide-in photos start a little off to the side; never let that make the page scroll sideways. */
 main { overflow-x: clip; }
+
+/* Disclaimer page: emergency numbers box; Programs overview: "What we are not" card. */
+.emergency-box { margin: 28px 0 8px; padding: 26px 30px; background: #fbeeea; border: 1px solid #ecc9bf; border-left: 5px solid var(--heart); border-radius: var(--radius); }
+.emergency-box h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-bottom: 8px; }
+.emergency-list { list-style: none; margin: 14px 0 0 !important; }
+.emergency-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ecc9bf; flex-wrap: wrap; }
+.emergency-list li:last-child { border-bottom: 0; }
+.emergency-list a { font-weight: 700; font-size: 1.25rem; color: var(--heart); text-decoration: none; white-space: nowrap; }
+.emergency-note { margin-top: 10px; font-size: .95rem; color: var(--muted); }
+.not-card { margin-top: 10px; }

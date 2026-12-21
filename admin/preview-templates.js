@@ -621,6 +621,21 @@ var LegalPreview = createClass({
 });
 CMS.registerPreviewTemplate("privacy", LegalPreview);
 CMS.registerPreviewTemplate("terms", LegalPreview);
+CMS.registerPreviewTemplate("disclaimer", createClass({
+  render: function () {
+    var d = previewData(this.props.entry), e = d.emergency || {};
+    return h("main", {},
+      pageHero(d.hero),
+      h("section", { className: "section" }, h("div", { className: "wrap narrow legal-body" },
+        h("p", { className: "legal-updated" }, d.updated || ""), h("p", { className: "lead" }, d.intro || ""),
+        e.show === false ? null : h("aside", { className: "emergency-box" }, h("h2", {}, e.heading || ""), e.text ? h("p", {}, e.text) : null,
+          h("ul", { className: "emergency-list" }, arr(e.items).map(function (x, i) { return h("li", { key: i }, h("span", {}, x.label || ""), " ", h("a", {}, x.number || "")); })),
+          e.note ? h("p", { className: "emergency-note" }, e.note) : null),
+        arr(d.sections).map(function (s, i) {
+          return h("section", { key: i, className: "legal-section" }, h("h2", {}, s.heading || ""), richParas(s.body));
+        }))));
+  }
+}));
 
 
 /* ---------- Our Programs, the four program pages, Admissions and the Application ---------- */
@@ -653,7 +668,7 @@ function folds(items, q, a) {
 
 CMS.registerPreviewTemplate("programs", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {}, pr = d.programs || {}, en = d.entrepreneurship || {}, fr = d.free || {};
+    var p = this.props, d = previewData(p.entry), it = d.intro || {}, pr = d.programs || {}, en = d.entrepreneurship || {}, fr = d.free || {}, nt = d.not || {};
     return h("main", {},
       pageHero(d.hero),
       h("section", { className: "section" }, h("div", { className: "wrap narrow center-text" },
@@ -676,6 +691,9 @@ CMS.registerPreviewTemplate("programs", createClass({
           en.buttonLabel ? h("div", { className: "button-row" }, h("span", { className: "btn btn-primary" }, en.buttonLabel)) : null),
         h("div", { className: "ent-steps" }, h("h3", {}, en.stepsHeading || ""), pathList(en.steps)))),
       hidden(fr) ? hiddenNote("Always free") : h("section", { className: "section bg-sage" }, h("div", { className: "wrap" }, head(fr), iconList(fr.items))),
+      hidden(nt) ? hiddenNote("What we are not") : h("section", { className: "section" }, h("div", { className: "wrap narrow" }, head(nt),
+        h("div", { className: "serve-card serve-no not-card" }, textList(nt.items, "cross-list")),
+        nt.linkLabel ? h("p", { className: "program-work" }, h("span", { className: "text-link" }, nt.linkLabel + " →")) : null)),
       twoButtonCta(d.cta));
   }
 }));
