@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<!-- Fonts: keep this URL identical in admin/preview-templates.js -->
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/main.css?v=66bf19b6">
+	<link rel="stylesheet" href="../assets/css/main.css?v=713add72">
 	<!--cms-block:visibility-->
 	<!--/cms-block:visibility-->
 	<!--cms-block:site-data-->
@@ -158,7 +158,7 @@
 							</div>
 							<button type="button" class="btn btn-outline btn-small" data-open="contact" data-reason="Training, counseling or mentorship" aria-haspopup="dialog"><!--cms:action.groups[0].buttonLabel-->Join them<!--/cms--></button>
 						</div>
-						<div class="gallery">
+						<div class="gallery" data-cms-list="action.groups[0].gallery" data-cms-key="image">
 							<figure class="gallery-item is-placeholder">
 								<div class="gallery-placeholder"><img class="icon" src="../assets/images/icons/people.svg" alt="" width="44" height="44"></div>
 								<figcaption><!--cms:action.groups[0].gallery[0].caption-->A training session (photo coming soon)<!--/cms--></figcaption>
@@ -182,7 +182,7 @@
 							</div>
 							<button type="button" class="btn btn-outline btn-small" data-open="contact" data-reason="Employ or sponsor a resident" aria-haspopup="dialog"><!--cms:action.groups[1].buttonLabel-->Join them<!--/cms--></button>
 						</div>
-						<div class="gallery">
+						<div class="gallery" data-cms-list="action.groups[1].gallery" data-cms-key="image">
 							<figure class="gallery-item is-placeholder">
 								<div class="gallery-placeholder"><img class="icon" src="../assets/images/icons/handshake.svg" alt="" width="44" height="44"></div>
 								<figcaption><!--cms:action.groups[1].gallery[0].caption-->Residents at work (photo coming soon)<!--/cms--></figcaption>
@@ -206,7 +206,7 @@
 							</div>
 							<button type="button" class="btn btn-outline btn-small" data-open="contact" data-reason="Volunteering or in-kind help" aria-haspopup="dialog"><!--cms:action.groups[2].buttonLabel-->Join them<!--/cms--></button>
 						</div>
-						<div class="gallery">
+						<div class="gallery" data-cms-list="action.groups[2].gallery" data-cms-key="image">
 							<figure class="gallery-item is-placeholder">
 								<div class="gallery-placeholder"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="44" height="44"></div>
 								<figcaption><!--cms:action.groups[2].gallery[0].caption-->Volunteers at the house (photo coming soon)<!--/cms--></figcaption>
@@ -230,7 +230,7 @@
 							</div>
 							<button type="button" class="btn btn-outline btn-small" data-open="contact" data-reason="Prayer or church partnership" aria-haspopup="dialog"><!--cms:action.groups[3].buttonLabel-->Join them<!--/cms--></button>
 						</div>
-						<div class="gallery">
+						<div class="gallery" data-cms-list="action.groups[3].gallery" data-cms-key="image">
 							<figure class="gallery-item is-placeholder">
 								<div class="gallery-placeholder"><img class="icon" src="../assets/images/icons/heart.svg" alt="" width="44" height="44"></div>
 								<figcaption><!--cms:action.groups[3].gallery[0].caption-->Praying together (photo coming soon)<!--/cms--></figcaption>
@@ -269,7 +269,7 @@
 				<div class="sticky-photo">
 					<!--cms-block:inkind-image-->
 					<figure class="story-photo">
-						<img src="../assets/images/photos/first-house.jpg" alt="The Believe in Them house in Louisville, Corozal District" loading="lazy">
+						<img src="../assets/images/photos/first-house.jpg" alt="The Believe in Them house in Louisville, Corozal District" loading="lazy" data-cms-img="inkind.image">
 						<figcaption><!--cms:inkind.imageCaption-->Our house, made possible by people who believed<!--/cms--></figcaption>
 					</figure>
 					<!--/cms-block:inkind-image-->
@@ -320,6 +320,6 @@
 
 	<div id="site-footer"></div>
 	<div id="site-modal"></div>
-	<script src="../assets/js/main.js?v=e5aeac40"></script>
+	<script src="../assets/js/main.js?v=a9b70f9d"></script>
 </body>
 </html>

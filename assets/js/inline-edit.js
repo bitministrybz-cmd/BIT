@@ -156,7 +156,7 @@
 		save.type = 'button';
 		var cancel = el('button', 'bit-edit-cancel', 'Cancel');
 		cancel.type = 'button';
-		var full = el('a', 'bit-edit-full', 'Photos and lists: full editor');
+		var full = el('a', 'bit-edit-full', 'Full editor');
 		var entry = meta('cms-entry');
 		full.href = (window.BIT_SITE_ROOT || '/') + 'admin/' + (entry ? '#/collections/' + entry : '');
 		var history = el('button', 'bit-edit-history', 'History');
@@ -180,13 +180,15 @@
 		msg.className = 'bit-edit-msg' + (kind ? ' is-' + kind : '');
 	}
 
+	function anyChanges() { return changed().length + photoChangeCount(); }
+
 	function changed() {
 		return fields.filter(function (f) { return textOf(f) !== f.original; });
 	}
 
 	function markChanged() {
 		fields.forEach(function (f) { f.el.classList.toggle('bit-edit-changed', textOf(f) !== f.original); });
-		var n = changed().length;
+		var n = anyChanges();
 		if (locked()) { applyLock(); return; }
 		say(n ? n + (n === 1 ? ' change' : ' changes') + ' not saved yet.' : 'Click any outlined text and type to change it.');
 	}
@@ -215,8 +217,10 @@
 		document.execCommand('insertText', false, text);
 	}
 
+	var needReload = false;
 	function start() {
 		if (editing) return;
+		if (needReload) { location.reload(); return; }
 		if (!loginToken()) { location.href = (window.BIT_SITE_ROOT || '/') + 'admin/'; return; }
 		collect();
 		if (!fields.length) { alert('This page has no text that can be edited here. Use the full editor instead.'); return; }
@@ -233,6 +237,9 @@
 		});
 		if (!bar) buildBar();
 		bar.hidden = false;
+		var file = meta('cms-data');
+		if (file) api(API + file + '?ref=' + BRANCH).then(function (got) { window.__bitData = JSON.parse(fromBase64(got.content)); }).catch(function () {});
+		photosStart();
 		markChanged();
 		watchBusy();
 		var btn = document.querySelector('.cms-edit-button');
@@ -241,6 +248,7 @@
 
 	function stop() {
 		editing = false;
+		photosStop();
 		document.documentElement.classList.remove('bit-editing');
 		fields.forEach(function (f) {
 			f.el.removeAttribute('contenteditable');
@@ -253,15 +261,16 @@
 	}
 
 	function onCancel() {
-		if (changed().length && !confirm('Throw away the changes you made on this page?')) return;
+		if (anyChanges() && !confirm('Throw away the changes you made on this page?')) return;
 		fields.forEach(function (f) { f.el.innerHTML = f.html; });
+		photosReset();
 		stop();
 	}
 
 	function onSave() {
 		if (locked()) { applyLock(); return; }
 		var list = changed();
-		if (!list.length) { stop(); return; }
+		if (!list.length && !photoChangeCount()) { stop(); return; }
 		var empty = list.filter(function (f) { return !textOf(f); });
 		if (empty.length) {
 			empty[0].el.focus();
@@ -272,19 +281,364 @@
 		if (!file) { say('This page cannot be saved from here. Use the full editor.', 'error'); return; }
 		var saveBtn = bar.querySelector('.bit-edit-save');
 		saveBtn.disabled = true;
-		say('Saving…');
-		var changes = list.map(function (f) { return { path: f.path, value: textOf(f) }; });
-		saveToGitHub(file, changes).then(function () {
+		say(photoChangeCount() ? 'Saving… (uploading photos can take a few seconds)' : 'Saving…');
+
+		var sets = list.map(function (f) { return { path: f.path, value: textOf(f) }; });
+		var images = [];
+		Object.keys(photoChanges).forEach(function (p) {
+			var c = photoChanges[p];
+			var name = uploadName(c.alt);
+			images.push({ path: name, blob: c.blob });
+			sets.push({ path: p, value: '/' + name });
+			if (c.altPath && c.alt !== null && c.alt !== undefined) sets.push({ path: c.altPath, value: c.alt });
+		});
+		var gals = galleries.filter(function (g) { return g.changed; }).map(function (g) {
+			return { arr: g.arr, key: g.key, items: g.items.map(function (it) {
+				if (it.orig !== undefined) return { orig: it.orig };
+				var name = uploadName(it.add.alt);
+				images.push({ path: name, blob: it.add.blob });
+				return { path: '/' + name, alt: it.add.alt };
+			}) };
+		});
+		var structural = gals.length > 0 || Object.keys(photoChanges).length > 0;
+		var title = (document.title.split('|')[0] || 'page').trim();
+		var message = 'Update ' + title + (images.length || gals.length ? ' (edited on the page: words and photos)' : ' text (edited on the page)');
+
+		function apply(data) {
+			sets.forEach(function (ch) {
+				if (!setPath(data, ch.path, ch.value)) throw new Error('Could not find "' + ch.path + '" in ' + file);
+			});
+			gals.forEach(function (g) {
+				var arr = getPath(data, g.arr);
+				if (!Array.isArray(arr)) throw new Error('Could not find the gallery "' + g.arr + '"');
+				var template = arr.filter(function (x) { return x && typeof x === 'object'; })[0] || {};
+				setPath(data, g.arr, g.items.map(function (it) {
+					if (it.orig !== undefined) return arr[it.orig];
+					var item = {};
+					Object.keys(template).forEach(function (k) { item[k] = typeof template[k] === 'string' ? '' : template[k]; });
+					item[g.key] = it.path;
+					if ('alt' in template && it.alt) item.alt = it.alt;
+					return item;
+				}));
+			});
+		}
+
+		commitPage(file, apply, images, message).then(function (saved) {
 			list.forEach(function (f) { f.original = textOf(f); f.html = f.el.innerHTML; });
+			photoChanges = {};
+			galleries.forEach(function (g) { g.changed = false; });
+			if (structural) needReload = true;
 			stop();
-			watchLive(file, function (live) {
-				return changes.every(function (ch) { return getPath(live, ch.path) === ch.value; });
-			}, 'Saved.');
+			var want = JSON.stringify(saved);
+			watchLive(file, function (live) { return JSON.stringify(live) === want; }, 'Saved.');
 		}).catch(function (e) {
 			if (e.status === 401) say('Your login has expired. Open the full editor, log in again, then come back and save.', 'error');
 			else if (e.status === 403 || e.status === 404) say('Your GitHub account is not allowed to change this website. Ask the site administrator to add you.', 'error');
 			else say('Not saved: ' + e.message + '. Check your internet connection and press Save again.', 'error');
 		}).then(function () { saveBtn.disabled = locked(); });
+	}
+
+	/* One save = one commit, even with photos: the photos and the page's content file go in together
+	   (GitHub's "git data" API: blobs -> tree -> commit -> move main). If someone else saved a moment
+	   earlier, the newest content is read again and the changes are applied on top. */
+	function gh(path, opts) { return api('https://api.github.com/repos/' + REPO + path, opts); }
+	function commitPage(file, apply, images, message, attempt) {
+		return Promise.all(images.map(function (im) {
+			if (im.sha) return im;
+			return blobToBase64(im.blob).then(function (b64) {
+				return gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+			}).then(function (r) { im.sha = r.sha; return im; });
+		})).then(function () {
+			return gh('/git/ref/heads/' + BRANCH);
+		}).then(function (ref) {
+			var head = ref.object.sha;
+			return Promise.all([gh('/git/commits/' + head), api(API + file + '?ref=' + head)]).then(function (r) {
+				var data = JSON.parse(fromBase64(r[1].content));
+				apply(data);
+				var tree = images.map(function (im) { return { path: im.path, mode: '100644', type: 'blob', sha: im.sha }; });
+				tree.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) + '\n' });
+				return gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: r[0].tree.sha, tree: tree }) })
+					.then(function (t) { return gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: message, tree: t.sha, parents: [head] }) }); })
+					.then(function (c) { return gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) }); })
+					.then(function () { return data; });
+			});
+		}).catch(function (e) {
+			if ((e.status === 422 || e.status === 409) && (attempt || 0) < 3) return commitPage(file, apply, images, message, (attempt || 0) + 1);
+			throw e;
+		});
+	}
+
+	/* ---------- Photos on the page ----------
+	   In edit mode every photo that comes from the page's content file gets a "Change photo" button.
+	   Gallery photos can also be added, removed and moved. The new photo is shrunk in the browser
+	   (1600 px longest side, like the full editor), then uploaded together with the words in ONE save. */
+	var MAX_SIDE = 1600, QUALITY = 0.82;
+	var photoChanges = {};   // path of the photo field -> { blob, url, alt, altPath }
+	var galleries = [];      // { el, arr, key, items: [{ orig } | { add: { blob, url, alt } }] }
+	var photoUi = [];        // buttons and toolbars added in edit mode (removed on stop)
+
+	function shrinkPhoto(file) {
+		return new Promise(function (resolve, reject) {
+			var url = URL.createObjectURL(file);
+			var img = new Image();
+			img.onload = function () {
+				var scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+				var c = document.createElement('canvas');
+				c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+				c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+				var ctx = c.getContext('2d');
+				ctx.fillStyle = '#fff';
+				ctx.fillRect(0, 0, c.width, c.height);
+				ctx.drawImage(img, 0, 0, c.width, c.height);
+				URL.revokeObjectURL(url);
+				c.toBlob(function (b) { b ? resolve(b) : reject(new Error('could not read the photo')); }, 'image/jpeg', QUALITY);
+			};
+			img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('this file is not a photo we can read (use JPG or PNG)')); };
+			img.src = url;
+		});
+	}
+
+	function altPathFor(path) {
+		var m = /^(.*?)(\.|^)(image|photo|img|src)$/.exec(path);
+		var base = path.replace(/\.?(image|photo)$/, '');
+		var data = window.__bitData || {};
+		var candidates = [base ? base + '.alt' : 'alt', path + 'Alt', path.replace(/(image|photo)$/, '$1Alt'), base ? base + '.imageAlt' : 'imageAlt'];
+		for (var i = 0; i < candidates.length; i++) if (getPath(data, candidates[i]) !== undefined) return candidates[i];
+		return null;
+	}
+
+	/* The photo picker: choose a file, see it, describe it, use it. */
+	function pickPhoto(title, altWanted, currentAlt) {
+		return new Promise(function (resolve) {
+			var input = document.createElement('input');
+			input.type = 'file';
+			input.accept = 'image/*';
+			input.addEventListener('change', function () {
+				var file = input.files && input.files[0];
+				if (!file) { resolve(null); return; }
+				var box = el('div', 'bit-photo-dialog');
+				var card = el('div', 'bit-photo-card');
+				card.appendChild(el('h2', '', title));
+				var status = el('p', 'bit-photo-note', 'Getting the photo ready…');
+				card.appendChild(status);
+				box.appendChild(card);
+				document.body.appendChild(box);
+				shrinkPhoto(file).then(function (blob) {
+					var url = URL.createObjectURL(blob);
+					status.textContent = 'This is how it will look. It fits its space on the page by itself; nobody gets cut off.';
+					var prev = el('div', 'bit-photo-preview');
+					prev.style.setProperty('--photo', 'url("' + url + '")');
+					var im = document.createElement('img');
+					im.src = url;
+					im.alt = '';
+					prev.appendChild(im);
+					card.insertBefore(prev, status);
+					var alt = null;
+					if (altWanted) {
+						var lab = el('label', 'bit-photo-alt', 'Describe the photo in a few words (read aloud to blind visitors, and helps Google):');
+						alt = document.createElement('input');
+						alt.type = 'text';
+						alt.value = currentAlt || '';
+						alt.placeholder = 'For example: Residents planting tomatoes in the garden';
+						lab.appendChild(alt);
+						card.appendChild(lab);
+					}
+					var row = el('div', 'bit-photo-btns');
+					var no = el('button', 'bit-photo-cancel', 'Cancel');
+					var yes = el('button', 'bit-photo-use', 'Use this photo');
+					no.type = yes.type = 'button';
+					row.appendChild(no);
+					row.appendChild(yes);
+					card.appendChild(row);
+					no.addEventListener('click', function () { box.remove(); URL.revokeObjectURL(url); resolve(null); });
+					yes.addEventListener('click', function () { box.remove(); resolve({ blob: blob, url: url, alt: alt ? alt.value.trim() : null }); });
+					yes.focus();
+				}).catch(function (e) {
+					status.textContent = 'Sorry, ' + e.message + '.';
+					var ok = el('button', 'bit-photo-cancel', 'Close');
+					ok.type = 'button';
+					ok.addEventListener('click', function () { box.remove(); resolve(null); });
+					card.appendChild(ok);
+				});
+			});
+			input.click();
+		});
+	}
+
+	function setFill(img, url) {
+		var host = img.closest('a, .program-photo, .pa-hero, .pa-trio-item') || img.parentElement;
+		if (host) host.style.setProperty('--photo', 'url("' + url + '")');
+	}
+
+	function addUi(node) { photoUi.push(node); return node; }
+
+	function changeButton(host, label, onClick) {
+		host.classList.add('bit-photo-host');
+		var b = addUi(el('button', 'bit-photo-btn', label));
+		b.type = 'button';
+		b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); onClick(); });
+		host.appendChild(b);
+		return b;
+	}
+
+	function photosStart() {
+		// 1) Galleries: add, remove, move
+		galleries = [];
+		document.querySelectorAll('.gallery[data-cms-list]').forEach(function (g) {
+			var gal = { el: g, arr: g.getAttribute('data-cms-list'), key: g.getAttribute('data-cms-key') || 'image', items: [] };
+			var figs = Array.prototype.filter.call(g.children, function (c) { return c.classList.contains('gallery-item'); });
+			figs.forEach(function (fig, i) { fig.__bit = { orig: i }; gal.items.push(fig.__bit); galleryTools(gal, fig); });
+			var add = addUi(el('button', 'bit-gallery-add', '+ Add a photo'));
+			add.type = 'button';
+			add.addEventListener('click', function () { addToGallery(gal); });
+			g.appendChild(add);
+			galleries.push(gal);
+		});
+		// 2) Every other photo: change it
+		document.querySelectorAll('img[data-cms-img]').forEach(function (img) {
+			if (img.closest('.gallery[data-cms-list]')) return;
+			var path = img.getAttribute('data-cms-img');
+			var host = img.closest('figure, .program-photo, .pa-hero, .pa-trio-item, .stage-photo, .story-photo, .vision-photo, .board-photo, .founders-frame, .book-cover-link') || img.parentElement;
+			changeButton(host, 'Change photo', function () { changePhoto(img, path); });
+		});
+	}
+
+	function changePhoto(img, path) {
+		if (locked()) { applyLock(); return; }
+		var altPath = altPathFor(path);
+		pickPhoto('Change this photo', !!altPath, '').then(function (r) {
+			if (!r) return;
+			photoChanges[path] = { blob: r.blob, url: r.url, alt: r.alt, altPath: altPath, img: img, oldSrc: photoChanges[path] ? photoChanges[path].oldSrc : img.getAttribute('src') };
+			img.src = r.url;
+			img.removeAttribute('srcset');
+			setFill(img, r.url);
+			img.classList.add('bit-photo-changed');
+			markChanged();
+		});
+	}
+
+	function galleryTools(gal, fig) {
+		var bar = addUi(el('div', 'bit-gallery-tools'));
+		[['◀', 'Move left', -1], ['▶', 'Move right', 1], ['✕', 'Remove this photo', 0]].forEach(function (t) {
+			var b = el('button', '', t[0]);
+			b.type = 'button';
+			b.title = b.ariaLabel = t[1];
+			b.setAttribute('aria-label', t[1]);
+			b.addEventListener('click', function (e) {
+				e.preventDefault(); e.stopPropagation();
+				if (t[2] === 0) removeFromGallery(gal, fig); else moveInGallery(gal, fig, t[2]);
+			});
+			bar.appendChild(b);
+		});
+		fig.classList.add('bit-photo-host');
+		fig.appendChild(bar);
+		var img = fig.querySelector('img');
+		if (img && fig.__bit.orig !== undefined) {
+			var path = gal.arr + '[' + fig.__bit.orig + '].' + gal.key;
+			changeButton(fig, img ? 'Change photo' : 'Add photo', function () { changePhoto(img, path); });
+		} else if (!img && fig.__bit.orig !== undefined) {
+			changeButton(fig, 'Add photo here', function () {
+				var path = gal.arr + '[' + fig.__bit.orig + '].' + gal.key;
+				var ph = fig.querySelector('.gallery-placeholder');
+				var im = document.createElement('img');
+				im.alt = '';
+				pickPhoto('Add a photo here', !!altPathFor(path), '').then(function (r) {
+					if (!r) return;
+					im.src = r.url;
+					if (ph) ph.replaceWith(im); else fig.insertBefore(im, fig.firstChild);
+					fig.classList.remove('is-placeholder');
+					photoChanges[path] = { blob: r.blob, url: r.url, alt: r.alt, altPath: altPathFor(path), img: im, added: true, fig: fig, ph: ph };
+					markChanged();
+				});
+			});
+		}
+	}
+
+	function figsOf(gal) { return Array.prototype.filter.call(gal.el.children, function (c) { return c.classList.contains('gallery-item') && !c.hidden; }); }
+
+	function moveInGallery(gal, fig, dir) {
+		if (locked()) { applyLock(); return; }
+		var figs = figsOf(gal);
+		var i = figs.indexOf(fig), j = i + dir;
+		if (j < 0 || j >= figs.length) return;
+		if (dir < 0) gal.el.insertBefore(fig, figs[j]); else gal.el.insertBefore(figs[j], fig);
+		gal.items = figsOf(gal).map(function (f) { return f.__bit; });
+		gal.changed = true;
+		markChanged();
+	}
+
+	function removeFromGallery(gal, fig) {
+		if (locked()) { applyLock(); return; }
+		if (!confirm('Remove this photo from the gallery? (You can bring it back later from History.)')) return;
+		fig.hidden = true;
+		gal.items = figsOf(gal).map(function (f) { return f.__bit; });
+		gal.changed = true;
+		markChanged();
+	}
+
+	function addToGallery(gal) {
+		if (locked()) { applyLock(); return; }
+		var sample = gal.arr + '[0].' + gal.key;
+		var altWanted = !!altPathFor(sample);
+		pickPhoto('Add a photo to this gallery', altWanted, '').then(function (r) {
+			if (!r) return;
+			var fig = el('figure', 'gallery-item bit-photo-new');
+			var a = el('a');
+			a.style.setProperty('--photo', 'url("' + r.url + '")');
+			var im = document.createElement('img');
+			im.src = r.url;
+			im.alt = r.alt || '';
+			a.appendChild(im);
+			fig.appendChild(a);
+			fig.__bit = { add: r };
+			gal.el.insertBefore(fig, gal.el.querySelector('.bit-gallery-add'));
+			galleryTools(gal, fig);
+			gal.items = figsOf(gal).map(function (f) { return f.__bit; });
+			gal.changed = true;
+			markChanged();
+		});
+	}
+
+	function photoChangeCount() {
+		return Object.keys(photoChanges).length + galleries.filter(function (g) { return g.changed; }).length;
+	}
+
+	function photosStop() {
+		photoUi.forEach(function (n) { n.remove(); });
+		photoUi = [];
+		document.querySelectorAll('.bit-photo-host').forEach(function (h) { h.classList.remove('bit-photo-host'); });
+	}
+
+	function photosReset() {
+		Object.keys(photoChanges).forEach(function (p) {
+			var c = photoChanges[p];
+			if (c.added && c.fig) { c.img.remove(); if (c.ph) c.fig.insertBefore(c.ph, c.fig.firstChild); c.fig.classList.add('is-placeholder'); }
+			else if (c.img && c.oldSrc) { c.img.src = c.oldSrc; setFill(c.img, c.img.src); c.img.classList.remove('bit-photo-changed'); }
+		});
+		galleries.forEach(function (g) {
+			var figs = Array.prototype.filter.call(g.el.children, function (c) { return c.classList.contains('gallery-item'); });
+			figs.forEach(function (f) { if (f.__bit && f.__bit.add) f.remove(); else f.hidden = false; });
+			figs.filter(function (f) { return f.__bit && f.__bit.orig !== undefined; })
+				.sort(function (a, b) { return a.__bit.orig - b.__bit.orig; })
+				.forEach(function (f) { g.el.appendChild(f); });
+			g.changed = false;
+		});
+		photoChanges = {};
+	}
+
+	function uploadName(alt) {
+		var page = (location.pathname.replace(/\/$/, '').split('/').pop() || 'home');
+		var words = String(alt || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+		return 'assets/images/uploads/' + page + (words ? '-' + words : '') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.jpg';
+	}
+
+	function blobToBase64(blob) {
+		return new Promise(function (resolve, reject) {
+			var r = new FileReader();
+			r.onload = function () { resolve(String(r.result).split(',')[1]); };
+			r.onerror = reject;
+			r.readAsDataURL(blob);
+		});
 	}
 
 	function getPath(obj, p) {
@@ -323,7 +677,7 @@
 					var secs = Math.round((Date.now() - started) / 1000);
 					if (live && isLive(live)) {
 						box.className = 'bit-live is-live';
-						text.textContent = 'Live now. Everyone can see your change (took ' + secs + ' seconds).';
+						text.textContent = 'Live now. Everyone can see your change (took ' + secs + ' seconds).' + (needReload ? ' Reload the page before editing again.' : '');
 						ownPending = false;
 						applyLock();
 						liveTimer = setTimeout(function () { box.remove(); }, 15000);
@@ -362,7 +716,7 @@
 					? 'Your last change is still going live. Please wait until it says Live now before saving again.'
 					: 'Another update is still going live. You can keep reading and typing, but please wait until it finishes before saving.', 'wait');
 			} else if (editing) {
-				var n = changed().length;
+				var n = anyChanges();
 				say(n ? n + (n === 1 ? ' change' : ' changes') + ' not saved yet. You can save now.' : 'Click any outlined text and type to change it.');
 			}
 		}
@@ -513,7 +867,7 @@
 	function restoreVersion(file, c, btn) {
 		if (locked()) { applyLock(); return; }
 		var label = when(c.commit.author.date);
-		if (editing && changed().length && !confirm('You have changes on this page that are not saved. Restoring will throw them away. Continue?')) return;
+		if (editing && anyChanges() && !confirm('You have changes on this page that are not saved. Restoring will throw them away. Continue?')) return;
 		if (!confirm('Put this page back the way it was on ' + label + '?\n\nThe current version stays in History, so you can undo this.')) return;
 		btn.disabled = true;
 		btn.textContent = 'Restoring…';
@@ -534,7 +888,8 @@
 			});
 		}).then(function () {
 			closeHistory();
-			if (editing) { fields.forEach(function (f) { f.el.innerHTML = f.html; }); stop(); }
+			if (editing) { fields.forEach(function (f) { f.el.innerHTML = f.html; }); photosReset(); stop(); }
+			needReload = true;
 			watchLive(file, function (live) { return JSON.stringify(live) === JSON.stringify(old); }, 'Restored to the version from ' + label + '.');
 		}).catch(function (e) {
 			btn.disabled = false;
@@ -546,7 +901,7 @@
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeHistory(); });
 
 	window.addEventListener('beforeunload', function (e) {
-		if (editing && changed().length) { e.preventDefault(); e.returnValue = ''; }
+		if (editing && anyChanges()) { e.preventDefault(); e.returnValue = ''; }
 	});
 	document.addEventListener('click', blockClicks, true);
 	document.addEventListener('keydown', onKey, true);

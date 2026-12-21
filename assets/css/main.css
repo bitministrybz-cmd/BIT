@@ -1152,3 +1152,37 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-history-btns button:disabled { opacity: .45; cursor: not-allowed; }
 .bit-editing .bit-live { bottom: 96px; }
 @media (max-width: 760px) { .bit-editing .bit-live { bottom: 150px; } }
+
+/* Fixed photo frames show the whole photo with a blurred fill (no one cropped out). --photo is set by main.js. */
+.program-photo, .pa-hero, .pa-trio-item { isolation: isolate; }
+.program-photo { position: relative; }
+.program-photo::before, .pa-hero::before, .pa-trio-item::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: var(--photo, none) center / cover no-repeat; filter: blur(18px) saturate(1.05); opacity: .6; }
+.program-photo img, .pa-hero img, .pa-trio-item img { object-fit: contain; }
+
+/* Photo editing on the page (inline-edit.js), only for logged-in editors. */
+:where(.bit-photo-host) { position: relative; }
+.bit-photo-btn { position: absolute; top: 10px; left: 10px; z-index: 6; border: 0; border-radius: 999px; padding: 8px 14px; background: rgba(255,255,255,.95); color: var(--slate); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.bit-photo-btn::before { content: '📷 '; }
+.bit-photo-btn:hover { background: var(--heart); color: #fff; }
+.bit-editing img[data-cms-img] { outline: 2px dashed rgba(185, 58, 46, .55); outline-offset: -2px; }
+.bit-editing img.bit-photo-changed, .bit-photo-new img { outline: 3px solid var(--sage); }
+.bit-gallery-tools { position: absolute; top: 10px; right: 10px; z-index: 6; display: flex; gap: 4px; }
+.bit-gallery-tools button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--slate); font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.bit-gallery-tools button:hover { background: var(--heart); color: #fff; }
+.bit-gallery-add { min-height: 180px; border: 3px dashed var(--terracotta); border-radius: var(--radius); background: rgba(255,255,255,.6); color: var(--terracotta); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.bit-gallery-add:hover { background: #fff; }
+.bit-editing .photo-rotator.is-rotating .gallery-item.is-off { display: block; }
+.bit-editing .photo-rotator .gallery-item { order: 0 !important; }
+.bit-photo-dialog { position: fixed; inset: 0; z-index: 230; background: rgba(30, 36, 40, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.bit-photo-card { background: var(--paper, #fbf8f3); border-radius: 18px; padding: 22px; width: min(520px, 100%); max-height: 100%; overflow-y: auto; box-shadow: var(--shadow); color: var(--ink); }
+.bit-photo-card h2 { margin: 0 0 10px; font-size: 1.4rem; }
+.bit-photo-preview { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--sage-soft); }
+.bit-photo-preview::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: var(--photo) center / cover; filter: blur(18px); opacity: .6; }
+.bit-photo-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bit-photo-note { color: var(--muted); font-size: .92rem; margin: 10px 0; }
+.bit-photo-alt { display: block; font-weight: 700; font-size: .92rem; margin: 12px 0; }
+.bit-photo-alt input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-weight: 400; }
+.bit-photo-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.bit-photo-btns button, .bit-photo-card > button { border: 0; border-radius: 999px; padding: 10px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+.bit-photo-use { background: var(--heart); color: #fff; }
+.bit-photo-cancel { background: var(--line); color: var(--slate); }

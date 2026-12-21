@@ -191,13 +191,26 @@ const rawEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;
 // wrapped in <!--cms:path-->...<!--/cms-->, so the live page knows which JSON field each piece of text is.
 // Step 2 of buildPage then re-fills every such slot from the JSON, so a wrong path could never go unnoticed.
 let recent = null; // value -> path, for values read since the last esc()
+// Photos: every photo path read while a block renders (value -> [paths, in reading order]), so the
+// <img> tags of the block can be marked data-cms-img="path" (photos can then be changed on the page).
+let photosSeen = null;
+const PHOTO_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
 const track = (obj, base) => new Proxy(obj, {
 	get(target, key) {
 		const v = target[key];
+		if (key === '__cmsPath') return base; // lets a block name the list it is drawing (galleries)
 		if (typeof key !== 'string' || recent === null) return v;
 		const p = Array.isArray(target) ? (/^\d+$/.test(key) ? `${base}[${key}]` : null) : (base ? `${base}.${key}` : key);
 		if (p === null) return v;
-		if (typeof v === 'string') { if (v.trim()) recent.set(v, p); return v; }
+		if (typeof v === 'string') {
+			if (v.trim()) recent.set(v, p);
+			if (photosSeen && PHOTO_RE.test(v.trim())) {
+				const list = photosSeen.get(v.trim()) || [];
+				if (!list.includes(p)) list.push(p);
+				photosSeen.set(v.trim(), list);
+			}
+			return v;
+		}
 		return v && typeof v === 'object' ? track(v, p) : v;
 	}
 });
@@ -415,7 +428,7 @@ const gallery = (list, fallbackIcon, group) => {
 	const items = Array.isArray(list) ? list : [];
 	if (!items.length) return [];
 	return [[
-		'<div class="gallery">',
+		`<div class="gallery"${items.__cmsPath ? ` data-cms-list="${attr(items.__cmsPath)}" data-cms-key="image"` : ''}>`,
 		...items.map((g) => (g.image
 			? [
 				'\t<figure class="gallery-item">',
@@ -937,7 +950,7 @@ const BLOCKS = {
 					'</div>'
 				].join('\n')];
 			} else {
-				body = gallery(list, c.icon, id).map((x) => x.replace('<div class="gallery">', '<div class="gallery photo-rotator" data-rotator>'));
+				body = gallery(list, c.icon, id).map((x) => x.replace('<div class="gallery"', '<div class="gallery photo-rotator" data-rotator'));
 			}
 			return [
 				`<div class="action-group photo-category${stages.length ? ' has-story' : ''}" id="${attr(id)}">`,
@@ -1282,6 +1295,23 @@ const BLOCKS = {
 /* Engine                                                              */
 /* ------------------------------------------------------------------ */
 
+// Adds data-cms-img="path" to each <img> whose src (or data-src) is a photo read from the page's JSON.
+// The same photo used twice gets its paths in the order they were read.
+function markPhotos(chunks, seen) {
+	const bySrc = new Map();
+	seen.forEach((paths, value) => { bySrc.set(asset(value), paths); });
+	const used = new Map();
+	const unesc = (v) => v.replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+	return chunks.map((chunk) => chunk.replace(/<img\b([^>]*?)\b(data-src|src)="([^"]*)"([^>]*)>/g, (m, pre, attrName, src, post) => {
+		if (/data-cms-img=/.test(m)) return m;
+		const paths = bySrc.get(unesc(src));
+		if (!paths) return m;
+		const k = used.get(src) || 0;
+		used.set(src, k + 1);
+		return `<img${pre}${attrName}="${src}"${post} data-cms-img="${attr(paths[Math.min(k, paths.length - 1)])}">`;
+	}));
+}
+
 const SLOT_RE = /<!--cms:([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[\d+\])*)(?:\|(\w+))?-->([\s\S]*?)<!--\/cms-->/g;
 const BLOCK_RE = /^([ \t]*)<!--cms-block:([\w-]+)-->[\s\S]*?<!--\/cms-block:\2-->/gm;
 
@@ -1312,9 +1342,12 @@ function buildPage(page, cfg, cache) {
 		// Text in these blocks is never edited on the page: page <head>, data for scripts, and hidden-section rules.
 		const editable = !['head', 'site-data', 'visibility'].includes(name) && d && typeof d === 'object';
 		recent = editable ? new Map() : null;
+		photosSeen = editable ? new Map() : null;
 		try { chunks = BLOCKS[name]({ d: editable ? track(d, '') : d, all, page }); }
 		catch (e) { throw new Error(`${page}: block "${name}" failed — ${e.message}`); }
 		finally { recent = null; }
+		if (photosSeen && chunks) chunks = markPhotos(chunks, photosSeen);
+		photosSeen = null;
 		if (chunks === null) { warnings.push(`${page}: block "${name}" skipped (content missing), left as-is`); return match; }
 		const body = chunks.length ? '\n' + chunks.map((c) => indentAll(c, indent)).join('\n') + '\n' + indent : '\n' + indent;
 		return `${indent}<!--cms-block:${name}-->${body}<!--/cms-block:${name}-->`;

@@ -1255,3 +1255,10 @@ function makeApplicationPdf(form, opts, btn) {
 	});
 	document.body.appendChild(btn);
 })();
+
+/* Photos in fixed frames (program cards, product photos) show WHOLE, never cropped: the space around
+   a tall or wide photo is filled with a soft blurred copy of it (CSS ::before uses --photo). */
+document.querySelectorAll('.program-photo img, .pa-hero img, .pa-trio-item img').forEach((img) => {
+	const host = img.parentElement;
+	if (host && !host.style.getPropertyValue('--photo')) host.style.setProperty('--photo', `url("${img.currentSrc || img.src}")`);
+});
