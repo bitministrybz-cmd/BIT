@@ -498,7 +498,7 @@
 				document.body.appendChild(box);
 				shrinkPhoto(file).then(function (blob) {
 					var url = URL.createObjectURL(blob);
-					status.textContent = 'This is how it will look. It fits its space on the page by itself; nobody gets cut off.';
+					status.textContent = 'This is how it will look. It fills its space on the page; the edges that do not fit are trimmed.';
 					var prev = el('div', 'bit-photo-preview');
 					prev.style.setProperty('--photo', 'url("' + url + '")');
 					var im = document.createElement('img');
