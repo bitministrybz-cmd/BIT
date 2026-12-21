@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<!-- Fonts: keep this URL identical in admin/preview-templates.js -->
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/main.css?v=9d9e018a">
+	<link rel="stylesheet" href="../assets/css/main.css?v=ab3e8935">
 	<!--cms-block:visibility-->
 	<!--/cms-block:visibility-->
 	<!--cms-block:site-data-->
@@ -64,39 +64,39 @@
 					<span class="label"><!--cms:ways.label-->Ways to help<!--/cms--></span>
 					<h2><!--cms:ways.heading-->Find your way to help<!--/cms--></h2>
 				</div>
-				<div class="give-cards">
+				<div class="give-cards" data-cms-list="ways.cards" data-cms-item-label="card">
 					<!--cms-block:ways-cards-->
-					<article class="give-card" id="training">
+					<article class="give-card" data-cms-item id="training">
 						<img class="icon" src="../assets/images/icons/people.svg" alt="" width="44" height="44">
 						<h3><!--cms:ways.cards[0].title-->Provide training, counseling or mentorship<!--/cms--></h3>
 						<p><!--cms:ways.cards[0].text-->Share what you know. Counselors, tradespeople, teachers and mentors can visit the house to train residents, lead a session or walk alongside someone one-on-one.<!--/cms--></p>
 						<button type="button" class="btn btn-outline btn-small card-btn" data-open="contact" data-reason="Training, counseling or mentorship" aria-haspopup="dialog"><!--cms:ways.cards[0].buttonLabel-->Offer your skills<!--/cms--></button>
 					</article>
-					<article class="give-card" id="employ">
+					<article class="give-card" data-cms-item id="employ">
 						<img class="icon" src="../assets/images/icons/handshake.svg" alt="" width="44" height="44">
 						<h3><!--cms:ways.cards[1].title-->Sponsor or employ a resident<!--/cms--></h3>
 						<p><!--cms:ways.cards[1].text-->Many residents arrive with real skills in farming, woodworking, masonry and more. A job, an apprenticeship or a project can change the course of a life. You can also sponsor a resident's needs while they get back on their feet.<!--/cms--></p>
 						<button type="button" class="btn btn-outline btn-small card-btn" data-open="contact" data-reason="Employ or sponsor a resident" aria-haspopup="dialog"><!--cms:ways.cards[1].buttonLabel-->Talk to us about a job<!--/cms--></button>
 					</article>
-					<article class="give-card" id="in-kind">
+					<article class="give-card" data-cms-item id="in-kind">
 						<img class="icon" src="../assets/images/icons/bed.svg" alt="" width="44" height="44">
 						<h3><!--cms:ways.cards[2].title-->Give in kind<!--/cms--></h3>
 						<p><!--cms:ways.cards[2].text-->Everything in our house was given by someone who believed. Furniture, tools, building materials, seeds and household supplies all help keep the house running.<!--/cms--></p>
 						<button type="button" class="btn btn-outline btn-small card-btn" data-open="contact" data-reason="Volunteering or in-kind help" aria-haspopup="dialog"><!--cms:ways.cards[2].buttonLabel-->Offer an in-kind gift<!--/cms--></button>
 					</article>
-					<article class="give-card" id="volunteer">
+					<article class="give-card" data-cms-item id="volunteer">
 						<img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="44" height="44">
 						<h3><!--cms:ways.cards[3].title-->Volunteer or visit<!--/cms--></h3>
 						<p><!--cms:ways.cards[3].text-->Come and see the house, lend a hand or share a meal with the residents. A visit reminds them that people outside these walls believe in them.<!--/cms--></p>
 						<button type="button" class="btn btn-outline btn-small card-btn" data-open="contact" data-reason="Volunteering or in-kind help" aria-haspopup="dialog"><!--cms:ways.cards[3].buttonLabel-->Plan a visit<!--/cms--></button>
 					</article>
-					<article class="give-card" id="prayer">
+					<article class="give-card" data-cms-item id="prayer">
 						<img class="icon" src="../assets/images/icons/heart.svg" alt="" width="44" height="44">
 						<h3><!--cms:ways.cards[4].title-->Become a prayer or church partner<!--/cms--></h3>
 						<p><!--cms:ways.cards[4].text-->Pray for our residents and our ministry, or partner with us as a church through prayer, visits, fellowship and support.<!--/cms--></p>
 						<button type="button" class="btn btn-outline btn-small card-btn" data-open="contact" data-reason="Prayer or church partnership" aria-haspopup="dialog"><!--cms:ways.cards[4].buttonLabel-->Become a partner<!--/cms--></button>
 					</article>
-					<article class="give-card" id="give">
+					<article class="give-card" data-cms-item id="give">
 						<img class="icon" src="../assets/images/icons/bank.svg" alt="" width="44" height="44">
 						<h3><!--cms:ways.cards[5].title-->Give financially<!--/cms--></h3>
 						<p><!--cms:ways.cards[5].text-->Gifts by bank transfer, online through EMMC or by pledge keep the doors open and help us grow.<!--/cms--></p>
@@ -107,7 +107,7 @@
 			</div>
 		</section>
 
-		<section class="section bg-sage" id="work">
+		<section class="section bg-sage" id="work" data-cms-hide="work.show" data-cms-hide-shown>
 			<div class="wrap two-col">
 				<div>
 					<span class="label"><!--cms:work.label-->Work for our men<!--/cms--></span>
@@ -126,30 +126,30 @@
 				</div>
 				<div class="serve-card serve-yes">
 					<h3><!--cms:work.listHeading-->Work our men can take on<!--/cms--></h3>
-					<ul class="check-list">
+					<ul class="check-list" data-cms-list="work.items" data-cms-item-label="item">
 						<!--cms-block:work-list-->
-						<li><!--cms:work.items[0].item-->Farm work, planting and harvesting<!--/cms--></li>
-						<li><!--cms:work.items[1].item-->Block work, plastering and concrete<!--/cms--></li>
-						<li><!--cms:work.items[2].item-->Woodworking and custom furniture<!--/cms--></li>
-						<li><!--cms:work.items[3].item-->Welding, grills and metalwork<!--/cms--></li>
-						<li><!--cms:work.items[4].item-->Yard work, clearing land and general labour<!--/cms--></li>
-						<li><!--cms:work.items[5].item-->Short jobs, longer contracts or steady employment<!--/cms--></li>
+						<li data-cms-item data-cms="work.items[0].item">Farm work, planting and harvesting</li>
+						<li data-cms-item data-cms="work.items[1].item">Block work, plastering and concrete</li>
+						<li data-cms-item data-cms="work.items[2].item">Woodworking and custom furniture</li>
+						<li data-cms-item data-cms="work.items[3].item">Welding, grills and metalwork</li>
+						<li data-cms-item data-cms="work.items[4].item">Yard work, clearing land and general labour</li>
+						<li data-cms-item data-cms="work.items[5].item">Short jobs, longer contracts or steady employment</li>
 						<!--/cms-block:work-list-->
 					</ul>
 				</div>
 			</div>
 		</section>
 
-		<section class="section" id="in-action">
+		<section class="section" id="in-action" data-cms-hide="action.show" data-cms-hide-shown>
 			<div class="wrap">
 				<div class="section-head center">
 					<span class="label"><!--cms:action.label-->Helping in action<!--/cms--></span>
 					<h2><!--cms:action.heading-->See the people already helping<!--/cms--></h2>
 					<p><!--cms:action.intro-->Every photo here is someone who chose to believe in our residents. Find the way that fits you and join them.<!--/cms--></p>
 				</div>
-				<div class="action-groups">
+				<div class="action-groups" data-cms-list="action.groups" data-cms-item-label="group">
 					<!--cms-block:action-groups-->
-					<div class="action-group" id="training-photos">
+					<div class="action-group" data-cms-item id="training-photos">
 						<div class="action-head">
 							<img class="icon" src="../assets/images/icons/people.svg" alt="" width="44" height="44">
 							<div>
@@ -173,7 +173,7 @@
 							</figure>
 						</div>
 					</div>
-					<div class="action-group" id="employ-photos">
+					<div class="action-group" data-cms-item id="employ-photos">
 						<div class="action-head">
 							<img class="icon" src="../assets/images/icons/handshake.svg" alt="" width="44" height="44">
 							<div>
@@ -197,7 +197,7 @@
 							</figure>
 						</div>
 					</div>
-					<div class="action-group" id="volunteer-photos">
+					<div class="action-group" data-cms-item id="volunteer-photos">
 						<div class="action-head">
 							<img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="44" height="44">
 							<div>
@@ -221,7 +221,7 @@
 							</figure>
 						</div>
 					</div>
-					<div class="action-group" id="prayer-photos">
+					<div class="action-group" data-cms-item id="prayer-photos">
 						<div class="action-head">
 							<img class="icon" src="../assets/images/icons/heart.svg" alt="" width="44" height="44">
 							<div>
@@ -250,7 +250,7 @@
 			</div>
 		</section>
 
-		<section class="section bg-cream" id="in-kind">
+		<section class="section bg-cream" id="in-kind" data-cms-hide="inkind.show" data-cms-hide-shown>
 			<div class="wrap two-col top">
 				<div>
 					<span class="label"><!--cms:inkind.label-->Give in kind<!--/cms--></span>
@@ -268,19 +268,19 @@
 				</div>
 				<div class="sticky-photo">
 					<!--cms-block:inkind-image-->
-					<figure class="story-photo">
+					<figure class="story-photo" data-cms-opt>
 						<img src="../assets/images/photos/first-house.jpg" alt="The Believe in Them house in Louisville, Corozal District" loading="lazy" data-cms-img="inkind.image">
 						<figcaption><!--cms:inkind.imageCaption-->Our house, made possible by people who believed<!--/cms--></figcaption>
 					</figure>
 					<!--/cms-block:inkind-image-->
 					<div class="donated-box">
 						<h3><!--cms:inkind.listHeading-->Given by people who believed<!--/cms--></h3>
-						<ul class="provide-list">
+						<ul class="provide-list" data-cms-list="inkind.donated" data-cms-item-label="item">
 							<!--cms-block:inkind-list-->
-							<li><!--cms:inkind.donated[0].item-->The house<!--/cms--></li>
-							<li><!--cms:inkind.donated[1].item-->Solar panels, because we are off the grid<!--/cms--></li>
-							<li><!--cms:inkind.donated[2].item-->The furniture<!--/cms--></li>
-							<li><!--cms:inkind.donated[3].item-->And so much more<!--/cms--></li>
+							<li data-cms-item data-cms="inkind.donated[0].item">The house</li>
+							<li data-cms-item data-cms="inkind.donated[1].item">Solar panels, because we are off the grid</li>
+							<li data-cms-item data-cms="inkind.donated[2].item">The furniture</li>
+							<li data-cms-item data-cms="inkind.donated[3].item">And so much more</li>
 							<!--/cms-block:inkind-list-->
 						</ul>
 					</div>
@@ -288,16 +288,26 @@
 			</div>
 		</section>
 
-		<section class="section" id="opportunities">
+		<section class="section" id="opportunities" data-cms-hide="opportunities.show" data-cms-hide-shown>
 			<div class="wrap">
 				<div class="section-head">
 					<span class="label"><!--cms:opportunities.label-->Opportunities<!--/cms--></span>
 					<h2><!--cms:opportunities.heading-->Open opportunities<!--/cms--></h2>
 					<p><!--cms:opportunities.intro-->Paid roles, volunteer positions and placements with the ministry are posted here. Each listing says what the role involves, the time it takes and how to apply.<!--/cms--></p>
 				</div>
-				<div class="opportunity-list">
+				<div class="opportunity-list" data-cms-list="opportunities.items" data-cms-item-label="opportunity">
 					<!--cms-block:opportunity-list-->
-					<div class="message-box">
+					<article class="opportunity" data-cms-item-template hidden>
+						<div>
+							<span class="tag" data-cms="type"></span>
+							<h3 data-cms="title">New opportunity</h3>
+							<p class="event-meta"><span><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="44" height="44"><span data-cms="commitment"></span></span></p>
+							<p data-cms="text"></p>
+							<p class="muted"><strong>How to apply:</strong> <span data-cms="howToApply"></span></p>
+						</div>
+						<button type="button" class="btn btn-outline btn-small" data-open="contact" data-reason="General question" aria-haspopup="dialog">Ask about this role</button>
+					</article>
+					<div class="message-box" data-cms-empty-note>
 						<p><!--cms:opportunities.emptyText-->There are no open positions right now. If you would like to serve with us, or you have work for one of our residents, we would love to hear from you.<!--/cms--></p>
 						<button type="button" class="btn btn-primary" data-open="contact" data-reason="General question" aria-haspopup="dialog"><!--cms:opportunities.buttonLabel-->Get in touch<!--/cms--></button>
 					</div>

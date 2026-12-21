@@ -696,16 +696,30 @@
 		document.querySelectorAll('[data-cms-list]').forEach(function (list) {
 			if (list.classList.contains('gallery')) return; // handled by photosStart above
 			var kids = Array.prototype.filter.call(list.children, function (c) { return c.hasAttribute('data-cms-item'); });
-			if (!kids.length) return;
+			// scripts/build.js can bake one permanently-hidden [data-cms-item-template] card, with
+			// data-cms="<field>" on each field, as a clean shape for "+ Add" to clone (see
+			// CMS-ENGINE.md) — used whenever present, even if real items already exist, since a kept
+			// item's own fields are plain comment-bound text, not independently editable once cloned.
+			var tmplEl = list.querySelector(':scope > [data-cms-item-template]');
+			if (!kids.length && !tmplEl) return;
 			var cl = { el: list, arr: list.getAttribute('data-cms-list'), label: list.getAttribute('data-cms-item-label') || 'item', items: [] };
-			cl.template = kids[kids.length - 1].cloneNode(true);
+			cl.template = (tmplEl || kids[kids.length - 1]).cloneNode(true);
+			cl.template.removeAttribute('data-cms-item-template');
+			cl.template.setAttribute('data-cms-item', '');
+			cl.template.hidden = false;
+			cl.emptyNote = list.querySelector(':scope > [data-cms-empty-note]');
 			kids.forEach(function (k, i) { k.__bitCard = { orig: i }; cl.items.push(k.__bitCard); cardTools(cl, k); });
 			var add = addUi(el('button', 'bit-card-add', '+ Add ' + cl.label));
 			add.type = 'button';
 			add.addEventListener('click', function () { addCard(cl); });
 			list.appendChild(add);
 			cardLists.push(cl);
+			updateEmptyNote(cl);
 		});
+	}
+
+	function updateEmptyNote(cl) {
+		if (cl.emptyNote) cl.emptyNote.hidden = cardLiveItems(cl).length > 0;
 	}
 
 	function cardTools(cl, itemEl) {
@@ -721,7 +735,7 @@
 		itemEl.appendChild(bar);
 		if (itemEl.__bitCard.add) return; // a new card's photo slot is wired in addCard()
 		var img = itemEl.querySelector('[data-cms-img]');
-		if (img) changeButton(img.closest('.cms-opt-media') || img.parentElement, 'Change photo', function () { changePhoto(img, img.getAttribute('data-cms-img')); });
+		if (img) changeButton(img.closest('[data-cms-opt]') || img.parentElement, 'Change photo', function () { changePhoto(img, img.getAttribute('data-cms-img')); });
 	}
 
 	function removeCard(cl, itemEl) {
@@ -731,6 +745,7 @@
 		else if (left > 1 && !confirm('Remove this card? (You can bring it back later from History.)')) return;
 		itemEl.hidden = true;
 		cl.changed = true;
+		updateEmptyNote(cl);
 		markChanged();
 	}
 
@@ -740,16 +755,19 @@
 		clone.querySelectorAll('.bit-card-tools, .bit-photo-btn, .bit-gallery-tools').forEach(function (n) { n.remove(); });
 		clone.classList.remove('bit-card-host', 'bit-photo-host', 'bit-edit-changed');
 		var draft = {};
-		clone.querySelectorAll('[data-cms]').forEach(function (f) {
+		var fieldEls = Array.prototype.slice.call(clone.querySelectorAll('[data-cms]'));
+		if (clone.hasAttribute('data-cms')) fieldEls.push(clone); // a single-field item (e.g. a plain <li>)
+		fieldEls.forEach(function (f) {
 			var key = relKey(f.getAttribute('data-cms'));
 			f.removeAttribute('data-cms');
 			f.setAttribute('data-cms-pending', key);
-			f.textContent = '';
+			// Keep the template's own starting text (e.g. "TBD", "New event") instead of blanking it:
+			// it becomes the saved value if the editor leaves the field untouched.
 			f.classList.add('bit-edit-field');
 			try { f.contentEditable = 'plaintext-only'; } catch (e) { f.contentEditable = 'true'; }
 			if (f.contentEditable !== 'plaintext-only') f.contentEditable = 'true';
 			f.spellcheck = true;
-			draft[key] = '';
+			draft[key] = f.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
 			f.addEventListener('input', function () { draft[key] = f.textContent.replace(/[\s\u00a0]+/g, ' ').trim(); markChanged(); });
 		});
 		var cardObj = { add: true, draft: draft, photo: null };
@@ -759,7 +777,7 @@
 			img.removeAttribute('data-cms-img');
 			img.removeAttribute('src');
 			img.removeAttribute('srcset');
-			var host = img.closest('.cms-opt-media') || img.parentElement;
+			var host = img.closest('[data-cms-opt]') || img.parentElement;
 			if (host) host.classList.add('is-empty');
 			changeButton(host || img, 'Add photo', function () {
 				pickPhoto('Add a photo to this card', false, '').then(function (r) {
@@ -776,6 +794,7 @@
 		cardTools(cl, clone);
 		cl.items.push(cardObj);
 		cl.changed = true;
+		updateEmptyNote(cl);
 		markChanged();
 	}
 
@@ -791,6 +810,7 @@
 				if (c.__bitCard.add) c.remove(); else c.hidden = false;
 			});
 			cl.changed = false;
+			updateEmptyNote(cl);
 		});
 	}
 
@@ -826,9 +846,19 @@
 	function hideStart() {
 		hideFields = [];
 		document.querySelectorAll('[data-cms-hide]').forEach(function (elx) {
-			var was = !!elx.hidden;
-			if (was) elx.hidden = false;
-			var hf = { el: elx, path: elx.getAttribute('data-cms-hide'), original: was, now: was };
+			// data-cms-hide-shown marks a field that means "shown" (e.g. an existing "show" boolean),
+			// the opposite of the attribute's own name; hideSets() saves the inverted value for those.
+			var invert = elx.hasAttribute('data-cms-hide-shown');
+			// Some sections are hidden by a baked <style> rule (visibility(), scripts/build.js) rather
+			// than the hidden attribute itself; computed display catches that too.
+			var was = !!elx.hidden || getComputedStyle(elx).display === 'none';
+			if (was) {
+				elx.hidden = false;
+				// A baked <style>#id{display:none!important} rule (visibility(), scripts/build.js) would
+				// still win over clearing the attribute; an inline !important override beats it instead.
+				if (getComputedStyle(elx).display === 'none') elx.style.setProperty('display', 'block', 'important');
+			}
+			var hf = { el: elx, path: elx.getAttribute('data-cms-hide'), invert: invert, original: was, now: was };
 			elx.classList.add('bit-hide-host');
 			elx.classList.toggle('bit-hide-pending', was);
 			var bar = addUi(el('div', 'bit-hide-bar'));
@@ -855,6 +885,7 @@
 	function hideStop() {
 		hideFields.forEach(function (h) {
 			h.el.classList.remove('bit-hide-host', 'bit-hide-pending');
+			h.el.style.removeProperty('display');
 			h.el.hidden = h.original;
 		});
 	}
@@ -866,7 +897,7 @@
 		});
 	}
 	function hideSets() {
-		return hideFields.filter(function (h) { return h.now !== h.original; }).map(function (h) { return { path: h.path, value: h.now }; });
+		return hideFields.filter(function (h) { return h.now !== h.original; }).map(function (h) { return { path: h.path, value: h.invert ? !h.now : h.now }; });
 	}
 
 	/* ---------- In-page PDF upload ----------

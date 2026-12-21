@@ -556,7 +556,7 @@ collections:
             fields:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Role", name: "role", widget: "string", hint: "Example: Chairman" }
-              - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Head-and-shoulders photo, portrait (upright) or square, at least 600 px wide, JPG under 300 KB. Its edges fade softly into the page (no circle, no frame), so keep the face in the upper middle. A plain, light background blends best. Without a photo, the person's initials are shown." }
+              - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Head-and-shoulders photo, portrait (upright) or square, at least 600 px wide, JPG under 300 KB. Its edges fade softly into the page (no circle, no frame), so keep the face in the upper middle. A plain, light background blends best. Leave empty to show this person with no photo area at all." }
               - { label: "Bio", name: "bio", widget: "text", required: false, hint: "As long as you like. Leave an empty line between paragraphs. The first few lines show on the page, with a small Read full bio link that opens the rest. Shown on the Our Board page only." }
           - label: "Their Hearts"
             name: "hearts"
@@ -1027,6 +1027,8 @@ collections:
                 fields:
                   - { label: "Small Tag", name: "tag", widget: "string", required: false, hint: "e.g. Supporter, Partner, Useful link" }
                   - *icon
+                  - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Optional. Shown at the top of the card. Leave empty to show the card without one." }
+                  - { label: "Logo Description", name: "logoAlt", widget: "string", required: false }
                   - { label: "Name", name: "title", widget: "string" }
                   - { label: "Description", name: "text", widget: "text", required: false }
                   - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Websites open in a new tab." }
@@ -1063,6 +1065,8 @@ collections:
                 summary: "{{fields.name}}"
                 hint: "Ask each person before listing their name."
                 fields:
+                  - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Optional head-and-shoulders photo. Without one, the person's initials are shown instead." }
+                  - { label: "Photo Description", name: "photoAlt", widget: "string", required: false }
                   - { label: "Name", name: "name", widget: "string" }
                   - { label: "What They Offer", name: "focus", widget: "string", required: false, hint: "Example: Counseling, Carpentry training, Mentorship" }
                   - { label: "Description", name: "text", widget: "text", required: false }
@@ -1112,7 +1116,7 @@ collections:
                   - { label: "Name", name: "name", widget: "string", hint: "Write it the way they agreed to be shown: full name, first name only, or a group or church name." }
                   - { label: "Small Line Under Name", name: "note", widget: "string", required: false, hint: "e.g. the full name of the organization, or Hope Gala" }
                   - { label: "How They Helped", name: "text", widget: "text", required: false }
-                  - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Square logo or photo, at least 300 x 300 px, PNG or JPG under 200 KB. Shown in a circle. Leave empty to show their initials." }
+                  - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Square logo or photo, at least 300 x 300 px, PNG or JPG under 200 KB. Shown in a circle. Leave empty to show the card with no logo area." }
                   - { label: "Logo Description", name: "logoAlt", widget: "string", required: false, hint: "Leave empty to use the name." }
                   - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Opens in a new tab. Leave empty for no link." }
                   - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
@@ -1695,6 +1699,17 @@ collections:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Text", name: "text", widget: "text" }
               - { label: "Button Words", name: "buttonLabel", widget: "string", hint: "This button opens the contact form." }
+          - label: "Other Ways to Give"
+            name: "moreMethods"
+            widget: "list"
+            required: false
+            summary: "{{fields.heading}}"
+            hint: "Beyond Bank Transfer, Online and Pledge above. Click 'Add Other Way to Give' to add one, X to remove, drag to reorder. Leave empty to show just the three ways above."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: Option 4" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Note", name: "note", widget: "text", required: false, hint: "Shown in a highlighted box under the text, same as the note on Bank Transfer. Leave empty to skip it." }
           - label: "What Your Gift Helps Do"
             name: "impact"
             widget: "object"
@@ -1715,8 +1730,8 @@ collections:
               - { label: "Show this section?", name: "show", widget: "boolean", default: true }
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Text", name: "text", widget: "text" }
-              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB." }
-              - { label: "Photo Description", name: "imageAlt", widget: "string" }
+              - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB. Leave empty to hide the photo." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string", required: false }
 
   # ---------- CONTACT ----------
   - name: "contact"

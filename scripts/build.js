@@ -78,7 +78,7 @@ const PAGES = {
 	},
 	'give/index.html': {
 		data: 'give',
-		blocks: [...COMMON, 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'impact-list', 'give-vision-image'],
+		blocks: [...COMMON, 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'more-methods', 'impact-list', 'give-vision-image'],
 		hide: [['care', '#care-section'], ['impact', '#impact-section'], ['vision', '#vision-section']]
 	},
 	'contact/index.html': {
@@ -365,19 +365,31 @@ const heroFilm = (f, board) => {
 };
 
 // <figure> with photo + optional caption, from an object with image / imageAlt / imageCaption keys.
-const figure = (o, cls, lazy) => {
-	if (!o || !o.image) return [];
+// Collapses to nothing on the public site when there is no image; still renders (empty, via
+// data-cms-opt) in Edit Mode so the photo can be added. Needs the field's own JSON path (e.g.
+// "vision.image") since o is a plain object here, not read through the build-time tracking proxy.
+const figure = (o, cls, lazy, path) => {
+	if (!o) return [];
+	const empty = !o.image;
+	if (empty && !path) return []; // no path given: caller doesn't support adding the photo in Edit Mode
 	return [[
-		`<figure class="${cls}">`,
-		`\t<img src="${attr(asset(o.image))}" alt="${attr(o.imageAlt || '')}"${lazy ? ' loading="lazy"' : ''}>`,
+		`<figure class="${cls}${empty ? ' is-empty' : ''}" data-cms-opt>`,
+		empty
+			? `\t<img alt="" hidden data-cms-img="${attr(path)}">`
+			: `\t<img src="${attr(asset(o.image))}" alt="${attr(o.imageAlt || '')}"${lazy ? ' loading="lazy"' : ''}>`,
 		o.imageCaption ? `\t<figcaption>${esc(o.imageCaption)}</figcaption>` : '',
 		'</figure>'
 	].filter(Boolean).join('\n')];
 };
 
 // List items with a small icon each (How You Can Help / What your gift helps do).
-const iconList = (list, label) => needArray(list, label).map((it) =>
-	`<li>${icon(it.icon)}<span>${esc(it.text)}</span></li>`);
+// repeatable: pass the list's own JSON path (e.g. "impact.items") to make it an in-page add/remove
+// list (data-cms-item + a plain data-cms attribute on the text, since the icon itself stays
+// CMS-only — a dropdown, not page-editable text). Omit it to keep the original, simpler markup.
+const iconList = (list, label, repeatable) => needArray(list, label).map((it, i) =>
+	repeatable
+		? `<li data-cms-item>${icon(it.icon)}<span data-cms="${attr(repeatable)}[${i}].text">${rawEsc(it.text)}</span></li>`
+		: `<li>${icon(it.icon)}<span>${esc(it.text)}</span></li>`);
 
 // Phone/email lines for the pledge contact (from site.json -> contact).
 const tel = (p) => String(p || '').replace(/[^\d+]/g, '');
@@ -514,7 +526,7 @@ const BLOCKS = {
 	},
 	'home-hero-image'({ d, all }) {
 		const f = d.film || {};
-		if (f.show === false || !needArray(f.scenes, 'film.scenes').length) return figure(d.hero, 'hero-photo', false);
+		if (f.show === false || !needArray(f.scenes, 'film.scenes').length) return figure(d.hero, 'hero-photo', false, 'hero.image');
 		return heroFilm(f, all('board'));
 	},
 	'provide-cards'({ d }) {
@@ -526,7 +538,7 @@ const BLOCKS = {
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},
-	'home-story-image'({ d }) { return figure(d.story, 'story-photo logo-photo', true); },
+	'home-story-image'({ d }) { return figure(d.story, 'story-photo logo-photo', true, 'story.image'); },
 	'home-story-link'({ d }) { return [button(d.story && d.story.linkLabel, d.story && d.story.link, 'text-link', ' →')].filter(Boolean); },
 	'help-list'({ d }) { return iconList(d.help && d.help.items, 'help.items'); },
 	'give-cards'({ d }) {
@@ -590,7 +602,7 @@ const BLOCKS = {
 		].join('\n')];
 	},
 	'online-steps'({ d }) {
-		return needArray(d.online && d.online.steps, 'online.steps').map((s) => `<li>${esc(s.step)}</li>`);
+		return needArray(d.online && d.online.steps, 'online.steps').map((s, i) => `<li data-cms-item data-cms="online.steps[${i}].step">${rawEsc(s.step)}</li>`);
 	},
 	'online-designation'({ all }) {
 		const g = all('site').donate || {};
@@ -600,8 +612,40 @@ const BLOCKS = {
 		return out;
 	},
 	'pledge-contacts'({ all }) { return contactLines(all('site').contact || {}); },
-	'impact-list'({ d }) { return iconList(d.impact && d.impact.items, 'impact.items'); },
-	'give-vision-image'({ d }) { return figure(d.vision, 'vision-photo', true); },
+	// Any additional ways to give beyond Bank Transfer / Online / Pledge, added by an editor; empty by
+	// default, so this changes nothing on the page until someone adds one. Same card shape as those
+	// three (.give-option), kept separate from them so their own markup is never touched.
+	'more-methods'({ d }) {
+		const card = (m) => [
+			'<div class="give-option" data-cms-item>',
+			'\t<div>',
+			m.label ? `\t\t<span class="label">${esc(m.label)}</span>` : '',
+			`\t\t<h2>${esc(m.heading || '')}</h2>`,
+			`\t\t<p>${esc(m.text || '')}</p>`,
+			'\t</div>',
+			m.note ? `\t<div class="give-panel">\n\t\t<p class="give-note">${esc(m.note)}</p>\n\t</div>` : '',
+			'</div>'
+		].filter(Boolean).join('\n');
+		const out = needArray(d.moreMethods, 'moreMethods').map(card);
+		// A hidden shape to clone when "+ Add a way to give" is used with zero items today (see
+		// CMS-ENGINE.md). data-cms="<field>" (no array index — relKey() also accepts a bare key) is
+		// what addCard() needs to wire each field as editable on the freshly-cloned card.
+		out.push([
+			'<div class="give-option" data-cms-item-template hidden>',
+			'\t<div>',
+			'\t\t<span class="label" data-cms="label"></span>',
+			'\t\t<h2 data-cms="heading">New way to give</h2>',
+			'\t\t<p data-cms="text"></p>',
+			'\t</div>',
+			'\t<div class="give-panel">',
+			'\t\t<p class="give-note" data-cms="note"></p>',
+			'\t</div>',
+			'</div>'
+		].join('\n'));
+		return out;
+	},
+	'impact-list'({ d }) { return iconList(d.impact && d.impact.items, 'impact.items', 'impact.items'); },
+	'give-vision-image'({ d }) { return figure(d.vision, 'vision-photo', true, 'vision.image'); },
 
 	/* ----- Contact ----- */
 	'contact-cards'({ d, all }) {
@@ -632,7 +676,7 @@ const BLOCKS = {
 
 	/* ----- About Us ----- */
 	'aboutus-paragraphs'({ d }) { return paragraphs(d.intro && d.intro.paragraphs, 'intro.paragraphs', true); },
-	'aboutus-image'({ d }) { return figure(d.intro, 'story-photo', true); },
+	'aboutus-image'({ d }) { return figure(d.intro, 'story-photo', true, 'intro.image'); },
 	'explore-cards'({ d }) { return linkCards(d.explore && d.explore.cards, 'explore.cards'); },
 
 	/* ----- Our Mission ----- */
@@ -653,21 +697,24 @@ const BLOCKS = {
 	'hearts-paragraphs'({ d }) { return paragraphs(d.hearts && d.hearts.paragraphs, 'hearts.paragraphs', true); },
 	'hearts-photo'({ d }) {
 		const t = d.hearts || {};
-		if (!t.photo || t.showPhoto === false) return []; // hidden here; the homepage film still uses the photo
+		if (t.showPhoto === false) return []; // explicitly turned off here; the homepage film still uses the photo
+		const empty = !t.photo;
 		return [
-			'<figure class="founders-photo">',
+			`<figure class="founders-photo${empty ? ' is-empty' : ''}" data-cms-opt>`,
 			t.photoLabel ? `\t<span class="label">${esc(t.photoLabel)}</span>` : '',
-			`\t<div class="founders-frame"><img src="${attr(asset(t.photo))}" alt="${attr(t.photoAlt || '')}" decoding="async"></div>`,
+			empty
+				? `\t<div class="founders-frame"><img alt="" hidden data-cms-img="hearts.photo"></div>`
+				: `\t<div class="founders-frame"><img src="${attr(asset(t.photo))}" alt="${attr(t.photoAlt || '')}" decoding="async" data-cms-img="hearts.photo"></div>`,
 			'</figure>'
 		].filter(Boolean);
 	},
 	'board-cards'({ d }) {
-		return needArray(d.members, 'members').map((m) => [
-			'<article class="board-card">',
-			'\t<div class="board-photo">',
+		const out = needArray(d.members, 'members').map((m, i) => [
+			'<article class="board-card" data-cms-item>',
+			`\t<div class="board-photo${m.photo ? '' : ' is-empty'}" data-cms-opt>`,
 			m.photo
-				? `\t\t<img src="${attr(asset(m.photo))}" alt="${attr(m.name)}" width="400" height="400" loading="lazy">`
-				: `\t\t<div class="member-initials" aria-hidden="true">${esc(initials(m.name))}</div>`,
+				? `\t\t<img src="${attr(asset(m.photo))}" alt="${attr(m.name)}" width="400" height="400" loading="lazy" data-cms-img="members[${i}].photo">`
+				: `\t\t<img alt="" hidden data-cms-img="members[${i}].photo">`,
 			'\t</div>',
 			`\t<h3>${esc(m.name)}</h3>`,
 			m.role ? `\t<p class="board-role">${esc(m.role)}</p>` : '',
@@ -675,6 +722,19 @@ const BLOCKS = {
 			m.bio ? `\t<div class="board-bio-wrap">\n\t\t<p class="board-bio">${esc(m.bio)}</p>\n\t</div>\n\t<button class="board-more" type="button" aria-expanded="false" hidden>Read full bio</button>` : '',
 			'</article>'
 		].filter(Boolean).join('\n'));
+		out.push([
+			'<article class="board-card" data-cms-item-template hidden>',
+			'\t<div class="board-photo is-empty" data-cms-opt>',
+			'\t\t<img alt="" hidden data-cms-img="photo">',
+			'\t</div>',
+			'\t<h3 data-cms="name">New board member</h3>',
+			'\t<p class="board-role" data-cms="role"></p>',
+			'\t<div class="board-bio-wrap">',
+			'\t\t<p class="board-bio" data-cms="bio"></p>',
+			'\t</div>',
+			'</article>'
+		].join('\n'));
+		return out;
 	},
 
 	/* ----- Our Products ----- */
@@ -748,13 +808,12 @@ const BLOCKS = {
 	'event-list'({ d }) {
 		const ev = d.events || {};
 		const items = needArray(ev.items, 'events.items');
-		if (!items.length) return [`<p class="empty-note">${esc(ev.emptyText || 'No events are posted right now.')}</p>`];
-		return items.map((e, i) => [
-			'<article class="event-card">',
+		const card = (e, i) => [
+			'<article class="event-card" data-cms-item>',
 			'\t<div class="event-head">',
 			'\t\t<div>',
 			e.status === 'past' ? '\t\t\t<span class="tag tag-muted">Past event</span>' : '\t\t\t<span class="tag">Upcoming</span>',
-			`\t\t\t<h3>${esc(e.title)}</h3>`,
+			`\t\t\t<h3>${esc(e.title || '')}</h3>`,
 			'\t\t</div>',
 			'\t\t<p class="event-meta">',
 			e.date ? `\t\t\t<span>${icon('calendar')}${esc(e.date)}</span>` : '',
@@ -764,7 +823,27 @@ const BLOCKS = {
 			e.text ? `\t<p>${esc(e.text)}</p>` : '',
 			(e.gallery && e.gallery.length) ? gallery(e.gallery, 'calendar', `event-${i + 1}`).map((g) => indentAll(g, '\t')).join('\n') : '',
 			'</article>'
-		].filter(Boolean).join('\n'));
+		].filter(Boolean).join('\n');
+		const out = items.map(card);
+		// A hidden shape to clone when "+ Add Event" is used, including with zero events today (see
+		// CMS-ENGINE.md). Sensible placeholders per the brief: TBD date, "To be announced" location.
+		out.push([
+			'<article class="event-card" data-cms-item-template hidden>',
+			'\t<div class="event-head">',
+			'\t\t<div>',
+			'\t\t\t<span class="tag">Upcoming</span>',
+			'\t\t\t<h3 data-cms="title">New event</h3>',
+			'\t\t</div>',
+			'\t\t<p class="event-meta">',
+			`\t\t\t<span>${icon('calendar')}<span data-cms="date">TBD</span></span>`,
+			`\t\t\t<span>${icon('pin')}<span data-cms="location">To be announced</span></span>`,
+			'\t\t</p>',
+			'\t</div>',
+			'\t<p data-cms="text"></p>',
+			'</article>'
+		].join('\n'));
+		out.push(`<p class="empty-note" data-cms-empty-note${items.length ? ' hidden' : ''}>${esc(ev.emptyText || 'No events are posted right now.')}</p>`);
+		return out;
 	},
 	'events-gallery'({ d }) { return gallery(d.gallery && d.gallery.photos, 'heart', 'gallery'); },
 
@@ -774,7 +853,7 @@ const BLOCKS = {
 	// and stops YouTube tracking visitors who never watch. Without JavaScript the poster opens YouTube.
 	'video-list'({ d }) {
 		const v = d.videos || {};
-		return needArray(v.items, 'videos.items').map((x) => {
+		const out = needArray(v.items, 'videos.items').map((x) => {
 			const id = youtubeId(x.youtube);
 			const poster = x.poster ? asset(x.poster) : (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
 			const meta = [x.source, x.date].filter(Boolean).map(esc).join(' · ');
@@ -785,7 +864,7 @@ const BLOCKS = {
 				'\t</a>'
 			] : ['\t<div class="video-frame gallery-placeholder">' + icon('play') + '</div>'];
 			return [
-				'<article class="video-card">',
+				'<article class="video-card" data-cms-item>',
 				...frame,
 				'\t<div class="video-body">',
 				meta ? `\t\t<p class="video-meta">${meta}</p>` : '',
@@ -796,13 +875,23 @@ const BLOCKS = {
 				'</article>'
 			].filter(Boolean).join('\n');
 		});
+		out.push([
+			'<article class="video-card" data-cms-item-template hidden>',
+			'\t<div class="video-frame gallery-placeholder">' + icon('play') + '</div>',
+			'\t<div class="video-body">',
+			'\t\t<h3 data-cms="title">New documentary</h3>',
+			'\t\t<p data-cms="text"></p>',
+			'\t</div>',
+			'</article>'
+		].join('\n'));
+		return out;
 	},
 	'book-list'({ d }) {
-		return needArray(d.books && d.books.items, 'books.items').map((b) => [
-			'<article class="book-card">',
+		const out = needArray(d.books && d.books.items, 'books.items').map((b, i) => [
+			'<article class="book-card" data-cms-item>',
 			b.cover
-				? `\t<a class="book-cover-link" href="${attr(asset(b.cover))}" data-lightbox="books" data-caption="${attr([b.title, b.subtitle].filter(Boolean).join(' '))}"><img class="book-cover" src="${attr(asset(b.cover))}" alt="${attr(b.coverAlt || 'Cover of ' + (b.title || 'the book'))}" loading="lazy"></a>`
-				: `\t<div class="book-cover book-cover-empty" aria-hidden="true">${icon('book')}</div>`,
+				? `\t<a class="book-cover-link" href="${attr(asset(b.cover))}" data-lightbox="books" data-caption="${attr([b.title, b.subtitle].filter(Boolean).join(' '))}" data-cms-opt><img class="book-cover" src="${attr(asset(b.cover))}" alt="${attr(b.coverAlt || 'Cover of ' + (b.title || 'the book'))}" loading="lazy" data-cms-img="books.items[${i}].cover"></a>`
+				: `\t<div class="book-cover book-cover-empty is-empty" aria-hidden="true" data-cms-opt><img alt="" hidden data-cms-img="books.items[${i}].cover">${icon('book')}</div>`,
 			'\t<div>',
 			`\t\t<h3>${esc(b.title)}</h3>`,
 			b.subtitle ? `\t\t<p class="book-subtitle">${esc(b.subtitle)}</p>` : '',
@@ -812,40 +901,99 @@ const BLOCKS = {
 			'\t</div>',
 			'</article>'
 		].filter(Boolean).join('\n'));
+		out.push([
+			'<article class="book-card" data-cms-item-template hidden>',
+			'\t<div class="book-cover book-cover-empty is-empty" aria-hidden="true" data-cms-opt><img alt="" hidden data-cms-img="cover">' + icon('book') + '</div>',
+			'\t<div>',
+			'\t\t<h3 data-cms="title">New book</h3>',
+			'\t\t<p class="book-subtitle" data-cms="subtitle"></p>',
+			'\t\t<p class="board-role" data-cms="author"></p>',
+			'\t\t<p data-cms="text"></p>',
+			'\t</div>',
+			'</article>'
+		].join('\n'));
+		return out;
 	},
 	'link-list'({ d }) {
-		return needArray(d.links && d.links.items, 'links.items').map((l) => [
-			'<article class="give-card">',
-			`\t${icon(l.icon)}`,
-			l.tag ? `\t<span class="tag tag-muted link-tag">${esc(l.tag)}</span>` : '',
-			`\t<h3>${esc(l.title)}</h3>`,
-			l.text ? `\t<p>${esc(l.text)}</p>` : '',
-			l.url ? `\t<a class="text-link" href="${attr(href(l.url))}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.linkLabel || 'Visit')} ${/^https?:/i.test(l.url) ? '↗' : '→'}</a>` : '',
+		const out = needArray(d.links && d.links.items, 'links.items').map((l, i) => {
+			const empty = !l.logo;
+			return [
+				'<article class="give-card" data-cms-item>',
+				`\t<div class="cms-opt-media${empty ? ' is-empty' : ''}" data-cms-opt>`,
+				empty
+					? `\t\t<img alt="" hidden data-cms-img="links.items[${i}].logo">`
+					: `\t\t<img src="${attr(asset(l.logo))}" alt="${attr(l.logoAlt || '')}" loading="lazy">`,
+				'\t</div>',
+				`\t${icon(l.icon)}`,
+				l.tag ? `\t<span class="tag tag-muted link-tag">${esc(l.tag)}</span>` : '',
+				`\t<h3>${esc(l.title)}</h3>`,
+				l.text ? `\t<p>${esc(l.text)}</p>` : '',
+				l.url ? `\t<a class="text-link" href="${attr(href(l.url))}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.linkLabel || 'Visit')} ${/^https?:/i.test(l.url) ? '↗' : '→'}</a>` : '',
+				'</article>'
+			].filter(Boolean).join('\n');
+		});
+		out.push([
+			'<article class="give-card" data-cms-item-template hidden>',
+			'\t<div class="cms-opt-media is-empty" data-cms-opt>',
+			'\t\t<img alt="" hidden data-cms-img="logo">',
+			'\t</div>',
+			'\t<h3 data-cms="title">New link</h3>',
+			'\t<p data-cms="text"></p>',
 			'</article>'
-		].filter(Boolean).join('\n'));
+		].join('\n'));
+		return out;
 	},
 	'resource-downloads'({ d }) {
 		const dl = d.downloads || {};
-		return needArray(dl.items, 'downloads.items').map((r) => [
-			'<article class="give-card">',
+		const out = needArray(dl.items, 'downloads.items').map((r, i) => [
+			'<article class="give-card" data-cms-item>',
 			`\t${icon(r.icon)}`,
 			`\t<h3>${esc(r.title)}</h3>`,
 			r.text ? `\t<p>${esc(r.text)}</p>` : '',
 			r.file
-				? `\t<a class="text-link" href="${attr(asset(r.file))}" target="_blank" rel="noopener">${esc(r.linkLabel || 'Download')} ↓</a>`
-				: `\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
+				? `\t<a class="text-link" href="${attr(asset(r.file))}" target="_blank" rel="noopener" data-cms-pdf="downloads.items[${i}].file">${esc(r.linkLabel || 'Download')} ↓</a>`
+				: `\t<a class="text-link" href="" hidden data-cms-pdf="downloads.items[${i}].file"></a>\n\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
 			'</article>'
 		].filter(Boolean).join('\n'));
+		out.push([
+			'<article class="give-card" data-cms-item-template hidden>',
+			'\t<h3 data-cms="title">New document</h3>',
+			'\t<p data-cms="text"></p>',
+			'\t<a class="text-link" href="" hidden data-cms-pdf="file"></a>',
+			`\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
+			'</article>'
+		].join('\n'));
+		return out;
 	},
 	'trainer-list'({ d }) {
-		return needArray(d.trainers && d.trainers.people, 'trainers.people').map((p) => [
-			'<article class="contact-card person-card">',
-			`\t<div class="member-initials" aria-hidden="true">${esc(initials(p.name).replace(/[^A-Z]/g, '') || '•')}</div>`,
-			`\t<h3>${esc(p.name)}</h3>`,
-			p.focus ? `\t<p class="board-role">${esc(p.focus)}</p>` : '',
-			p.text ? `\t<p>${esc(p.text)}</p>` : '',
+		const out = needArray(d.trainers && d.trainers.people, 'trainers.people').map((p, i) => {
+			const empty = !p.photo;
+			return [
+				'<article class="contact-card person-card" data-cms-item>',
+				`\t<div class="cms-opt-media${empty ? ' is-empty' : ''}" data-cms-opt>`,
+				empty
+					? `\t\t<img alt="" hidden data-cms-img="trainers.people[${i}].photo">`
+					: `\t\t<img src="${attr(asset(p.photo))}" alt="${attr(p.photoAlt || '')}" loading="lazy" style="object-position:var(--cms-focal,50% 50%)">`,
+				'\t</div>',
+				empty ? `\t<div class="member-initials" aria-hidden="true">${esc(initials(p.name).replace(/[^A-Z]/g, '') || '•')}</div>` : '',
+				`\t<h3>${esc(p.name)}</h3>`,
+				p.focus ? `\t<p class="board-role">${esc(p.focus)}</p>` : '',
+				p.text ? `\t<p>${esc(p.text)}</p>` : '',
+				'</article>'
+			].filter(Boolean).join('\n');
+		});
+		out.push([
+			'<article class="contact-card person-card" data-cms-item-template hidden>',
+			'\t<div class="cms-opt-media is-empty" data-cms-opt>',
+			'\t\t<img alt="" hidden data-cms-img="photo">',
+			'\t</div>',
+			'\t<div class="member-initials" aria-hidden="true">•</div>',
+			'\t<h3 data-cms="name">New person</h3>',
+			'\t<p class="board-role" data-cms="focus"></p>',
+			'\t<p data-cms="text"></p>',
 			'</article>'
-		].filter(Boolean).join('\n'));
+		].join('\n'));
+		return out;
 	},
 	'trainers-button'({ d }) { return [button(d.trainers && d.trainers.buttonLabel, d.trainers && d.trainers.buttonLink, 'btn btn-outline')].filter(Boolean); },
 
@@ -853,7 +1001,7 @@ const BLOCKS = {
 	'involved-paragraphs'({ d }) { return paragraphs(d.intro && d.intro.paragraphs, 'intro.paragraphs', true); },
 	'ways-cards'({ d }) {
 		return needArray(d.ways && d.ways.cards, 'ways.cards').map((c) => [
-			`<article class="give-card"${c.anchor ? ` id="${attr(slug(c.anchor))}"` : ''}>`,
+			`<article class="give-card" data-cms-item${c.anchor ? ` id="${attr(slug(c.anchor))}"` : ''}>`,
 			`\t${icon(c.icon)}`,
 			`\t<h3>${esc(c.title)}</h3>`,
 			`\t<p>${esc(c.text)}</p>`,
@@ -868,7 +1016,7 @@ const BLOCKS = {
 			const id = slug(g.anchor || g.title);
 			const btn = contactButton(g.buttonLabel, g.link, g.reason, 'btn btn-outline btn-small');
 			return [
-				`<div class="action-group" id="${attr(id)}">`,
+				`<div class="action-group" data-cms-item id="${attr(id)}">`,
 				'\t<div class="action-head">',
 				`\t\t${icon(g.icon)}`,
 				'\t\t<div>',
@@ -883,32 +1031,47 @@ const BLOCKS = {
 		});
 	},
 	'inkind-paragraphs'({ d }) { return paragraphs(d.inkind && d.inkind.paragraphs, 'inkind.paragraphs', true); },
-	'inkind-list'({ d }) { return needArray(d.inkind && d.inkind.donated, 'inkind.donated').map((x) => `<li>${esc(x.item)}</li>`); },
-	'inkind-image'({ d }) { return figure(d.inkind, 'story-photo', true); },
+	'inkind-list'({ d }) { return needArray(d.inkind && d.inkind.donated, 'inkind.donated').map((x, i) => `<li data-cms-item data-cms="inkind.donated[${i}].item">${rawEsc(x.item)}</li>`); },
+	'inkind-image'({ d }) { return figure(d.inkind, 'story-photo', true, 'inkind.image'); },
 	'inkind-button'({ d }) { return [contactButton(d.inkind && d.inkind.buttonLabel, '', d.inkind && d.inkind.reason, 'btn btn-primary')].filter(Boolean); },
 	'opportunity-list'({ d }) {
 		const o = d.opportunities || {};
 		const items = needArray(o.items, 'opportunities.items');
-		if (!items.length) {
-			return [[
-				'<div class="message-box">',
-				`\t<p>${esc(o.emptyText || 'There are no open positions right now.')}</p>`,
-				contactButton(o.buttonLabel, '', o.reason, 'btn btn-primary') ? `\t${contactButton(o.buttonLabel, '', o.reason, 'btn btn-primary')}` : '',
-				'</div>'
-			].filter(Boolean).join('\n')];
-		}
-		return items.map((j) => [
-			'<article class="opportunity">',
+		const card = (j) => [
+			'<article class="opportunity" data-cms-item>',
 			'\t<div>',
 			j.type ? `\t\t<span class="tag">${esc(j.type)}</span>` : '',
-			`\t\t<h3>${esc(j.title)}</h3>`,
+			`\t\t<h3>${esc(j.title || '')}</h3>`,
 			j.commitment ? `\t\t<p class="event-meta"><span>${icon('calendar')}${esc(j.commitment)}</span></p>` : '',
 			j.text ? `\t\t<p>${esc(j.text)}</p>` : '',
 			j.howToApply ? `\t\t<p class="muted"><strong>How to apply:</strong> ${esc(j.howToApply)}</p>` : '',
 			'\t</div>',
 			`\t${contactButton('Ask about this role', '', o.reason, 'btn btn-outline btn-small')}`,
 			'</article>'
+		].filter(Boolean).join('\n');
+		const out = items.map(card);
+		// A hidden shape to clone when "+ Add Opportunity" is used with zero current items (see
+		// CMS-ENGINE.md). data-cms="<field>" (relKey() also accepts a bare key, no array index) is
+		// what addCard() needs to wire each field as editable on the freshly-cloned card.
+		out.push([
+			'<article class="opportunity" data-cms-item-template hidden>',
+			'\t<div>',
+			'\t\t<span class="tag" data-cms="type"></span>',
+			'\t\t<h3 data-cms="title">New opportunity</h3>',
+			'\t\t<p class="event-meta"><span>' + icon('calendar') + '<span data-cms="commitment"></span></span></p>',
+			'\t\t<p data-cms="text"></p>',
+			'\t\t<p class="muted"><strong>How to apply:</strong> <span data-cms="howToApply"></span></p>',
+			'\t</div>',
+			'\t' + contactButton('Ask about this role', '', o.reason, 'btn btn-outline btn-small'),
+			'</article>'
+		].join('\n'));
+		out.push([
+			'<div class="message-box" data-cms-empty-note' + (items.length ? ' hidden' : '') + '>',
+			`\t<p>${esc(o.emptyText || 'There are no open positions right now.')}</p>`,
+			contactButton(o.buttonLabel, '', o.reason, 'btn btn-primary') ? `\t${contactButton(o.buttonLabel, '', o.reason, 'btn btn-primary')}` : '',
+			'</div>'
 		].filter(Boolean).join('\n'));
+		return out;
 	},
 
 	/* ----- Gallery page ----- */
@@ -937,7 +1100,7 @@ const BLOCKS = {
 								`\t\t\t<figure class="stage-photo${k === 0 ? ' is-active' : ''}">`,
 								`\t\t\t\t<a href="${attr(asset(p.image))}" data-lightbox="${attr(id)}"${photoFill(p.image)}><img src="${attr(asset(p.image))}" alt="${attr(p.alt || p.caption || '')}" loading="lazy"></a>`,
 								'\t\t\t</figure>'
-							].filter(Boolean).join('\n')) : [`\t\t\t<div class="gallery-placeholder">${icon(c.icon)}</div>`]),
+							].filter(Boolean).join('\n')) : [`\t\t\t<div class="gallery-placeholder is-empty" data-cms-opt>${icon(c.icon)}</div>`]),
 							'\t\t</div>',
 							'\t\t<div class="stage-text">',
 							`\t\t\t<span class="stage-num" aria-hidden="true">${i + 1}</span>`,
@@ -954,7 +1117,7 @@ const BLOCKS = {
 				body = gallery(list, c.icon, id).map((x) => x.replace('<div class="gallery"', '<div class="gallery photo-rotator" data-rotator'));
 			}
 			return [
-				`<div class="action-group photo-category${stages.length ? ' has-story' : ''}" id="${attr(id)}">`,
+				`<div class="action-group photo-category${stages.length ? ' has-story' : ''}" data-cms-item id="${attr(id)}">`,
 				'\t<div class="action-head">',
 				`\t\t${icon(c.icon)}`,
 				'\t\t<div>',
@@ -974,19 +1137,21 @@ const BLOCKS = {
 	// One section per group ("Ministry partners", "Churches", ...), alternating backgrounds.
 	'partner-groups'({ d }) {
 		return needArray(d.groups, 'groups').map((g, i) => [
-			`<section class="section${i % 2 ? '' : ' bg-cream'}"${g.anchor ? ` id="${attr(slug(g.anchor))}"` : ''}>`,
+			`<section class="section${i % 2 ? '' : ' bg-cream'}" data-cms-item${g.anchor ? ` id="${attr(slug(g.anchor))}"` : ''}>`,
 			'\t<div class="wrap">',
 			'\t\t<div class="section-head center">',
 			g.label ? `\t\t\t<span class="label">${esc(g.label)}</span>` : '',
 			g.heading ? `\t\t\t<h2>${esc(g.heading)}</h2>` : '',
 			g.intro ? `\t\t\t<p>${esc(g.intro)}</p>` : '',
 			'\t\t</div>',
-			'\t\t<div class="partner-cards">',
-			...needArray(g.partners || [], `${g.label || 'group'}: partners`).map((p) => indentAll([
-				'<article class="contact-card partner-card">',
+			`\t\t<div class="partner-cards" data-cms-list="groups[${i}].partners" data-cms-item-label="partner">`,
+			...needArray(g.partners || [], `${g.label || 'group'}: partners`).map((p, j) => indentAll([
+				'<article class="contact-card partner-card" data-cms-item>',
+				`\t<div class="partner-logo cms-opt-media${p.logo ? '' : ' is-empty'}" data-cms-opt>`,
 				p.logo
-					? `\t<div class="partner-logo"><img src="${attr(asset(p.logo))}" alt="${attr(p.logoAlt || p.name)}" loading="lazy"></div>`
-					: `\t<div class="member-initials partner-logo" aria-hidden="true">${esc(initials(String(p.name || '').replace(/^the\s+/i, '')).replace(/[^A-Z]/g, '').slice(0, 2) || '•')}</div>`,
+					? `\t\t<img src="${attr(asset(p.logo))}" alt="${attr(p.logoAlt || p.name)}" loading="lazy">`
+					: `\t\t<img alt="" hidden data-cms-img="groups[${i}].partners[${j}].logo">`,
+				'\t</div>',
 				`\t<h3>${esc(p.name)}</h3>`,
 				p.note ? `\t<p class="board-role">${esc(p.note)}</p>` : '',
 				p.text ? `\t<p>${esc(p.text)}</p>` : '',
@@ -1030,7 +1195,7 @@ const BLOCKS = {
 	'not-link'({ d }) { const n = d.not || {}; return [button(n.linkLabel, n.linkLink, 'text-link', ' →')].filter(Boolean); },
 	/* ----- Get Involved: offer work, a project or a contract ----- */
 	'work-paragraphs'({ d }) { return paragraphs(d.work && d.work.paragraphs, 'work.paragraphs', true); },
-	'work-list'({ d }) { return needArray(d.work && d.work.items, 'work.items').map((x) => `<li>${esc(x.item)}</li>`); },
+	'work-list'({ d }) { return needArray(d.work && d.work.items, 'work.items').map((x, i) => `<li data-cms-item data-cms="work.items[${i}].item">${rawEsc(x.item)}</li>`); },
 	'work-button'({ d }) { const w = d.work || {}; return [contactButton(w.buttonLabel, '', w.reason, 'btn btn-primary')].filter(Boolean); },
 
 	/* ----- Our Programs (overview page) ----- */
@@ -1159,9 +1324,9 @@ const BLOCKS = {
 	'adm-forbid-list'({ d }) { return needArray(d.policies && d.policies.forbid, 'policies.forbid').map((x) => `<li>${esc(x.item)}</li>`); },
 	// The full house rules, one fold-out per topic. Text: blank line = new paragraph, "- " lines = bullets.
 	'adm-rules'({ d }) {
-		return needArray(d.policies && d.policies.rules, 'policies.rules').map((r) => [
-			'<details class="fold">',
-			`\t<summary>${esc(r.heading)}</summary>`,
+		return needArray(d.policies && d.policies.rules, 'policies.rules').map((r, i) => [
+			'<details class="fold" data-cms-item>',
+			`\t<summary data-cms="policies.rules[${i}].heading">${rawEsc(r.heading)}</summary>`,
 			'\t<div class="fold-body">',
 			...richText(r.body).map((x) => indentAll(x, '\t\t')),
 			'\t</div>',
@@ -1170,9 +1335,9 @@ const BLOCKS = {
 	},
 	'adm-disclaimers'({ d }) { return needArray(d.disclaimers && d.disclaimers.items, 'disclaimers.items').map((x) => `<li>${esc(x.text)}</li>`); },
 	'adm-faq'({ d }) {
-		return needArray(d.faq && d.faq.items, 'faq.items').map((q) => [
-			'<details class="fold">',
-			`\t<summary>${esc(q.question)}</summary>`,
+		return needArray(d.faq && d.faq.items, 'faq.items').map((q, i) => [
+			'<details class="fold" data-cms-item>',
+			`\t<summary data-cms="faq.items[${i}].question">${rawEsc(q.question)}</summary>`,
 			'\t<div class="fold-body">',
 			...richText(q.answer).map((x) => indentAll(x, '\t\t')),
 			'\t</div>',
@@ -1283,7 +1448,7 @@ const BLOCKS = {
 	/* ----- Ways to Give: what it costs to care for one resident ----- */
 	'care-levels'({ d }) {
 		return needArray(d.care && d.care.levels, 'care.levels').map((l) => [
-			'<article class="give-card care-card">',
+			'<article class="give-card care-card" data-cms-item>',
 			`\t<p class="care-amount">${esc(l.amount)}<span>${esc(l.period)}</span></p>`,
 			l.usd ? `\t<p class="care-usd">${esc(l.usd)}</p>` : '',
 			l.text ? `\t<p>${esc(l.text)}</p>` : '',
