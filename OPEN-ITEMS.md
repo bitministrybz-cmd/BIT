@@ -42,7 +42,7 @@ The house rules, daily routine, FAQ answers and "who we can't help" list were dr
 - [ ] **Length of stay**: placeholder on Residential Program ("Moving on") and in the Admissions FAQ.
 - [ ] **How soon you call back** after an application: placeholder in the Admissions FAQ.
 - [ ] **Prison visits**: how often the team goes to the Belize Central Prison (placeholder on Prison Ministry > "Our visits"), and photos if the prison allows them (the photo section is switched off until then).
-- [ ] **Minimum age**: confirmed the house is for men (Admissions has a soft note: no facility for women yet, hope to expand). Say if there is a minimum age.
+- [x] **Men aged 18 and over**: confirmed. Shown on Admissions (Who we serve, soft note, FAQ) and the application (Before you begin, date of birth, an agreement tick), and so in the PDF.
 - [ ] **Sexual and violent offences**: the form asks about both. Decide whether either rules a man out, and if so add it to Admissions > Who We Serve.
 - [ ] **Drug testing, curfew and visitors**: the house rules mention them. Remove or change any that the house does not do.
 - [ ] **Giving levels on Ways to Give**: BZD $500 a month is about $16 a day and $115 a week, so the BZD $125 a week and BZD $25 a day levels give a bit more than one resident's cost. Keep, or change them to match (for example BZD $115 a week and BZD $17 a day).

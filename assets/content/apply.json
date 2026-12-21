@@ -12,7 +12,10 @@
     "heading": "Before you begin",
     "items": [
       {
-        "text": "Believe in Them is a halfway house for men. We are not a rehab, detox, medical or psychiatric facility, and we do not provide medical care or prescribed treatment."
+        "text": "Believe in Them is a halfway house for men aged 18 and over. The man who would live at the house must be 18 or older, even when someone else is applying for him."
+      },
+      {
+        "text": "Believe in Them is a halfway house. We are not a rehab, detox, medical or psychiatric facility, and we do not provide medical care or prescribed treatment."
       },
       {
         "text": "There is no cost to the resident. Housing, food, and every service are provided free."
@@ -190,7 +193,7 @@
             "type": "date",
             "required": true,
             "options": [],
-            "hint": "",
+            "hint": "He must be 18 or older to live at the house.",
             "width": "half",
             "details": ""
           },
@@ -951,6 +954,15 @@
         "intro": "Please read each statement and tick the box.",
         "showWhen": "",
         "fields": [
+          {
+            "label": "The applicant, the man who would live at the house, is 18 years of age or older.",
+            "type": "agree",
+            "required": true,
+            "options": [],
+            "hint": "",
+            "width": "full",
+            "details": ""
+          },
           {
             "label": "I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted.",
             "type": "agree",

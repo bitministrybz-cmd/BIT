@@ -48,7 +48,8 @@
 						<h2><!--cms:notice.heading-->Before you begin<!--/cms--></h2>
 						<ul class="notice-list">
 							<!--cms-block:apply-notice-->
-							<li>Believe in Them is a halfway house for men. We are not a rehab, detox, medical or psychiatric facility, and we do not provide medical care or prescribed treatment.</li>
+							<li>Believe in Them is a halfway house for men aged 18 and over. The man who would live at the house must be 18 or older, even when someone else is applying for him.</li>
+							<li>Believe in Them is a halfway house. We are not a rehab, detox, medical or psychiatric facility, and we do not provide medical care or prescribed treatment.</li>
 							<li>There is no cost to the resident. Housing, food, and every service are provided free.</li>
 							<li>Applying is not acceptance. Every application is reviewed, a place depends on space, and we may decline any application.</li>
 							<li>Please answer honestly. Your answers are kept private and used only to consider this application.</li>
@@ -139,7 +140,8 @@
 								</div>
 								<div class="form-field half" data-type="date" data-label="Date of birth" data-required>
 									<label for="s3-q3">Date of birth<span class="req" aria-hidden="true">*</span></label>
-									<input type="date" id="s3-q3" name="Date of birth" required>
+									<p class="field-hint" id="s3-q3-hint">He must be 18 or older to live at the house.</p>
+									<input type="date" id="s3-q3" name="Date of birth" required aria-describedby="s3-q3-hint">
 								</div>
 								<div class="form-field half" data-type="text" data-label="Nationality">
 									<label for="s3-q4">Nationality</label>
@@ -523,29 +525,32 @@
 							<legend><span class="app-num" aria-hidden="true">13</span>Agreements</legend>
 							<p class="app-intro">Please read each statement and tick the box.</p>
 							<div class="app-grid">
+								<div class="form-field agree-field" data-type="agree" data-label="The applicant, the man who would live at the house, is 18 years of age or older." data-required>
+									<label class="choice"><input type="checkbox" id="s13-q1" name="The applicant, the man who would live at the house, is 18 years of age or older." value="Yes, I agree" required> <span>The applicant, the man who would live at the house, is 18 years of age or older.<span class="req" aria-hidden="true">*</span></span></label>
+								</div>
 								<div class="form-field agree-field" data-type="agree" data-label="I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted." data-required>
-									<label class="choice"><input type="checkbox" id="s13-q1" name="I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted." value="Yes, I agree" required> <span>I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted.<span class="req" aria-hidden="true">*</span></span></label>
+									<label class="choice"><input type="checkbox" id="s13-q2" name="I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted." value="Yes, I agree" required> <span>I have read the house policies on the Admissions page, and the applicant agrees to follow them if he is accepted.<span class="req" aria-hidden="true">*</span></span></label>
 								</div>
 								<div class="form-field agree-field" data-type="agree" data-label="I understand that Believe in Them is a halfway house: not a rehab, detox, medical or psychiatric facility. It does not provide medical care or prescribed treatment." data-required>
-									<label class="choice"><input type="checkbox" id="s13-q2" name="I understand that Believe in Them is a halfway house: not a rehab, detox, medical or psychiatric facility. It does not provide medical care or prescribed treatment." value="Yes, I agree" required> <span>I understand that Believe in Them is a halfway house: not a rehab, detox, medical or psychiatric facility. It does not provide medical care or prescribed treatment.<span class="req" aria-hidden="true">*</span></span></label>
+									<label class="choice"><input type="checkbox" id="s13-q3" name="I understand that Believe in Them is a halfway house: not a rehab, detox, medical or psychiatric facility. It does not provide medical care or prescribed treatment." value="Yes, I agree" required> <span>I understand that Believe in Them is a halfway house: not a rehab, detox, medical or psychiatric facility. It does not provide medical care or prescribed treatment.<span class="req" aria-hidden="true">*</span></span></label>
 								</div>
 								<div class="form-field agree-field" data-type="agree" data-label="I understand that applying is not acceptance. Every application is reviewed, a place depends on space being available, and the ministry may decline any application." data-required>
-									<label class="choice"><input type="checkbox" id="s13-q3" name="I understand that applying is not acceptance. Every application is reviewed, a place depends on space being available, and the ministry may decline any application." value="Yes, I agree" required> <span>I understand that applying is not acceptance. Every application is reviewed, a place depends on space being available, and the ministry may decline any application.<span class="req" aria-hidden="true">*</span></span></label>
+									<label class="choice"><input type="checkbox" id="s13-q4" name="I understand that applying is not acceptance. Every application is reviewed, a place depends on space being available, and the ministry may decline any application." value="Yes, I agree" required> <span>I understand that applying is not acceptance. Every application is reviewed, a place depends on space being available, and the ministry may decline any application.<span class="req" aria-hidden="true">*</span></span></label>
 								</div>
 								<div class="form-field agree-field" data-type="agree" data-label="I give permission for Believe in Them to contact the references, prison, probation or parole officers and rehab centres named in this application." data-required>
-									<label class="choice"><input type="checkbox" id="s13-q4" name="I give permission for Believe in Them to contact the references, prison, probation or parole officers and rehab centres named in this application." value="Yes, I agree" required> <span>I give permission for Believe in Them to contact the references, prison, probation or parole officers and rehab centres named in this application.<span class="req" aria-hidden="true">*</span></span></label>
+									<label class="choice"><input type="checkbox" id="s13-q5" name="I give permission for Believe in Them to contact the references, prison, probation or parole officers and rehab centres named in this application." value="Yes, I agree" required> <span>I give permission for Believe in Them to contact the references, prison, probation or parole officers and rehab centres named in this application.<span class="req" aria-hidden="true">*</span></span></label>
 								</div>
 								<div class="form-field agree-field" data-type="agree" data-label="The information in this application is true and complete, as far as I know." data-required>
-									<label class="choice"><input type="checkbox" id="s13-q5" name="The information in this application is true and complete, as far as I know." value="Yes, I agree" required> <span>The information in this application is true and complete, as far as I know.<span class="req" aria-hidden="true">*</span></span></label>
+									<label class="choice"><input type="checkbox" id="s13-q6" name="The information in this application is true and complete, as far as I know." value="Yes, I agree" required> <span>The information in this application is true and complete, as far as I know.<span class="req" aria-hidden="true">*</span></span></label>
 								</div>
 								<div class="form-field half" data-type="text" data-label="Full name of the person filling out this form" data-required>
-									<label for="s13-q6">Full name of the person filling out this form<span class="req" aria-hidden="true">*</span></label>
-									<p class="field-hint" id="s13-q6-hint">Typing your name here is your signature.</p>
-									<input type="text" id="s13-q6" name="Full name of the person filling out this form" required aria-describedby="s13-q6-hint">
+									<label for="s13-q7">Full name of the person filling out this form<span class="req" aria-hidden="true">*</span></label>
+									<p class="field-hint" id="s13-q7-hint">Typing your name here is your signature.</p>
+									<input type="text" id="s13-q7" name="Full name of the person filling out this form" required aria-describedby="s13-q7-hint">
 								</div>
 								<div class="form-field half" data-type="date" data-label="Today's date" data-required>
-									<label for="s13-q7">Today's date<span class="req" aria-hidden="true">*</span></label>
-									<input type="date" id="s13-q7" name="Today's date" required>
+									<label for="s13-q8">Today's date<span class="req" aria-hidden="true">*</span></label>
+									<input type="date" id="s13-q8" name="Today's date" required>
 								</div>
 							</div>
 						</fieldset>
@@ -572,6 +577,6 @@
 
 	<div id="site-footer"></div>
 	<div id="site-modal"></div>
-	<script src="../assets/js/main.js?v=4e6680e0"></script>
+	<script src="../assets/js/main.js?v=c624c12c"></script>
 </body>
 </html>

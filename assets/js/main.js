@@ -1153,10 +1153,14 @@ function makeApplicationPdf(form, opts, btn) {
 					const colW = (CW - 24) / 2;
 					const labels = both.map((x) => wrap(clean(x.dataset.label) + (x.hasAttribute('data-required') ? ' *' : ''), colW, 9.5, 'bold'));
 					const rows = Math.max(...labels.map((l) => l.length));
-					need(rows * 12 + 34);
+					// a short hint under the question (e.g. "He must be 18 or older") in small italics
+					const hints = both.map((x) => { const h = x.querySelector('.field-hint'); return h ? wrap(h.textContent, colW, 8.5, 'italic') : []; });
+					const hintRows = Math.max(...hints.map((h) => h.length));
+					need(rows * 12 + hintRows * 11 + 34);
 					const y0 = y;
 					labels.forEach((l, k) => { y = y0; writeLines(l, M + k * (colW + 24), 9.5, SLATE, 'bold', 12); });
-					y = y0 + rows * 12 + 12;
+					hints.forEach((h, k) => { if (h.length) { y = y0 + rows * 12 - 2; writeLines(h, M + k * (colW + 24), 8.5, MUTED, 'italic', 11); } });
+					y = y0 + rows * 12 + hintRows * 11 + 12;
 					doc.setDrawColor(...LINE); doc.setLineWidth(.6);
 					both.forEach((x, k) => doc.line(M + k * (colW + 24), y, M + k * (colW + 24) + colW, y));
 					y += 16;

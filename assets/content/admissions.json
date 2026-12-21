@@ -22,6 +22,9 @@
     "yesHeading": "We welcome applications from",
     "yes": [
       {
+        "item": "Men aged 18 or older. Someone else may apply for him, but the man who would live at the house must be at least 18."
+      },
+      {
         "item": "Men leaving the Belize Central Prison or another place of detention."
       },
       {
@@ -49,7 +52,7 @@
         "item": "Would put other residents, staff or neighbours in danger."
       }
     ],
-    "menNote": "Believe in Them is a halfway house for men. We don't yet have a facility for women, though we hope to expand one day.",
+    "menNote": "Believe in Them is a halfway house for men aged 18 and over. We don't yet have a facility for women, though we hope to expand one day.",
     "note": "Every application is read and considered on its own."
   },
   "steps": {
@@ -193,7 +196,7 @@
       },
       {
         "question": "Can I apply for someone else?",
-        "answer": "Yes. A family member, pastor, chaplain, prison officer, probation or parole officer, or rehab centre can apply on a man's behalf. Please talk with him first: he needs to want to come."
+        "answer": "Yes. A family member, pastor, chaplain, prison officer, probation or parole officer, or rehab centre can apply on a man's behalf. Please talk with him first: he needs to want to come. The man who would live at the house must be 18 or older."
       },
       {
         "question": "Can he apply while he is still in prison?",
