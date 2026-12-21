@@ -5,7 +5,7 @@
   },
   "hero": {
     "label": "Resource Center",
-    "heading": "Resources and support",
+    "heading": "Resources and support TEST",
     "text": "Documentaries, books, guides and links for families, churches, partners and anyone helping someone make a fresh start."
   },
   "videos": {
@@ -15,7 +15,14 @@
     "intro": "Films and news features about Believe in Them and the lives being rebuilt here. Press play to watch without leaving the page.",
     "watchLabel": "Watch on YouTube",
     "items": [
-      { "title": "Believe in Them on Belize Watch", "source": "Belize Watch", "date": "August 18, 2026", "text": "They did a documentary on what the Believe in Them Ministry is about.", "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo", "poster": "" }
+      {
+        "title": "Believe in Them on Belize Watch",
+        "source": "Belize Watch",
+        "date": "August 18, 2026",
+        "text": "They did a documentary on what the Believe in Them Ministry is about.",
+        "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo",
+        "poster": ""
+      }
     ]
   },
   "books": {
@@ -24,7 +31,16 @@
     "heading": "Books written by people connected to our ministry",
     "intro": "",
     "items": [
-      { "title": "I Fell on My Face Again, What Now?", "subtitle": "Meet God Halfway", "author": "by Andrew August", "text": "", "cover": "/assets/images/photos/book-i-fell-on-my-face-again.jpg", "coverAlt": "Cover of I Fell on My Face Again, What Now? Meet God Halfway by Andrew August: a man kneeling in broken chains on a bar-room floor, facing a bright window", "link": "https://www.amazon.com/dp/B0HWJCV7YW", "buttonLabel": "View on Amazon" }
+      {
+        "title": "I Fell on My Face Again, What Now?",
+        "subtitle": "Meet God Halfway",
+        "author": "by Andrew August",
+        "text": "",
+        "cover": "/assets/images/photos/book-i-fell-on-my-face-again.jpg",
+        "coverAlt": "Cover of I Fell on My Face Again, What Now? Meet God Halfway by Andrew August: a man kneeling in broken chains on a bar-room floor, facing a bright window",
+        "link": "https://www.amazon.com/dp/B0HWJCV7YW",
+        "buttonLabel": "View on Amazon"
+      }
     ]
   },
   "links": {
@@ -33,8 +49,22 @@
     "heading": "Friends of the ministry",
     "intro": "Organizations that stand with Believe in Them, and other places to learn more.",
     "items": [
-      { "tag": "Supporter", "icon": "handshake", "title": "The Belize Project and Hope Gala", "text": "The Belize Project walks alongside ministries across Belize, including halfway houses. Its Hope Gala website features Believe in Them and the support it has given.", "url": "https://hopegala.bz", "linkLabel": "Visit hopegala.bz" },
-      { "tag": "Useful link", "icon": "globe", "title": "EMMC", "text": "The Evangelical Mennonite Mission Conference lists our ministry on its donation page. Choose Belize: Halfway House Ministry to give online.", "url": "https://www.emmc.ca/donate", "linkLabel": "Visit EMMC" }
+      {
+        "tag": "Supporter",
+        "icon": "handshake",
+        "title": "The Belize Project and Hope Gala",
+        "text": "The Belize Project walks alongside ministries across Belize, including halfway houses. Its Hope Gala website features Believe in Them and the support it has given.",
+        "url": "https://hopegala.bz",
+        "linkLabel": "Visit hopegala.bz"
+      },
+      {
+        "tag": "Useful link",
+        "icon": "globe",
+        "title": "EMMC",
+        "text": "The Evangelical Mennonite Mission Conference lists our ministry on its donation page. Choose Belize: Halfway House Ministry to give online.",
+        "url": "https://www.emmc.ca/donate",
+        "linkLabel": "Visit EMMC"
+      }
     ]
   },
   "downloads": {
@@ -43,8 +73,20 @@
     "intro": "Download, print or share these with anyone who would like to know more about Believe in Them.",
     "comingSoon": "Coming soon",
     "items": [
-      { "icon": "house", "title": "Ministry brochure", "text": "An overview of Believe in Them: who we are, what we provide and how you can help.", "file": "", "linkLabel": "Download the brochure" },
-      { "icon": "handshake", "title": "Referral guide", "text": "[Placeholder: how families, churches, rehab centres or the prison can refer someone to the house, and what happens next.]", "file": "", "linkLabel": "Download the guide" }
+      {
+        "icon": "house",
+        "title": "Ministry brochure",
+        "text": "An overview of Believe in Them: who we are, what we provide and how you can help.",
+        "file": "",
+        "linkLabel": "Download the brochure"
+      },
+      {
+        "icon": "handshake",
+        "title": "Referral guide",
+        "text": "[Placeholder: how families, churches, rehab centres or the prison can refer someone to the house, and what happens next.]",
+        "file": "",
+        "linkLabel": "Download the guide"
+      }
     ]
   },
   "trainers": {
@@ -53,7 +95,11 @@
     "heading": "People who share their skills",
     "intro": "Counselors, trainers and mentors visit the house to work with our residents. We are grateful for every one of them.",
     "people": [
-      { "name": "[Placeholder: name]", "focus": "[Placeholder: e.g. Counseling]", "text": "[Placeholder: one or two sentences about what this person offers the residents.]" }
+      {
+        "name": "[Placeholder: name]",
+        "focus": "[Placeholder: e.g. Counseling]",
+        "text": "[Placeholder: one or two sentences about what this person offers the residents.]"
+      }
     ],
     "buttonLabel": "Offer your skills",
     "buttonLink": "/get-involved/#training"
