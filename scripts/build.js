@@ -671,7 +671,8 @@ const BLOCKS = {
 			'\t</div>',
 			`\t<h3>${esc(m.name)}</h3>`,
 			m.role ? `\t<p class="board-role">${esc(m.role)}</p>` : '',
-			m.bio ? `\t<p class="board-bio">${esc(m.bio)}</p>` : '',
+			// Long bios: the first lines show, the rest opens in place with "Read full bio" (assets/js/main.js).
+			m.bio ? `\t<div class="board-bio-wrap">\n\t\t<p class="board-bio">${esc(m.bio)}</p>\n\t</div>\n\t<button class="board-more" type="button" aria-expanded="false" hidden>Read full bio</button>` : '',
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},

@@ -23,7 +23,7 @@
       { "label": "Admissions", "href": "/admissions/" },
       { "label": "Apply for Housing", "href": "/apply/" },
       { "label": "House Policies", "href": "/admissions/#policies" },
-      { "label": "Questions", "href": "/admissions/#faq" }
+      { "label": "FAQ", "href": "/admissions/#faq" }
     ] },
     { "label": "Events", "href": "/events/", "children": [
       { "label": "Events", "href": "/events/" },

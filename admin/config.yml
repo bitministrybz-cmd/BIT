@@ -552,12 +552,12 @@ collections:
             name: "members"
             widget: "list"
             summary: "{{fields.name}} ({{fields.role}})"
-            hint: "Also shown on the Our Story page. Click 'Add Board Members' to add a person, X to remove, drag to reorder."
+            hint: "Also shown on the Our Story page. Click 'Add Board Members' to add a person, X to remove, drag to reorder. New members take their place on the page by themselves, photos alternating left and right."
             fields:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Role", name: "role", widget: "string", hint: "Example: Chairman" }
-              - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Head-and-shoulders photo, portrait (upright) or square, at least 600 px wide, JPG under 300 KB. Shown in a circle, so keep the face in the upper middle. Without a photo, the person's initials are shown." }
-              - { label: "Short Bio", name: "bio", widget: "text", required: false, hint: "Two or three sentences. Shown on the Our Board page only." }
+              - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Head-and-shoulders photo, portrait (upright) or square, at least 600 px wide, JPG under 300 KB. Its edges fade softly into the page (no circle, no frame), so keep the face in the upper middle. A plain, light background blends best. Without a photo, the person's initials are shown." }
+              - { label: "Bio", name: "bio", widget: "text", required: false, hint: "As long as you like. Leave an empty line between paragraphs. The first few lines show on the page, with a small Read full bio link that opens the rest. Shown on the Our Board page only." }
           - label: "Their Hearts"
             name: "hearts"
             widget: "object"
