@@ -5,15 +5,12 @@
 # Every editable field = one entry here + one key in the JSON file it belongs to
 # + one <!--cms:path--> slot (or block) in the HTML. Run `py scripts/validate-cms.py`
 # after changing anything here.
-#
-# STILL TO DO before the online editor can log in:
-#   base_url -> replace with the real Cloudflare Worker address (see README.md, "CMS login").
 
 backend:
   name: github
   repo: bitministrybz-cmd/BIT
   branch: main
-  base_url: https://believeinthem-decap-proxy.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://believeinthem-decap-proxy.bitministrybz.workers.dev
   auth_endpoint: /auth
 
 # Lets you edit locally WITHOUT GitHub login: run `npx decap-server` in a second

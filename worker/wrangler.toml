@@ -7,6 +7,6 @@ compatibility_date = "2024-11-01"
 #   npx wrangler secret put GITHUB_CLIENT_SECRET
 # and plain variables in the dashboard (or [vars] below, never the secret):
 [vars]
-GITHUB_CLIENT_ID = "PASTE_CLIENT_ID_HERE"
+GITHUB_CLIENT_ID = "Ov23lidJkTFXCn2bnJqa"
 ALLOWED_ORIGINS = "https://believeinthem.org,https://www.believeinthem.org"
 OAUTH_SCOPE = "repo,user"
