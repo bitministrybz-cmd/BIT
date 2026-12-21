@@ -1290,7 +1290,8 @@ html.bit-film-open-page { overflow: hidden; }
 .board-cards > .board-card > * { grid-column: 2; }
 .board-cards > .board-card .board-photo { grid-column: 1; grid-row: 1 / 4; width: 250px; height: 290px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .board-cards > .board-card .board-photo img { border-radius: 0; object-fit: cover; object-position: center 22%; filter: none; opacity: 1;
-	-webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 45%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 45%, #000 62%, transparent 100%); }
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); -webkit-mask-composite: source-in;
+	mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); mask-composite: intersect; }
 .board-cards > .board-card:hover .board-photo { transform: none; box-shadow: none; }
 .board-cards > .board-card h3 { font-size: 1.75rem; margin-top: 46px; }
 .board-cards > .board-card .board-bio { max-width: 440px; margin-left: 0; margin-right: 0; font-size: 1rem; }

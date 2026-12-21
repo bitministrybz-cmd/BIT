@@ -6,7 +6,7 @@
   "hero": {
     "label": "Leadership",
     "heading": "Our Board",
-    "text": "The people who lead Believe in Them, beginning with our founding members, and keep its mission at the heart of the work."
+    "text": "The people who lead Believe in Them and keep its mission at the heart of the work."
   },
   "members": [
     {
@@ -46,7 +46,7 @@
     "heading": "The hearts behind the house",
     "paragraphs": [
       {
-        "text": "Behind every bed, every meal and every second chance at Believe in Them are people who chose to care. Our founding board members were Mr Jacob Klassen, Mr Mario Castellanos, Mr Jake Rempel, Mr Cornelius Krahn and Mr Andrew August."
+        "text": "Behind every bed, every meal and every second chance at Believe in Them are people who chose to care. Our founding board members were Mr. Jacob Klassen, Mr. Mario Castellanos, Mr. Jake Rempel, Mr. Cornelius Krahn and Mr. Andrew August."
       },
       {
         "text": "Our board members carry this ministry on their hearts. They give their time, their prayers and their effort so that people coming out of prison, rehab or a broken home have a safe place to begin again."
@@ -60,7 +60,8 @@
     ],
     "photoLabel": "Our founding members",
     "photo": "/assets/images/board/founding-members.jpg",
-    "photoAlt": "The five founding members, in matching B.I.T. shirts, holding a ribbon in front of the house"
+    "photoAlt": "The five founding members, in matching B.I.T. shirts, holding a ribbon in front of the house",
+    "showPhoto": false
   },
   "cta": {
     "heading": "Would you like to speak with the board?",
