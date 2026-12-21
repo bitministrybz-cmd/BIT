@@ -418,6 +418,8 @@ html.bit-editing .cms-opt-media { order: -1; }
 /* Any optional-photo wrapper, whatever its own class (board-photo, book-cover, partner-logo, ...):
    marked data-cms-opt, collapses to nothing when empty on the public site, reappears as a dashed
    upload slot in Edit Mode. Its own class keeps all of its normal (non-empty) styling untouched. */
+/* The hidden shape "+ Add" copies. Its own display rules would otherwise beat the hidden attribute and show it. */
+[data-cms-item-template] { display: none !important; }
 [data-cms-opt].is-empty { display: none; }
 html.bit-editing [data-cms-opt].is-empty { display: flex; align-items: center; justify-content: center; background: var(--sage-soft); border: 1px dashed #c4cdbf; }
 /* A photo row that is still empty: in edit mode it stays the normal grid, so "+ Add a photo" sits in it. */
