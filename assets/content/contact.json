@@ -5,7 +5,7 @@
   },
   "hero": {
     "label": "Contact Us",
-    "heading": "We'd love to hear from you",
+    "heading": "We'd love to hear from you TEST",
     "text": "Whether you'd like to make a pledge, volunteer, ask about the house or simply learn more, reach out and we'll get back to you."
   },
   "details": {
@@ -20,7 +20,10 @@
     "heading": "Office hours",
     "text": "[Placeholder: one sentence about the best times to call or visit.]",
     "rows": [
-      { "days": "[Placeholder: days, e.g. Monday to Friday]", "time": "[Placeholder: hours]" }
+      {
+        "days": "[Placeholder: days, e.g. Monday to Friday]",
+        "time": "[Placeholder: hours]"
+      }
     ],
     "note": "[Placeholder: e.g. Visits to the house are by appointment. Please call ahead.]"
   },
