@@ -1131,9 +1131,8 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 @media print { .bit-edit-bar, .bit-edit-toast { display: none; } }
 
 /* Gallery photos fit their tile automatically: the whole photo is shown (no one cut off), and any
-   leftover space is filled with a soft blurred copy of the same photo. --photo is set by build.js. */
+   leftover space shows a plain soft tone (no blurred copy of the photo). */
 .gallery-item a, .stage-photo a { position: relative; isolation: isolate; overflow: hidden; background: var(--sage-soft); }
-.gallery-item a::before, .stage-photo a::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: var(--photo) center / cover no-repeat; filter: blur(18px) saturate(1.05); opacity: .6; }
 .gallery-item img { object-fit: contain; }
 .stage-photo img { object-fit: contain; }
 
@@ -1181,10 +1180,9 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-editing .bit-live { bottom: 96px; }
 @media (max-width: 760px) { .bit-editing .bit-live { bottom: 150px; } }
 
-/* Fixed photo frames show the whole photo with a blurred fill (no one cropped out). --photo is set by main.js. */
+/* Fixed photo frames show the whole photo on a plain soft tone (no one cropped out, no blur). */
 .program-photo, .pa-hero, .pa-trio-item { isolation: isolate; }
 .program-photo { position: relative; }
-.program-photo::before, .pa-hero::before, .pa-trio-item::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: var(--photo, none) center / cover no-repeat; filter: blur(18px) saturate(1.05); opacity: .6; }
 .program-photo img, .pa-hero img, .pa-trio-item img { object-fit: contain; }
 
 /* Photo editing on the page (inline-edit.js), only for logged-in editors. */
@@ -1226,7 +1224,6 @@ html.bit-editing .bit-hide-pending .bit-hide-bar { opacity: 1; filter: none; bac
 .bit-photo-card { background: var(--paper, #fbf8f3); border-radius: 18px; padding: 22px; width: min(520px, 100%); max-height: 100%; overflow-y: auto; box-shadow: var(--shadow); color: var(--ink); }
 .bit-photo-card h2 { margin: 0 0 10px; font-size: 1.4rem; }
 .bit-photo-preview { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--sage-soft); }
-.bit-photo-preview::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: var(--photo) center / cover; filter: blur(18px); opacity: .6; }
 .bit-photo-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .bit-photo-note { color: var(--muted); font-size: .92rem; margin: 10px 0; }
 .bit-photo-alt { display: block; font-weight: 700; font-size: .92rem; margin: 12px 0; }
@@ -1299,7 +1296,6 @@ html.bit-film-open-page { overflow: hidden; }
 .bit-film-plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .bit-film-plist li { display: flex; flex-direction: column; gap: 6px; }
 .bit-film-ppic { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--sage-soft); }
-.bit-film-ppic::before { content: ''; position: absolute; inset: -20px; z-index: -1; background: var(--photo) center / cover; filter: blur(14px); opacity: .55; }
 .bit-film-ppic img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .bit-film-new { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--sage); color: #fff; font-size: .72rem; font-weight: 700; }
 .bit-film-ptools { display: flex; gap: 4px; }
