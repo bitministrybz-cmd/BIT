@@ -184,7 +184,7 @@
 		msg.className = 'bit-edit-msg' + (kind ? ' is-' + kind : '');
 	}
 
-	function anyChanges() { return changed().length + photoChangeCount() + cardChangeCount() + hideChangeCount() + pdfChangeCount() + (logoChange ? 1 : 0); }
+	function anyChanges() { return changed().length + photoChangeCount() + cardChangeCount() + hideChangeCount() + richChangeCount() + pdfChangeCount() + (logoChange ? 1 : 0); }
 
 	function changed() {
 		return fields.filter(function (f) { return textOf(f) !== f.original; });
@@ -192,6 +192,7 @@
 
 	function markChanged() {
 		fields.forEach(function (f) { f.el.classList.toggle('bit-edit-changed', textOf(f) !== f.original); });
+		richFields.forEach(function (rf) { rf.el.classList.toggle('bit-edit-changed', richSource(rf.el) !== rf.original); });
 		var n = anyChanges();
 		if (locked()) { applyLock(); return; }
 		say(n ? n + (n === 1 ? ' change' : ' changes') + ' not saved yet.' : 'Click any outlined text and type to change it.');
@@ -207,6 +208,8 @@
 
 	function onKey(e) {
 		if (!editing || !e.target.classList || !e.target.classList.contains('bit-edit-field')) return;
+		// A multi-paragraph body keeps Enter: it starts the next paragraph there.
+		if (e.target.classList.contains('bit-edit-rich')) return;
 		// Each paragraph is its own box, so Enter finishes the box instead of adding a line.
 		if (e.key === 'Enter') {
 			e.preventDefault();
@@ -247,6 +250,7 @@
 		filmStart();
 		cardsStart();
 		hideStart();
+		richStart();
 		pdfStart();
 		logoStart();
 		markChanged();
@@ -260,6 +264,7 @@
 		photosStop();
 		cardsStop();
 		hideStop();
+		richStop();
 		pdfStop();
 		logoStop();
 		document.documentElement.classList.remove('bit-editing');
@@ -279,6 +284,7 @@
 		photosReset();
 		cardsReset();
 		hideReset();
+		richReset();
 		pdfReset();
 		logoReset();
 		stop();
@@ -318,7 +324,7 @@
 			}) };
 		});
 		var cardList = cardSaves(images);
-		sets = sets.concat(hideSets());
+		sets = sets.concat(hideSets()).concat(richSets());
 		Object.keys(pdfChanges).forEach(function (p) {
 			var c = pdfChanges[p];
 			images.push({ path: c.name, blob: c.blob });
@@ -361,7 +367,7 @@
 		}
 
 		var fileApplies = [];
-		if (file && (list.length || gals.length || Object.keys(photoChanges).length || cardList.length || hideSets().length || pdfChangeCount())) {
+		if (file && (list.length || gals.length || Object.keys(photoChanges).length || cardList.length || hideSets().length || richChangeCount() || pdfChangeCount())) {
 			fileApplies.push({ file: file, apply: apply });
 		}
 		if (logoChange) {
@@ -770,6 +776,17 @@
 			draft[key] = f.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
 			f.addEventListener('input', function () { draft[key] = f.textContent.replace(/[\s\u00a0]+/g, ' ').trim(); markChanged(); });
 		});
+		// A multi-paragraph body on a new card (an FAQ answer, a house rule) is typeable right away too.
+		clone.querySelectorAll('[data-cms-rich]').forEach(function (b) {
+			var key = relKey(b.getAttribute('data-cms-rich'));
+			b.removeAttribute('data-cms-rich');
+			b.setAttribute('data-cms-rich-pending', key);
+			b.classList.add('bit-edit-field', 'bit-edit-rich');
+			b.contentEditable = 'true';
+			b.spellcheck = true;
+			draft[key] = richSource(b);
+			b.addEventListener('input', function () { draft[key] = richSource(b); markChanged(); });
+		});
 		var cardObj = { add: true, draft: draft, photo: null };
 		var img = clone.querySelector('[data-cms-img]');
 		if (img) {
@@ -899,6 +916,59 @@
 	function hideSets() {
 		return hideFields.filter(function (h) { return h.now !== h.original; }).map(function (h) { return { path: h.path, value: h.invert ? !h.now : h.now }; });
 	}
+
+	/* ---------- Multi-paragraph bodies (FAQ answers, house rules) ----------
+	   data-cms-rich="json.path" on the block that holds the rendered paragraphs and lists. The whole
+	   block becomes typeable: Enter starts a new paragraph, a line beginning "- " becomes a bullet.
+	   On save it is turned back into the plain source text scripts/build.js reads (blank line between
+	   paragraphs, "- " per bullet), so existing formatting round-trips instead of being flattened. */
+	var richFields = [];
+
+	// The inverse of richText() in scripts/build.js: DOM back to the plain text stored in the JSON.
+	function richSource(elx) {
+		var parts = [];
+		Array.prototype.forEach.call(elx.children, function (node) {
+			if (node.tagName === 'UL' || node.tagName === 'OL') {
+				var lines = Array.prototype.map.call(node.children, function (li) { return '- ' + oneLine(li.textContent); }).filter(function (l) { return l !== '- '; });
+				if (lines.length) parts.push(lines.join('\n'));
+			} else {
+				var t = oneLine(node.textContent);
+				if (t) parts.push(t);
+			}
+		});
+		if (!parts.length) {
+			var only = oneLine(elx.textContent);
+			if (only) parts.push(only);
+		}
+		return parts.join('\n\n');
+	}
+	function oneLine(s) { return String(s == null ? '' : s).replace(/[\s\u00a0]+/g, ' ').trim(); }
+
+	function richStart() {
+		richFields = [];
+		document.querySelectorAll('[data-cms-rich]').forEach(function (elx) {
+			var rf = { el: elx, path: elx.getAttribute('data-cms-rich'), original: richSource(elx), html: elx.innerHTML };
+			// A fold has to be open for its body to be typed in; it is put back as it was on stop.
+			var fold = elx.closest('details');
+			if (fold && !fold.open) { rf.fold = fold; fold.open = true; }
+			elx.classList.add('bit-edit-field', 'bit-edit-rich');
+			elx.contentEditable = 'true';
+			elx.spellcheck = true;
+			elx.addEventListener('input', markChanged);
+			richFields.push(rf);
+		});
+	}
+	function richStop() {
+		richFields.forEach(function (rf) {
+			rf.el.removeAttribute('contenteditable');
+			rf.el.classList.remove('bit-edit-field', 'bit-edit-rich', 'bit-edit-changed');
+			if (rf.fold) rf.fold.open = false;
+		});
+	}
+	function richReset() { richFields.forEach(function (rf) { rf.el.innerHTML = rf.html; rf.el.classList.remove('bit-edit-changed'); }); }
+	function richChanged() { return richFields.filter(function (rf) { return richSource(rf.el) !== rf.original; }); }
+	function richChangeCount() { return richChanged().length; }
+	function richSets() { return richChanged().map(function (rf) { return { path: rf.path, value: richSource(rf.el) }; }); }
 
 	/* ---------- In-page PDF upload ----------
 	   data-cms-pdf="json.filePath" on a link. Opens a PDF-only file picker, uploads the raw bytes
@@ -1290,6 +1360,7 @@
 		['verse', 'Bible verse (optional)', 'Shown in italics under the text', true],
 		['verseRef', 'Verse reference', 'e.g. Isaiah 61:11 (NKJV)', false]];
 	var MAX_FILM_PHOTOS = 10;
+	var FILM_POS = [['Centre', ''], ['Top', '50% 0%'], ['Bottom', '50% 100%'], ['Left', '0% 50%'], ['Right', '100% 50%']];
 
 	function filmStart() {
 		var box = document.querySelector('[data-hero-film]');
@@ -1298,6 +1369,27 @@
 		b.type = 'button';
 		b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openFilm(); });
 		box.appendChild(b);
+		// The button alone makes the film look locked, so a click anywhere on the slide showing now
+		// (its photos, its words, its verse) opens the slideshow editor on that same slide.
+		box.addEventListener('click', function (e) {
+			if (!editing || filmUi) return;
+			if (e.target.closest('.bit-film-open, .bit-edit-bar, .bit-photo-dialog')) return;
+			e.preventDefault();
+			e.stopPropagation();
+			openFilm(sceneIndexOf(e.target.closest('.film-slide')));
+		}, true);
+	}
+
+	/* Which entry of film.scenes a slide on the page is: the film also draws an opening video, the
+	   board slide and a closing video, and those are not scenes. */
+	function sceneIndexOf(slide) {
+		var box = document.querySelector('[data-hero-film]');
+		if (!box) return 0;
+		var scenes = Array.prototype.filter.call(box.querySelectorAll('.film-slide'), function (s) {
+			return !s.classList.contains('film-video') && !s.classList.contains('film-board');
+		});
+		var at = scenes.indexOf(slide || box.querySelector('.film-slide.is-on'));
+		return at < 0 ? 0 : at;
 	}
 
 	function clone(o) { return JSON.parse(JSON.stringify(o === undefined ? null : o)); }
@@ -1315,7 +1407,7 @@
 	function photoSrc(p) { return p.url || ((window.BIT_SITE_ROOT || '/') + String(p.image || '').replace(/^\/+/, '')); }
 	function ratioOf(p) { return p.ar || film.ratios[String(p.image || '').replace(/^\/+/, '')] || 1.3333; }
 
-	function openFilm() {
+	function openFilm(want) {
 		if (filmUi) return;
 		var file = meta('cms-data');
 		var wait = el('div', 'bit-photo-dialog');
@@ -1331,10 +1423,11 @@
 				sel: 0, dirty: false, ratios: knownRatios(),
 				scenes: f.scenes.map(function (sc) {
 					return { orig: sc, words: wordsOf(sc), big: !!sc.big, frame: sc.frame === 'border' ? 'border' : 'soft',
-						photos: (sc.photos || []).filter(function (p) { return p && p.image; }).map(function (p) { return { orig: p, image: p.image, alt: p.alt || '' }; }) };
+						photos: (sc.photos || []).filter(function (p) { return p && p.image; }).map(function (p) { return { orig: p, image: p.image, alt: p.alt || '', pos: p.pos || '' }; }) };
 				}),
 				board: f.board ? { orig: f.board, words: wordsOf(f.board), show: f.board.show !== false } : null
 			};
+			if (want > 0 && want < film.scenes.length) film.sel = want;
 			wait.remove();
 			buildFilmWindow();
 		}).catch(function (e) {
@@ -1592,6 +1685,7 @@
 				var im = document.createElement('img');
 				im.src = photoSrc(p);
 				im.alt = p.alt || '';
+				if (p.pos) im.style.objectPosition = p.pos;
 				im.addEventListener('load', function () {
 					if (p.ar || !im.naturalWidth) return;
 					p.ar = +(im.naturalWidth / im.naturalHeight).toFixed(4);
@@ -1701,11 +1795,12 @@
 			var im = document.createElement('img');
 			im.src = photoSrc(p);
 			im.alt = '';
+			if (p.pos) im.style.objectPosition = p.pos;
 			pic.appendChild(im);
 			if (p.blob) pic.appendChild(el('span', 'bit-film-new', 'New'));
 			li.appendChild(pic);
 			var tools = el('div', 'bit-film-ptools');
-			[['◀', 'Move this photo earlier', -1, k === 0], ['▶', 'Move this photo later', 1, k === n - 1], ['Change', 'Change this photo', 'c', false], ['✕', 'Remove this photo', 0, false]].forEach(function (b) {
+			[['◀', 'Move this photo earlier', -1, k === 0], ['▶', 'Move this photo later', 1, k === n - 1], ['Change photo', 'Change this photo', 'c', false], ['✕ Remove', 'Remove this photo', 0, false]].forEach(function (b) {
 				var btn = el('button', b[2] === 'c' ? 'is-change' : '', b[0]);
 				btn.type = 'button';
 				btn.title = b[1];
@@ -1735,6 +1830,26 @@
 			alt.setAttribute('aria-label', 'Description of photo ' + (k + 1));
 			alt.addEventListener('input', function () { p.alt = alt.value; film.dirty = true; filmSay('', ''); });
 			li.appendChild(alt);
+			// Where the photo sits in its frame. "Centre" is the baseline the film has always used.
+			var posRow = el('label', 'bit-film-pos');
+			posRow.appendChild(el('span', '', 'Position'));
+			var pos = document.createElement('select');
+			pos.setAttribute('aria-label', 'Position of photo ' + (k + 1) + ' in its frame');
+			FILM_POS.forEach(function (o) {
+				var op = document.createElement('option');
+				op.value = o[1];
+				op.textContent = o[0];
+				if ((p.pos || '') === o[1]) op.selected = true;
+				pos.appendChild(op);
+			});
+			pos.addEventListener('change', function () {
+				p.pos = pos.value;
+				im.style.objectPosition = p.pos || '';
+				filmChanged();
+				drawSlide();
+			});
+			posRow.appendChild(pos);
+			li.appendChild(posRow);
 			list.appendChild(li);
 		});
 		if (n < MAX_FILM_PHOTOS) {
@@ -1818,6 +1933,7 @@
 					q.image = '/' + name;
 				} else q.image = p.image;
 				q.alt = String(p.alt || '').trim();
+				if (p.pos) q.pos = p.pos; else delete q.pos;
 				return q;
 			});
 			return o;

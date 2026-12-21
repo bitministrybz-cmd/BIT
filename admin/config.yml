@@ -196,6 +196,7 @@ collections:
                     fields:
                       - { label: "Photo", name: "image", widget: "image", hint: "JPG about 1000 px on the long side, under 300 KB. Photos always show whole (never cropped). You can also change the slideshow right on the homepage: Edit this page, then Edit slideshow." }
                       - { label: "Photo Description", name: "alt", widget: "string", hint: "Describe the photo for people using screen readers." }
+                      - { label: "Photo Position", name: "pos", widget: "select", required: false, default: "", hint: "Which part of the photo to keep in view inside its frame. Centre unless you choose otherwise.", options: [{ label: "Centre", value: "" }, { label: "Top", value: "50% 0%" }, { label: "Bottom", value: "50% 100%" }, { label: "Left", value: "0% 50%" }, { label: "Right", value: "100% 50%" }] }
               - label: "Board Scene"
                 name: "board"
                 widget: "object"
@@ -670,6 +671,26 @@ collections:
                 fields:
                   - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
                   - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
+          - label: "Creative Initiative"
+            name: "creativeInitiative"
+            widget: "object"
+            hint: "The small things residents make and sell on their own, shown as one section under the product areas."
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "eyebrow", widget: "string", required: false, hint: "The little line above the heading. Leave empty to show none." }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "body", widget: "text" }
+              - label: "Photos"
+                name: "photos"
+                widget: "list"
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "A row of photos under the text. Leave empty to show no photo row at all."
+                fields:
+                  - *galleryImage
+                  - *galleryAlt
+                  - { label: "Caption", name: "caption", widget: "string", required: false, hint: "Shown under the photo. Leave empty for no caption." }
+                  - { label: "Photo Position", name: "pos", widget: "select", required: false, default: "", hint: "Which part of the photo to keep in view when it is cropped. Centre unless you choose otherwise.", options: [{ label: "Centre", value: "" }, { label: "Top", value: "50% 0%" }, { label: "Bottom", value: "50% 100%" }, { label: "Left", value: "0% 50%" }, { label: "Right", value: "100% 50%" }] }
           - *cta
 
   # ---------- EVENTS & GALLERY ----------

@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<!-- Fonts: keep this URL identical in admin/preview-templates.js -->
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/main.css?v=ab3e8935">
+	<link rel="stylesheet" href="../assets/css/main.css?v=ccd21b30">
 	<!--cms-block:visibility-->
 	<!--/cms-block:visibility-->
 	<!--cms-block:site-data-->
@@ -188,7 +188,7 @@
 						<!--cms-block:adm-rules-->
 						<details class="fold" data-cms-item>
 							<summary data-cms="policies.rules[0].heading">Alcohol and drugs</summary>
-							<div class="fold-body">
+							<div class="fold-body" data-cms-rich="policies.rules[0].body">
 								<p>The house is completely free of alcohol and drugs. This applies on the property and away from it, including on day trips and family visits.</p>
 								<ul>
 									<li>No alcohol, drugs or drug paraphernalia may be brought onto the property.</li>
@@ -200,7 +200,7 @@
 						</details>
 						<details class="fold" data-cms-item>
 							<summary data-cms="policies.rules[1].heading">Respect and conduct</summary>
-							<div class="fold-body">
+							<div class="fold-body" data-cms-rich="policies.rules[1].body">
 								<p>We live as a family, so every resident is expected to treat others the way he would want to be treated.</p>
 								<ul>
 									<li>No violence, threats, fighting, bullying or abusive language.</li>
@@ -212,7 +212,7 @@
 						</details>
 						<details class="fold" data-cms-item>
 							<summary data-cms="policies.rules[2].heading">Daily routine, chores and work</summary>
-							<div class="fold-body">
+							<div class="fold-body" data-cms-rich="policies.rules[2].body">
 								<ul>
 									<li>Rooms are kept clean and beds made every morning.</li>
 									<li>Every resident shares the chores on the house rota.</li>
@@ -223,7 +223,7 @@
 						</details>
 						<details class="fold" data-cms-item>
 							<summary data-cms="policies.rules[3].heading">Curfew, outings and visitors</summary>
-							<div class="fold-body">
+							<div class="fold-body" data-cms-rich="policies.rules[3].body">
 								<ul>
 									<li>Residents keep the house curfew.</li>
 									<li>A resident tells the house leaders before leaving the property, where he is going and when he will return.</li>
@@ -234,15 +234,21 @@
 						</details>
 						<details class="fold" data-cms-item>
 							<summary data-cms="policies.rules[4].heading">Legal conditions</summary>
-							<div class="fold-body">
+							<div class="fold-body" data-cms-rich="policies.rules[4].body">
 								<p><!--cms:policies.rules[4].body-->Residents on parole, probation or under a court order must keep all of its conditions. We work with officers and may share information with them about a resident's progress.<!--/cms--></p>
 							</div>
 						</details>
 						<details class="fold" data-cms-item>
 							<summary data-cms="policies.rules[5].heading">Leaving the program</summary>
-							<div class="fold-body">
+							<div class="fold-body" data-cms-rich="policies.rules[5].body">
 								<p>A resident may choose to leave at any time. We ask that he talks with us first so we can help him plan.</p>
 								<p>A resident who breaks the house rules may be given a warning, or may be asked to leave straight away if he has put others in danger. The board makes the final decision.</p>
+							</div>
+						</details>
+						<details class="fold" data-cms-item-template hidden>
+							<summary data-cms="heading">New rule</summary>
+							<div class="fold-body" data-cms-rich="body">
+								<p>Write the rule here.</p>
 							</div>
 						</details>
 						<!--/cms-block:adm-rules-->
@@ -280,80 +286,86 @@
 					<!--cms-block:adm-faq-->
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[0].question">Does it cost anything to stay at the house?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[0].answer">
 							<p><!--cms:faq.items[0].answer-->No. There is no cost to the resident. Housing, food, and every service are provided free.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[1].question">Can I apply for someone else?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[1].answer">
 							<p><!--cms:faq.items[1].answer-->Yes. A family member, pastor, chaplain, prison officer, probation or parole officer, or rehab centre can apply on a man's behalf. Please talk with him first: he needs to want to come. The man who would live at the house must be 18 or older.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[2].question">Can he apply while he is still in prison?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[2].answer">
 							<p><!--cms:faq.items[2].answer-->Yes, and we encourage it. Applying before the release date gives us time to review the application and plan for release day. The paper application can be filled in during a visit.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[3].question">Can he apply while he is still in rehab?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[3].answer">
 							<p><!--cms:faq.items[3].answer-->Yes. Many men come to us straight from a rehab program. Please include the name of the program and when he expects to finish.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[4].question">Is this a rehab or detox centre?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[4].answer">
 							<p><!--cms:faq.items[4].answer-->No. Believe in Them is a halfway house: a safe, structured home for men who have left prison or rehab. We do not provide detox, medical care or treatment. A man who needs detox must complete it before he comes.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[5].question">What if he takes medication or has a health condition?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[5].answer">
 							<p><!--cms:faq.items[5].answer-->He can still apply. Please list every condition and medication on the form. Residents are responsible for their own medication, and we take residents to local hospitals and clinics when they need care.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[6].question">What if he has a mental health condition?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[6].answer">
 							<p><!--cms:faq.items[6].answer-->Please tell us about it on the form. We will look at whether the house is the right place for him. We are not a psychiatric facility, so we may not be able to help men who need specialist care.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[7].question">How long does it take to hear back?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[7].answer">
 							<p><!--cms:faq.items[7].answer-->[Placeholder: how soon you usually call back after an application arrives, for example within one week.]<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[8].question">How long can a resident stay?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[8].answer">
 							<p><!--cms:faq.items[8].answer-->[Placeholder: the usual length of stay.] As a resident grows stronger, we help him plan his next step.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[9].question">What should he bring?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[9].answer">
 							<p><!--cms:faq.items[9].answer-->Any ID he has, such as his social security card, birth certificate or passport, any prescriptions and medication, and clothes if he has them. If he has almost nothing, he should come anyway: we will help.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[10].question">Can his family visit?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[10].answer">
 							<p><!--cms:faq.items[10].answer-->Yes. Families are welcome when a visit is arranged with us first, and we also take residents to spend the day with their families.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[11].question">Will he be able to work?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[11].answer">
 							<p><!--cms:faq.items[11].answer-->Yes. Residents work on the farm, in the workshop and on building projects, and earn wages from what they make and sell.<!--/cms--></p>
 						</div>
 					</details>
 					<details class="fold" data-cms-item>
 						<summary data-cms="faq.items[12].question">Is Believe in Them a Christian ministry?</summary>
-						<div class="fold-body">
+						<div class="fold-body" data-cms-rich="faq.items[12].answer">
 							<p><!--cms:faq.items[12].answer-->Yes. Prayer, devotions and fellowship are part of daily life at the house.<!--/cms--></p>
+						</div>
+					</details>
+					<details class="fold" data-cms-item-template hidden>
+						<summary data-cms="question">New question</summary>
+						<div class="fold-body" data-cms-rich="answer">
+							<p>Write the answer here.</p>
 						</div>
 					</details>
 					<!--/cms-block:adm-faq-->

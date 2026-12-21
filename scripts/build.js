@@ -103,8 +103,8 @@ const PAGES = {
 	},
 	'entrepreneurship/index.html': {
 		data: 'products',
-		blocks: [...COMMON, 'product-jump', 'promise-cards', 'product-areas', 'cta-button'],
-		hide: [['promise', '#promise']]
+		blocks: [...COMMON, 'product-jump', 'promise-cards', 'product-areas', 'creative-initiative', 'cta-button'],
+		hide: [['promise', '#promise'], ['creativeInitiative', '#creative-initiative']]
 	},
 	'events/index.html': {
 		data: 'events',
@@ -339,7 +339,7 @@ const heroFilm = (f, board) => {
 		const layout = n >= 4 ? 'film-grow' : n === 3 ? 'film-trio' : `film-duo${duo++ % 2 ? ' flip' : ''}`;
 		const look = (sc.big ? ' is-big' : '') + (sc.frame === 'border' ? ' frame-border' : '');
 		out.push(`\t<div class="film-slide ${layout}${look}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`, '\t\t<div class="film-photos">');
-		photos.forEach((p, k) => out.push(`\t\t\t<div class="film-card fc${k + 1}" data-ar="${photoRatio(p.image)}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"></div>`));
+		photos.forEach((p, k) => out.push(`\t\t\t<div class="film-card fc${k + 1}" data-ar="${photoRatio(p.image)}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"${p.pos ? ` style="object-position:${attr(p.pos)}"` : ''}></div>`));
 		out.push('\t\t</div>', ...text(sc), '\t</div>');
 	});
 	const b = f.board || {};
@@ -749,16 +749,23 @@ const BLOCKS = {
 		].filter(Boolean).join('\n'));
 	},
 	'promise-cards'({ d }) {
-		return needArray(d.promise && d.promise.cards, 'promise.cards').map((c) => [
-			'<article class="pillar">',
+		const out = needArray(d.promise && d.promise.cards, 'promise.cards').map((c) => [
+			'<article class="pillar" data-cms-item>',
 			`\t${icon(c.icon)}`,
 			`\t<h3>${esc(c.title)}</h3>`,
 			`\t<p>${esc(c.text)}</p>`,
 			'</article>'
 		].join('\n'));
+		out.push([
+			'<article class="pillar" data-cms-item-template hidden>',
+			'\t<h3 data-cms="title">New card</h3>',
+			'\t<p data-cms="text"></p>',
+			'</article>'
+		].join('\n'));
+		return out;
 	},
 	'product-areas'({ d }) {
-		return needArray(d.areas, 'areas').map((a, i) => {
+		const out = needArray(d.areas, 'areas').map((a, i) => {
 			const id = slug(a.anchor || a.label);
 			const h = a.help || {};
 			const helpItems = needArray(h.items || [], `${a.label}: help items`);
@@ -769,7 +776,7 @@ const BLOCKS = {
 				contactButton(a.buttonLabel, '', a.reason, 'btn btn-outline')
 			].filter(Boolean);
 			return [
-				`<section class="product-area${i % 2 ? ' flip bg-cream' : ''}" id="${attr(id)}">`,
+				`<section class="product-area${i % 2 ? ' flip bg-cream' : ''}" data-cms-item id="${attr(id)}">`,
 				'\t<div class="pa-title">',
 				`\t\t<span class="label">${esc(d.areaLabel || 'Our Products')}</span>`,
 				`\t\t<h2>${esc(a.label)}</h2>`,
@@ -777,8 +784,8 @@ const BLOCKS = {
 				'\t</div>',
 				'\t<div class="pa-main">',
 				main
-					? `\t\t<div class="pa-hero"><img src="${attr(asset(main.image))}" alt="${attr(main.alt || '')}" loading="lazy"></div>`
-					: `\t\t<div class="pa-hero is-placeholder"><div class="gallery-placeholder">${icon(a.icon)}</div></div>`,
+					? `\t\t<div class="pa-hero" data-cms-opt><img src="${attr(asset(main.image))}" alt="${attr(main.alt || '')}" loading="lazy" data-cms-img="areas[${i}].photo.image"></div>`
+					: `\t\t<div class="pa-hero is-empty" data-cms-opt><img alt="" hidden data-cms-img="areas[${i}].photo.image"></div>`,
 				'\t\t<div class="pa-text">',
 				`\t\t\t<h3>${esc(a.heading)}</h3>`,
 				...needArray(a.paragraphs || [], `${a.label}: paragraphs`).map((p) => `\t\t\t<p>${esc(p.text)}</p>`),
@@ -802,6 +809,52 @@ const BLOCKS = {
 				'</section>'
 			].filter(Boolean).join('\n');
 		});
+		out.push([
+			'<section class="product-area" data-cms-item-template hidden>',
+			'\t<div class="pa-title">',
+			`\t\t<span class="label">${esc(d.areaLabel || 'Our Products')}</span>`,
+			'\t\t<h2 data-cms="label">New product area</h2>',
+			'\t\t<p data-cms="summary"></p>',
+			'\t</div>',
+			'\t<div class="pa-main">',
+			// No photo slot here on purpose: a new area's photo lives at areas[i].photo.image, which the
+			// flat new-card draft cannot write. It gets its own slot once the area has been saved.
+			'\t\t<div class="pa-text">',
+			'\t\t\t<h3 data-cms="heading">What we make here</h3>',
+			'\t\t</div>',
+			'\t</div>',
+			'</section>'
+		].join('\n'));
+		return out;
+	},
+	/* The Creative Initiative overview and its photo strip. One general section, no item cards. With no
+	   photos the strip is hidden on the live page (no dashed boxes) but still offers "+ Add a photo"
+	   in edit mode, so the first photo can be put up straight from the page. */
+	'creative-initiative'({ d }) {
+		const c = d.creativeInitiative || {};
+		if (c.show === false) return [];
+		const photos = needArray(c.photos || [], 'creativeInitiative.photos');
+		const shown = photos.filter((p) => p && p.image);
+		const out = [
+			'<div class="wrap">',
+			'\t<div class="section-head center">',
+			c.eyebrow ? `\t\t<span class="label">${esc(c.eyebrow)}</span>` : '',
+			`\t\t<h2>${esc(c.heading || '')}</h2>`,
+			`\t\t<p>${esc(c.body || '')}</p>`,
+			'\t</div>',
+			`\t<div class="gallery ci-strip${shown.length ? '' : ' is-empty'}" data-cms-list="creativeInitiative.photos" data-cms-key="image"${shown.length ? '' : ' data-cms-opt'}>`,
+			...shown.map((g) => [
+				'\t\t<figure class="gallery-item">',
+				`\t\t\t<a href="${attr(asset(g.image))}" data-lightbox="creative"${g.caption ? ` data-caption="${attr(g.caption)}"` : ''}${photoFill(g.image)}>`,
+				`\t\t\t\t<img src="${attr(asset(g.image))}" alt="${attr(g.alt || g.caption || '')}" loading="lazy"${g.pos ? ` style="object-position:${attr(g.pos)}"` : ''}>`,
+				'\t\t\t</a>',
+				g.caption ? `\t\t\t<figcaption>${esc(g.caption)}</figcaption>` : '',
+				'\t\t</figure>'
+			].filter(Boolean).join('\n')),
+			'\t</div>',
+			'</div>'
+		].filter(Boolean);
+		return [out.join('\n')];
 	},
 
 	/* ----- Events & Gallery ----- */
@@ -853,16 +906,17 @@ const BLOCKS = {
 	// and stops YouTube tracking visitors who never watch. Without JavaScript the poster opens YouTube.
 	'video-list'({ d }) {
 		const v = d.videos || {};
-		const out = needArray(v.items, 'videos.items').map((x) => {
+		const out = needArray(v.items, 'videos.items').map((x, i) => {
 			const id = youtubeId(x.youtube);
 			const poster = x.poster ? asset(x.poster) : (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
 			const meta = [x.source, x.date].filter(Boolean).map(esc).join(' · ');
 			const frame = id ? [
-				`\t<a class="video-frame" href="https://www.youtube.com/watch?v=${attr(id)}" target="_blank" rel="noopener" data-video="${attr(id)}" data-title="${attr(x.title)}" aria-label="Play video: ${attr(x.title)}">`,
-				`\t\t<img src="${attr(poster)}" alt="" loading="lazy">`,
+				`\t<a class="video-frame" href="https://www.youtube.com/watch?v=${attr(id)}" target="_blank" rel="noopener" data-video="${attr(id)}" data-title="${attr(x.title)}" aria-label="Play video: ${attr(x.title)}" data-cms-opt>`,
+				`\t\t<img src="${attr(poster)}" alt="" loading="lazy" data-cms-img="videos.items[${i}].poster">`,
 				'\t\t<span class="video-play" aria-hidden="true"></span>',
 				'\t</a>'
-			] : ['\t<div class="video-frame gallery-placeholder">' + icon('play') + '</div>'];
+			// No video and no poster: nothing shows publicly, but edit mode still offers the upload slot.
+			] : [`\t<div class="video-frame gallery-placeholder is-empty" data-cms-opt><img alt="" hidden data-cms-img="videos.items[${i}].poster">${icon('play')}</div>`];
 			return [
 				'<article class="video-card" data-cms-item>',
 				...frame,
@@ -952,14 +1006,14 @@ const BLOCKS = {
 			r.text ? `\t<p>${esc(r.text)}</p>` : '',
 			r.file
 				? `\t<a class="text-link" href="${attr(asset(r.file))}" target="_blank" rel="noopener" data-cms-pdf="downloads.items[${i}].file">${esc(r.linkLabel || 'Download')} ↓</a>`
-				: `\t<a class="text-link" href="" hidden data-cms-pdf="downloads.items[${i}].file"></a>\n\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
+				: `\t<a class="text-link" href="" target="_blank" rel="noopener" hidden data-cms-pdf="downloads.items[${i}].file"></a>\n\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
 			'</article>'
 		].filter(Boolean).join('\n'));
 		out.push([
 			'<article class="give-card" data-cms-item-template hidden>',
 			'\t<h3 data-cms="title">New document</h3>',
 			'\t<p data-cms="text"></p>',
-			'\t<a class="text-link" href="" hidden data-cms-pdf="file"></a>',
+			'\t<a class="text-link" href="" target="_blank" rel="noopener" hidden data-cms-pdf="file"></a>',
 			`\t<span class="tag tag-muted card-tag">${esc(dl.comingSoon || 'Coming soon')}</span>`,
 			'</article>'
 		].join('\n'));
@@ -1324,25 +1378,43 @@ const BLOCKS = {
 	'adm-forbid-list'({ d }) { return needArray(d.policies && d.policies.forbid, 'policies.forbid').map((x) => `<li>${esc(x.item)}</li>`); },
 	// The full house rules, one fold-out per topic. Text: blank line = new paragraph, "- " lines = bullets.
 	'adm-rules'({ d }) {
-		return needArray(d.policies && d.policies.rules, 'policies.rules').map((r, i) => [
+		const out = needArray(d.policies && d.policies.rules, 'policies.rules').map((r, i) => [
 			'<details class="fold" data-cms-item>',
 			`\t<summary data-cms="policies.rules[${i}].heading">${rawEsc(r.heading)}</summary>`,
-			'\t<div class="fold-body">',
+			`\t<div class="fold-body" data-cms-rich="policies.rules[${i}].body">`,
 			...richText(r.body).map((x) => indentAll(x, '\t\t')),
 			'\t</div>',
 			'</details>'
 		].join('\n'));
+		out.push([
+			'<details class="fold" data-cms-item-template hidden>',
+			'\t<summary data-cms="heading">New rule</summary>',
+			'\t<div class="fold-body" data-cms-rich="body">',
+			'\t\t<p>Write the rule here.</p>',
+			'\t</div>',
+			'</details>'
+		].join('\n'));
+		return out;
 	},
 	'adm-disclaimers'({ d }) { return needArray(d.disclaimers && d.disclaimers.items, 'disclaimers.items').map((x) => `<li>${esc(x.text)}</li>`); },
 	'adm-faq'({ d }) {
-		return needArray(d.faq && d.faq.items, 'faq.items').map((q, i) => [
+		const out = needArray(d.faq && d.faq.items, 'faq.items').map((q, i) => [
 			'<details class="fold" data-cms-item>',
 			`\t<summary data-cms="faq.items[${i}].question">${rawEsc(q.question)}</summary>`,
-			'\t<div class="fold-body">',
+			`\t<div class="fold-body" data-cms-rich="faq.items[${i}].answer">`,
 			...richText(q.answer).map((x) => indentAll(x, '\t\t')),
 			'\t</div>',
 			'</details>'
 		].join('\n'));
+		out.push([
+			'<details class="fold" data-cms-item-template hidden>',
+			'\t<summary data-cms="question">New question</summary>',
+			'\t<div class="fold-body" data-cms-rich="answer">',
+			'\t\t<p>Write the answer here.</p>',
+			'\t</div>',
+			'</details>'
+		].join('\n'));
+		return out;
 	},
 
 	/* ----- Application form ----- */
