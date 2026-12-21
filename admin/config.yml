@@ -723,11 +723,10 @@ collections:
                 widget: "list"
                 required: false
                 summary: "{{fields.date}}: {{fields.title}}"
-                hint: "Newest first is usually best. Each event can have its own photo gallery. Delete the sample event before publishing."
+                hint: "Newest first is usually best. Each event can have its own photo gallery. Delete the sample event before publishing. The Upcoming label is automatic (it follows the date)."
                 fields:
-                  - { label: "Upcoming or Past", name: "status", widget: "select", options: [{ label: "Upcoming", value: "upcoming" }, { label: "Past", value: "past" }], default: "upcoming" }
                   - { label: "Event Name", name: "title", widget: "string" }
-                  - { label: "Date", name: "date", widget: "string", hint: "Write it as you want it shown. Example: Saturday, 14 March 2026, 9:00 am" }
+                  - { label: "Date", name: "date", widget: "eventdate", required: false, hint: "Pick the day on the calendar. The Upcoming label shows by itself until the day has passed, then it disappears." }
                   - { label: "Place", name: "location", widget: "string", required: false }
                   - { label: "Description", name: "text", widget: "text", required: false }
                   - label: "Event Photos"

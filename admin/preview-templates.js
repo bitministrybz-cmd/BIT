@@ -420,11 +420,12 @@ CMS.registerPreviewTemplate("events", createClass({
       h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head" }, h("span", { className: "label" }, ev.label || ""), h("h2", {}, ev.heading || ""), h("p", {}, ev.intro || "")),
         h("div", { className: "event-list" }, items.length ? items.map(function (e, i) {
+          var D = window.BIT_DATE, iso = D ? D.parse(e.date) : "", up = D && D.isUpcoming(iso, D.today());
           return h("article", { key: i, className: "event-card" },
             h("div", { className: "event-head" },
-              h("div", {}, h("span", { className: "tag" + (e.status === "past" ? " tag-muted" : "") }, e.status === "past" ? "Past event" : "Upcoming"),
+              h("div", {}, up ? h("span", { className: "tag" }, "Upcoming") : null,
                 h("h3", {}, e.title || "")),
-              h("p", { className: "event-meta" }, e.date ? h("span", {}, icon("calendar"), e.date) : null, e.location ? h("span", {}, icon("pin"), e.location) : null)),
+              h("p", { className: "event-meta" }, e.date ? h("span", {}, icon("calendar"), D && D.isIso(e.date) ? D.format(iso) : e.date) : null, e.location ? h("span", {}, icon("pin"), e.location) : null)),
             e.text ? h("p", {}, e.text) : null,
             previewGallery(p, e.gallery, "calendar"));
         }) : h("p", { className: "empty-note" }, ev.emptyText || "")))),
@@ -792,4 +793,18 @@ CMS.registerPreviewTemplate("apply", createClass({
         }),
         h("div", { className: "apply-submit" }, btn(fm.submitLabel, "btn btn-primary")))));
   }
+}));
+
+/* ---------- Event date: a real calendar picker (native date input), shared with the in-page editor ---------- */
+CMS.registerWidget("eventdate", createClass({
+  render: function () {
+    var p = this.props, D = window.BIT_DATE, iso = D ? D.parse(p.value) : "";
+    return h("input", {
+      type: "date", id: p.forID, className: p.classNameWrapper, value: iso,
+      onFocus: p.setActiveStyle, onBlur: p.setInactiveStyle,
+      onChange: function (e) { p.onChange(e.target.value); }
+    });
+  }
+}), createClass({
+  render: function () { var D = window.BIT_DATE, v = this.props.value; return h("span", {}, D && D.isIso(v) ? D.format(v) : (v || "")); }
 }));

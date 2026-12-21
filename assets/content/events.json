@@ -15,9 +15,8 @@
     "emptyText": "No events are posted right now. Please check back soon.",
     "items": [
       {
-        "status": "upcoming",
         "title": "Annual Christmas Luncheon",
-        "date": "12/19/2026",
+        "date": "2026-12-19",
         "location": "Louisville, Corozal District",
         "text": "[Placeholder: describe the event in two or three sentences: what it is, who it is for and how to take part.]",
         "gallery": []

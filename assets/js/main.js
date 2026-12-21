@@ -245,6 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initStoryCrossfades();
 	initHeroFilm();
 	initBoardBios();
+	initEventBadges();
 	initApplication();
 
 	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
@@ -948,6 +949,19 @@ function initHeroFilm() {
    (sendByEmail above), and drawing the printable PDF from the very same questions. */
 /* Our Board: each bio shows three lines; "Read more" (or a click on the member) grows the full bio out of
    that member's card into a cream panel. Short bios show whole, with no link. Editors get the page as it is. */
+/* Events: the "Upcoming" label shows only while the event day is today or later (checked on the visitor's own
+   date, so it disappears by itself the day after, with no rebuild). The editor calls this after a date changes. */
+function initEventBadges() {
+	const D = window.BIT_DATE;
+	if (!D) return;
+	const today = D.today();
+	document.querySelectorAll('.event-card[data-event-date]').forEach((card) => {
+		const badge = card.querySelector('[data-event-badge]');
+		if (badge) badge.hidden = !D.isUpcoming(card.getAttribute('data-event-date'), today);
+	});
+}
+window.bitEventBadges = initEventBadges;
+
 function initBoardBios() {
 	const cards = Array.from(document.querySelectorAll('.board-card[data-cms-item]'));
 	if (!cards.length) return;

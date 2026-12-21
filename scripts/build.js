@@ -40,6 +40,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const BIT_DATE = require('../assets/js/event-date.js'); // one shared date reader (page, editor, admin, build)
 
 const ROOT = path.resolve(__dirname, '..');
 const CHECK_ONLY = process.argv.includes('--check');
@@ -861,34 +862,45 @@ const BLOCKS = {
 	'event-list'({ d }) {
 		const ev = d.events || {};
 		const items = needArray(ev.items, 'events.items');
-		const card = (e, i) => [
-			'<article class="event-card" data-cms-item>',
-			'\t<div class="event-head">',
-			'\t\t<div>',
-			e.status === 'past' ? '\t\t\t<span class="tag tag-muted">Past event</span>' : '\t\t\t<span class="tag">Upcoming</span>',
-			`\t\t\t<h3>${esc(e.title || '')}</h3>`,
-			'\t\t</div>',
-			'\t\t<p class="event-meta">',
-			e.date ? `\t\t\t<span>${icon('calendar')}${esc(e.date)}</span>` : '',
-			e.location ? `\t\t\t<span>${icon('pin')}${esc(e.location)}</span>` : '',
-			'\t\t</p>',
-			'\t</div>',
-			e.text ? `\t<p>${esc(e.text)}</p>` : '',
-			(e.gallery && e.gallery.length) ? gallery(e.gallery, 'calendar', `event-${i + 1}`).map((g) => indentAll(g, '\t')).join('\n') : '',
-			'</article>'
-		].filter(Boolean).join('\n');
+		// The date is a calendar day. The Upcoming label shows only when that day is today or later; main.js
+		// re-checks it in the visitor's browser so it drops off by itself the day after the event.
+		const todayBz = BIT_DATE.today('America/Belize');
+		const dateParts = (e) => {
+			const iso = BIT_DATE.parse(e.date);
+			const shown = BIT_DATE.isIso(e.date) ? BIT_DATE.format(iso) : (e.date || '');
+			return { iso, shown };
+		};
+		const card = (e, i) => {
+			const { iso, shown } = dateParts(e);
+			return [
+				`<article class="event-card" data-cms-item data-event-date="${attr(iso)}">`,
+				'\t<div class="event-head">',
+				'\t\t<div>',
+				`\t\t\t<span class="tag" data-event-badge${BIT_DATE.isUpcoming(iso, todayBz) ? '' : ' hidden'}>Upcoming</span>`,
+				`\t\t\t<h3>${esc(e.title || '')}</h3>`,
+				'\t\t</div>',
+				'\t\t<p class="event-meta">',
+				`\t\t\t<span${e.date ? '' : ' class="is-empty"'}>${icon('calendar')}<span data-cms="events.items[${i}].date" data-cms-date data-iso="${attr(iso)}">${rawEsc(shown)}</span></span>`,
+				e.location ? `\t\t\t<span>${icon('pin')}${esc(e.location)}</span>` : '',
+				'\t\t</p>',
+				'\t</div>',
+				e.text ? `\t<p>${esc(e.text)}</p>` : '',
+				(e.gallery && e.gallery.length) ? gallery(e.gallery, 'calendar', `event-${i + 1}`).map((g) => indentAll(g, '\t')).join('\n') : '',
+				'</article>'
+			].filter(Boolean).join('\n');
+		};
 		const out = items.map(card);
 		// A hidden shape to clone when "+ Add Event" is used, including with zero events today (see
 		// CMS-ENGINE.md). Sensible placeholders per the brief: TBD date, "To be announced" location.
 		out.push([
-			'<article class="event-card" data-cms-item-template hidden>',
+			'<article class="event-card" data-cms-item-template data-event-date="" hidden>',
 			'\t<div class="event-head">',
 			'\t\t<div>',
-			'\t\t\t<span class="tag">Upcoming</span>',
+			'\t\t\t<span class="tag" data-event-badge hidden>Upcoming</span>',
 			'\t\t\t<h3 data-cms="title">New event</h3>',
 			'\t\t</div>',
 			'\t\t<p class="event-meta">',
-			`\t\t\t<span>${icon('calendar')}<span data-cms="date">TBD</span></span>`,
+			`\t\t\t<span>${icon('calendar')}<span data-cms="date" data-cms-date data-iso="">Pick a date</span></span>`,
 			`\t\t\t<span>${icon('pin')}<span data-cms="location">To be announced</span></span>`,
 			'\t\t</p>',
 			'\t</div>',
@@ -1595,7 +1607,7 @@ function buildPage(page, cfg, cache) {
 	});
 
 	// 1b) Cache busting: main.css / main.js get ?v=<content hash>, so browsers load the new styles after each publish.
-	html = html.replace(/(assets\/(?:css\/main\.css|js\/main\.js))(?:\?v=\w+)?"/g, (m, p) => `${p}?v=${assetVersion(p)}"`);
+	html = html.replace(/(assets\/(?:css\/main\.css|js\/main\.js|js\/event-date\.js))(?:\?v=\w+)?"/g, (m, p) => `${p}?v=${assetVersion(p)}"`);
 
 	// 2) Inline text slots
 	html = html.replace(SLOT_RE, (match, p, filter) => {

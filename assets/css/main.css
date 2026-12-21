@@ -1432,3 +1432,10 @@ html.board-ov-open { overflow: hidden; }
 	.board-ov-body { max-height: none; }
 	.board-ov-text { overflow: visible; }
 }
+
+/* Events: the Upcoming label comes and goes by date; a missing date leaves no gap; the editor's date picker. */
+[data-event-badge][hidden] { display: none !important; }
+.event-meta .is-empty { display: none; }
+html.bit-editing .event-meta .is-empty { display: inline-flex; }
+.bit-date-input { font: inherit; color: var(--text); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-width: 11rem; }
+.bit-date-input:focus { outline: 2px solid var(--terracotta); outline-offset: 1px; }

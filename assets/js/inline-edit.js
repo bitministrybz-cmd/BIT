@@ -69,6 +69,10 @@
 	}
 
 	function textOf(f) {
+		if (f.el.hasAttribute && f.el.hasAttribute('data-cms-date')) { // an event date: the calendar's value (YYYY-MM-DD)
+			var di = f.el.querySelector('input.bit-date-input');
+			return di ? di.value : (f.el.getAttribute('data-iso') || '');
+		}
 		// textContent, not innerText: innerText would save the CAPITALS that the design only shows on screen.
 		var t = f.el.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
 		if (f.filter === 'quote') t = t.replace(/^["\u201c]+|["\u201d]+$/g, '').trim();
@@ -234,6 +238,7 @@
 		editing = true;
 		document.documentElement.classList.add('bit-editing');
 		fields.forEach(function (f) {
+			if (f.el.hasAttribute('data-cms-date')) { dateFieldStart(f); return; }
 			f.original = textOf(f);
 			f.html = f.el.innerHTML;
 			f.el.classList.add('bit-edit-field');
@@ -268,6 +273,7 @@
 		pdfStop();
 		logoStop();
 		document.documentElement.classList.remove('bit-editing');
+		fields.forEach(function (f) { if (f.el.hasAttribute('data-cms-date')) dateFieldStop(f); });
 		fields.forEach(function (f) {
 			f.el.removeAttribute('contenteditable');
 			f.el.classList.remove('bit-edit-field', 'bit-edit-changed');
@@ -767,6 +773,16 @@
 			var key = relKey(f.getAttribute('data-cms'));
 			f.removeAttribute('data-cms');
 			f.setAttribute('data-cms-pending', key);
+			if (f.hasAttribute('data-cms-date')) { // an event date on a new card: pick it on the calendar
+				var di = makeDateInput('');
+				f.textContent = '';
+				f.appendChild(di);
+				f.classList.add('bit-edit-field');
+				if (f.parentElement) f.parentElement.classList.remove('is-empty');
+				draft[key] = '';
+				di.addEventListener('input', function () { draft[key] = di.value; clone.setAttribute('data-event-date', di.value); refreshBadges(); markChanged(); });
+				return;
+			}
 			// Keep the template's own starting text (e.g. "TBD", "New event") instead of blanking it:
 			// it becomes the saved value if the editor leaves the field untouched.
 			f.classList.add('bit-edit-field');
@@ -969,6 +985,47 @@
 	function richChanged() { return richFields.filter(function (rf) { return richSource(rf.el) !== rf.original; }); }
 	function richChangeCount() { return richChanged().length; }
 	function richSets() { return richChanged().map(function (rf) { return { path: rf.path, value: richSource(rf.el) }; }); }
+
+	/* ---------- Event dates ----------
+	   data-cms-date on the span that shows an event's date. In edit mode it becomes a real calendar picker
+	   (<input type="date">); the value saved is YYYY-MM-DD, and the card's Upcoming label follows the date live. */
+	function refreshBadges() { if (window.bitEventBadges) window.bitEventBadges(); }
+	function makeDateInput(iso) {
+		var di = document.createElement('input');
+		di.type = 'date';
+		di.className = 'bit-date-input';
+		di.value = iso || '';
+		di.setAttribute('aria-label', 'Event date');
+		return di;
+	}
+	function dateFieldStart(f) {
+		var card = f.el.closest('.event-card');
+		f.original = f.el.getAttribute('data-iso') || '';
+		f.html = f.el.innerHTML;
+		f.cardIso = card ? card.getAttribute('data-event-date') || '' : '';
+		var di = makeDateInput(f.original);
+		f.el.textContent = '';
+		f.el.appendChild(di);
+		f.el.classList.add('bit-edit-field');
+		if (f.el.parentElement) f.el.parentElement.classList.remove('is-empty');
+		di.addEventListener('input', function () {
+			if (card) card.setAttribute('data-event-date', di.value);
+			refreshBadges();
+			markChanged();
+		});
+	}
+	function dateFieldStop(f) {
+		var D = window.BIT_DATE, di = f.el.querySelector('input.bit-date-input'), card = f.el.closest('.event-card');
+		if (di) { // keep what was picked (a saved or pending value) as the shown date
+			f.el.setAttribute('data-iso', di.value);
+			f.el.textContent = di.value && D ? D.format(di.value) : '';
+			if (card) card.setAttribute('data-event-date', di.value);
+			if (f.el.parentElement) f.el.parentElement.classList.toggle('is-empty', !di.value);
+		} else if (card && f.cardIso !== undefined) { // cancelled: the original text is back, so is the original label state
+			card.setAttribute('data-event-date', f.cardIso);
+		}
+		refreshBadges();
+	}
 
 	/* ---------- In-page PDF upload ----------
 	   data-cms-pdf="json.filePath" on a link. Opens a PDF-only file picker, uploads the raw bytes
