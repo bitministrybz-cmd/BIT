@@ -567,7 +567,7 @@
 			var gal = { el: g, arr: g.getAttribute('data-cms-list'), key: g.getAttribute('data-cms-key') || 'image', items: [] };
 			var figs = Array.prototype.filter.call(g.children, function (c) { return c.classList.contains('gallery-item'); });
 			figs.forEach(function (fig, i) { fig.__bit = { orig: i }; gal.items.push(fig.__bit); galleryTools(gal, fig); });
-			var add = addUi(el('button', 'bit-gallery-add', '+ Add a photo'));
+			var add = addUi(el('button', 'bit-gallery-add', '+ Add photos (pick one or many)'));
 			add.type = 'button';
 			add.addEventListener('click', function () { addToGallery(gal); });
 			g.appendChild(add);
@@ -655,23 +655,59 @@
 		markChanged();
 	}
 
+	/* Several photos at once: the file picker allows selecting many (Ctrl/Shift-click, or Ctrl+A in the folder).
+	   Each one is shrunk in the browser (1600 px, JPEG) before it is kept, so the repository stays small. */
+	function pickMany(title) {
+		return new Promise(function (resolve) {
+			var input = document.createElement('input');
+			input.type = 'file';
+			input.accept = 'image/*';
+			input.multiple = true;
+			input.addEventListener('change', function () {
+				var files = Array.prototype.slice.call(input.files || []);
+				if (!files.length) { resolve([]); return; }
+				var box = el('div', 'bit-photo-dialog');
+				var card = el('div', 'bit-photo-card');
+				card.appendChild(el('h2', '', title));
+				var status = el('p', 'bit-photo-note', 'Getting ' + files.length + (files.length === 1 ? ' photo' : ' photos') + ' ready…');
+				card.appendChild(status);
+				box.appendChild(card);
+				document.body.appendChild(box);
+				var done = [], skipped = [];
+				files.reduce(function (chain, file, i) {
+					return chain.then(function () {
+						status.textContent = 'Shrinking photo ' + (i + 1) + ' of ' + files.length + '…';
+						return shrinkPhoto(file).then(function (blob) {
+							done.push({ blob: blob, url: URL.createObjectURL(blob), alt: '' });
+						}, function () { skipped.push(file.name); });
+					});
+				}, Promise.resolve()).then(function () {
+					box.remove();
+					if (skipped.length) alert('These files could not be used (use JPG or PNG photos): ' + skipped.join(', '));
+					resolve(done);
+				});
+			});
+			input.click();
+		});
+	}
+
 	function addToGallery(gal) {
 		if (locked()) { applyLock(); return; }
-		var sample = gal.arr + '[0].' + gal.key;
-		var altWanted = !!altPathFor(sample);
-		pickPhoto('Add a photo to this gallery', altWanted, '').then(function (r) {
-			if (!r) return;
-			var fig = el('figure', 'gallery-item bit-photo-new');
-			var a = el('a');
-			a.style.setProperty('--photo', 'url("' + r.url + '")');
-			var im = document.createElement('img');
-			im.src = r.url;
-			im.alt = r.alt || '';
-			a.appendChild(im);
-			fig.appendChild(a);
-			fig.__bit = { add: r };
-			gal.el.insertBefore(fig, gal.el.querySelector('.bit-gallery-add'));
-			galleryTools(gal, fig);
+		pickMany('Adding photos to this gallery').then(function (list) {
+			if (!list.length) return;
+			list.forEach(function (r) {
+				var fig = el('figure', 'gallery-item bit-photo-new');
+				var a = el('a');
+				a.style.setProperty('--photo', 'url("' + r.url + '")');
+				var im = document.createElement('img');
+				im.src = r.url;
+				im.alt = '';
+				a.appendChild(im);
+				fig.appendChild(a);
+				fig.__bit = { add: r };
+				gal.el.insertBefore(fig, gal.el.querySelector('.bit-gallery-add'));
+				galleryTools(gal, fig);
+			});
 			gal.items = figsOf(gal).map(function (f) { return f.__bit; });
 			gal.changed = true;
 			markChanged();
