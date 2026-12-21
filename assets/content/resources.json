@@ -96,9 +96,9 @@
     "intro": "Counselors, trainers and mentors visit the house to work with our residents. We are grateful for every one of them.",
     "people": [
       {
-        "name": "[Placeholder: name]",
-        "focus": "[Placeholder: e.g. Counseling]",
-        "text": "[Placeholder: one or two sentences about what this person offers the residents.]"
+        "name": "Mr. Wayne Moody",
+        "focus": "Minister of Transformation",
+        "text": "Mr. Moody is a life coach that provides training sessions with the residents."
       }
     ],
     "buttonLabel": "Offer your skills",
