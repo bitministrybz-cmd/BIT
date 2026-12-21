@@ -5,7 +5,7 @@
   },
   "hero": {
     "label": "With gratitude",
-    "heading": "Our Partners & Supporters",
+    "heading": "Our Partners & Supporters TEST",
     "text": "Believe in Them exists because others believed first. Thank you to every ministry, church and friend who stands with our residents."
   },
   "intro": {
@@ -20,7 +20,15 @@
       "heading": "Walking alongside us",
       "intro": "",
       "partners": [
-        { "name": "The Belize Project", "note": "Hope Gala", "text": "The Belize Project finds people in Belize who are making a difference and walks alongside them with prayer, resources, mentoring, training and encouragement. Its Hope Gala supports rehabilitation, recovery and community restoration across Belize, and its website features Believe in Them and the support it has given.", "logo": "", "logoAlt": "", "url": "https://hopegala.bz", "linkLabel": "Visit hopegala.bz" }
+        {
+          "name": "The Belize Project",
+          "note": "Hope Gala",
+          "text": "The Belize Project finds people in Belize who are making a difference and walks alongside them with prayer, resources, mentoring, training and encouragement. Its Hope Gala supports rehabilitation, recovery and community restoration across Belize, and its website features Believe in Them and the support it has given.",
+          "logo": "",
+          "logoAlt": "",
+          "url": "https://hopegala.bz",
+          "linkLabel": "Visit hopegala.bz"
+        }
       ]
     },
     {
@@ -29,8 +37,24 @@
       "heading": "Churches that stand with us",
       "intro": "",
       "partners": [
-        { "name": "EMMC Church", "note": "Evangelical Mennonite Mission Conference", "text": "EMMC lists our ministry on its donation page, so supporters can give online to Belize: Halfway House Ministry. [Placeholder: add anything else EMMC has done for the ministry.]", "logo": "", "logoAlt": "", "url": "https://www.emmc.ca/donate", "linkLabel": "Visit EMMC" },
-        { "name": "Edenthal Church", "note": "", "text": "[Placeholder: a sentence on how Edenthal Church supports Believe in Them.]", "logo": "", "logoAlt": "", "url": "", "linkLabel": "" }
+        {
+          "name": "EMMC Church",
+          "note": "Evangelical Mennonite Mission Conference",
+          "text": "EMMC lists our ministry on its donation page, so supporters can give online to Belize: Halfway House Ministry. [Placeholder: add anything else EMMC has done for the ministry.]",
+          "logo": "",
+          "logoAlt": "",
+          "url": "https://www.emmc.ca/donate",
+          "linkLabel": "Visit EMMC"
+        },
+        {
+          "name": "Edenthal Church",
+          "note": "",
+          "text": "[Placeholder: a sentence on how Edenthal Church supports Believe in Them.]",
+          "logo": "",
+          "logoAlt": "",
+          "url": "",
+          "linkLabel": ""
+        }
       ]
     }
   ],
