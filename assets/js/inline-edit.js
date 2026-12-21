@@ -187,6 +187,7 @@
 	function markChanged() {
 		fields.forEach(function (f) { f.el.classList.toggle('bit-edit-changed', textOf(f) !== f.original); });
 		var n = changed().length;
+		if (locked()) { applyLock(); return; }
 		say(n ? n + (n === 1 ? ' change' : ' changes') + ' not saved yet.' : 'Click any outlined text and type to change it.');
 	}
 
@@ -233,6 +234,7 @@
 		if (!bar) buildBar();
 		bar.hidden = false;
 		markChanged();
+		watchBusy();
 		var btn = document.querySelector('.cms-edit-button');
 		if (btn) btn.hidden = true;
 	}
@@ -257,6 +259,7 @@
 	}
 
 	function onSave() {
+		if (locked()) { applyLock(); return; }
 		var list = changed();
 		if (!list.length) { stop(); return; }
 		var empty = list.filter(function (f) { return !textOf(f); });
@@ -281,7 +284,7 @@
 			if (e.status === 401) say('Your login has expired. Open the full editor, log in again, then come back and save.', 'error');
 			else if (e.status === 403 || e.status === 404) say('Your GitHub account is not allowed to change this website. Ask the site administrator to add you.', 'error');
 			else say('Not saved: ' + e.message + '. Check your internet connection and press Save again.', 'error');
-		}).then(function () { saveBtn.disabled = false; });
+		}).then(function () { saveBtn.disabled = locked(); });
 	}
 
 	function getPath(obj, p) {
@@ -309,6 +312,9 @@
 		close.addEventListener('click', function () { clearTimeout(liveTimer); box.remove(); });
 		var started = Date.now();
 		var url = (window.BIT_SITE_ROOT || '/') + file;
+		ownPending = true;
+		applyLock();
+		text.textContent = firstWords + ' Going live on the website… Please wait until this says Live now before making another change.';
 		(function check() {
 			fetch(url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
 				.catch(function () { return null; })
@@ -318,18 +324,69 @@
 					if (live && isLive(live)) {
 						box.className = 'bit-live is-live';
 						text.textContent = 'Live now. Everyone can see your change (took ' + secs + ' seconds).';
+						ownPending = false;
+						applyLock();
 						liveTimer = setTimeout(function () { box.remove(); }, 15000);
 						return;
 					}
 					if (secs > 360) {
 						box.className = 'bit-live is-slow';
 						text.textContent = 'Your change is saved. The website is taking longer than usual to publish it, but it will appear on its own. You do not need to save again.';
+						ownPending = false;
+						applyLock();
 						return;
 					}
-					if (secs > 120) text.textContent = firstWords + ' Still publishing (other changes may be ahead in line)…';
+					if (secs > 120) text.textContent = firstWords + ' Still going live (other changes may be ahead in line). Please wait…';
 					liveTimer = setTimeout(check, 5000);
 				});
 		})();
+	}
+
+	/* ---------- One change at a time ----------
+	   While a change is still going live (this editor's own, or anyone else's), Save and Restore are
+	   paused with a friendly note, so changes don't pile up. Visitors and reading are not affected. */
+	var ownPending = false;   // this editor saved and the live site doesn't show it yet
+	var othersBusy = false;   // the website is still publishing an update (from anyone)
+	var busyTimer = null;
+	var RUNS = 'https://api.github.com/repos/' + REPO + '/actions/runs?per_page=5&status=';
+
+	function locked() { return ownPending || othersBusy; }
+
+	function applyLock() {
+		var lock = locked();
+		if (bar) {
+			var save = bar.querySelector('.bit-edit-save');
+			if (save) { save.disabled = lock; save.textContent = lock ? 'Please wait…' : 'Save changes'; }
+			if (lock) {
+				say(ownPending
+					? 'Your last change is still going live. Please wait until it says Live now before saving again.'
+					: 'Another update is still going live. You can keep reading and typing, but please wait until it finishes before saving.', 'wait');
+			} else if (editing) {
+				var n = changed().length;
+				say(n ? n + (n === 1 ? ' change' : ' changes') + ' not saved yet. You can save now.' : 'Click any outlined text and type to change it.');
+			}
+		}
+		document.querySelectorAll('.bit-history-restore').forEach(function (b) { if (b.textContent === 'Restore') b.disabled = lock; });
+		if (panel) {
+			var note = panel.querySelector('.bit-history-wait');
+			if (lock && !note) {
+				note = el('p', 'bit-history-wait', 'An update is still going live. Restore will be available again when it finishes.');
+				panel.querySelector('.bit-history-intro').after(note);
+			} else if (!lock && note) note.remove();
+		}
+	}
+
+	/* Asks every 5 seconds, while the editing bar or History is open, whether the website is still
+	   publishing an update (one that is running or waiting its turn). */
+	function watchBusy() {
+		clearTimeout(busyTimer);
+		if (!editing && !panel) { othersBusy = false; return; }
+		Promise.all([api(RUNS + 'in_progress'), api(RUNS + 'queued')]).then(function (r) {
+			othersBusy = (r[0].total_count || 0) + (r[1].total_count || 0) > 0;
+		}).catch(function () { othersBusy = false; }).then(function () {
+			applyLock();
+			busyTimer = setTimeout(watchBusy, 5000);
+		});
 	}
 
 	function showToast(text) {
@@ -396,6 +453,7 @@
 		panel.appendChild(card);
 		panel.addEventListener('click', function (e) { if (e.target === panel) closeHistory(); });
 		document.body.appendChild(panel);
+		watchBusy();
 
 		api(COMMITS + '?sha=' + BRANCH + '&per_page=30&path=' + encodeURIComponent(file)).then(function (commits) {
 			status.remove();
@@ -418,6 +476,7 @@
 					restore.type = 'button';
 					restore.addEventListener('click', function () { restoreVersion(file, c, restore); });
 					btns.appendChild(restore);
+					if (locked()) restore.disabled = true;
 				}
 				top.appendChild(btns);
 				li.appendChild(top);
@@ -452,6 +511,7 @@
 	}
 
 	function restoreVersion(file, c, btn) {
+		if (locked()) { applyLock(); return; }
 		var label = when(c.commit.author.date);
 		if (editing && changed().length && !confirm('You have changes on this page that are not saved. Restoring will throw them away. Continue?')) return;
 		if (!confirm('Put this page back the way it was on ' + label + '?\n\nThe current version stays in History, so you can undo this.')) return;

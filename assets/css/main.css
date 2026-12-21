@@ -1146,3 +1146,9 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 @keyframes bit-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .bit-live-dot { animation: none; } }
 @media print { .bit-live { display: none; } }
+.bit-edit-msg.is-wait { color: #ffe3a3; font-weight: 700; }
+.bit-edit-msg.is-wait::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #f2c14e; animation: bit-pulse 1.2s ease-in-out infinite; }
+.bit-history-wait { background: #fff4d6; border: 1px solid #f2c14e; border-radius: 10px; padding: 10px 12px; font-weight: 700; color: #6b5310; }
+.bit-history-btns button:disabled { opacity: .45; cursor: not-allowed; }
+.bit-editing .bit-live { bottom: 96px; }
+@media (max-width: 760px) { .bit-editing .bit-live { bottom: 150px; } }
