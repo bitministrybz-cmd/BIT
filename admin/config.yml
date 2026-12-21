@@ -194,7 +194,7 @@ collections:
                     min: 2
                     hint: "Two or more photos. JPG about 1000 px on the long side, under 300 KB."
                     fields:
-                      - { label: "Photo", name: "image", widget: "image", hint: "JPG about 1000 px on the long side, under 300 KB. Photos are cropped to fit their frame, so keep the subject in the middle." }
+                      - { label: "Photo", name: "image", widget: "image", hint: "JPG about 1000 px on the long side, under 300 KB. Photos always show whole (never cropped). You can also change the slideshow right on the homepage: Edit this page, then Edit slideshow." }
                       - { label: "Photo Description", name: "alt", widget: "string", hint: "Describe the photo for people using screen readers." }
               - label: "Board Scene"
                 name: "board"

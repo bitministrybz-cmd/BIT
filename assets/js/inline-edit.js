@@ -10,7 +10,9 @@
    - "Save changes" writes the new words into that JSON file on GitHub, using the same
      GitHub login as /admin (kept by the editor in this browser). The normal publish
      then rebuilds the site, so the live page shows the change in 1 to 2 minutes.
-   - Photos, lists (adding or removing items), links and settings stay in the full editor (/admin). */
+   - Photos can be changed, and gallery photos added, removed and moved, right on the page.
+   - The homepage story film has its own slideshow editor (Edit slideshow).
+   - Links, settings and other lists stay in the full editor (/admin). */
 (function () {
 	'use strict';
 
@@ -51,6 +53,8 @@
 			if (!n) return;
 			// Choices in a drop-down cannot be typed over on the page; those stay in the full editor.
 			if (o.node.parentNode.closest && o.node.parentNode.closest('select, option, textarea, script, style, title')) return;
+			// The homepage story film has its own editor (Edit slideshow), so its words are not typed over on the page.
+			if (o.node.parentNode.closest && o.node.parentNode.closest('[data-hero-film]')) return;
 			var span = document.createElement('span');
 			span.className = 'bit-edit-slot';
 			span.setAttribute('data-cms-slot', o.path);
@@ -223,7 +227,7 @@
 		if (needReload) { location.reload(); return; }
 		if (!loginToken()) { location.href = (window.BIT_SITE_ROOT || '/') + 'admin/'; return; }
 		collect();
-		if (!fields.length) { alert('This page has no text that can be edited here. Use the full editor instead.'); return; }
+		if (!fields.length && !document.querySelector('[data-hero-film]')) { alert('This page has no text that can be edited here. Use the full editor instead.'); return; }
 		editing = true;
 		document.documentElement.classList.add('bit-editing');
 		fields.forEach(function (f) {
@@ -240,6 +244,7 @@
 		var file = meta('cms-data');
 		if (file) api(API + file + '?ref=' + BRANCH).then(function (got) { window.__bitData = JSON.parse(fromBase64(got.content)); }).catch(function () {});
 		photosStart();
+		filmStart();
 		markChanged();
 		watchBusy();
 		var btn = document.querySelector('.cms-edit-button');
@@ -496,7 +501,7 @@
 		});
 		// 2) Every other photo: change it
 		document.querySelectorAll('img[data-cms-img]').forEach(function (img) {
-			if (img.closest('.gallery[data-cms-list]')) return;
+			if (img.closest('.gallery[data-cms-list]') || img.closest('[data-hero-film]')) return;
 			var path = img.getAttribute('data-cms-img');
 			var host = img.closest('figure, .program-photo, .pa-hero, .pa-trio-item, .stage-photo, .story-photo, .vision-photo, .board-photo, .founders-frame, .book-cover-link') || img.parentElement;
 			changeButton(host, 'Change photo', function () { changePhoto(img, path); });
@@ -721,6 +726,7 @@
 			}
 		}
 		document.querySelectorAll('.bit-history-restore').forEach(function (b) { if (b.textContent === 'Restore') b.disabled = lock; });
+		if (filmUi) filmLock();
 		if (panel) {
 			var note = panel.querySelector('.bit-history-wait');
 			if (lock && !note) {
@@ -900,8 +906,588 @@
 
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeHistory(); });
 
+	/* ---------- Slideshow editor (the story film at the top of the homepage) ----------
+	   In edit mode the film gets an "Edit slideshow" button. It opens a window like a slide program:
+	   the slides down the left (click one, drag or use ▲ ▼ to move it, ✕ to delete, + Add slide),
+	   and the chosen slide big on the right, drawn exactly like the film draws it. Its words can be
+	   typed right on the slide or in the boxes under it; its photos can be changed, added, removed
+	   and moved. Save writes the whole slide list (film.scenes in home.json) in ONE save, with any
+	   new photos, so History can undo it. The film's own code is not changed: it plays the new
+	   list after the website publishes it. */
+	var filmUi = null;     // the open window, or null
+	var film = null;       // { scenes, board, sel, dirty, ratios }
+	var FILM_WORDS = [['label', 'Small line', 'Small capital letters above the heading, e.g. Building', false],
+		['heading', 'Heading', 'A few words, e.g. Block by block', false],
+		['text', 'Text', 'One short sentence', true],
+		['verse', 'Bible verse (optional)', 'Shown in italics under the text', true],
+		['verseRef', 'Verse reference', 'e.g. Isaiah 61:11 (NKJV)', false]];
+	var MAX_FILM_PHOTOS = 10;
+
+	function filmStart() {
+		var box = document.querySelector('[data-hero-film]');
+		if (!box || !meta('cms-data')) return;
+		var b = addUi(el('button', 'bit-film-open', 'Edit slideshow'));
+		b.type = 'button';
+		b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openFilm(); });
+		box.appendChild(b);
+	}
+
+	function clone(o) { return JSON.parse(JSON.stringify(o === undefined ? null : o)); }
+
+	// width / height of every photo the film already shows, so the preview lays them out like the film
+	function knownRatios() {
+		var r = {};
+		document.querySelectorAll('[data-hero-film] .film-card').forEach(function (c) {
+			var im = c.querySelector('img');
+			var src = im && (im.getAttribute('data-src') || im.getAttribute('src')) || '';
+			if (src) r[src.replace(/^(\.\.\/|\.\/|\/)+/, '')] = +c.getAttribute('data-ar') || 0;
+		});
+		return r;
+	}
+	function photoSrc(p) { return p.url || ((window.BIT_SITE_ROOT || '/') + String(p.image || '').replace(/^\/+/, '')); }
+	function ratioOf(p) { return p.ar || film.ratios[String(p.image || '').replace(/^\/+/, '')] || 1.3333; }
+
+	function openFilm() {
+		if (filmUi) return;
+		var file = meta('cms-data');
+		var wait = el('div', 'bit-photo-dialog');
+		var card = el('div', 'bit-photo-card');
+		card.appendChild(el('p', 'bit-photo-note', 'Opening the slideshow…'));
+		wait.appendChild(card);
+		document.body.appendChild(wait);
+		api(API + file + '?ref=' + BRANCH).then(function (got) {
+			var data = JSON.parse(fromBase64(got.content));
+			var f = data.film || {};
+			if (!Array.isArray(f.scenes)) throw new Error('the slideshow was not found in ' + file);
+			film = {
+				sel: 0, dirty: false, ratios: knownRatios(),
+				scenes: f.scenes.map(function (sc) {
+					return { orig: sc, words: wordsOf(sc), big: !!sc.big, frame: sc.frame === 'border' ? 'border' : 'soft',
+						photos: (sc.photos || []).filter(function (p) { return p && p.image; }).map(function (p) { return { orig: p, image: p.image, alt: p.alt || '' }; }) };
+				}),
+				board: f.board ? { orig: f.board, words: wordsOf(f.board), show: f.board.show !== false } : null
+			};
+			wait.remove();
+			buildFilmWindow();
+		}).catch(function (e) {
+			card.textContent = '';
+			card.appendChild(el('p', 'bit-photo-note', e.status === 401 ? 'Your login has expired. Open the full editor, log in again, then come back.' : 'Sorry, the slideshow could not be opened (' + e.message + '). Check your internet connection and try again.'));
+			var ok = el('button', 'bit-photo-cancel', 'Close');
+			ok.type = 'button';
+			ok.addEventListener('click', function () { wait.remove(); });
+			card.appendChild(ok);
+		});
+	}
+
+	function wordsOf(o) {
+		var w = {};
+		FILM_WORDS.forEach(function (k) { w[k[0]] = typeof o[k[0]] === 'string' ? o[k[0]] : ''; });
+		return w;
+	}
+
+	function filmChanged() {
+		film.dirty = true;
+		filmSay('', '');
+		drawStrip();
+	}
+
+	function buildFilmWindow() {
+		filmUi = el('div', 'bit-film-modal');
+		filmUi.setAttribute('role', 'dialog');
+		filmUi.setAttribute('aria-modal', 'true');
+		filmUi.setAttribute('aria-label', 'Edit the slideshow');
+		var win = el('div', 'bit-film-win');
+		var head = el('div', 'bit-film-head');
+		var h = el('div');
+		h.appendChild(el('h2', '', 'Edit the slideshow'));
+		h.appendChild(el('p', '', 'Click a slide to change it. Type right on the slide, or in the boxes under it.'));
+		head.appendChild(h);
+		var x = el('button', 'bit-film-x', '×');
+		x.type = 'button';
+		x.setAttribute('aria-label', 'Close without saving');
+		x.addEventListener('click', closeFilm);
+		head.appendChild(x);
+		win.appendChild(head);
+
+		var body = el('div', 'bit-film-body');
+		var side = el('div', 'bit-film-side');
+		var strip = el('ol', 'bit-film-strip');
+		side.appendChild(strip);
+		var add = el('button', 'bit-film-add', '+ Add slide');
+		add.type = 'button';
+		add.addEventListener('click', addSlide);
+		side.appendChild(add);
+		body.appendChild(side);
+		var main = el('div', 'bit-film-main');
+		body.appendChild(main);
+		win.appendChild(body);
+
+		var foot = el('div', 'bit-film-foot');
+		foot.appendChild(el('p', 'bit-film-msg'));
+		var cancel = el('button', 'bit-film-cancel', 'Cancel');
+		var save = el('button', 'bit-film-save', 'Save slideshow');
+		cancel.type = save.type = 'button';
+		cancel.addEventListener('click', closeFilm);
+		save.addEventListener('click', saveFilm);
+		var btns = el('div', 'bit-film-btns');
+		btns.appendChild(cancel);
+		btns.appendChild(save);
+		foot.appendChild(btns);
+		win.appendChild(foot);
+		filmUi.appendChild(win);
+		document.body.appendChild(filmUi);
+		document.documentElement.classList.add('bit-film-open-page');
+		drawStrip();
+		drawSlide();
+		filmLock();
+		var first = strip.querySelector('button');
+		if (first) first.focus();
+	}
+
+	function filmSay(text, kind) {
+		if (!filmUi) return;
+		var m = filmUi.querySelector('.bit-film-msg');
+		if (!text && !kind) {
+			if (locked()) { text = ownPending ? 'Your last change is still going live. You can keep working; Save will be ready when it says Live now.' : 'Another update is still going live. You can keep working; Save will be ready when it finishes.'; kind = 'wait'; }
+			else text = film.dirty ? 'Changes not saved yet.' : 'No changes yet.';
+		}
+		m.textContent = text;
+		m.className = 'bit-film-msg' + (kind ? ' is-' + kind : '');
+	}
+
+	function filmLock() {
+		if (!filmUi) return;
+		var save = filmUi.querySelector('.bit-film-save');
+		if (save.getAttribute('data-busy')) return;
+		save.disabled = locked();
+		save.textContent = locked() ? 'Please wait…' : 'Save slideshow';
+		var m = filmUi.querySelector('.bit-film-msg');
+		if (!m.classList.contains('is-error')) filmSay('', '');
+	}
+
+	function closeFilm() {
+		if (!filmUi) return;
+		if (filmUi.querySelector('.bit-film-save').getAttribute('data-busy')) return;
+		if (film.dirty && !confirm('Close the slideshow editor and throw away your slideshow changes?')) return;
+		forgetFilm();
+	}
+	function forgetFilm() {
+		if (film) film.scenes.forEach(function (sc) { sc.photos.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); }); });
+		if (filmUi) filmUi.remove();
+		filmUi = null;
+		film = null;
+		document.documentElement.classList.remove('bit-film-open-page');
+	}
+
+	/* The list of slides down the left */
+	var dragFrom = null;
+	function drawStrip() {
+		var strip = filmUi.querySelector('.bit-film-strip');
+		strip.textContent = '';
+		var count = film.scenes.length;
+		film.scenes.forEach(function (sc, i) {
+			var li = el('li', 'bit-film-thumb' + (film.sel === i ? ' is-sel' : ''));
+			li.draggable = true;
+			var pick = el('button', 'bit-film-pick');
+			pick.type = 'button';
+			pick.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + (sc.words.heading || 'no heading yet'));
+			if (film.sel === i) pick.setAttribute('aria-current', 'true');
+			pick.appendChild(el('span', 'bit-film-num', String(i + 1)));
+			var pic = el('span', 'bit-film-pic');
+			if (sc.photos[0]) { var im = document.createElement('img'); im.src = photoSrc(sc.photos[0]); im.alt = ''; pic.appendChild(im); }
+			pick.appendChild(pic);
+			var t = el('span', 'bit-film-name', sc.words.heading || 'New slide');
+			pick.appendChild(t);
+			var n = sc.photos.length;
+			pick.appendChild(el('span', 'bit-film-count' + (n < 2 ? ' is-short' : ''), n + (n === 1 ? ' photo' : ' photos')));
+			pick.addEventListener('click', function () { film.sel = i; drawStrip(); drawSlide(); });
+			li.appendChild(pick);
+			var tools = el('span', 'bit-film-tools');
+			[['▲', 'Move slide ' + (i + 1) + ' up', -1, i === 0], ['▼', 'Move slide ' + (i + 1) + ' down', 1, i === count - 1], ['✕', 'Delete slide ' + (i + 1), 0, count < 2]].forEach(function (b) {
+				var btn = el('button', '', b[0]);
+				btn.type = 'button';
+				btn.title = b[1];
+				btn.setAttribute('aria-label', b[1]);
+				btn.disabled = b[3];
+				btn.addEventListener('click', function (e) {
+					e.stopPropagation();
+					if (b[2]) moveSlide(i, i + b[2]); else deleteSlide(i);
+				});
+				tools.appendChild(btn);
+			});
+			li.appendChild(tools);
+			li.addEventListener('dragstart', function (e) { dragFrom = i; li.classList.add('is-drag'); try { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* old browsers */ } });
+			li.addEventListener('dragend', function () { dragFrom = null; li.classList.remove('is-drag'); });
+			li.addEventListener('dragover', function (e) { if (dragFrom !== null) { e.preventDefault(); li.classList.add('is-over'); } });
+			li.addEventListener('dragleave', function () { li.classList.remove('is-over'); });
+			li.addEventListener('drop', function (e) { e.preventDefault(); li.classList.remove('is-over'); if (dragFrom !== null && dragFrom !== i) moveSlide(dragFrom, i); dragFrom = null; });
+			strip.appendChild(li);
+		});
+		if (film.board) {
+			var li = el('li', 'bit-film-thumb is-fixed' + (film.sel === 'board' ? ' is-sel' : ''));
+			var pick = el('button', 'bit-film-pick');
+			pick.type = 'button';
+			pick.setAttribute('aria-label', 'Last slide: the board');
+			pick.appendChild(el('span', 'bit-film-num', '★'));
+			var bp = el('span', 'bit-film-pic');
+			var bimg = document.querySelector('[data-hero-film] .film-founders-frame img');
+			if (bimg) { var bi = document.createElement('img'); bi.src = bimg.getAttribute('src') || bimg.getAttribute('data-src'); bi.alt = ''; bp.appendChild(bi); }
+			pick.appendChild(bp);
+			pick.appendChild(el('span', 'bit-film-name', 'Last slide: our board'));
+			pick.appendChild(el('span', 'bit-film-count', film.board.show ? 'Always last' : 'Hidden'));
+			pick.addEventListener('click', function () { film.sel = 'board'; drawStrip(); drawSlide(); });
+			li.appendChild(pick);
+			strip.appendChild(li);
+		}
+	}
+
+	function moveSlide(from, to) {
+		if (to < 0 || to >= film.scenes.length || from === to) return;
+		var sc = film.scenes.splice(from, 1)[0];
+		film.scenes.splice(to, 0, sc);
+		film.sel = to;
+		filmChanged();
+		drawSlide();
+	}
+
+	function deleteSlide(i) {
+		if (film.scenes.length < 2) return;
+		if (!confirm('Delete slide ' + (i + 1) + (film.scenes[i].words.heading ? ' ("' + film.scenes[i].words.heading + '")' : '') + '? (After saving, you can bring it back from History.)')) return;
+		film.scenes.splice(i, 1);
+		if (typeof film.sel === 'number') film.sel = Math.min(film.sel > i ? film.sel - 1 : film.sel, film.scenes.length - 1);
+		filmChanged();
+		drawSlide();
+	}
+
+	function addSlide() {
+		var at = typeof film.sel === 'number' ? film.sel + 1 : film.scenes.length;
+		film.scenes.splice(at, 0, { orig: null, words: { label: '', heading: '', text: '', verse: '', verseRef: '' }, big: false, frame: 'soft', photos: [] });
+		film.sel = at;
+		filmChanged();
+		drawSlide();
+		var h = filmUi.querySelector('.bit-film-fields [data-key="heading"]');
+		if (h) h.focus();
+	}
+
+	/* One slide, drawn with the film's own classes so it looks exactly like the film */
+	function slideClass(i) {
+		var sc = film.scenes[i], n = sc.photos.length, duo = 0;
+		for (var j = 0; j < i; j++) if (film.scenes[j].photos.length < 3) duo++;
+		var layout = n >= 4 ? 'film-grow' : n === 3 ? 'film-trio' : 'film-duo' + (duo % 2 ? ' flip' : '');
+		return 'film-slide ' + layout + (sc.big ? ' is-big' : '') + (sc.frame === 'border' ? ' frame-border' : '') + ' is-on text-in';
+	}
+
+	function storyBox(w) {
+		var story = el('div', 'film-story');
+		[['label', 'film-k'], ['heading', 'film-t'], ['text', 'film-b']].forEach(function (k) {
+			if (!w[k[0]]) return;
+			var s = el('span', k[1] + ' bit-film-type', w[k[0]]);
+			s.setAttribute('data-key', k[0]);
+			try { s.contentEditable = 'plaintext-only'; } catch (e) { s.contentEditable = 'true'; }
+			if (s.contentEditable !== 'plaintext-only') s.contentEditable = 'true';
+			s.spellcheck = true;
+			story.appendChild(s);
+		});
+		if (w.verse) {
+			var v = el('span', 'film-v', w.verse);
+			if (w.verseRef) v.appendChild(el('cite', '', w.verseRef));
+			story.appendChild(v);
+		}
+		return story;
+	}
+
+	function drawPreview() {
+		var stage = filmUi.querySelector('.bit-film-stage');
+		stage.textContent = '';
+		var live = document.querySelector('[data-hero-film]');
+		var ar = live && live.clientHeight ? live.clientWidth / live.clientHeight : 1.25;
+		stage.style.setProperty('--ar', Math.max(1.05, Math.min(1.8, ar)).toFixed(3));
+		var w = film.sel === 'board' ? film.board.words : film.scenes[film.sel].words;
+		var slide;
+		if (film.sel === 'board') {
+			var orig = live && live.querySelector('.film-board');
+			slide = orig ? orig.cloneNode(true) : el('div', 'film-slide film-board');
+			slide.className = 'film-slide film-board is-on text-in';
+			slide.removeAttribute('aria-hidden');
+			slide.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+			var old = slide.querySelector('.film-story');
+			var story = storyBox(w);
+			if (old) old.replaceWith(story); else slide.insertBefore(story, slide.firstChild);
+			if (!film.board.show) slide.classList.add('bit-film-hidden');
+		} else {
+			var sc = film.scenes[film.sel];
+			slide = el('div', slideClass(film.sel));
+			var photos = el('div', 'film-photos');
+			sc.photos.forEach(function (p, k) {
+				var c = el('div', 'film-card fc' + (k + 1));
+				c.setAttribute('data-ar', ratioOf(p));
+				var im = document.createElement('img');
+				im.src = photoSrc(p);
+				im.alt = p.alt || '';
+				im.addEventListener('load', function () {
+					if (p.ar || !im.naturalWidth) return;
+					p.ar = +(im.naturalWidth / im.naturalHeight).toFixed(4);
+					if (Math.abs(p.ar - +c.getAttribute('data-ar')) > 0.01) { c.setAttribute('data-ar', p.ar); layoutPreview(); }
+				});
+				c.appendChild(im);
+				photos.appendChild(c);
+			});
+			slide.appendChild(photos);
+			slide.appendChild(storyBox(w));
+			if (!sc.photos.length) slide.appendChild(el('p', 'bit-film-empty', 'Add at least 2 photos below.'));
+		}
+		var frame = el('div', 'hero-film bit-film-preview');
+		frame.appendChild(slide);
+		stage.appendChild(frame);
+		slide.querySelectorAll('.bit-film-type').forEach(function (s) {
+			s.addEventListener('input', function () {
+				var key = s.getAttribute('data-key');
+				w[key] = s.textContent.replace(/\s+/g, ' ').trim();
+				var box = filmUi.querySelector('.bit-film-fields [data-key="' + key + '"]');
+				if (box) box.value = w[key];
+				if (key === 'heading') { var nm = filmUi.querySelector('.bit-film-thumb.is-sel .bit-film-name'); if (nm) nm.textContent = w[key] || 'New slide'; }
+				film.dirty = true;
+				filmSay('', '');
+				layoutPreview();
+			});
+			s.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); s.blur(); } });
+			s.addEventListener('paste', function (e) {
+				e.preventDefault();
+				document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s+/g, ' '));
+			});
+		});
+		layoutPreview();
+	}
+	function layoutPreview() {
+		var f = filmUi && filmUi.querySelector('.bit-film-preview');
+		if (f && window.bitFilmLayout) window.bitFilmLayout(f);
+	}
+
+	function drawSlide() {
+		var main = filmUi.querySelector('.bit-film-main');
+		main.textContent = '';
+		var isBoard = film.sel === 'board';
+		var sc = isBoard ? film.board : film.scenes[film.sel];
+		main.appendChild(el('p', 'bit-film-where', isBoard ? 'Last slide: our board' : 'Slide ' + (film.sel + 1) + ' of ' + film.scenes.length));
+		main.appendChild(el('div', 'bit-film-stage'));
+
+		var fields = el('div', 'bit-film-fields');
+		FILM_WORDS.forEach(function (k) {
+			if (isBoard && (k[0] === 'verse' || k[0] === 'verseRef')) return;
+			var lab = el('label', 'bit-film-field' + (k[3] ? ' is-wide' : ''));
+			lab.appendChild(el('span', '', k[1] + (isBoard && k[0] !== 'label' ? ' (optional)' : '')));
+			var box = document.createElement(k[3] ? 'textarea' : 'input');
+			if (!k[3]) box.type = 'text';
+			else box.rows = 2;
+			box.value = sc.words[k[0]];
+			box.placeholder = k[2];
+			box.setAttribute('data-key', k[0]);
+			box.addEventListener('input', function () {
+				sc.words[k[0]] = box.value.replace(/\s+/g, ' ').trim();
+				if (k[0] === 'heading' && !isBoard) { var nm = filmUi.querySelector('.bit-film-thumb.is-sel .bit-film-name'); if (nm) nm.textContent = sc.words.heading || 'New slide'; }
+				film.dirty = true;
+				filmSay('', '');
+				drawPreview();
+			});
+			lab.appendChild(box);
+			fields.appendChild(lab);
+		});
+		main.appendChild(fields);
+
+		var opts = el('div', 'bit-film-opts');
+		if (isBoard) {
+			opts.appendChild(toggle('Show this slide at the end of the slideshow', sc.show, function (v) { sc.show = v; drawStrip(); }));
+			main.appendChild(opts);
+			main.appendChild(el('p', 'bit-film-note', 'The photo and the names on this slide come from the Our Board page. Change them there.'));
+		} else {
+			opts.appendChild(toggle('Bigger photos (the first photo shows largest)', sc.big, function (v) { sc.big = v; }));
+			opts.appendChild(toggle('White border around the photos', sc.frame === 'border', function (v) { sc.frame = v ? 'border' : 'soft'; }));
+			main.appendChild(opts);
+			main.appendChild(photoList(sc));
+		}
+		drawPreview();
+	}
+
+	function toggle(label, on, set) {
+		var lab = el('label', 'bit-film-toggle');
+		var box = document.createElement('input');
+		box.type = 'checkbox';
+		box.checked = !!on;
+		box.addEventListener('change', function () { set(box.checked); film.dirty = true; filmSay('', ''); drawPreview(); });
+		lab.appendChild(box);
+		lab.appendChild(el('span', '', label));
+		return lab;
+	}
+
+	function photoList(sc) {
+		var wrap = el('div', 'bit-film-photos');
+		var n = sc.photos.length;
+		wrap.appendChild(el('h3', '', 'Photos on this slide'));
+		wrap.appendChild(el('p', 'bit-film-note', n < 2 ? 'Each slide needs at least 2 photos.' :
+			'2 photos sit side by side, 3 sit in a row, 4 or more make a collage. Photos always show whole; nobody gets cut off.'));
+		var list = el('ul', 'bit-film-plist');
+		sc.photos.forEach(function (p, k) {
+			var li = el('li');
+			var pic = el('div', 'bit-film-ppic');
+			pic.style.setProperty('--photo', 'url("' + photoSrc(p) + '")');
+			var im = document.createElement('img');
+			im.src = photoSrc(p);
+			im.alt = '';
+			pic.appendChild(im);
+			if (p.blob) pic.appendChild(el('span', 'bit-film-new', 'New'));
+			li.appendChild(pic);
+			var tools = el('div', 'bit-film-ptools');
+			[['◀', 'Move this photo earlier', -1, k === 0], ['▶', 'Move this photo later', 1, k === n - 1], ['Change', 'Change this photo', 'c', false], ['✕', 'Remove this photo', 0, false]].forEach(function (b) {
+				var btn = el('button', b[2] === 'c' ? 'is-change' : '', b[0]);
+				btn.type = 'button';
+				btn.title = b[1];
+				btn.setAttribute('aria-label', b[1] + ' (photo ' + (k + 1) + ')');
+				btn.disabled = b[3];
+				btn.addEventListener('click', function () {
+					if (b[2] === 'c') return changeFilmPhoto(sc, k);
+					if (b[2] === 0) {
+						if (!confirm('Remove this photo from the slide?')) return;
+						var gone = sc.photos.splice(k, 1)[0];
+						if (gone.url) URL.revokeObjectURL(gone.url);
+					} else {
+						var j = k + b[2];
+						sc.photos.splice(j, 0, sc.photos.splice(k, 1)[0]);
+					}
+					filmChanged();
+					drawSlide();
+				});
+				tools.appendChild(btn);
+			});
+			li.appendChild(tools);
+			var alt = document.createElement('input');
+			alt.type = 'text';
+			alt.className = 'bit-film-alt';
+			alt.value = p.alt;
+			alt.placeholder = 'Describe the photo in a few words';
+			alt.setAttribute('aria-label', 'Description of photo ' + (k + 1));
+			alt.addEventListener('input', function () { p.alt = alt.value; film.dirty = true; filmSay('', ''); });
+			li.appendChild(alt);
+			list.appendChild(li);
+		});
+		if (n < MAX_FILM_PHOTOS) {
+			var li = el('li', 'bit-film-padd');
+			var add = el('button', '', '+ Add a photo');
+			add.type = 'button';
+			add.addEventListener('click', function () { addFilmPhoto(sc); });
+			li.appendChild(add);
+			list.appendChild(li);
+		}
+		wrap.appendChild(list);
+		return wrap;
+	}
+
+	function measured(r) {
+		return new Promise(function (resolve) {
+			var im = new Image();
+			im.onload = function () { r.ar = im.naturalWidth ? +(im.naturalWidth / im.naturalHeight).toFixed(4) : 1.3333; resolve(r); };
+			im.onerror = function () { r.ar = 1.3333; resolve(r); };
+			im.src = r.url;
+		});
+	}
+
+	function addFilmPhoto(sc) {
+		pickPhoto('Add a photo to this slide', true, '').then(function (r) {
+			if (!r || !filmUi) return;
+			return measured(r).then(function () {
+				sc.photos.push({ orig: null, image: '', alt: r.alt || '', blob: r.blob, url: r.url, ar: r.ar });
+				filmChanged();
+				drawSlide();
+			});
+		});
+	}
+
+	function changeFilmPhoto(sc, k) {
+		var p = sc.photos[k];
+		pickPhoto('Change this photo', true, p.alt).then(function (r) {
+			if (!r || !filmUi) return;
+			return measured(r).then(function () {
+				if (p.url) URL.revokeObjectURL(p.url);
+				p.blob = r.blob; p.url = r.url; p.ar = r.ar; p.image = '';
+				if (r.alt !== null) p.alt = r.alt;
+				filmChanged();
+				drawSlide();
+			});
+		});
+	}
+
+	function saveFilm() {
+		if (locked()) { filmLock(); return; }
+		if (!film.dirty) { forgetFilm(); return; }
+		for (var i = 0; i < film.scenes.length; i++) {
+			var sc = film.scenes[i];
+			var problem = !sc.words.heading ? 'needs a heading' : sc.photos.length < 2 ? 'needs at least 2 photos' : '';
+			if (problem) {
+				film.sel = i;
+				drawStrip();
+				drawSlide();
+				filmSay('Slide ' + (i + 1) + ' ' + problem + '. Fix it, then press Save again.', 'error');
+				return;
+			}
+		}
+		var file = meta('cms-data');
+		var save = filmUi.querySelector('.bit-film-save');
+		save.disabled = true;
+		save.setAttribute('data-busy', '1');
+		save.textContent = 'Saving…';
+		var images = [];
+		var template = (film.scenes.filter(function (s) { return s.orig; })[0] || {}).orig || {};
+		var scenes = film.scenes.map(function (sc) {
+			var o = clone(sc.orig || template);
+			if (!sc.orig) Object.keys(o).forEach(function (k) { if (typeof o[k] === 'string') o[k] = ''; });
+			FILM_WORDS.forEach(function (k) { if (k[0] in o || sc.words[k[0]]) o[k[0]] = sc.words[k[0]]; });
+			o.big = sc.big;
+			o.frame = sc.frame;
+			o.photos = sc.photos.map(function (p) {
+				var q = clone(p.orig || {});
+				if (p.blob) {
+					var name = uploadName(p.alt);
+					images.push({ path: name, blob: p.blob });
+					q.image = '/' + name;
+				} else q.image = p.image;
+				q.alt = String(p.alt || '').trim();
+				return q;
+			});
+			return o;
+		});
+		var board = null;
+		if (film.board) {
+			board = clone(film.board.orig);
+			board.show = film.board.show;
+			['label', 'heading', 'text'].forEach(function (k) { board[k] = film.board.words[k]; });
+		}
+		filmSay(images.length ? 'Saving… (uploading ' + images.length + (images.length === 1 ? ' photo' : ' photos') + ' can take a few seconds)' : 'Saving…', '');
+		commitPage(file, function (data) {
+			if (!data.film || !Array.isArray(data.film.scenes)) throw new Error('the slideshow was not found in ' + file);
+			data.film.scenes = scenes;
+			if (board) data.film.board = board;
+		}, images, 'Update the homepage slideshow (edited on the page)').then(function (saved) {
+			save.removeAttribute('data-busy');
+			film.dirty = false;
+			forgetFilm();
+			needReload = true;
+			if (editing && !anyChanges()) stop();
+			var want = JSON.stringify(saved.film);
+			watchLive(file, function (live) { return JSON.stringify(live.film) === want; }, 'Slideshow saved.');
+		}).catch(function (e) {
+			save.removeAttribute('data-busy');
+			filmLock();
+			if (e.status === 401) filmSay('Your login has expired. Open the full editor, log in again, then come back and save.', 'error');
+			else if (e.status === 403 || e.status === 404) filmSay('Your GitHub account is not allowed to change this website. Ask the site administrator to add you.', 'error');
+			else filmSay('Not saved: ' + e.message + '. Check your internet connection and press Save again.', 'error');
+		});
+	}
+
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && filmUi && !document.querySelector('.bit-photo-dialog')) closeFilm();
+	});
+
 	window.addEventListener('beforeunload', function (e) {
-		if (editing && anyChanges()) { e.preventDefault(); e.returnValue = ''; }
+		if ((editing && anyChanges()) || (film && film.dirty)) { e.preventDefault(); e.returnValue = ''; }
 	});
 	document.addEventListener('click', blockClicks, true);
 	document.addEventListener('keydown', onKey, true);

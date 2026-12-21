@@ -660,39 +660,8 @@ function initStoryCrossfades() {
 	});
 }
 
-/* Homepage story film. Plays the logo video, then each story scene, then the board, then the
-   end of the logo video (the drawn house), and loops. Silent. Each scene's photos load just
-   before it plays. Pauses when off screen or in a hidden tab; hover or focus shows the
-   previous / next / pause buttons; arrow keys and swipes work too. Less motion when asked. */
-function initHeroFilm() {
-	const film = document.querySelector('[data-hero-film]');
-	if (!film) return;
-	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const slides = Array.from(film.querySelectorAll('.film-slide'));
-	const N = slides.length;
-	if (!N) return;
-	const intro = film.querySelector('.film-intro video:not(.film-vbg)');
-	const outroSlide = film.querySelector('.film-outro');
-	const outro = outroSlide && outroSlide.querySelector('video:not(.film-vbg)');
-	// the soft full-frame copy behind each logo video follows the main one
-	film.querySelectorAll('.film-vbg').forEach((bg) => {
-		const v = bg.parentNode.querySelector('video:not(.film-vbg)');
-		const follow = () => { if (bg.readyState >= 1 && Math.abs(bg.currentTime - v.currentTime) > 0.25) bg.currentTime = v.currentTime; };
-		v.addEventListener('play', () => { follow(); bg.play().catch(() => {}); });
-		v.addEventListener('pause', () => bg.pause());
-		v.addEventListener('seeked', follow);
-		v.addEventListener('ended', () => bg.pause());
-	});
-	const bar = film.querySelector('.film-bar i');
-	const leak = film.querySelector('.film-leak');
-	const playBtn = film.querySelector('.film-play');
-	const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', PLAY = '<path d="M7 4v16l13-8z"/>';
-	const OUTRO_TAIL = 4.5; // seconds of the logo video replayed at the end
-	// gentle drift of each whole frame (the photo inside is never zoomed or cut): [scale from, to, x from, to, y from, to] in px
-	const PATHS = [[1, 1.035, -4, 4, 2, -2], [1.035, 1, 4, -4, -2, 2], [1, 1.03, 3, -3, 3, -2], [1.03, 1, -3, 2, -2, 3], [1, 1.035, 0, 0, 3, -3], [1.035, 1, -4, 3, 0, 0]];
-	let n = 0;
-	film.querySelectorAll('.film-card').forEach((c) => { c.kb = PATHS[n++ % PATHS.length]; });
-
+/* Lays out the photo frames of every scene in a story film (also used by the slideshow editor's preview). */
+function filmLayout(film) {
 	/* Lay out each scene's frames so every photo shows whole and nothing overlaps. Tries every way of
 	   splitting the photos, in order, into rows, and keeps the one that shows the photos biggest. */
 	function layout(box) {
@@ -757,7 +726,7 @@ function initHeroFilm() {
 		return best.rows.reduce((t, r, k) => t + r.reduce((u, i) => u + best.hs[k] * best.hs[k] * ar[i], 0), 0);
 	}
 	// in bigger-photo scenes with 2 or 3 photos, try the words above and the words beside, and keep whichever shows the photos bigger
-	const layoutAll = () => film.querySelectorAll('.film-photos').forEach((box) => {
+	return () => film.querySelectorAll('.film-photos').forEach((box) => {
 		const slide = box.parentNode;
 		slide.classList.remove('words-side');
 		const above = layout(box);
@@ -765,6 +734,43 @@ function initHeroFilm() {
 		slide.classList.add('words-side');
 		if (layout(box) <= above * 1.05) { slide.classList.remove('words-side'); layout(box); }
 	});
+}
+window.bitFilmLayout = (film) => filmLayout(film)();
+
+/* Homepage story film. Plays the logo video, then each story scene, then the board, then the
+   end of the logo video (the drawn house), and loops. Silent. Each scene's photos load just
+   before it plays. Pauses when off screen or in a hidden tab; hover or focus shows the
+   previous / next / pause buttons; arrow keys and swipes work too. Less motion when asked. */
+function initHeroFilm() {
+	const film = document.querySelector('[data-hero-film]');
+	if (!film) return;
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const slides = Array.from(film.querySelectorAll('.film-slide'));
+	const N = slides.length;
+	if (!N) return;
+	const intro = film.querySelector('.film-intro video:not(.film-vbg)');
+	const outroSlide = film.querySelector('.film-outro');
+	const outro = outroSlide && outroSlide.querySelector('video:not(.film-vbg)');
+	// the soft full-frame copy behind each logo video follows the main one
+	film.querySelectorAll('.film-vbg').forEach((bg) => {
+		const v = bg.parentNode.querySelector('video:not(.film-vbg)');
+		const follow = () => { if (bg.readyState >= 1 && Math.abs(bg.currentTime - v.currentTime) > 0.25) bg.currentTime = v.currentTime; };
+		v.addEventListener('play', () => { follow(); bg.play().catch(() => {}); });
+		v.addEventListener('pause', () => bg.pause());
+		v.addEventListener('seeked', follow);
+		v.addEventListener('ended', () => bg.pause());
+	});
+	const bar = film.querySelector('.film-bar i');
+	const leak = film.querySelector('.film-leak');
+	const playBtn = film.querySelector('.film-play');
+	const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', PLAY = '<path d="M7 4v16l13-8z"/>';
+	const OUTRO_TAIL = 4.5; // seconds of the logo video replayed at the end
+	// gentle drift of each whole frame (the photo inside is never zoomed or cut): [scale from, to, x from, to, y from, to] in px
+	const PATHS = [[1, 1.035, -4, 4, 2, -2], [1.035, 1, 4, -4, -2, 2], [1, 1.03, 3, -3, 3, -2], [1.03, 1, -3, 2, -2, 3], [1, 1.035, 0, 0, 3, -3], [1.035, 1, -4, 3, 0, 0]];
+	let n = 0;
+	film.querySelectorAll('.film-card').forEach((c) => { c.kb = PATHS[n++ % PATHS.length]; });
+
+	const layoutAll = filmLayout(film);
 	layoutAll();
 	if ('ResizeObserver' in window) new ResizeObserver(layoutAll).observe(film);
 	else window.addEventListener('resize', layoutAll);
