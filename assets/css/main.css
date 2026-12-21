@@ -846,8 +846,8 @@ p + p { margin-top: 1em; }
 	.hero .two-col > div:has(> .hero-film) { margin-right: 0; }
 	.hero-film { flex: none; width: 100%; min-height: 0; margin: 0; aspect-ratio: 3 / 4; border-radius: 18px; }
 }
-/* narrow film (phones): photos on top, words underneath */
-@container (max-width: 560px) {
+/* narrow film (phones only): photos on top, words underneath. 420 px so laptop screens get the side-by-side layouts (Justine, 2026-12-21) */
+@container (max-width: 420px) {
 	.film-k { font-size: 10px; } .film-t { font-size: 21px; } .film-b { font-size: 13.5px; }
 	.film-duo .film-photos, .film-duo.flip .film-photos { left: 5%; right: 5%; width: auto; top: 4%; bottom: 47%; }
 	.film-duo .film-story, .film-duo.flip .film-story { left: 8%; right: 8%; top: auto; bottom: 6%; transform: none; }
