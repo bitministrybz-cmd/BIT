@@ -730,7 +730,7 @@ function filmLayout(film) {
 		const slide = box.parentNode;
 		slide.classList.remove('words-side');
 		const above = layout(box);
-		if (!slide.classList.contains('is-big') || slide.classList.contains('film-grow') || film.clientWidth <= 560) return;
+		if (!slide.classList.contains('is-big') || slide.classList.contains('film-grow') || film.clientWidth <= 420) return;
 		slide.classList.add('words-side');
 		if (layout(box) <= above * 1.05) { slide.classList.remove('words-side'); layout(box); }
 	});
