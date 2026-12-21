@@ -653,7 +653,7 @@ const BLOCKS = {
 	'hearts-paragraphs'({ d }) { return paragraphs(d.hearts && d.hearts.paragraphs, 'hearts.paragraphs', true); },
 	'hearts-photo'({ d }) {
 		const t = d.hearts || {};
-		if (!t.photo) return [];
+		if (!t.photo || t.showPhoto === false) return []; // hidden here; the homepage film still uses the photo
 		return [
 			'<figure class="founders-photo">',
 			t.photoLabel ? `\t<span class="label">${esc(t.photoLabel)}</span>` : '',

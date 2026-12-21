@@ -573,6 +573,7 @@ collections:
                 hint: "The first paragraph is shown a little larger."
                 fields:
                   - { label: "Paragraph", name: "text", widget: "text" }
+              - { label: "Show the photo on this page?", name: "showPhoto", widget: "boolean", default: true, required: false, hint: "Turn off to hide the founding members photo here. The homepage slideshow still uses it." }
               - { label: "Words Above the Photo", name: "photoLabel", widget: "string", required: false, hint: "A short line above the photo. Leave empty to hide it." }
               - { label: "Founding Board Photo", name: "photo", widget: "image", required: false, hint: "Wide (landscape) group photo, at least 1600 px wide, JPG under 500 KB. Shown whole, never cropped. Leave empty to hide it." }
               - { label: "Photo Description", name: "photoAlt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
