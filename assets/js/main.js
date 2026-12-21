@@ -67,6 +67,9 @@ function cleanHref(h) {
 	return fromRoot((OLD_PAGES[file] || '/' + file.replace(/\.html$/, '') + '/') + (m[2] || ''));
 }
 const asset = (p) => { const v = String(p || '').trim(); return fromRoot(/^assets\//.test(v) ? '/' + v : v); };
+/* The logo icon is optional (Site Settings > Logo Icon can be left empty): render nothing rather than
+   a broken image. siteName / eyebrow / subline still show normally either way. */
+const logoImg = (w, h) => (SITE.logo ? `<img src="${attr(asset(SITE.logo))}" alt="" width="${w}" height="${h}">` : '');
 
 /* Which menu link is the current page? "/about/", "/about" and "/about/index.html" all count as "/about/"
    (measured from the site root, so "/BIT/about/" on github.io is "/about/" too). */
@@ -98,7 +101,7 @@ function buildHeader() {
 	<header class="site-header">
 		<nav class="site-nav" aria-label="Main">
 			<a href="${attr(SITE_ROOT)}" class="brand">
-				<img src="${attr(asset(SITE.logo))}" alt="" width="52" height="50">
+				${logoImg(52, 50)}
 				<span class="brand-text">
 					${SITE.logoEyebrow ? `<span class="brand-eyebrow">${esc(SITE.logoEyebrow)}</span>` : ''}
 					<span class="brand-name">${esc(SITE.siteName)}</span>
@@ -124,7 +127,7 @@ function buildFooter() {
 	<footer class="site-footer">
 		<div class="footer-grid">
 			<div class="footer-brand">
-				<img src="${attr(asset(SITE.logo))}" alt="" width="56" height="54">
+				${logoImg(56, 54)}
 				<p class="footer-name">${esc(SITE.siteName)}</p>
 				<p>${esc(f.blurb)}</p>
 			</div>

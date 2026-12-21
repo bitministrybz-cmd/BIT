@@ -163,20 +163,24 @@ p + p { margin-top: 1em; }
 
 /* ---------- Icon cards (What We Provide / Ways to Give / contact) ---------- */
 .icon { width: 44px; height: 44px; }
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+/* Auto-reflow: same look as the old fixed-column grid at today's card counts (the :has() pin below
+   restores the exact column count the design was built for), but 1, 2, or 6+ cards now balance
+   across the row instead of leaving an empty trailing cell. See CMS-ENGINE.md. */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px; }
 .pillar, .give-card, .contact-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; box-shadow: var(--shadow-soft); }
 .pillar .icon, .give-card .icon, .contact-card .icon { margin-bottom: 18px; }
 .pillar h3, .give-card h3, .contact-card h3 { margin-bottom: 8px; }
 .pillar p, .give-card p, .contact-card p { font-size: .98rem; }
-.give-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.give-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
 .give-card { display: flex; flex-direction: column; }
 .give-card .text-link { margin-top: auto; padding-top: 16px; }
-.contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px; }
 .contact-card a { font-weight: 700; word-break: break-word; }
-@media (max-width: 1024px) { .pillars, .contact-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1025px) { .pillars:has(> :nth-child(4):last-child), .contact-cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 521px) and (max-width: 1024px) { .pillars:has(> :nth-child(4):last-child), .contact-cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 769px) { .give-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 768px) { .give-cards { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .contact-cards { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .contact-cards:has(> :nth-child(4):last-child), .pillars:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
 
 /* ---------- Story teaser / photos ---------- */
 .story-photo img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -401,6 +405,18 @@ p + p { margin-top: 1em; }
 @media (max-width: 768px) { .gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; } }
 @media (max-width: 420px) { .gallery { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .gallery-item img { transition: none; } }
+
+/* ---------- Shared optional-photo card slot (data-cms-media, see CMS-ENGINE.md) ----------
+   A card's photo is optional: on the public site an unset photo is fully collapsed (zero gap,
+   zero broken-image icon), so mixed rows (one card with a photo, one without) still align their
+   text at the top. In Edit Mode the slot always reappears at the top of the card so an editor can
+   add a photo to a card that never had one. object-position defaults to center; a focal point
+   saved per photo (--cms-focal, "x% y%") shifts the crop without ever stretching the image. */
+.cms-opt-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
+.cms-opt-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cms-focal, 50% 50%); display: block; }
+.cms-opt-media.is-empty { display: none; }
+html.bit-editing .cms-opt-media.is-empty { display: flex; align-items: center; justify-content: center; background: var(--sage-soft); border: 1px dashed #c4cdbf; }
+html.bit-editing .cms-opt-media { order: -1; }
 
 /* Events */
 .event-list { display: grid; gap: 28px; }
@@ -1176,6 +1192,27 @@ button.cms-edit-button { border: 0; cursor: pointer; font-family: inherit; }
 .bit-gallery-tools button:hover { background: var(--heart); color: #fff; }
 .bit-gallery-add { min-height: 180px; border: 3px dashed var(--terracotta); border-radius: var(--radius); background: rgba(255,255,255,.6); color: var(--terracotta); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
 .bit-gallery-add:hover { background: #fff; }
+
+/* ---------- Generic card list tools (data-cms-list, see CMS-ENGINE.md) ---------- */
+:where(.bit-card-host) { position: relative; }
+.bit-card-tools { position: absolute; top: 10px; right: 10px; z-index: 6; }
+.bit-card-tools .bit-card-remove { border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255,255,255,.95); color: var(--slate); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.bit-card-tools .bit-card-remove:hover { background: var(--heart); color: #fff; }
+.bit-card-add { min-height: 140px; width: 100%; margin-top: 16px; border: 3px dashed var(--terracotta); border-radius: var(--radius); background: rgba(255,255,255,.6); color: var(--terracotta); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.bit-card-add:hover { background: #fff; }
+
+/* ---------- "X out" hide / restore bar (data-cms-hide, see CMS-ENGINE.md) ---------- */
+.bit-hide-bar { display: none; }
+html.bit-editing .bit-hide-host { position: relative; }
+html.bit-editing .bit-hide-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px dashed #c4cdbf; font-size: .82rem; }
+html.bit-editing .bit-hide-pending { opacity: .4; filter: grayscale(.6); }
+html.bit-editing .bit-hide-pending .bit-hide-bar { opacity: 1; filter: none; background: #fff2e6; border-color: var(--terracotta-soft); }
+.bit-hide-toggle { border: 0; background: none; padding: 2px 8px; font: inherit; font-weight: 700; color: var(--terracotta); cursor: pointer; }
+.bit-hide-toggle:hover { color: var(--ink); }
+
+/* ---------- Logo "Remove" button sits beside "Change logo" (see CMS-ENGINE.md) ---------- */
+.bit-logo-remove { left: auto !important; right: 10px; }
+
 .bit-editing .photo-rotator.is-rotating .gallery-item.is-off { display: block; }
 .bit-editing .photo-rotator .gallery-item { order: 0 !important; }
 .bit-photo-dialog { position: fixed; inset: 0; z-index: 230; background: rgba(30, 36, 40, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }

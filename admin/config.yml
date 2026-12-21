@@ -41,7 +41,7 @@ collections:
           - { label: "Organization Name", name: "siteName", widget: "string", hint: "The big name in the top-left logo and the footer. Currently: Believe in Them" }
           - { label: "Small Line Above the Name", name: "logoEyebrow", widget: "string", required: false, hint: "Tiny capital letters above the name in the logo. Currently: Half Way House. Leave empty to hide." }
           - { label: "Small Line Under the Name", name: "logoSubline", widget: "string", required: false, hint: "Shown under the name in the logo (hidden on small phones). Currently: Louisville, Corozal District, Belize" }
-          - { label: "Logo Icon", name: "logo", widget: "image", hint: "The small house icon in the header and footer. Square-ish PNG or SVG with a transparent background, about 200 x 200 px, under 50 KB." }
+          - { label: "Logo Icon", name: "logo", widget: "image", required: false, hint: "The small house icon in the header and footer. Square-ish PNG or SVG with a transparent background, about 200 x 200 px, under 50 KB. Leave empty to hide it (the name still shows)." }
           - label: "Menu Links"
             name: "nav"
             widget: "list"

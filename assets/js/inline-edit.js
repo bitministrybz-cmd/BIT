@@ -184,7 +184,7 @@
 		msg.className = 'bit-edit-msg' + (kind ? ' is-' + kind : '');
 	}
 
-	function anyChanges() { return changed().length + photoChangeCount(); }
+	function anyChanges() { return changed().length + photoChangeCount() + cardChangeCount() + hideChangeCount() + pdfChangeCount() + (logoChange ? 1 : 0); }
 
 	function changed() {
 		return fields.filter(function (f) { return textOf(f) !== f.original; });
@@ -245,6 +245,10 @@
 		if (file) api(API + file + '?ref=' + BRANCH).then(function (got) { window.__bitData = JSON.parse(fromBase64(got.content)); }).catch(function () {});
 		photosStart();
 		filmStart();
+		cardsStart();
+		hideStart();
+		pdfStart();
+		logoStart();
 		markChanged();
 		watchBusy();
 		var btn = document.querySelector('.cms-edit-button');
@@ -254,6 +258,10 @@
 	function stop() {
 		editing = false;
 		photosStop();
+		cardsStop();
+		hideStop();
+		pdfStop();
+		logoStop();
 		document.documentElement.classList.remove('bit-editing');
 		fields.forEach(function (f) {
 			f.el.removeAttribute('contenteditable');
@@ -269,13 +277,17 @@
 		if (anyChanges() && !confirm('Throw away the changes you made on this page?')) return;
 		fields.forEach(function (f) { f.el.innerHTML = f.html; });
 		photosReset();
+		cardsReset();
+		hideReset();
+		pdfReset();
+		logoReset();
 		stop();
 	}
 
 	function onSave() {
 		if (locked()) { applyLock(); return; }
 		var list = changed();
-		if (!list.length && !photoChangeCount()) { stop(); return; }
+		if (!list.length && !photoChangeCount() && !cardChangeCount() && !hideChangeCount() && !pdfChangeCount() && !logoChange) { stop(); return; }
 		var empty = list.filter(function (f) { return !textOf(f); });
 		if (empty.length) {
 			empty[0].el.focus();
@@ -283,10 +295,10 @@
 			return;
 		}
 		var file = meta('cms-data');
-		if (!file) { say('This page cannot be saved from here. Use the full editor.', 'error'); return; }
+		if (!file && !logoChange) { say('This page cannot be saved from here. Use the full editor.', 'error'); return; }
 		var saveBtn = bar.querySelector('.bit-edit-save');
 		saveBtn.disabled = true;
-		say(photoChangeCount() ? 'Saving… (uploading photos can take a few seconds)' : 'Saving…');
+		say((photoChangeCount() || cardChangeCount() || pdfChangeCount() || logoChange) ? 'Saving… (uploading photos can take a few seconds)' : 'Saving…');
 
 		var sets = list.map(function (f) { return { path: f.path, value: textOf(f) }; });
 		var images = [];
@@ -305,9 +317,16 @@
 				return { path: '/' + name, alt: it.add.alt };
 			}) };
 		});
-		var structural = gals.length > 0 || Object.keys(photoChanges).length > 0;
+		var cardList = cardSaves(images);
+		sets = sets.concat(hideSets());
+		Object.keys(pdfChanges).forEach(function (p) {
+			var c = pdfChanges[p];
+			images.push({ path: c.name, blob: c.blob });
+			sets.push({ path: p, value: '/' + c.name });
+		});
+		var structural = gals.length > 0 || Object.keys(photoChanges).length > 0 || cardList.length > 0;
 		var title = (document.title.split('|')[0] || 'page').trim();
-		var message = 'Update ' + title + (images.length || gals.length ? ' (edited on the page: words and photos)' : ' text (edited on the page)');
+		var message = 'Update ' + title + (images.length || gals.length || cardList.length ? ' (edited on the page: words and photos)' : ' text (edited on the page)');
 
 		function apply(data) {
 			sets.forEach(function (ch) {
@@ -326,16 +345,49 @@
 					return item;
 				}));
 			});
+			cardList.forEach(function (cl) {
+				var arr = getPath(data, cl.arr);
+				if (!Array.isArray(arr)) throw new Error('Could not find the card list "' + cl.arr + '"');
+				var template = arr[0] || {};
+				setPath(data, cl.arr, cl.items.map(function (it) {
+					if (it.orig !== undefined) return arr[it.orig];
+					var item = {};
+					Object.keys(template).forEach(function (k) { item[k] = typeof template[k] === 'string' ? '' : template[k]; });
+					Object.keys(it.draft || {}).forEach(function (k) { item[k] = it.draft[k]; });
+					if (it.photoKey) item[it.photoKey] = it.photoPath;
+					return item;
+				}));
+			});
 		}
 
-		commitPage(file, apply, images, message).then(function (saved) {
+		var fileApplies = [];
+		if (file && (list.length || gals.length || Object.keys(photoChanges).length || cardList.length || hideSets().length || pdfChangeCount())) {
+			fileApplies.push({ file: file, apply: apply });
+		}
+		if (logoChange) {
+			fileApplies.push({ file: SITE_FILE, apply: function (data) {
+				if (logoChange.remove) { data.logo = ''; return; }
+				var name = uploadName('logo');
+				images.push({ path: name, blob: logoChange.blob });
+				data.logo = '/' + name;
+			} });
+		}
+		if (!fileApplies.length && file) fileApplies.push({ file: file, apply: function () {} });
+		var hadLogoChange = !!logoChange;
+		var watchFile = fileApplies[0].file;
+
+		commitMulti(fileApplies, images, message).then(function (saved) {
 			list.forEach(function (f) { f.original = textOf(f); f.html = f.el.innerHTML; });
 			photoChanges = {};
 			galleries.forEach(function (g) { g.changed = false; });
-			if (structural) needReload = true;
+			cardLists.forEach(function (c) { c.changed = false; });
+			hideFields.forEach(function (h) { h.original = h.now; });
+			pdfChanges = {};
+			logoChange = null;
+			if (structural || hadLogoChange) needReload = true;
 			stop();
-			var want = JSON.stringify(saved);
-			watchLive(file, function (live) { return JSON.stringify(live) === want; }, 'Saved.');
+			var want = JSON.stringify(saved[watchFile]);
+			watchLive(watchFile, function (live) { return JSON.stringify(live) === want; }, 'Saved.');
 		}).catch(function (e) {
 			if (e.status === 401) say('Your login has expired. Open the full editor, log in again, then come back and save.', 'error');
 			else if (e.status === 403 || e.status === 404) say('Your GitHub account is not allowed to change this website. Ask the site administrator to add you.', 'error');
@@ -343,11 +395,12 @@
 		}).then(function () { saveBtn.disabled = locked(); });
 	}
 
-	/* One save = one commit, even with photos: the photos and the page's content file go in together
-	   (GitHub's "git data" API: blobs -> tree -> commit -> move main). If someone else saved a moment
-	   earlier, the newest content is read again and the changes are applied on top. */
+	/* One save = one commit, even across several JSON files (e.g. a page's own text plus the global
+	   logo in site.json) and any number of photos: the "git data" API builds blobs -> one tree ->
+	   one commit -> moves main. If someone else saved a moment earlier, every file's newest content
+	   is read again and the changes are applied on top, in the same commit. */
 	function gh(path, opts) { return api('https://api.github.com/repos/' + REPO + path, opts); }
-	function commitPage(file, apply, images, message, attempt) {
+	function commitMulti(fileApplies, images, message, attempt) {
 		return Promise.all(images.map(function (im) {
 			if (im.sha) return im;
 			return blobToBase64(im.blob).then(function (b64) {
@@ -357,20 +410,29 @@
 			return gh('/git/ref/heads/' + BRANCH);
 		}).then(function (ref) {
 			var head = ref.object.sha;
-			return Promise.all([gh('/git/commits/' + head), api(API + file + '?ref=' + head)]).then(function (r) {
-				var data = JSON.parse(fromBase64(r[1].content));
-				apply(data);
+			return Promise.all(
+				[gh('/git/commits/' + head)].concat(fileApplies.map(function (fa) { return api(API + fa.file + '?ref=' + head); }))
+			).then(function (r) {
 				var tree = images.map(function (im) { return { path: im.path, mode: '100644', type: 'blob', sha: im.sha }; });
-				tree.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) + '\n' });
+				var result = {};
+				fileApplies.forEach(function (fa, i) {
+					var data = JSON.parse(fromBase64(r[i + 1].content));
+					fa.apply(data);
+					result[fa.file] = data;
+					tree.push({ path: fa.file, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) + '\n' });
+				});
 				return gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: r[0].tree.sha, tree: tree }) })
 					.then(function (t) { return gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: message, tree: t.sha, parents: [head] }) }); })
 					.then(function (c) { return gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) }); })
-					.then(function () { return data; });
+					.then(function () { return result; });
 			});
 		}).catch(function (e) {
-			if ((e.status === 422 || e.status === 409) && (attempt || 0) < 3) return commitPage(file, apply, images, message, (attempt || 0) + 1);
+			if ((e.status === 422 || e.status === 409) && (attempt || 0) < 3) return commitMulti(fileApplies, images, message, (attempt || 0) + 1);
 			throw e;
 		});
+	}
+	function commitPage(file, apply, images, message, attempt) {
+		return commitMulti([{ file: file, apply: apply }], images, message, attempt).then(function (r) { return r[file]; });
 	}
 
 	/* ---------- Photos on the page ----------
@@ -501,7 +563,7 @@
 		});
 		// 2) Every other photo: change it
 		document.querySelectorAll('img[data-cms-img]').forEach(function (img) {
-			if (img.closest('.gallery[data-cms-list]') || img.closest('[data-hero-film]')) return;
+			if (img.closest('.gallery[data-cms-list]') || img.closest('[data-hero-film]') || img.closest('[data-cms-item]')) return;
 			var path = img.getAttribute('data-cms-img');
 			var host = img.closest('figure, .program-photo, .pa-hero, .pa-trio-item, .stage-photo, .story-photo, .vision-photo, .board-photo, .founders-frame, .book-cover-link') || img.parentElement;
 			changeButton(host, 'Change photo', function () { changePhoto(img, path); });
@@ -607,6 +669,281 @@
 	function photoChangeCount() {
 		return Object.keys(photoChanges).length + galleries.filter(function (g) { return g.changed; }).length;
 	}
+
+	/* ---------- Generic card lists ----------
+	   Any container with data-cms-list="path.to.array" that is NOT a .gallery (plain photo
+	   galleries keep the simpler mechanism above). Each existing item is a direct child marked
+	   data-cms-item. In Edit Mode every item gets a "Remove" button (even the only one), and the
+	   list gets an "Add" button that clones the last item as a blank card: its data-cms fields
+	   become typeable immediately and its optional photo gets an "Add photo" slot. Nothing here
+	   is wired into a live page yet (that is Phase 2B); this only runs where that markup exists.
+	   See CMS-ENGINE.md. */
+	var cardLists = [];
+
+	/* "products.areas[0].help.items[2].item" -> "item" (the key inside THIS item: the part after
+	   its own list's index, which is always the LAST "[n]." in the path, not the first). */
+	function relKey(fullPath) {
+		var i = fullPath.lastIndexOf(']');
+		return i === -1 ? fullPath.split('.').pop() : fullPath.slice(i + 2);
+	}
+
+	function cardLiveItems(cl) {
+		return Array.prototype.filter.call(cl.el.children, function (c) { return c.__bitCard && !c.hidden; });
+	}
+
+	function cardsStart() {
+		cardLists = [];
+		document.querySelectorAll('[data-cms-list]').forEach(function (list) {
+			if (list.classList.contains('gallery')) return; // handled by photosStart above
+			var kids = Array.prototype.filter.call(list.children, function (c) { return c.hasAttribute('data-cms-item'); });
+			if (!kids.length) return;
+			var cl = { el: list, arr: list.getAttribute('data-cms-list'), label: list.getAttribute('data-cms-item-label') || 'item', items: [] };
+			cl.template = kids[kids.length - 1].cloneNode(true);
+			kids.forEach(function (k, i) { k.__bitCard = { orig: i }; cl.items.push(k.__bitCard); cardTools(cl, k); });
+			var add = addUi(el('button', 'bit-card-add', '+ Add ' + cl.label));
+			add.type = 'button';
+			add.addEventListener('click', function () { addCard(cl); });
+			list.appendChild(add);
+			cardLists.push(cl);
+		});
+	}
+
+	function cardTools(cl, itemEl) {
+		var bar = addUi(el('div', 'bit-card-tools'));
+		var rm = el('button', 'bit-card-remove', '✕ Remove');
+		rm.type = 'button';
+		rm.addEventListener('click', function (e) {
+			e.preventDefault(); e.stopPropagation();
+			removeCard(cl, itemEl);
+		});
+		bar.appendChild(rm);
+		itemEl.classList.add('bit-card-host');
+		itemEl.appendChild(bar);
+		if (itemEl.__bitCard.add) return; // a new card's photo slot is wired in addCard()
+		var img = itemEl.querySelector('[data-cms-img]');
+		if (img) changeButton(img.closest('.cms-opt-media') || img.parentElement, 'Change photo', function () { changePhoto(img, img.getAttribute('data-cms-img')); });
+	}
+
+	function removeCard(cl, itemEl) {
+		if (locked()) { applyLock(); return; }
+		var left = cardLiveItems(cl).length;
+		if (left <= 1 && !confirm('Remove this card? The list will be empty until you add another.')) return;
+		else if (left > 1 && !confirm('Remove this card? (You can bring it back later from History.)')) return;
+		itemEl.hidden = true;
+		cl.changed = true;
+		markChanged();
+	}
+
+	function addCard(cl) {
+		if (locked()) { applyLock(); return; }
+		var clone = cl.template.cloneNode(true);
+		clone.querySelectorAll('.bit-card-tools, .bit-photo-btn, .bit-gallery-tools').forEach(function (n) { n.remove(); });
+		clone.classList.remove('bit-card-host', 'bit-photo-host', 'bit-edit-changed');
+		var draft = {};
+		clone.querySelectorAll('[data-cms]').forEach(function (f) {
+			var key = relKey(f.getAttribute('data-cms'));
+			f.removeAttribute('data-cms');
+			f.setAttribute('data-cms-pending', key);
+			f.textContent = '';
+			f.classList.add('bit-edit-field');
+			try { f.contentEditable = 'plaintext-only'; } catch (e) { f.contentEditable = 'true'; }
+			if (f.contentEditable !== 'plaintext-only') f.contentEditable = 'true';
+			f.spellcheck = true;
+			draft[key] = '';
+			f.addEventListener('input', function () { draft[key] = f.textContent.replace(/[\s\u00a0]+/g, ' ').trim(); markChanged(); });
+		});
+		var cardObj = { add: true, draft: draft, photo: null };
+		var img = clone.querySelector('[data-cms-img]');
+		if (img) {
+			var imgKey = relKey(img.getAttribute('data-cms-img'));
+			img.removeAttribute('data-cms-img');
+			img.removeAttribute('src');
+			img.removeAttribute('srcset');
+			var host = img.closest('.cms-opt-media') || img.parentElement;
+			if (host) host.classList.add('is-empty');
+			changeButton(host || img, 'Add photo', function () {
+				pickPhoto('Add a photo to this card', false, '').then(function (r) {
+					if (!r) return;
+					img.src = r.url;
+					if (host) { host.classList.remove('is-empty'); setFill(img, r.url); }
+					cardObj.photo = { blob: r.blob, key: imgKey };
+					markChanged();
+				});
+			});
+		}
+		clone.__bitCard = cardObj;
+		cl.el.insertBefore(clone, cl.el.querySelector('.bit-card-add'));
+		cardTools(cl, clone);
+		cl.items.push(cardObj);
+		cl.changed = true;
+		markChanged();
+	}
+
+	function cardChangeCount() { return cardLists.filter(function (c) { return c.changed; }).length; }
+
+	function cardsStop() {
+		document.querySelectorAll('.bit-card-host').forEach(function (h) { h.classList.remove('bit-card-host'); });
+	}
+
+	function cardsReset() {
+		cardLists.forEach(function (cl) {
+			Array.prototype.filter.call(cl.el.children, function (c) { return c.__bitCard; }).forEach(function (c) {
+				if (c.__bitCard.add) c.remove(); else c.hidden = false;
+			});
+			cl.changed = false;
+		});
+	}
+
+	/* Builds the save-time payload for every changed card list: { arr, items } where items are
+	   either { orig } (keep the original object, already edited in place by the normal text-field
+	   paths above) or { draft, photoKey } for a brand-new card. Any new photo is queued into images[]. */
+	function cardSaves(images) {
+		return cardLists.filter(function (c) { return c.changed; }).map(function (cl) {
+			var items = cardLiveItems(cl).map(function (k) {
+				if (k.__bitCard.orig !== undefined) return { orig: k.__bitCard.orig };
+				var out = { draft: k.__bitCard.draft };
+				var p = k.__bitCard.photo;
+				if (p) {
+					var name = uploadName('');
+					images.push({ path: name, blob: p.blob });
+					out.photoKey = p.key;
+					out.photoPath = '/' + name;
+				}
+				return out;
+			});
+			return { arr: cl.arr, items: items };
+		});
+	}
+
+	/* ---------- "X out" hide / restore ----------
+	   data-cms-hide="json.boolPath" on an optional block. scripts/build.js (Phase 2B) hides the
+	   block on the public site when that value is true. In Edit Mode the block always shows (so
+	   nobody edits a section they can't see), dimmed with a small "Hidden section — Restore" bar
+	   when it is currently hidden, or a quiet "✕ Hide this section" button when it is showing.
+	   Nothing is actually hidden until Save. See CMS-ENGINE.md. */
+	var hideFields = [];
+
+	function hideStart() {
+		hideFields = [];
+		document.querySelectorAll('[data-cms-hide]').forEach(function (elx) {
+			var was = !!elx.hidden;
+			if (was) elx.hidden = false;
+			var hf = { el: elx, path: elx.getAttribute('data-cms-hide'), original: was, now: was };
+			elx.classList.add('bit-hide-host');
+			elx.classList.toggle('bit-hide-pending', was);
+			var bar = addUi(el('div', 'bit-hide-bar'));
+			var msg = el('span', 'bit-hide-label', was ? 'Hidden section' : '');
+			var btn = el('button', 'bit-hide-toggle', was ? 'Restore' : '✕ Hide this section');
+			btn.type = 'button';
+			btn.addEventListener('click', function (e) {
+				e.preventDefault(); e.stopPropagation();
+				if (locked()) { applyLock(); return; }
+				hf.now = !hf.now;
+				elx.classList.toggle('bit-hide-pending', hf.now);
+				msg.textContent = hf.now ? 'Hidden section' : '';
+				btn.textContent = hf.now ? 'Restore' : '✕ Hide this section';
+				markChanged();
+			});
+			bar.appendChild(msg);
+			bar.appendChild(btn);
+			elx.insertBefore(bar, elx.firstChild);
+			hf.bar = bar;
+			hideFields.push(hf);
+		});
+	}
+	function hideChangeCount() { return hideFields.filter(function (h) { return h.now !== h.original; }).length; }
+	function hideStop() {
+		hideFields.forEach(function (h) {
+			h.el.classList.remove('bit-hide-host', 'bit-hide-pending');
+			h.el.hidden = h.original;
+		});
+	}
+	function hideReset() {
+		hideFields.forEach(function (h) {
+			h.now = h.original;
+			h.el.classList.toggle('bit-hide-pending', h.original);
+			if (h.bar) { h.bar.querySelector('.bit-hide-label').textContent = h.original ? 'Hidden section' : ''; h.bar.querySelector('.bit-hide-toggle').textContent = h.original ? 'Restore' : '✕ Hide this section'; }
+		});
+	}
+	function hideSets() {
+		return hideFields.filter(function (h) { return h.now !== h.original; }).map(function (h) { return { path: h.path, value: h.now }; });
+	}
+
+	/* ---------- In-page PDF upload ----------
+	   data-cms-pdf="json.filePath" on a link. Opens a PDF-only file picker, uploads the raw bytes
+	   (no re-encoding, unlike photos) as a git blob in the same commit, and points the link at it
+	   with target="_blank" so it always opens in a new tab. See CMS-ENGINE.md. */
+	var pdfChanges = {}; // path -> { blob, name }
+
+	function pdfStart() {
+		document.querySelectorAll('[data-cms-pdf]').forEach(function (a) {
+			var path = a.getAttribute('data-cms-pdf');
+			a.target = '_blank';
+			a.rel = 'noopener';
+			changeButton(a.closest('.bit-card-host, .pdf-card') || a.parentElement, a.getAttribute('href') ? 'Replace PDF' : 'Upload PDF', function () { pickPdf(a, path); });
+		});
+	}
+	function pickPdf(a, path) {
+		if (locked()) { applyLock(); return; }
+		var input = document.createElement('input');
+		input.type = 'file';
+		input.accept = 'application/pdf,.pdf';
+		input.addEventListener('change', function () {
+			var file = input.files && input.files[0];
+			if (!file) return;
+			if (file.type && file.type !== 'application/pdf') { alert('Please choose a PDF file.'); return; }
+			blobToBase64(file).then(function () {
+				var url = URL.createObjectURL(file);
+				var name = 'assets/images/uploads/' + (location.pathname.replace(/\/$/, '').split('/').pop() || 'home') + '-' + Date.now().toString(36) + '.pdf';
+				pdfChanges[path] = { blob: file, name: name };
+				a.href = url;
+				markChanged();
+			}).catch(function () { alert('That file could not be read. Try a different PDF.'); });
+		});
+		input.click();
+	}
+	function pdfChangeCount() { return Object.keys(pdfChanges).length; }
+	function pdfStop() { /* links keep their preview href until reload after a save; nothing to tear down */ }
+	function pdfReset() { pdfChanges = {}; }
+
+	/* ---------- Global logo (site.json, independent of the current page file) ----------
+	   The header/footer logo lives in site.json, not in this page's own content file, so it is
+	   fetched and saved on its own, in the SAME commit as any other change if both happened
+	   together. "Remove logo" clears it (the name still shows; see assets/js/main.js logoImg()). */
+	var SITE_FILE = 'assets/content/site.json';
+	var logoChange = null; // { blob } | { remove: true } | null
+
+	function logoStart() {
+		var host = document.querySelector('.brand');
+		if (!host) return;
+		var img = host.querySelector('img');
+		changeButton(host, img ? 'Change logo' : 'Add logo', function () {
+			pickPhoto('Change the site logo', false, '').then(function (r) {
+				if (!r) return;
+				logoChange = { blob: r.blob };
+				if (!img) { img = document.createElement('img'); img.alt = ''; host.insertBefore(img, host.firstChild); }
+				img.src = r.url;
+				markChanged();
+			});
+		});
+		if (img) {
+			var rm = addUi(el('button', 'bit-photo-btn bit-logo-remove', '✕ Remove logo'));
+			rm.type = 'button';
+			rm.addEventListener('click', function (e) {
+				e.preventDefault(); e.stopPropagation();
+				if (locked()) { applyLock(); return; }
+				if (!confirm('Remove the logo icon? The site name will still show.')) return;
+				logoChange = { remove: true };
+				img.remove();
+				img = null;
+				rm.remove();
+				markChanged();
+			});
+			host.appendChild(rm);
+		}
+	}
+	function logoStop() { }
+	function logoReset() { logoChange = null; }
 
 	function photosStop() {
 		photoUi.forEach(function (n) { n.remove(); });
