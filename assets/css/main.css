@@ -1459,3 +1459,10 @@ html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste i
 .product-area.flip .pa-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 .pa-hero { min-height: 300px; max-height: 420px; }
 @media (max-width: 900px) { .pa-main, .product-area.flip .pa-main { grid-template-columns: 1fr; padding: 0 16px; } .pa-hero { max-height: none; } }
+
+/* Programs page: tighter spacing, and bigger names on the Residential Program and Skills and Work Training headers. */
+.programs-page > .section, .programs-page > .cta-band { padding-top: 52px; padding-bottom: 52px; }
+.programs-page .pa-title { padding: 40px 20px 24px; }
+.programs-page .product-area { padding-bottom: 28px; }
+.programs-page .section-head { margin-bottom: 28px; }
+#residential .section-head .label, #skills .label { font-size: 1.7rem; letter-spacing: .06em; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
