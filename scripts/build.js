@@ -137,11 +137,11 @@ const PAGES = {
 	'programs/index.html': {
 		data: 'programs',
 		// One page for Overview, Residential Program and Skills and Work Training (they used to be separate pages).
-		blocks: [...COMMON, 'programs-intro-paragraphs', 'programs-cards', 'programs-work-link', 'res-paragraphs', 'prog-cards', 'prog-photos',
-			'ent-paragraphs', 'ent-routes', 'ent-steps', 'ent-button', 'product-jump', 'promise-cards', 'product-areas', 'creative-initiative',
-			'programs-free-list', 'not-list', 'not-link', 'prog-cta-buttons'],
-		hide: [['cards', '#cards-section'], ['photos', '#photos-section'], ['entrepreneurship', '#skills'], ['promise', '#promise'],
-			['creativeInitiative', '#creative-initiative'], ['free', '#free-section'], ['not', '#not-section']]
+		blocks: [...COMMON, 'programs-cards', 'programs-work-link', 'prog-cards', 
+			'ent-paragraphs', 'ent-steps', 'ent-button', 'product-jump', 'promise-cards', 'product-areas', 'creative-initiative',
+			'not-list', 'not-link', 'prog-cta-buttons'],
+		hide: [['cards', '#cards-section'], ['entrepreneurship', '#skills'], ['promise', '#promise'],
+			['creativeInitiative', '#creative-initiative'], ['not', '#not-section']]
 	},
 	// The program pages share one layout (same HTML, same CMS fields, their own JSON file).
 	'programs/prison-ministry/index.html': { data: 'prison', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },

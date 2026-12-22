@@ -8,18 +8,6 @@
     "heading": "How we walk with each man",
     "text": "Believe in Them walks with every man who comes to us. Here is what we do."
   },
-  "intro": {
-    "label": "One ministry",
-    "heading": "A place to start again",
-    "paragraphs": [
-      {
-        "text": "Believe in Them walks with men leaving prison, rehab or a broken past. Some meet us first inside the prison, and others come to us from rehab or from home."
-      },
-      {
-        "text": "Once a man lives at the house, all of our programs are simply part of his life there. Nobody signs up for one or picks between them, and all of it is at no cost to him."
-      }
-    ]
-  },
   "programs": {
     "label": "Learn more",
     "heading": "What we do",
@@ -57,12 +45,7 @@
   },
   "residential": {
     "label": "Residential Program",
-    "heading": "Life at the house",
-    "paragraphs": [
-      {
-        "text": "Residents live together at the house in Louisville, Corozal District. They share meals, share the work, and share a daily routine that gives each day a shape and a purpose."
-      }
-    ]
+    "heading": "Life at the house"
   },
   "cards": {
     "show": true,
@@ -114,29 +97,6 @@
       }
     ]
   },
-  "photos": {
-    "show": true,
-    "label": "Around the house",
-    "heading": "Photos from daily life",
-    "text": "",
-    "items": [
-      {
-        "image": "/assets/images/story/resident-room.jpg",
-        "alt": "A resident's bedroom with a made bed",
-        "caption": "A resident's room"
-      },
-      {
-        "image": "/assets/images/story/house-meeting.jpg",
-        "alt": "Residents meeting with house leaders in the living room",
-        "caption": "A house meeting"
-      },
-      {
-        "image": "/assets/images/story/office-reading.jpg",
-        "alt": "A resident reading in the office with a mentor",
-        "caption": "Time with a mentor"
-      }
-    ]
-  },
   "entrepreneurship": {
     "show": true,
     "label": "Skills and Work Training",
@@ -147,22 +107,6 @@
       },
       {
         "text": "He learns on real work and real orders, in one of two areas: agriculture, or building and construction. What our men grow and build is for sale or made to order, and every sale pays wages and keeps the work going."
-      }
-    ],
-    "routes": [
-      {
-        "icon": "sprout",
-        "title": "Agriculture",
-        "text": "Growing vegetables, fruit and plants, running a plant nursery, and selling what he grows.",
-        "link": "/programs/#agriculture",
-        "linkLabel": "See the produce"
-      },
-      {
-        "icon": "house",
-        "title": "Building and construction",
-        "text": "Masonry, woodworking and welding, from small repairs to furniture and building jobs.",
-        "link": "/programs/#masonry",
-        "linkLabel": "See the building work"
       }
     ],
     "stepsHeading": "What he can take part in",
@@ -422,38 +366,6 @@
       },
       {
         "image": "/assets/images/uploads/entrepreneurship-mxxmmh79vs7.jpg"
-      }
-    ]
-  },
-  "free": {
-    "show": true,
-    "label": "Always free",
-    "heading": "What every resident receives, at no cost",
-    "text": "No resident is ever charged. Every service below is carried by our supporters.",
-    "items": [
-      {
-        "icon": "bed",
-        "text": "A bed and a safe place to live."
-      },
-      {
-        "icon": "heart",
-        "text": "Daily meals, clothing and personal essentials."
-      },
-      {
-        "icon": "people",
-        "text": "Counselors, trainers, invited speakers and men's fellowship."
-      },
-      {
-        "icon": "pin",
-        "text": "Rides to the hospital or clinic for check-ups and care."
-      },
-      {
-        "icon": "tools",
-        "text": "Work, skills training, the entrepreneurship program and wages from what they make."
-      },
-      {
-        "icon": "house",
-        "text": "Family visits, at the house or back home for the day."
       }
     ]
   },

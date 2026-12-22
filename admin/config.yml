@@ -948,18 +948,6 @@ collections:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Big Title", name: "heading", widget: "string" }
               - { label: "Text Under Title", name: "text", widget: "text" }
-          - label: "Intro"
-            name: "intro"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - label: "Paragraphs"
-                name: "paragraphs"
-                widget: "list"
-                summary: "{{fields.text}}"
-                fields:
-                  - { label: "Paragraph", name: "text", widget: "text" }
           - label: "Program Cards"
             name: "programs"
             widget: "object"
@@ -995,17 +983,6 @@ collections:
                 summary: "{{fields.text}}"
                 fields:
                   - { label: "Paragraph", name: "text", widget: "text" }
-              - label: "Areas (cards)"
-                name: "routes"
-                widget: "list"
-                required: false
-                summary: "{{fields.title}}"
-                fields:
-                  - *icon
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Text", name: "text", widget: "text" }
-                  - { label: "Link", name: "link", widget: "string", required: false, hint: "e.g. /entrepreneurship/#agriculture" }
-                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
               - { label: "Steps Heading", name: "stepsHeading", widget: "string" }
               - label: "Steps"
                 name: "steps"
@@ -1017,21 +994,6 @@ collections:
                   - { label: "Text", name: "text", widget: "text" }
               - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Leave empty to hide the button." }
               - { label: "Button Link", name: "buttonLink", widget: "string", required: false, hint: "Currently: /entrepreneurship/" }
-          - label: "Always Free (green)"
-            name: "free"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text", required: false }
-              - label: "Items"
-                name: "items"
-                widget: "list"
-                summary: "{{fields.text}}"
-                fields:
-                  - *icon
-                  - { label: "Text", name: "text", widget: "text" }
           - label: "What We Are Not"
             name: "not"
             widget: "object"
@@ -1055,13 +1017,6 @@ collections:
             fields:
               - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Heading", name: "heading", widget: "string" }
-              - label: "Paragraphs"
-                name: "paragraphs"
-                widget: "list"
-                required: false
-                summary: "{{fields.text}}"
-                fields:
-                  - { label: "Paragraph", name: "text", widget: "text" }
           - label: "What the House Provides (cards)"
             name: "cards"
             widget: "object"
@@ -1082,24 +1037,6 @@ collections:
                   - { label: "Text", name: "text", widget: "text" }
                   - { label: "Link", name: "link", widget: "string", required: false, hint: "Optional page address, e.g. /admissions/" }
                   - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
-          - label: "Photos from the House"
-            name: "photos"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string", required: false }
-              - { label: "Heading", name: "heading", widget: "string", required: false }
-              - { label: "Text", name: "text", widget: "text", required: false }
-              - label: "Photos from the House"
-                name: "items"
-                widget: "list"
-                required: false
-                summary: "{{fields.caption}}"
-                hint: "Photos open larger when clicked. A row without a photo shows a 'photo coming soon' tile."
-                fields:
-                  - *galleryImage
-                  - *galleryAlt
-                  - { label: "Caption", name: "caption", widget: "string", required: false }
           - label: "Made by Hands That Are Rebuilding"
             name: "promise"
             widget: "object"
