@@ -63,27 +63,37 @@
     "show": true,
     "label": "From prison to the house",
     "heading": "The road to release day",
-    "text": "",
+    "text": "Transitioning from incarceration back into the community begins long before the prison gates open. Through steady ministry inside the prison and direct coordination with the Parole Board, Believe in Them follows a structured, accountable pathway to ensure every incoming resident is genuinely ready to rebuild his life.",
     "items": [
       {
-        "marker": "",
-        "title": "We meet him inside",
-        "text": "Through our visits a man gets to know us, and we get to know him."
+        "marker": "●",
+        "title": "Ministry and outreach inside the prison",
+        "text": "Our team enters the correctional facility regularly to lead ministry programs, mentor inmates, and educate men preparing for release about the structure, expectations, and support available at the Believe in Them Halfway House."
       },
       {
-        "marker": "",
-        "title": "He, or someone for him, applies",
-        "text": "He fills in the application, or a family member, chaplain or prison officer does it with him. Paper applications are fine."
+        "marker": "●",
+        "title": "Personal engagement and readiness",
+        "text": "Through ongoing conversations during our sessions, we take time to get to know each man personally, understanding his background, his character, and his commitment to living in a disciplined environment centered on faith."
       },
       {
-        "marker": "",
-        "title": "We prepare together",
-        "text": "We review the application, speak with his references and with the prison or probation officer, and plan for his release date."
+        "marker": "●",
+        "title": "Resident commitment and recommendation request",
+        "text": "Entering the halfway house is a voluntary commitment. When an inmate decides he wants a structured foundation upon release, he requests a formal Letter of Recommendation and Placement Support from Believe in Them, either directly through our visiting ministry team or through prison chaplaincy and welfare channels."
       },
       {
-        "marker": "",
-        "title": "He comes home to the house",
-        "text": "When he is released and a place is available, we meet him and he moves straight into the house to begin the residential program. When there is no family to receive him, we receive him."
+        "marker": "●",
+        "title": "Parole dossier submission",
+        "text": "Once issued, the applicant submits our formal recommendation letter to the Parole Board as part of his parole petition, naming the Believe in Them Halfway House in Louisville, Corozal District, as his supervised residence upon release."
+      },
+      {
+        "marker": "●",
+        "title": "Parole Board verification and facility approval",
+        "text": "During parole review, the Parole Board contacts Believe in Them directly to verify bed availability, review our residential program standards, and confirm our formal willingness to accept and support the applicant."
+      },
+      {
+        "marker": "●",
+        "title": "Release day, arrival and parole accountability",
+        "text": "Upon formal confirmation and parole approval, the resident is released directly to our facility to begin his reintegration journey. He lives under house guidelines while keeping full accountability and attending all scheduled Parole Board meetings."
       }
     ]
   },
