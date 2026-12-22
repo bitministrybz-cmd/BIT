@@ -1369,8 +1369,6 @@ collections:
                 summary: "{{fields.text}}"
                 fields:
                   - { label: "Paragraph", name: "text", widget: "text" }
-              - { label: "Link Under the Text (web address)", name: "link", widget: "string", required: false, hint: "Optional, for example a book on Amazon." }
-              - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
               - { label: "Quote Beside the Text", name: "quote", widget: "text", required: false }
           - label: "Board Members (cream)"
             name: "team"

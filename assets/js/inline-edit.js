@@ -74,7 +74,16 @@
 			return di ? di.value : (f.el.getAttribute('data-iso') || '');
 		}
 		// textContent, not innerText: innerText would save the CAPITALS that the design only shows on screen.
-		var t = f.el.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
+		var t;
+		if (f.el.querySelector && f.el.querySelector('a[data-md-link]')) { // keep a link inside a paragraph as [words](address)
+			t = (function walk(n) {
+				return Array.prototype.map.call(n.childNodes, function (c) {
+					if (c.nodeType === 3) return c.nodeValue;
+					if (c.nodeType === 1 && c.hasAttribute('data-md-link')) return '[' + c.textContent + '](' + c.getAttribute('href') + ')';
+					return c.nodeType === 1 ? walk(c) : '';
+				}).join('');
+			})(f.el).replace(/[\s\u00a0]+/g, ' ').trim();
+		} else t = f.el.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
 		if (f.filter === 'quote') t = t.replace(/^["\u201c]+|["\u201d]+$/g, '').trim();
 		return t;
 	}

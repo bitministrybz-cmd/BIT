@@ -401,8 +401,10 @@ const contactLines = (c) => [
 ].filter(Boolean);
 
 // Paragraph list ([{ text }]) -> <p> tags; the first one can be the larger "lead" paragraph.
-const paragraphs = (list, label, leadFirst) => needArray(list, label)
-	.map((p, i) => `<p${leadFirst && i === 0 ? ' class="lead"' : ''}>${esc(p.text)}</p>`);
+// With links on, [words](https://address) inside a paragraph becomes a link (the editor on the page keeps it).
+const mdLinks = (html) => html.replace(/\[([^\]<>]+)\]\((https?:\/\/[^)\s"<>]+)\)/g, (m, t, u) => `<a class="text-link" href="${u.replace(/&amp;/g, '&amp;')}" target="_blank" rel="noopener" data-md-link>${t}</a>`);
+const paragraphs = (list, label, leadFirst, links) => needArray(list, label)
+	.map((p, i) => { const h = esc(p.text); return `<p${leadFirst && i === 0 ? ' class="lead"' : ''}>${links ? mdLinks(h) : h}</p>`; });
 
 // Card with icon, title, text and an optional "Learn more →" link (same look as the Ways to Give cards).
 const linkCards = (list, label) => needArray(list, label).map((c) => [
@@ -1346,13 +1348,7 @@ const BLOCKS = {
 		].filter(Boolean).join('\n'));
 	},
 	'prog-list'({ d }) { return iconList(d.list && d.list.items, 'list.items'); },
-	'prog-more-paragraphs'({ d }) {
-		const m = d.more || {};
-		const out = paragraphs(m.paragraphs, 'more.paragraphs', true);
-		// An optional link line under the paragraphs (e.g. a book on Amazon); set in the Full Editor.
-		if (m.link && m.linkLabel) out.push(`<p><a class="text-link" href="${attr(href(m.link))}" target="_blank" rel="noopener">${esc(m.linkLabel)} ↗</a></p>`);
-		return out;
-	},
+	'prog-more-paragraphs'({ d }) { return paragraphs(d.more && d.more.paragraphs, 'more.paragraphs', true, true); },
 	// The people who carry the work: board members picked by name from the Our Board page.
 	'prog-team'({ d, all }) {
 		const t = d.team || {};
@@ -1627,7 +1623,8 @@ function buildPage(page, cfg, cache) {
 		let text = String(value);
 		if (filter === 'quote') text = `"${text}"`;
 		else if (filter) throw new Error(`${page}: unknown filter "${filter}"`);
-		return `<!--cms:${p}${filter ? '|' + filter : ''}-->${esc(text)}<!--/cms-->`;
+		const body = /^more\.paragraphs\[\d+\]\.text$/.test(p) ? mdLinks(esc(text)) : esc(text); // links inside a paragraph
+		return `<!--cms:${p}${filter ? '|' + filter : ''}-->${body}<!--/cms-->`;
 	});
 
 	// Safety net: every opening marker must have been matched with its closing one.
