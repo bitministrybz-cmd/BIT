@@ -6,17 +6,17 @@
   "hero": {
     "label": "Our Programs",
     "heading": "How we walk with each man",
-    "text": "Our ministry reaches into the prison, and everything at the house is part of every resident's life. Here is what that looks like."
+    "text": "Believe in Them walks with every man who comes to us. Here is what we do."
   },
   "intro": {
     "label": "One ministry",
-    "heading": "From behind prison walls to a life of his own",
+    "heading": "A place to start again",
     "paragraphs": [
       {
-        "text": "Our work begins with the prison ministry: we go to the Belize Central Prison to minister to the men inside, and many of them come to live at the house when they are released."
+        "text": "Believe in Them walks with men leaving prison, rehab or a broken past. Some meet us first inside the prison, and others come to us from rehab or from home."
       },
       {
-        "text": "Once a man lives at the house, all of the programs below are simply part of his life there. Nobody signs up for one or picks between them. He shares in daily life, counsel and fellowship, work and skills training, the entrepreneurship program and time with his family, all at no cost to him."
+        "text": "Once a man lives at the house, all of our programs are simply part of his life there. Nobody signs up for one or picks between them, and all of it is at no cost to him."
       }
     ]
   },
@@ -25,21 +25,12 @@
     "heading": "What we do",
     "items": [
       {
-        "icon": "handshake",
-        "title": "Prison Ministry",
-        "text": "Our outreach: we go to the Belize Central Prison to minister to the men inside, and many come to the house when they are released.",
-        "image": "/assets/images/story/outdoor-service.jpg",
-        "imageAlt": "Men gathered outdoors for a time of worship and teaching",
-        "link": "/programs/prison-ministry/",
-        "linkLabel": "About the prison ministry"
-      },
-      {
         "icon": "house",
         "title": "Residential Program",
-        "text": "Daily life at the house: a home, meals, routine and care, with counselors, invited speakers and men's fellowship.",
+        "text": "A home with meals, church services, health care visits, work and wages, all free to the resident.",
         "image": "/assets/images/story/group-on-the-porch.jpg",
         "imageAlt": "Residents and board members standing together on the porch of the house",
-        "link": "/programs/residential/",
+        "link": "/programs/#residential",
         "linkLabel": "About life at the house"
       },
       {
@@ -48,25 +39,107 @@
         "text": "Every resident works on the farm, in the workshop or on building projects, earns wages and goes on training outings.",
         "image": "/assets/images/story/making-furniture.jpg",
         "imageAlt": "Residents building furniture outside the house",
-        "link": "/programs/skills-training/",
+        "link": "/programs/#skills",
         "linkLabel": "About skills and work"
       },
       {
-        "icon": "people",
-        "title": "Family Reconnection",
-        "text": "Day trips to see family, families welcomed at the house, and care for the people our residents love.",
-        "image": "/assets/images/story/families-gathered.jpg",
-        "imageAlt": "Families gathered at long tables on the porch of the house",
-        "link": "/programs/family/",
-        "linkLabel": "About family reconnection"
+        "icon": "handshake",
+        "title": "Prison Ministry",
+        "text": "Our outreach: we go to the Belize Central Prison to minister to the men inside, and many come to the house when they are released.",
+        "image": "/assets/images/story/outdoor-service.jpg",
+        "imageAlt": "Men gathered outdoors for a time of worship and teaching",
+        "link": "/programs/prison-ministry/",
+        "linkLabel": "About the prison ministry"
       }
     ],
     "workLabel": "Have work, a project or a contract our men could take on? Tell us",
     "workLink": "/get-involved/#work"
   },
+  "residential": {
+    "label": "Residential Program",
+    "heading": "Life at the house",
+    "paragraphs": [
+      {
+        "text": "Residents live together at the house in Louisville, Corozal District. They share meals, share the work, and share a daily routine that gives each day a shape and a purpose."
+      }
+    ]
+  },
+  "cards": {
+    "show": true,
+    "label": "What the house provides",
+    "heading": "Everything a man needs to begin again",
+    "text": "All of it is free to the resident.",
+    "items": [
+      {
+        "icon": "bed",
+        "title": "Housing",
+        "text": "A bed of his own in a clean, safe house, with a place to keep his belongings.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "heart",
+        "title": "Meals and essentials",
+        "text": "Daily meals, clothing, toiletries and the basic things he arrived without.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "book",
+        "title": "Church services",
+        "text": "Morning devotions and prayer each day, men's fellowship, and trips to church services and ministries outside the house.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "pin",
+        "title": "Health care visits",
+        "text": "We take residents to the hospital or clinic for check-ups and when they are unwell. We are not a medical facility, so care is given by local doctors and nurses.",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "icon": "tools",
+        "title": "Work",
+        "text": "Residents work on the farm, in the workshop and on building projects.",
+        "link": "/programs/#skills",
+        "linkLabel": "Skills and work training"
+      },
+      {
+        "icon": "bank",
+        "title": "Wages",
+        "text": "Residents earn wages from what they make and sell.",
+        "link": "",
+        "linkLabel": ""
+      }
+    ]
+  },
+  "photos": {
+    "show": true,
+    "label": "Around the house",
+    "heading": "Photos from daily life",
+    "text": "",
+    "items": [
+      {
+        "image": "/assets/images/story/resident-room.jpg",
+        "alt": "A resident's bedroom with a made bed",
+        "caption": "A resident's room"
+      },
+      {
+        "image": "/assets/images/story/house-meeting.jpg",
+        "alt": "Residents meeting with house leaders in the living room",
+        "caption": "A house meeting"
+      },
+      {
+        "image": "/assets/images/story/office-reading.jpg",
+        "alt": "A resident reading in the office with a mentor",
+        "caption": "Time with a mentor"
+      }
+    ]
+  },
   "entrepreneurship": {
     "show": true,
-    "label": "Entrepreneurship",
+    "label": "Skills and Work Training",
     "heading": "Building a trade of his own",
     "paragraphs": [
       {
@@ -81,14 +154,14 @@
         "icon": "sprout",
         "title": "Agriculture",
         "text": "Growing vegetables, fruit and plants, running a plant nursery, and selling what he grows.",
-        "link": "/entrepreneurship/#agriculture",
+        "link": "/programs/#agriculture",
         "linkLabel": "See the produce"
       },
       {
         "icon": "house",
         "title": "Building and construction",
         "text": "Masonry, woodworking and welding, from small repairs to furniture and building jobs.",
-        "link": "/entrepreneurship/#masonry",
+        "link": "/programs/#masonry",
         "linkLabel": "See the building work"
       }
     ],
@@ -111,8 +184,246 @@
         "text": "Before he leaves, we help him plan how he will earn a living: steady work, or a small business of his own."
       }
     ],
-    "buttonLabel": "See what our men have made",
-    "buttonLink": "/entrepreneurship/"
+    "buttonLabel": "",
+    "buttonLink": ""
+  },
+  "promise": {
+    "show": true,
+    "label": "Made by hands that are rebuilding",
+    "heading": "Every purchase helps rebuild a life",
+    "intro": "Our residents come to us straight from prison, from rehab or from a broken home, usually with almost nothing. What they make here gives them purpose, skills and a way to provide for themselves again.",
+    "cards": [
+      {
+        "icon": "house",
+        "title": "Free for every resident",
+        "text": "Residents live at the house free of charge. They pay no rent, and their housing, food and everything they need are provided."
+      },
+      {
+        "icon": "handshake",
+        "title": "Residents earn from their work",
+        "text": "When the things they make are sold, residents earn wages from their work: money in their own pockets as they prepare for life after the house."
+      },
+      {
+        "icon": "heart",
+        "title": "Sales keep the home running",
+        "text": "The same income goes back into the ministry to feed and house the residents and keep the facility running. The home is sustained by the work of its residents and by supporters who believe in them."
+      }
+    ]
+  },
+  "areas": [
+    {
+      "anchor": "agriculture",
+      "icon": "sprout",
+      "label": "Agriculture",
+      "heading": "Growing our own food",
+      "summary": "Crops grown by residents at the house.",
+      "paragraphs": [
+        {
+          "text": "Residents grow a lot of their own crops right here at the house. Working the land puts food on the table, builds routine and teaches patience: you plant, you tend, and in time you see the harvest."
+        },
+        {
+          "text": "Farming is also a practical skill residents can take with them, whether they go on to work on a farm or grow food for their own families."
+        }
+      ],
+      "photo": {
+        "image": "/assets/images/gallery/agriculture/barren-ground.jpg",
+        "alt": "Bare, cleared ground under a wide blue sky, where the garden began"
+      },
+      "buttonLabel": "Buy produce or plants",
+      "reason": "Buy or request an order",
+      "help": {
+        "heading": "How you can help",
+        "text": "Every seed planted here feeds the house. You are welcome to donate:",
+        "items": [
+          {
+            "item": "Seeds and seedlings"
+          },
+          {
+            "item": "Garden tools and equipment"
+          },
+          {
+            "item": "Fertilizer, soil and irrigation supplies"
+          }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
+      "gallery": [
+        {
+          "image": "/assets/images/photos/plant-nursery.jpg",
+          "alt": "Seedlings and potted plants on a wooden table under a shade-cloth nursery"
+        },
+        {
+          "image": "/assets/images/photos/papaya-rows.jpg",
+          "alt": "Two rows of papaya trees heavy with green fruit, with a drip irrigation line between them"
+        },
+        {
+          "image": "/assets/images/photos/cilantro-bed.jpg",
+          "alt": "A long, thick bed of fresh cilantro growing in dark soil"
+        }
+      ]
+    },
+    {
+      "anchor": "woodworking",
+      "icon": "tools",
+      "label": "Woodworking",
+      "heading": "Custom-built furniture",
+      "summary": "Handmade furniture, built to order.",
+      "paragraphs": [
+        {
+          "text": "Our residents build sturdy, handmade furniture, and we take custom orders. Tell us what you need, whether a table, a bench, shelves or a piece of your own design, and we will talk through the details with you."
+        },
+        {
+          "text": "Every piece is a chance for a resident to practise a trade, take pride in good work and earn the trust of a customer."
+        }
+      ],
+      "photo": {
+        "image": "/assets/images/gallery/woodworking/plant-stands.jpg",
+        "alt": "Wooden X-shaped plant stands holding potted plants"
+      },
+      "buttonLabel": "Order custom furniture",
+      "reason": "Buy or request an order",
+      "help": {
+        "heading": "How you can help",
+        "text": "Good wood and good tools let residents build furniture that lasts. You are welcome to donate:",
+        "items": [
+          {
+            "item": "Lumber"
+          },
+          {
+            "item": "Hand and power tools"
+          },
+          {
+            "item": "Workshop equipment and supplies"
+          }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
+      "gallery": [
+        {
+          "image": "/assets/images/photos/wooden-shelves.jpg",
+          "alt": "Three handmade wooden shelves, two stained and one natural"
+        },
+        {
+          "image": "/assets/images/photos/three-tier-shelf.jpg",
+          "alt": "A three-tier wooden shelf unit"
+        }
+      ]
+    },
+    {
+      "anchor": "masonry",
+      "icon": "house",
+      "label": "Masonry",
+      "heading": "Building with skill",
+      "summary": "Small building projects by skilled residents.",
+      "paragraphs": [
+        {
+          "text": "Some of our residents come to us as skilled masons. At Believe in Them they put those skills to work on small building projects, and share what they know with others along the way."
+        },
+        {
+          "text": "If you have a small masonry project, our residents may be able to help. Contact us to talk about what you have in mind."
+        }
+      ],
+      "photo": {
+        "image": "/assets/images/gallery/masonry/pouring-concrete-floor.jpg",
+        "alt": "A concrete floor being poured under a covered building"
+      },
+      "buttonLabel": "Request a building job",
+      "reason": "Buy or request an order",
+      "help": {
+        "heading": "How you can help",
+        "text": "Materials and tools let residents take on more building work. You are welcome to donate:",
+        "items": [
+          {
+            "item": "Building materials such as cement, blocks and sand"
+          },
+          {
+            "item": "Masonry tools"
+          },
+          {
+            "item": "Safety gear"
+          }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
+      "gallery": [
+        {
+          "image": "/assets/images/photos/plastering-block-wall.jpg",
+          "alt": "A resident plastering a concrete block wall"
+        },
+        {
+          "image": "/assets/images/photos/raising-block-walls.jpg",
+          "alt": "Concrete block walls going up, with steel rebar showing"
+        }
+      ]
+    },
+    {
+      "anchor": "welding",
+      "icon": "flame",
+      "label": "Welding",
+      "heading": "Strong work in metal",
+      "summary": "Grills and metalwork made to order.",
+      "paragraphs": [
+        {
+          "text": "Our residents also take on welding and metalwork. It is a practical trade that turns raw metal into sturdy, useful things, and a skill that can lead to steady work after the house."
+        },
+        {
+          "text": "We can make prefabricated grills, barbecue grills and other metalwork to order. Contact us to talk about what you need."
+        }
+      ],
+      "photo": {
+        "image": "/assets/images/gallery/welding/steel-wood-chair.jpg",
+        "alt": "A black steel chair with a wooden seat and backrest"
+      },
+      "buttonLabel": "Order a grill or metalwork",
+      "reason": "Buy or request an order",
+      "help": {
+        "heading": "How you can help",
+        "text": "Metal and equipment let residents build grills and metalwork to order. You are welcome to donate:",
+        "items": [
+          {
+            "item": "Steel and scrap metal"
+          },
+          {
+            "item": "Welding equipment and rods"
+          },
+          {
+            "item": "Tools and safety gear"
+          }
+        ],
+        "buttonLabel": "Offer a donation",
+        "reason": "Volunteering or in-kind help"
+      },
+      "gallery": [
+        {
+          "image": "/assets/images/photos/bunk-bed-frame.jpg",
+          "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats"
+        },
+        {
+          "image": "/assets/images/photos/welded-chair-frames.jpg",
+          "alt": "Two welded steel chair frames waiting for their seats"
+        }
+      ]
+    }
+  ],
+  "creativeInitiative": {
+    "show": true,
+    "eyebrow": "Made on their own",
+    "heading": "Creative Initiative",
+    "body": "Beyond our core trade programs, residents lead Creative Initiative projects to earn honest income on their own. From turning harvested produce into fresh juice to making fudge, cooking, bracelets, frames, and other small goods, they take their work into town to sell and build practical independence.",
+    "photos": [
+      {
+        "image": "/assets/images/uploads/entrepreneurship-mxxmmh7901z.jpg"
+      },
+      {
+        "image": "/assets/images/uploads/entrepreneurship-mxxmmh79o57.jpg"
+      },
+      {
+        "image": "/assets/images/uploads/entrepreneurship-mxxmmh79vs7.jpg"
+      }
+    ]
   },
   "free": {
     "show": true,

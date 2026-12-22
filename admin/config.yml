@@ -482,119 +482,6 @@ collections:
           - *cta
 
   # ---------- OUR PRODUCTS ----------
-  - name: "products"
-    label: "Entrepreneurship"
-    files:
-      - file: "assets/content/products.json"
-        label: "Entrepreneurship page (what our men make)"
-        name: "products"
-        preview_path: "entrepreneurship/"
-        fields:
-          - *seo
-          - label: "Top Section"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Big Title", name: "heading", widget: "string" }
-              - { label: "Text Under Title", name: "text", widget: "text" }
-          - label: "Intro"
-            name: "intro"
-            widget: "object"
-            fields:
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-          - label: "Made by Hands That Are Rebuilding"
-            name: "promise"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
-              - label: "Cards"
-                name: "cards"
-                widget: "list"
-                summary: "{{fields.title}}"
-                hint: "Three cards side by side: free for residents, residents earn from their work, proceeds feed the home."
-                fields:
-                  - *icon
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Text", name: "text", widget: "text" }
-          - label: "Product Areas"
-            name: "areas"
-            widget: "list"
-            summary: "{{fields.label}}"
-            hint: "Each area (Agriculture, Woodworking, Masonry) gets a card at the top of the page and its own section with text and a photo gallery. Click 'Add Product Areas' to add another trade."
-            fields:
-              - { label: "Section Link Name", name: "anchor", widget: "string", hint: "One lowercase word used in links, e.g. woodworking makes /entrepreneurship/#woodworking. The menu links to these, so change the menu too if you change it." }
-              - *icon
-              - { label: "Name", name: "label", widget: "string", hint: "Example: Woodworking" }
-              - { label: "Heading", name: "heading", widget: "string", hint: "Example: Custom-built furniture" }
-              - { label: "Card Summary", name: "summary", widget: "string", required: false, hint: "One short line on the card at the top of the page." }
-              - label: "Paragraphs"
-                name: "paragraphs"
-                widget: "list"
-                summary: "{{fields.text}}"
-                fields:
-                  - { label: "Paragraph", name: "text", widget: "text" }
-              - label: "Main Photo"
-                name: "photo"
-                widget: "object"
-                hint: "The large photo that fills one side of the screen, beside the text."
-                fields:
-                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px, JPG under 500 KB. It fills the box beside the text, so a little of the edges may be trimmed." }
-                  - { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
-              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "The button opens the contact form. Leave empty to hide it." }
-              - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Picked automatically in the contact form. Must match a reason in Site Settings > Contact Information." }
-              - label: "How You Can Help"
-                name: "help"
-                widget: "object"
-                fields:
-                  - { label: "Heading", name: "heading", widget: "string" }
-                  - { label: "Text", name: "text", widget: "text", required: false }
-                  - label: "Things to Donate"
-                    name: "items"
-                    widget: "list"
-                    required: false
-                    summary: "{{fields.item}}"
-                    hint: "Leave the list empty to hide the box."
-                    fields:
-                      - { label: "Item", name: "item", widget: "string" }
-                  - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Opens the contact form. Leave empty to hide." }
-                  - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
-              - label: "Gallery"
-                name: "gallery"
-                widget: "list"
-                required: false
-                summary: "{{fields.alt}}"
-                hint: "Three photos shown layered under this section (the first three are used)."
-                fields:
-                  - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
-                  - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
-          - label: "Creative Initiative"
-            name: "creativeInitiative"
-            widget: "object"
-            hint: "The small things residents make and sell on their own, shown as one section under the product areas."
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "eyebrow", widget: "string", required: false, hint: "The little line above the heading. Leave empty to show none." }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "body", widget: "text" }
-              - label: "Photos"
-                name: "photos"
-                widget: "list"
-                required: false
-                summary: "{{fields.alt}}"
-                hint: "A row of photos under the text. Leave empty to show no photo row at all."
-                fields:
-                  - *galleryImage
-                  - *galleryAlt
-                  - { label: "Caption", name: "caption", widget: "string", required: false, hint: "Shown under the photo. Leave empty for no caption." }
-                  - { label: "Photo Position", name: "pos", widget: "select", required: false, default: "", hint: "Which part of the photo to keep in view when it is cropped. Centre unless you choose otherwise.", options: [{ label: "Centre", value: "" }, { label: "Top", value: "50% 0%" }, { label: "Bottom", value: "50% 100%" }, { label: "Left", value: "0% 50%" }, { label: "Right", value: "100% 50%" }] }
-          - *cta
-
-  # ---------- EVENTS & GALLERY ----------
   - name: "events"
     label: "Events & Gallery"
     files:
@@ -636,8 +523,8 @@ collections:
                     required: false
                     summary: "{{fields.caption}}"
                     fields:
-                      - *galleryImage
-                      - *galleryAlt
+                      - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
+                      - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
                       - &galleryCaption { label: "Caption", name: "caption", widget: "string", required: false, hint: "Short line under the photo." }
           - label: "Photo Gallery"
             name: "gallery"
@@ -1049,7 +936,7 @@ collections:
     label: "Our Programs"
     files:
       - file: "assets/content/programs.json"
-        label: "Our Programs (overview page)"
+        label: "Programs page (Overview, Residential, Skills and Work Training)"
         name: "programs"
         preview_path: "programs/"
         fields:
@@ -1162,6 +1049,145 @@ collections:
                   - { label: "Item", name: "item", widget: "text" }
               - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
               - { label: "Link", name: "linkLink", widget: "string", required: false, hint: "Currently: /disclaimer/" }
+          - label: "Residential Program (section)"
+            name: "residential"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                required: false
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+          - label: "What the House Provides (cards)"
+            name: "cards"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string", required: false }
+              - { label: "Heading", name: "heading", widget: "string", required: false }
+              - { label: "Text", name: "text", widget: "text", required: false }
+              - label: "Cards"
+                name: "items"
+                widget: "list"
+                required: false
+                summary: "{{fields.title}}"
+                hint: "Three or six cards fill the rows neatly."
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+                  - { label: "Link", name: "link", widget: "string", required: false, hint: "Optional page address, e.g. /admissions/" }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+          - label: "Photos from the House"
+            name: "photos"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string", required: false }
+              - { label: "Heading", name: "heading", widget: "string", required: false }
+              - { label: "Text", name: "text", widget: "text", required: false }
+              - label: "Photos from the House"
+                name: "items"
+                widget: "list"
+                required: false
+                summary: "{{fields.caption}}"
+                hint: "Photos open larger when clicked. A row without a photo shows a 'photo coming soon' tile."
+                fields:
+                  - *galleryImage
+                  - *galleryAlt
+                  - { label: "Caption", name: "caption", widget: "string", required: false }
+          - label: "Made by Hands That Are Rebuilding"
+            name: "promise"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                summary: "{{fields.title}}"
+                hint: "Three cards side by side: free for residents, residents earn from their work, proceeds feed the home."
+                fields:
+                  - *icon
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Product Areas"
+            name: "areas"
+            widget: "list"
+            summary: "{{fields.label}}"
+            hint: "Each area (Agriculture, Woodworking, Masonry) gets a card at the top of the page and its own section with text and a photo gallery. Click 'Add Product Areas' to add another trade."
+            fields:
+              - { label: "Section Link Name", name: "anchor", widget: "string", hint: "One lowercase word used in links, e.g. woodworking makes /entrepreneurship/#woodworking. The menu links to these, so change the menu too if you change it." }
+              - *icon
+              - { label: "Name", name: "label", widget: "string", hint: "Example: Woodworking" }
+              - { label: "Heading", name: "heading", widget: "string", hint: "Example: Custom-built furniture" }
+              - { label: "Card Summary", name: "summary", widget: "string", required: false, hint: "One short line on the card at the top of the page." }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Paragraph", name: "text", widget: "text" }
+              - label: "Main Photo"
+                name: "photo"
+                widget: "object"
+                hint: "The large photo that fills one side of the screen, beside the text."
+                fields:
+                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px, JPG under 500 KB. It fills the box beside the text, so a little of the edges may be trimmed." }
+                  - { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "The button opens the contact form. Leave empty to hide it." }
+              - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Picked automatically in the contact form. Must match a reason in Site Settings > Contact Information." }
+              - label: "How You Can Help"
+                name: "help"
+                widget: "object"
+                fields:
+                  - { label: "Heading", name: "heading", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
+                  - label: "Things to Donate"
+                    name: "items"
+                    widget: "list"
+                    required: false
+                    summary: "{{fields.item}}"
+                    hint: "Leave the list empty to hide the box."
+                    fields:
+                      - { label: "Item", name: "item", widget: "string" }
+                  - { label: "Button Words", name: "buttonLabel", widget: "string", required: false, hint: "Opens the contact form. Leave empty to hide." }
+                  - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
+              - label: "Gallery"
+                name: "gallery"
+                widget: "list"
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "Three photos shown layered under this section (the first three are used)."
+                fields:
+                  - *galleryImage
+                  - *galleryAlt
+          - label: "Creative Initiative"
+            name: "creativeInitiative"
+            widget: "object"
+            hint: "The small things residents make and sell on their own, shown as one section under the product areas."
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "eyebrow", widget: "string", required: false, hint: "The little line above the heading. Leave empty to show none." }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "body", widget: "text" }
+              - label: "Photos"
+                name: "photos"
+                widget: "list"
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "A row of photos under the text. Leave empty to show no photo row at all."
+                fields:
+                  - *galleryImage
+                  - *galleryAlt
+                  - { label: "Caption", name: "caption", widget: "string", required: false, hint: "Shown under the photo. Leave empty for no caption." }
+                  - { label: "Photo Position", name: "pos", widget: "select", required: false, default: "", hint: "Which part of the photo to keep in view when it is cropped. Centre unless you choose otherwise.", options: [{ label: "Centre", value: "" }, { label: "Top", value: "50% 0%" }, { label: "Bottom", value: "50% 100%" }, { label: "Left", value: "0% 50%" }, { label: "Right", value: "100% 50%" }] }
           - &cta2
             label: "Closing Call to Action (dark)"
             name: "cta"
@@ -1173,10 +1199,10 @@ collections:
               - { label: "Red Button Link", name: "buttonLink", widget: "string", required: false, hint: "A page address, e.g. /admissions/" }
               - { label: "Second Button Words", name: "secondLabel", widget: "string", required: false, hint: "Outlined button. Leave empty to hide it." }
               - { label: "Second Button Link", name: "secondLink", widget: "string", required: false }
-      - file: "assets/content/residential.json"
-        label: "Residential Program"
-        name: "residential"
-        preview_path: "programs/residential/"
+      - file: "assets/content/prison.json"
+        label: "Prison Ministry"
+        name: "prison"
+        preview_path: "programs/prison-ministry/"
         fields: &programFields
           - *seo
           - label: "Top Section"
@@ -1307,21 +1333,6 @@ collections:
                   - *galleryAlt
                   - { label: "Caption", name: "caption", widget: "string", required: false }
           - *cta2
-      - file: "assets/content/prison.json"
-        label: "Prison Ministry"
-        name: "prison"
-        preview_path: "programs/prison-ministry/"
-        fields: *programFields
-      - file: "assets/content/skills.json"
-        label: "Skills and Work Training"
-        name: "skills"
-        preview_path: "programs/skills-training/"
-        fields: *programFields
-      - file: "assets/content/family.json"
-        label: "Family Reconnection"
-        name: "family"
-        preview_path: "programs/family/"
-        fields: *programFields
 
   # ---------- ADMISSIONS ----------
   - name: "admissions"

@@ -93,11 +93,6 @@ const PAGES = {
 		blocks: [...COMMON, 'board-cards', 'hearts-paragraphs', 'hearts-photo', 'cta-button'],
 		hide: [['hearts', '#hearts-section']]
 	},
-	'entrepreneurship/index.html': {
-		data: 'products',
-		blocks: [...COMMON, 'product-jump', 'promise-cards', 'product-areas', 'creative-initiative', 'cta-button'],
-		hide: [['promise', '#promise'], ['creativeInitiative', '#creative-initiative']]
-	},
 	'events/index.html': {
 		data: 'events',
 		blocks: [...COMMON, 'event-list', 'events-gallery', 'events-gallery-link', 'cta-button'],
@@ -141,15 +136,15 @@ const PAGES = {
 	},
 	'programs/index.html': {
 		data: 'programs',
-		blocks: [...COMMON, 'programs-intro-paragraphs', 'programs-cards', 'programs-work-link', 'ent-paragraphs', 'ent-routes', 'ent-steps', 'ent-button',
+		// One page for Overview, Residential Program and Skills and Work Training (they used to be separate pages).
+		blocks: [...COMMON, 'programs-intro-paragraphs', 'programs-cards', 'programs-work-link', 'res-paragraphs', 'prog-cards', 'prog-photos',
+			'ent-paragraphs', 'ent-routes', 'ent-steps', 'ent-button', 'product-jump', 'promise-cards', 'product-areas', 'creative-initiative',
 			'programs-free-list', 'not-list', 'not-link', 'prog-cta-buttons'],
-		hide: [['entrepreneurship', '#entrepreneurship'], ['free', '#free-section'], ['not', '#not-section']]
+		hide: [['cards', '#cards-section'], ['photos', '#photos-section'], ['entrepreneurship', '#skills'], ['promise', '#promise'],
+			['creativeInitiative', '#creative-initiative'], ['free', '#free-section'], ['not', '#not-section']]
 	},
 	// The program pages share one layout (same HTML, same CMS fields, their own JSON file).
-	'programs/residential/index.html': { data: 'residential', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
 	'programs/prison-ministry/index.html': { data: 'prison', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
-	'programs/skills-training/index.html': { data: 'skills', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
-	'programs/family/index.html': { data: 'family', blocks: PROGRAM_BLOCKS, hide: PROGRAM_HIDE },
 	'admissions/index.html': {
 		data: 'admissions',
 		blocks: [...COMMON, 'adm-hero-buttons', 'adm-serve-yes', 'adm-serve-no', 'adm-men-note', 'adm-steps', 'adm-behalf-paragraphs', 'adm-expect-list',
@@ -1358,6 +1353,7 @@ const BLOCKS = {
 			'</article>'
 		].filter(Boolean).join('\n'));
 	},
+	'res-paragraphs'({ d }) { return paragraphs(d.residential && d.residential.paragraphs, 'residential.paragraphs', true); },
 	'prog-photos'({ d }) { return gallery(d.photos && d.photos.items, 'heart', 'program'); },
 
 	/* ----- Admissions ----- */
