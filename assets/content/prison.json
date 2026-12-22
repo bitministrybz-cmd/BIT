@@ -45,8 +45,8 @@
       },
       {
         "icon": "people",
-        "title": "Listening",
-        "text": "Many men have no visitors at all. We sit with them, listen and treat them with dignity.",
+        "title": "A nine-week program",
+        "text": "Beyond a single visit, men go through a full nine-week program of questions and training sessions, in small groups. Each man gets a printed training package and a certificate.",
         "link": "",
         "linkLabel": ""
       },
@@ -83,7 +83,7 @@
       {
         "marker": "",
         "title": "He comes home to the house",
-        "text": "When he is released and a place is available, he moves into the house and begins the residential program."
+        "text": "When he is released and a place is available, we meet him and he moves straight into the house to begin the residential program. When there is no family to receive him, we receive him."
       }
     ]
   },
@@ -96,20 +96,31 @@
   },
   "more": {
     "show": true,
-    "label": "When and how often",
-    "heading": "Our visits",
+    "label": "Who carries it",
+    "heading": "The men who go in",
     "paragraphs": [
       {
-        "text": "[Placeholder: how often the team visits the Belize Central Prison, for example every second Saturday, and which part of the prison or which programs you work with.]"
+        "text": "Our board members lead the prison ministry. With the permission of the prison, we also welcome invited pastors and guests, and each one brings a different kind of program."
       },
       {
-        "text": "All visits are made with the permission of the prison and follow its rules."
+        "text": "The first program was led by our own board member, Andrew August, and it was built on his book, \"I Fell on My Face Again, What Now? Meet God Halfway\". It draws on his own experience and his road through rehabilitation, and it is a guide to starting over after falling on your face. The men went through the whole book together, and many could relate to it."
+      },
+      {
+        "text": "The second program was led by board member Mario Castellanos: a nine-week course with questions, training sessions and small groups. We print the materials, and each man receives a certificate when he completes it. It is a deeply emotional journey, as the men speak honestly about their relapses and the way forward."
+      },
+      {
+        "text": "It is a privilege to minister to these men inside, and then to receive them. When they are released, we are glad to pick them up, and when there is no family to welcome them, they come straight to the halfway house, where we set them on a path to success."
+      },
+      {
+        "text": "Our very first resident, Mr. Lema, was a man we first ministered to in prison. He lived in our very first building and stayed with us a long time, until other residents began to arrive, and he was a great encouragement to the men who came after him."
       }
     ],
+    "link": "https://www.amazon.com/dp/B0HWJCV7YW",
+    "linkLabel": "Andrew August's book on Amazon",
     "quote": "I was in prison and you came to visit me. (Matthew 25:36)"
   },
   "team": {
-    "show": true,
+    "show": false,
     "label": "Who carries it",
     "heading": "The men who go in",
     "text": "Our board members lead the prison ministry.",

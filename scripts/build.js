@@ -1346,7 +1346,13 @@ const BLOCKS = {
 		].filter(Boolean).join('\n'));
 	},
 	'prog-list'({ d }) { return iconList(d.list && d.list.items, 'list.items'); },
-	'prog-more-paragraphs'({ d }) { return paragraphs(d.more && d.more.paragraphs, 'more.paragraphs', true); },
+	'prog-more-paragraphs'({ d }) {
+		const m = d.more || {};
+		const out = paragraphs(m.paragraphs, 'more.paragraphs', true);
+		// An optional link line under the paragraphs (e.g. a book on Amazon); set in the Full Editor.
+		if (m.link && m.linkLabel) out.push(`<p><a class="text-link" href="${attr(href(m.link))}" target="_blank" rel="noopener">${esc(m.linkLabel)} ↗</a></p>`);
+		return out;
+	},
 	// The people who carry the work: board members picked by name from the Our Board page.
 	'prog-team'({ d, all }) {
 		const t = d.team || {};
