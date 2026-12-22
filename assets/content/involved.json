@@ -86,22 +86,22 @@
     "listHeading": "Work our men can take on",
     "items": [
       {
-        "item": "Farm work, planting and harvesting✕ Remove✕ Remove"
+        "item": "Farm work, planting and harvesting✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "Block work, plastering and concrete✕ Remove✕ Remove"
+        "item": "Block work, plastering and concrete✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "Woodworking and custom furniture✕ Remove✕ Remove"
+        "item": "Woodworking and custom furniture✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "Welding, grills and metalwork✕ Remove✕ Remove"
+        "item": "Welding, grills and metalwork✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "Yard work, clearing land and general labour✕ Remove✕ Remove"
+        "item": "Yard work, clearing land and general labour✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "Short jobs, longer contracts or steady employment✕ Remove✕ Remove"
+        "item": "Short jobs, longer contracts or steady employment✕ Remove✕ Remove✕ Remove"
       }
     ],
     "buttonLabel": "Offer work or a project",
@@ -187,31 +187,6 @@
             "caption": "Working together (photo coming soon)"
           }
         ]
-      },
-      {
-        "anchor": "prayer-photos",
-        "icon": "heart",
-        "title": "Church and prayer partners",
-        "text": "Churches and prayer partners standing with the house and its residents.",
-        "buttonLabel": "Join them",
-        "reason": "Prayer or church partnership",
-        "gallery": [
-          {
-            "image": "",
-            "alt": "",
-            "caption": "Praying together (photo coming soon)"
-          },
-          {
-            "image": "",
-            "alt": "",
-            "caption": "A church visit (photo coming soon)"
-          },
-          {
-            "image": "",
-            "alt": "",
-            "caption": "Fellowship (photo coming soon)"
-          }
-        ]
       }
     ]
   },
@@ -233,16 +208,16 @@
     "listHeading": "Given by people who believed",
     "donated": [
       {
-        "item": "The house✕ Remove✕ Remove"
+        "item": "The house✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "Solar panels, because we are off the grid✕ Remove✕ Remove"
+        "item": "Solar panels, because we are off the grid✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "The furniture✕ Remove✕ Remove"
+        "item": "The furniture✕ Remove✕ Remove✕ Remove"
       },
       {
-        "item": "And so much more✕ Remove✕ Remove"
+        "item": "And so much more✕ Remove✕ Remove✕ Remove"
       }
     ],
     "image": "/assets/images/photos/first-house.jpg",
