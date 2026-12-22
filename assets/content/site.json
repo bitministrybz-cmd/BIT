@@ -203,9 +203,9 @@
     "social": []
   },
   "emailjs": {
-    "serviceId": "",
-    "publicKey": "",
-    "contactTemplateId": "",
-    "applyTemplateId": ""
+    "serviceId": "service_2gx975s",
+    "publicKey": "F9stp9Qn5nd1KPyeA",
+    "contactTemplateId": "template_55bf0xi",
+    "applyTemplateId": "template_7o84i03"
   }
 }
