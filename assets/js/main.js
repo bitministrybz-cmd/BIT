@@ -58,7 +58,7 @@ const SITE_ROOT = (() => {
 })();
 const ROOT_PATH = new URL(SITE_ROOT).pathname; // "/" on the real domain, "/BIT/" on github.io
 const fromRoot = (v) => (/^\/(?!\/)/.test(v) ? SITE_ROOT + v.slice(1) : v);
-const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/our-story/' };
+const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/about/#our-story' };
 function cleanHref(h) {
 	const v = String(h || '').trim();
 	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);

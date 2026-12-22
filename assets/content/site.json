@@ -7,8 +7,8 @@
     { "label": "Home", "href": "/", "children": [] },
     { "label": "About Us", "href": "/about/", "children": [
       { "label": "About Us", "href": "/about/" },
-      { "label": "Our Story", "href": "/our-story/" },
-      { "label": "Our Mission", "href": "/mission/" },
+      { "label": "Our Story", "href": "/about/#our-story" },
+      { "label": "Our Mission", "href": "/about/#our-mission" },
       { "label": "Our Board", "href": "/board/" }
     ] },
     { "label": "Programs", "href": "/programs/", "children": [

@@ -72,11 +72,6 @@ const PAGES = {
 			'help-list', 'give-cards', 'home-cta-button'],
 		hide: [['question', '#question-section'], ['quote', '#quote-section'], ['give', '#give-section']]
 	},
-	'our-story/index.html': {
-		data: 'about',
-		blocks: [...COMMON, 'story-chapters', 'journey-steps', 'provide-list', 'about-vision-button'],
-		hide: [['belief', '#belief-section'], ['journey', '#journey'], ['vision', '#vision-section']]
-	},
 	'give/index.html': {
 		data: 'give',
 		blocks: [...COMMON, 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'more-methods', 'impact-list', 'give-vision-image'],
@@ -89,13 +84,9 @@ const PAGES = {
 	},
 	'about/index.html': {
 		data: 'aboutus',
-		blocks: [...COMMON, 'aboutus-paragraphs', 'aboutus-image', 'explore-cards', 'cta-button'],
-		hide: [['registered', '#registered-card']]
-	},
-	'mission/index.html': {
-		data: 'mission',
-		blocks: [...COMMON, 'meaning-cards', 'why-paragraphs', 'values-list', 'mission-vision-button'],
-		hide: [['why', '#why-section'], ['values', '#values-section'], ['vision', '#vision-section']]
+		// One page for About Us, Our Mission and Our Story (they used to be three pages).
+		blocks: [...COMMON, 'aboutus-paragraphs', 'aboutus-image', 'provide-list', 'meaning-cards', 'story-chapters', 'journey-steps', 'values-list', 'about-vision-button', 'explore-cards', 'cta-button'],
+		hide: [['registered', '#registered-card'], ['belief', '#belief-section'], ['journey', '#journey'], ['values', '#what-guides-us'], ['vision', '#our-vision']]
 	},
 	'board/index.html': {
 		data: 'board',
@@ -254,7 +245,7 @@ let UP = '';
 const rel = (v) => (/^\/(?!\/)/.test(v) ? (UP + v.slice(1)) || './' : v);
 
 // Links typed in the CMS the old way still work: "give.html#bank" becomes "/give/#bank".
-const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/our-story/' };
+const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/about/#our-story' };
 const href = (h) => {
 	const v = String(h || '').trim();
 	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);

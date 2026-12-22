@@ -10,7 +10,7 @@
     "primaryLabel": "Ways to Give",
     "primaryLink": "/give/",
     "secondaryLabel": "Read Our Story",
-    "secondaryLink": "/our-story/",
+    "secondaryLink": "/about/#our-story",
     "image": "/assets/images/photos/first-house.jpg",
     "imageAlt": "The Believe in Them halfway house in Louisville, Corozal District",
     "imageCaption": "Our first house in Louisville, Corozal District"
@@ -370,7 +370,7 @@
     "heading": "A living environment that supports recovery",
     "text": "Create a living environment that supports recovery for people transitioning out of drug and/or alcohol rehab, and incarceration.",
     "linkLabel": "Read more about our mission",
-    "link": "/mission/"
+    "link": "/about/#our-mission"
   },
   "provide": {
     "label": "What We Provide",
@@ -403,7 +403,7 @@
     "heading": "It all began with a vision",
     "text": "After years of working in the field of rehabilitation, one of our founding leaders, Mario Castellanos, noticed a troubling pattern: individuals were completing rehab programs or being released from prison, only to return just days or weeks later. It became clear that something crucial was missing.",
     "linkLabel": "Read the full story",
-    "link": "/our-story/",
+    "link": "/about/#our-story",
     "image": "/assets/images/logos/logo-full.jpg",
     "imageAlt": "Believe in Them Half Way House logo"
   },

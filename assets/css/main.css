@@ -1443,3 +1443,13 @@ html.bit-editing .video-url-edit { display: block; margin: 10px 0 0; padding: 8p
 html.bit-editing .video-url-edit:empty::before { content: "Paste the YouTube link here (https://youtu.be/...)"; color: var(--muted); }
 html.bit-editing .video-url-edit::before { content: "YouTube link: "; font-weight: 700; color: var(--muted); }
 html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste it here (https://youtu.be/...)"; font-weight: 400; }
+
+/* About Us: one page with Our Mission and Our Story as sections. */
+.page-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 22px; font-weight: 700; font-size: .95rem; }
+.page-jump a { color: var(--terracotta); text-decoration: none; border-bottom: 2px solid transparent; }
+.page-jump a:hover { border-bottom-color: var(--terracotta); }
+#who-we-are, #our-mission, #our-story, #what-guides-us, #our-vision { scroll-margin-top: 90px; }
+.mission-provide { margin-top: 28px; text-align: left; display: inline-block; max-width: 560px; }
+.mission-provide h2 { text-align: center; font-size: 1.4rem; margin-bottom: 12px; }
+.give-cards.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .give-cards.cols-2 { grid-template-columns: 1fr; } }
