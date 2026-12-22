@@ -221,6 +221,7 @@
 		if (!editing) return;
 		var t = e.target;
 		if (bar && bar.contains(t)) return;
+		if (t.closest && t.closest('button, .bit-card-tools, .bit-photo-btn, .bit-gallery-tools')) return; // the editor's own buttons must work even on a card that is itself a typeable line
 		if (t.closest && t.closest('.bit-edit-field')) { e.preventDefault(); e.stopPropagation(); }
 	}
 
@@ -441,12 +442,17 @@
 			).then(function (r) {
 				var tree = images.map(function (im) { return { path: im.path, mode: '100644', type: 'blob', sha: im.sha }; });
 				var result = {};
+				var anyChange = images.length > 0;
 				fileApplies.forEach(function (fa, i) {
-					var data = JSON.parse(fromBase64(r[i + 1].content));
+					var oldText = fromBase64(r[i + 1].content);
+					var data = JSON.parse(oldText);
 					fa.apply(data);
 					result[fa.file] = data;
-					tree.push({ path: fa.file, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) + '\n' });
+					var newText = JSON.stringify(data, null, 2) + '\n';
+					if (newText.replace(/\r\n/g, '\n') !== oldText.replace(/\r\n/g, '\n')) anyChange = true;
+					tree.push({ path: fa.file, mode: '100644', type: 'blob', content: newText });
 				});
+				if (!anyChange) return result; // nothing really changed (e.g. a card added then removed): never make an empty commit
 				return gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: r[0].tree.sha, tree: tree }) })
 					.then(function (t) { return gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: message, tree: t.sha, parents: [head] }) }); })
 					.then(function (c) { return gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) }); })
@@ -786,6 +792,7 @@
 
 	function cardTools(cl, itemEl) {
 		var bar = addUi(el('div', 'bit-card-tools'));
+		bar.setAttribute('contenteditable', 'false'); // a card that is itself a typeable line (a list item) would otherwise swallow the click
 		var rm = el('button', 'bit-card-remove', '✕ Remove');
 		rm.type = 'button';
 		rm.addEventListener('click', function (e) {

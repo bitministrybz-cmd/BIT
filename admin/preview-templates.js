@@ -129,39 +129,7 @@ var HomePreview = createClass({
 CMS.registerPreviewTemplate("home", HomePreview);
 
 /* ---------- Our Story ---------- */
-var AboutPreview = createClass({
-  render: function () {
-    var p = this.props, d = previewData(p.entry);
-    var s = d.story || {}, b = d.belief || {}, jn = d.journey || {}, m = d.mission || {}, v = d.vision || {};
-    return h("main", { className: "story-page" },
-      pageHero(d.hero),
-      h("section", { className: "section story-chapters" }, h("div", { className: "wrap" },
-        h("div", { className: "chapters" }, arr(s.chapters).map(function (c, i) {
-          return h("article", { key: i, className: "chapter" },
-            h("span", { className: "chapter-num" }, (i < 9 ? "0" : "") + (i + 1)),
-            h("div", { className: "chapter-body" }, c.label ? h("span", { className: "label" }, c.label) : null, h("h2", {}, c.heading || ""),
-              arr(c.paragraphs).map(function (x, k) { return h("p", { key: k }, x.text || ""); })));
-        })))),
-      hidden(b) ? hiddenNote("belief quote") : h("section", { className: "section-tight bg-sage pull-quote" },
-        h("div", { className: "wrap" }, h("blockquote", {}, h("span", { className: "quote-lead" }, b.lead || ""), b.text || ""))),
-      hidden(jn) ? hiddenNote("The Journey") : h("section", { className: "section" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, jn.label || ""), h("h2", {}, jn.heading || ""), h("p", {}, jn.intro || "")),
-        h("ol", { className: "journey" }, arr(jn.steps).map(function (st, i) {
-          var img = st.image ? p.getAsset(st.image) : null;
-          return h("li", { key: i, className: "journey-step" },
-            h("figure", { className: "journey-photo" }, img ? h("img", { src: img.toString(), alt: st.alt || "" }) : h("div", { className: "gallery-placeholder" }, icon("house")),
-              st.caption ? h("figcaption", {}, st.caption) : null),
-            h("div", { className: "journey-text" }, st.label ? h("span", { className: "journey-label" }, st.label) : null, h("h3", {}, st.title || ""), st.text ? h("p", {}, st.text) : null));
-        })))),
-      h("section", { className: "section story-mission" }, h("div", { className: "wrap two-col top" },
-        h("div", {}, h("span", { className: "label" }, m.label || ""), h("p", { className: "mission-statement" }, m.text || "")),
-        h("div", {}, h("h2", {}, m.provideHeading || ""),
-          h("ul", { className: "provide-list" }, arr(m.provide).map(function (x, i) { return h("li", { key: i }, x.item || ""); }))))),
-      hidden(v) ? hiddenNote("Looking Ahead") : ctaBand(v, v.label)
-    );
-  }
-});
-CMS.registerPreviewTemplate("about", AboutPreview);
+
 
 /* ---------- Ways to Give ---------- */
 var GivePreview = createClass({
@@ -199,7 +167,7 @@ var GivePreview = createClass({
     );
   }
 });
-CMS.registerPreviewTemplate("give", GivePreview);
+CMS.registerPreviewTemplate("donate", GivePreview);
 
 /* ---------- Contact ---------- */
 var ContactPreview = createClass({
@@ -305,15 +273,30 @@ function contactBtn(label, cls) { return label ? h("span", { className: cls }, l
 CMS.registerPreviewTemplate("aboutus", createClass({
   render: function () {
     var p = this.props, d = previewData(p.entry), it = d.intro || {}, r = d.registered || {}, ex = d.explore || {};
+    var ms = d.mission || {}, sy = d.story || {}, bl = d.belief || {}, va = d.values || {}, vi = d.vision || {};
     return h("main", {},
       pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+      h("section", { className: "section", id: "who-we-are" }, h("div", { className: "wrap two-col top" },
         h("div", {}, h("span", { className: "label" }, it.label || ""), h("h2", { className: "section-title" }, it.heading || ""),
           h("div", { className: "story-body" }, paras(it.paragraphs, true))),
         h("div", {}, figure(p, it, "story-photo"),
           hidden(r) ? hiddenNote("Registered NGO box") : h("aside", { className: "registered-card" }, icon("handshake"),
             h("div", {}, h("span", { className: "label" }, r.label || ""), h("h3", {}, r.heading || ""), h("p", {}, r.text || "")))))),
-      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
+      h("section", { className: "section bg-cream", id: "our-mission" }, h("div", { className: "wrap narrow" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, ms.label || ""), h("h2", {}, ms.text || ""), ms.intro ? h("p", {}, ms.intro) : null),
+        ms.provideHeading ? h("h3", { style: { textAlign: "center" } }, ms.provideHeading) : null,
+        textList(ms.provide, "provide-list"))),
+      h("section", { className: "section", id: "our-story" }, h("div", { className: "wrap narrow" },
+        h("div", { className: "section-head center" }, h("span", { className: "label" }, sy.label || ""), h("h2", {}, sy.heading || ""), sy.text ? h("p", {}, sy.text) : null),
+        arr(sy.chapters).map(function (c, i) {
+          return h("div", { key: i, className: "story-chapter" }, c.label ? h("span", { className: "label" }, c.label) : null, h("h3", {}, c.heading || ""), h("div", { className: "story-body" }, paras(c.paragraphs, false)));
+        }))),
+      hidden(bl) ? hiddenNote("Belief statement") : h("section", { className: "section bg-sage" }, h("div", { className: "wrap narrow center-text" },
+        h("p", { className: "lead" }, bl.lead || ""), h("p", {}, bl.text || ""))),
+      hidden(va) ? hiddenNote("Values") : h("section", { className: "section", id: "what-guides-us" }, h("div", { className: "wrap" }, head(va), iconList(va.items))),
+      hidden(vi) ? hiddenNote("Vision") : h("section", { className: "section bg-cream", id: "our-vision" }, h("div", { className: "wrap narrow center-text" },
+        head(vi), h("div", { className: "button-row center-row" }, btn(vi.buttonLabel, "btn btn-outline")))),
+      h("section", { className: "section" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("span", { className: "label" }, ex.label || ""), h("h2", {}, ex.heading || "")),
         h("div", { className: "give-cards cols-4" }, arr(ex.cards).map(function (c, i) {
           return h("article", { key: i, className: "give-card" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""),
@@ -323,30 +306,6 @@ CMS.registerPreviewTemplate("aboutus", createClass({
   }
 }));
 
-/* ---------- Our Mission ---------- */
-CMS.registerPreviewTemplate("mission", createClass({
-  render: function () {
-    var d = previewData(this.props.entry), st = d.statement || {}, me = d.meaning || {}, w = d.why || {}, va = d.values || {}, v = d.vision || {};
-    return h("main", {},
-      pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap narrow center-text" },
-        h("span", { className: "label" }, st.label || ""), h("p", { className: "mission-statement mission-feature" }, st.text || ""),
-        h("p", { className: "mission-intro" }, st.intro || ""))),
-      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, me.label || ""), h("h2", {}, me.heading || "")),
-        h("div", { className: "pillars cols-3" }, arr(me.items).map(function (c, i) {
-          return h("article", { key: i, className: "pillar" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""));
-        })))),
-      hidden(w) ? hiddenNote("Why it matters") : h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
-        h("div", {}, h("span", { className: "label" }, w.label || ""), h("h2", { className: "section-title" }, w.heading || ""),
-          h("div", { className: "story-body" }, paras(w.paragraphs, true))),
-        h("div", { className: "pull-quote side-quote" }, h("blockquote", {}, w.quote || "")))),
-      hidden(va) ? hiddenNote("What guides us") : h("section", { className: "section bg-sage" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, va.label || ""), h("h2", {}, va.heading || "")),
-        iconList(va.items))),
-      hidden(v) ? hiddenNote("Our vision") : ctaBand(v, v.label));
-  }
-}));
 
 /* ---------- Our Board ---------- */
 CMS.registerPreviewTemplate("board", createClass({
@@ -371,88 +330,24 @@ CMS.registerPreviewTemplate("board", createClass({
   }
 }));
 
-/* ---------- Entrepreneurship (what our men make; data in products.json) ---------- */
-CMS.registerPreviewTemplate("products", createClass({
-  render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {}, pr = d.promise || {};
-    return h("main", {},
-      pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("h2", {}, it.heading || ""), h("p", {}, it.text || "")),
-        h("div", { className: "pillars" }, arr(d.areas).map(function (a, i) {
-          return h("div", { key: i, className: "pillar pillar-link" }, icon(a.icon), h("h3", {}, a.label || ""),
-            a.summary ? h("p", {}, a.summary) : null, h("span", { className: "text-link" }, "See more ↓"));
-        })))),
-      hidden(pr) ? hiddenNote("Made by hands that are rebuilding") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, pr.label || ""), h("h2", {}, pr.heading || ""), h("p", {}, pr.intro || "")),
-        h("div", { className: "pillars cols-3" }, arr(pr.cards).map(function (c, i) {
-          return h("article", { key: i, className: "pillar" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""));
-        })))),
-      arr(d.areas).map(function (a, i) {
-        var hp = a.help || {}, ph = a.photo || {};
-        var main = ph.image ? p.getAsset(ph.image) : null;
-        var pics = arr(a.gallery).filter(function (g) { return g.image; }).slice(0, 3);
-        return h("section", { key: i, className: "product-area" + (i % 2 ? " flip bg-cream" : "") },
-          h("div", { className: "pa-title" }, h("span", { className: "label" }, "Entrepreneurship"), h("h2", {}, a.label || ""), a.summary ? h("p", {}, a.summary) : null),
-          h("div", { className: "pa-main" },
-            main ? h("div", { className: "pa-hero" }, h("img", { src: main.toString(), alt: ph.alt || "" })) : h("div", { className: "pa-hero is-placeholder" }, h("div", { className: "gallery-placeholder" }, icon(a.icon))),
-            h("div", { className: "pa-text" }, h("h3", {}, a.heading || ""),
-              arr(a.paragraphs).map(function (x, k) { return h("p", { key: k }, x.text || ""); }),
-              arr(hp.items).length ? h("div", { className: "donated-box help-box" }, h("h4", {}, hp.heading || "How you can help"), hp.text ? h("p", {}, hp.text) : null,
-                h("ul", { className: "provide-list" }, arr(hp.items).map(function (x, k) { return h("li", { key: k }, x.item || ""); }))) : null,
-              h("div", { className: "pa-buttons" }, contactBtn(hp.buttonLabel, "btn btn-primary"), contactBtn(a.buttonLabel, "btn btn-outline")))),
-          pics.length ? h("div", { className: "pa-trio count-" + pics.length }, pics.map(function (g, k) {
-            var im = p.getAsset(g.image);
-            return h("div", { key: k, className: "pa-trio-item t" + (k + 1) }, h("img", { src: im ? im.toString() : "", alt: g.alt || "" }));
-          })) : null);
-      }),
-      newCta(d.cta));
-  }
-}));
 
-/* ---------- Events & Gallery ---------- */
-CMS.registerPreviewTemplate("events", createClass({
-  render: function () {
-    var p = this.props, d = previewData(p.entry), ev = d.events || {}, g = d.gallery || {};
-    var items = arr(ev.items);
-    return h("main", {},
-      pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head" }, h("span", { className: "label" }, ev.label || ""), h("h2", {}, ev.heading || ""), h("p", {}, ev.intro || "")),
-        h("div", { className: "event-list" }, items.length ? items.map(function (e, i) {
-          var D = window.BIT_DATE, iso = D ? D.parse(e.date) : "", up = D && D.isUpcoming(iso, D.today());
-          return h("article", { key: i, className: "event-card" },
-            h("div", { className: "event-head" },
-              h("div", {}, up ? h("span", { className: "tag" }, "Upcoming") : null,
-                h("h3", {}, e.title || "")),
-              h("p", { className: "event-meta" }, e.date ? h("span", {}, icon("calendar"), D && D.isIso(e.date) ? D.format(iso) : e.date) : null, e.location ? h("span", {}, icon("pin"), e.location) : null)),
-            e.text ? h("p", {}, e.text) : null,
-            previewGallery(p, e.gallery, "calendar"));
-        }) : h("p", { className: "empty-note" }, ev.emptyText || "")))),
-      hidden(g) ? hiddenNote("photo gallery") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, g.label || ""), h("h2", {}, g.heading || ""), h("p", {}, g.intro || "")),
-        previewGallery(p, g.photos, "heart"),
-        h("div", { className: "button-row center-row" }, btn(g.link ? g.linkLabel : "", "btn btn-outline")))),
-      newCta(d.cta));
-  }
-}));
 
 /* ---------- Get Involved ---------- */
 CMS.registerPreviewTemplate("involved", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {}, w = d.ways || {}, k = d.inkind || {}, o = d.opportunities || {}, ac = d.action || {};
+    var p = this.props, d = previewData(p.entry), it = d.intro || {}, w = d.ways || {}, wk = d.work || {}, k = d.inkind || {}, o = d.opportunities || {}, ac = d.action || {};
+    var pi = d.partnersIntro || {}, ev = d.events || {}, D = window.BIT_DATE;
+    function big(label) { return h("span", { className: "label", style: { fontSize: "1.7rem", fontWeight: 800 } }, label || ""); }
     return h("main", {},
       pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
-        h("div", {}, h("span", { className: "label" }, it.label || ""), h("h2", {}, it.heading || "")),
-        h("div", { className: "story-body" }, paras(it.paragraphs, true)))),
-      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, w.label || ""), h("h2", {}, w.heading || "")),
+      h("section", { className: "section intro-free" }, h("div", { className: "wrap" }, h("h2", { className: "center", style: { textAlign: "center" } }, it.heading || ""))),
+      h("section", { className: "section bg-cream", id: "ways" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, big(w.label), h("h2", {}, w.heading || "")),
         h("div", { className: "give-cards" }, arr(w.cards).map(function (c, i) {
           return h("article", { key: i, className: "give-card" }, icon(c.icon), h("h3", {}, c.title || ""), h("p", {}, c.text || ""),
             contactBtn(c.buttonLabel, "btn btn-outline btn-small card-btn"));
         })))),
-      hidden(ac) ? hiddenNote("Helping in action") : h("section", { className: "section" }, h("div", { className: "wrap" },
+      hidden(ac) ? hiddenNote("Helping in action") : h("section", { className: "section", id: "in-action" }, h("div", { className: "wrap" },
         h("div", { className: "section-head center" }, h("span", { className: "label" }, ac.label || ""), h("h2", {}, ac.heading || ""), h("p", {}, ac.intro || "")),
         h("div", { className: "action-groups" }, arr(ac.groups).map(function (g, i) {
           return h("div", { key: i, className: "action-group" },
@@ -460,14 +355,39 @@ CMS.registerPreviewTemplate("involved", createClass({
               contactBtn(g.buttonLabel, "btn btn-outline btn-small")),
             previewGallery(p, g.gallery, g.icon));
         })))),
-      hidden(k) ? hiddenNote("Give in kind") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap two-col top" },
+      hidden(wk) ? hiddenNote("Offer work or a project") : h("section", { className: "section bg-sage", id: "work" }, h("div", { className: "wrap two-col top" },
+        h("div", {}, big(wk.label), h("h2", { className: "section-title" }, wk.heading || ""), h("div", { className: "story-body" }, paras(wk.paragraphs, true)), contactBtn(wk.buttonLabel, "btn btn-primary")),
+        h("div", { className: "donated-box" }, h("h3", {}, wk.listHeading || ""), textList(wk.items, "provide-list")))),
+      h("section", { className: "section", id: "partners" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head center" }, big(pi.label), h("h2", {}, pi.heading || ""), h("p", {}, pi.text || "")))),
+      arr(d.groups).map(function (g, i) {
+        return h("section", { key: "g" + i, className: "section bg-cream", id: g.anchor || undefined }, h("div", { className: "wrap" },
+          h("div", { className: "section-head center" }, g.label ? h("span", { className: "label" }, g.label) : null, g.heading ? h("h2", {}, g.heading) : null, g.intro ? h("p", {}, g.intro) : null),
+          h("div", { className: "partner-cards" }, arr(g.partners).map(function (x, j) {
+            return h("article", { key: j, className: "contact-card partner-card" },
+              x.logo ? h("div", { className: "partner-logo" }, h("img", { src: img(p, x.logo), alt: "" })) : null,
+              h("h3", {}, x.name || ""), x.note ? h("p", { className: "board-role" }, x.note) : null, x.text ? h("p", {}, x.text) : null,
+              x.url ? h("span", { className: "text-link partner-site" }, String(x.url).replace(/^https?:\/\//i, "").replace(/\/+$/, "")) : h("p", { className: "preview-note" }, "Website: (none yet)"));
+          }))));
+      }),
+      hidden(k) ? hiddenNote("Give in kind") : h("section", { className: "section bg-cream", id: "in-kind" }, h("div", { className: "wrap two-col top" },
         h("div", {}, h("span", { className: "label" }, k.label || ""), h("h2", { className: "section-title" }, k.heading || ""),
           h("div", { className: "story-body" }, paras(k.paragraphs, true)), contactBtn(k.buttonLabel, "btn btn-primary")),
         h("div", {}, figure(p, k, "story-photo"),
-          h("div", { className: "donated-box" }, h("h3", {}, k.listHeading || ""),
-            h("ul", { className: "provide-list" }, arr(k.donated).map(function (x, i) { return h("li", { key: i }, x.item || ""); })))))),
-      hidden(o) ? hiddenNote("Opportunities") : h("section", { className: "section" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")),
+          h("div", { className: "donated-box" }, h("h3", {}, k.listHeading || ""), textList(k.donated, "provide-list"))))),
+      h("section", { className: "section", id: "events" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head" }, big(ev.label), h("h2", {}, ev.heading || ""), h("p", {}, ev.intro || "")),
+        h("div", { className: "event-list" }, arr(ev.items).length ? arr(ev.items).map(function (e, i) {
+          var iso = D ? D.parse(e.date) : "", up = D && D.isUpcoming(iso, D.today());
+          return h("article", { key: i, className: "event-card" },
+            h("div", { className: "event-head" },
+              h("div", {}, up ? h("span", { className: "tag" }, "Upcoming") : null, h("h3", {}, e.title || "")),
+              h("p", { className: "event-meta" }, e.date ? h("span", {}, icon("calendar"), D && D.isIso(e.date) ? D.format(iso) : e.date) : null, e.location ? h("span", {}, icon("pin"), e.location) : null)),
+            e.text ? h("p", {}, e.text) : null,
+            previewGallery(p, e.gallery, "calendar"));
+        }) : h("p", { className: "empty-note" }, ev.emptyText || "")))),
+      hidden(o) ? hiddenNote("Opportunities") : h("section", { className: "section", id: "opportunities" }, h("div", { className: "wrap" },
+        h("div", { className: "section-head" }, big(o.label), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")),
         h("div", { className: "opportunity-list" }, arr(o.items).length ? arr(o.items).map(function (j, i) {
           return h("article", { key: i, className: "opportunity" }, h("div", {},
             j.type ? h("span", { className: "tag" }, j.type) : null, h("h3", {}, j.title || ""),
@@ -482,38 +402,12 @@ CMS.registerPreviewTemplate("involved", createClass({
 /* ---------- Resource Center ---------- */
 CMS.registerPreviewTemplate("resources", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), dl = d.downloads || {}, t = d.trainers || {};
-    var v = d.videos || {}, bk = d.books || {}, ln = d.links || {};
+    var p = this.props, d = previewData(p.entry), dl = d.downloads || {};
+    var bk = d.books || {};
     function head(o) { return h("div", { className: "section-head center" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")); }
     function ytId(u) { var m = String(u || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : ""; }
     return h("main", {},
       pageHero(d.hero),
-      hidden(ln) ? hiddenNote("Supporters and useful links") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(ln),
-        h("div", { className: "give-cards link-cards" }, arr(ln.items).map(function (l, i) {
-          return h("article", { key: i, className: "give-card" }, icon(l.icon), l.tag ? h("span", { className: "tag tag-muted link-tag" }, l.tag) : null,
-            h("h3", {}, l.title || ""), l.text ? h("p", {}, l.text) : null,
-            l.url ? h("span", { className: "text-link" }, (l.linkLabel || "Visit") + (/^https?:/i.test(l.url) ? " ↗" : " →")) : null);
-        })))),
-      hidden(t) ? hiddenNote("Visiting trainers and counselors") : h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, t.label || ""), h("h2", {}, t.heading || ""), h("p", {}, t.intro || "")),
-        h("div", { className: "contact-cards people-cards" }, arr(t.people).map(function (x, i) {
-          return h("article", { key: i, className: "contact-card person-card" },
-            h("div", { className: "member-initials" }, previewInitials(x.name).replace(/[^A-Z]/g, "") || "•"),
-            h("h3", {}, x.name || ""), x.focus ? h("p", { className: "board-role" }, x.focus) : null, h("p", {}, x.text || ""));
-        })),
-        h("div", { className: "button-row center-row" }, btn(t.buttonLabel, "btn btn-outline")))),
-      hidden(v) ? hiddenNote("Documentaries") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(v),
-        h("div", { className: "video-grid" }, arr(v.items).map(function (x, i) {
-          var id = ytId(x.youtube), poster = x.poster ? img(p, x.poster) : (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
-          return h("article", { key: i, className: "video-card" },
-            poster ? h("div", { className: "video-frame" }, h("img", { src: poster, alt: "" }), h("span", { className: "video-play" }))
-              : h("div", { className: "video-frame gallery-placeholder" }, icon("play")),
-            h("div", { className: "video-body" },
-              (x.source || x.date) ? h("p", { className: "video-meta" }, [x.source, x.date].filter(Boolean).join(" · ")) : null,
-              h("h3", {}, x.title || ""), x.text ? h("p", {}, x.text) : null,
-              id && v.watchLabel ? h("span", { className: "text-link" }, v.watchLabel + " ↗") : null,
-              id ? null : h("p", { className: "preview-note" }, "Paste a YouTube link to show the video.")));
-        })))),
       h("section", { className: "section bg-cream" }, h("div", { className: "wrap" },
         h("div", { className: "section-head" }, h("span", { className: "label" }, dl.label || ""), h("h2", {}, dl.heading || ""), h("p", {}, dl.intro || "")),
         h("div", { className: "give-cards" }, arr(dl.items).map(function (r, i) {
@@ -552,7 +446,8 @@ CMS.registerPreviewTemplate("gallery", createClass({
     function head(o) { return h("div", { className: "section-head center" }, h("span", { className: "label" }, o.label || ""), h("h2", {}, o.heading || ""), h("p", {}, o.intro || "")); }
     return h("main", {},
       pageHero(d.hero),
-      hidden(ph) ? hiddenNote("Photos") : h("section", { className: "section" }, h("div", { className: "wrap" }, head(ph),
+      hidden(d.videos || {}) ? hiddenNote("Documentaries") : h("section", { className: "section", id: "videos" }, h("div", { className: "wrap" }, head(d.videos || {}), previewVideos(p, d.videos || {}))),
+      hidden(ph) ? hiddenNote("Photos") : h("section", { className: "section", id: "photos" }, h("div", { className: "wrap" }, head(ph),
         h("div", { className: "action-groups" }, arr(ph.categories).map(function (c, i) {
           var st = arr(c.stages);
           var all = st.length ? [].concat.apply([], st.map(function (x) { return arr(x.photos); })) : arr(c.photos);
@@ -573,29 +468,6 @@ CMS.registerPreviewTemplate("gallery", createClass({
   }
 }));
 
-/* ---------- Partners & Supporters ---------- */
-CMS.registerPreviewTemplate("partners", createClass({
-  render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {};
-    return h("main", {},
-      pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap" },
-        h("div", { className: "section-head center" }, h("span", { className: "label" }, it.label || ""), h("h2", {}, it.heading || ""), h("p", {}, it.text || "")))),
-      arr(d.groups).map(function (g, i) {
-        return h("section", { key: i, className: "section" + (i % 2 ? "" : " bg-cream") }, h("div", { className: "wrap" },
-          h("div", { className: "section-head center" }, g.label ? h("span", { className: "label" }, g.label) : null,
-            g.heading ? h("h2", {}, g.heading) : null, g.intro ? h("p", {}, g.intro) : null),
-          h("div", { className: "partner-cards" }, arr(g.partners).map(function (x, j) {
-            return h("article", { key: j, className: "contact-card partner-card" },
-              x.logo ? h("div", { className: "partner-logo" }, h("img", { src: img(p, x.logo), alt: "" }))
-                : h("div", { className: "member-initials partner-logo" }, previewInitials(String(x.name || "").replace(/^the\s+/i, "")).replace(/[^A-Z]/g, "").slice(0, 2) || "•"),
-              h("h3", {}, x.name || ""), x.note ? h("p", { className: "board-role" }, x.note) : null, x.text ? h("p", {}, x.text) : null,
-              x.url ? h("span", { className: "text-link" }, (x.linkLabel || "Visit") + (/^https?:/i.test(x.url) ? " ↗" : " →")) : null);
-          }))));
-      }),
-      newCta(d.cta));
-  }
-}));
 
 /* ---------- Privacy Policy / Terms of Use ---------- */
 function richParas(text) {
@@ -669,12 +541,10 @@ function folds(items, q, a) {
 
 CMS.registerPreviewTemplate("programs", createClass({
   render: function () {
-    var p = this.props, d = previewData(p.entry), it = d.intro || {}, pr = d.programs || {}, en = d.entrepreneurship || {}, fr = d.free || {}, nt = d.not || {};
+    var p = this.props, d = previewData(p.entry), pr = d.programs || {}, cd = d.cards || {}, en = d.entrepreneurship || {}, nt = d.not || {}, ci = d.creativeInitiative || {};
     return h("main", {},
-      pageHero(d.hero),
-      h("section", { className: "section" }, h("div", { className: "wrap narrow center-text" },
-        h("span", { className: "label" }, it.label || ""), h("h2", {}, it.heading || ""), h("div", { className: "story-body intro-body" }, paras(it.paragraphs, true)))),
-      h("section", { className: "section bg-cream" }, h("div", { className: "wrap" }, head(pr),
+      h("section", { className: "section bg-cream", id: "programs" }, h("div", { className: "wrap" },
+        pr.label ? h("p", { className: "program-lead" }, pr.label) : null, h("div", { className: "section-head center" }, h("h2", {}, pr.heading || "")),
         h("div", { className: "program-cards" }, arr(pr.items).map(function (c, i) {
           return h("div", { key: i, className: "program-card" },
             h("div", { className: "program-photo" }, c.image ? h("img", { src: img(p, c.image), alt: "" }) : null),
@@ -682,17 +552,29 @@ CMS.registerPreviewTemplate("programs", createClass({
               h("span", { className: "text-link" }, (c.linkLabel || "Learn more") + " →")));
         })),
         pr.workLabel ? h("p", { className: "program-work" }, h("span", { className: "text-link" }, pr.workLabel + " →")) : null)),
-      hidden(en) ? hiddenNote("Entrepreneurship") : h("section", { className: "section" }, h("div", { className: "wrap two-col top" },
+      hidden(cd) ? hiddenNote("Residential Program cards") : h("section", { className: "section bg-cream", id: "residential" }, h("div", { className: "wrap" }, head(cd),
+        h("div", { className: "give-cards" }, arr(cd.items).map(function (x, i) {
+          return h("article", { key: i, className: "give-card" }, icon(x.icon), h("h3", {}, x.title || ""), h("p", {}, x.text || ""),
+            x.link ? h("span", { className: "text-link" }, (x.linkLabel || "Learn more") + " →") : null);
+        })))),
+      hidden(en) ? hiddenNote("Skills and Work Training") : h("section", { className: "section", id: "skills" }, h("div", { className: "wrap two-col top" },
         h("div", {}, h("span", { className: "label" }, en.label || ""), h("h2", { className: "section-title" }, en.heading || ""),
           h("div", { className: "story-body" }, paras(en.paragraphs, true)),
-          h("div", { className: "pillars ent-routes" }, arr(en.routes).map(function (x, i) {
-            return h("article", { key: i, className: "pillar" }, icon(x.icon), h("h3", {}, x.title || ""), h("p", {}, x.text || ""),
-              x.link ? h("span", { className: "text-link" }, (x.linkLabel || "Learn more") + " →") : null);
-          })),
           en.buttonLabel ? h("div", { className: "button-row" }, h("span", { className: "btn btn-primary" }, en.buttonLabel)) : null),
         h("div", { className: "ent-steps" }, h("h3", {}, en.stepsHeading || ""), pathList(en.steps)))),
-      hidden(fr) ? hiddenNote("Always free") : h("section", { className: "section bg-sage" }, h("div", { className: "wrap" }, head(fr), iconList(fr.items))),
-      hidden(nt) ? hiddenNote("What we are not") : h("section", { className: "section" }, h("div", { className: "wrap narrow" }, head(nt),
+      h("section", { className: "section" }, h("div", { className: "wrap" }, h("div", { className: "pillars" }, arr(d.areas).map(function (a, i) {
+        return h("article", { key: i, className: "pillar", id: a.anchor || undefined }, icon(a.icon), h("span", { className: "label" }, a.label || ""), h("h3", {}, a.heading || ""), h("p", {}, a.summary || ""));
+      })))),
+      arr(d.areas).map(function (a, i) {
+        var ph = a.photo || {};
+        return h("section", { key: "a" + i, className: "product-area", id: a.anchor || undefined }, h("div", { className: "wrap two-col top" },
+          h("div", {}, h("span", { className: "label" }, a.label || ""), h("h2", {}, a.heading || ""), h("div", { className: "story-body" }, paras(a.paragraphs, true)), btn(a.buttonLabel, "btn btn-primary")),
+          h("div", {}, ph.image ? h("figure", { className: "story-photo" }, h("img", { src: img(p, ph.image), alt: ph.alt || "" })) : null,
+            a.help ? h("div", { className: "donated-box" }, h("h3", {}, a.help.heading || ""), h("p", {}, a.help.text || "")) : null)));
+      }),
+      hidden(ci) ? hiddenNote("Creative initiative") : h("section", { className: "section bg-cream", id: "creative-initiative" }, h("div", { className: "wrap narrow" },
+        h("span", { className: "label" }, ci.eyebrow || ""), h("h2", {}, ci.heading || ""), h("p", {}, ci.body || ""))),
+      hidden(nt) ? hiddenNote("What we are not") : h("section", { className: "section", id: "not-section" }, h("div", { className: "wrap narrow" }, head(nt),
         h("div", { className: "serve-card serve-no not-card" }, textList(nt.items, "cross-list")),
         nt.linkLabel ? h("p", { className: "program-work" }, h("span", { className: "text-link" }, nt.linkLabel + " →")) : null)),
       twoButtonCta(d.cta));
@@ -727,7 +609,7 @@ var ProgramPreview = createClass({
       twoButtonCta(d.cta));
   }
 });
-["residential", "prison", "skills", "family"].forEach(function (n) { CMS.registerPreviewTemplate(n, ProgramPreview); });
+CMS.registerPreviewTemplate("prison", ProgramPreview);
 
 CMS.registerPreviewTemplate("admissions", createClass({
   render: function () {

@@ -228,8 +228,8 @@ const pageUrl = (page) => '/' + page.replace(/index\.html$/, '');
 let UP = '';
 const rel = (v) => (/^\/(?!\/)/.test(v) ? (UP + v.slice(1)) || './' : v);
 
-// Links typed in the CMS the old way still work: "give.html#bank" becomes "/give/#bank".
-const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/about/#our-story' };
+// Links typed in the CMS the old way still work: "give.html#bank" becomes "/donate/#bank".
+const OLD_PAGES = { 'index.html': '/', 'about-us.html': '/about/', 'about.html': '/about/#our-story', 'give.html': '/donate/' };
 const href = (h) => {
 	const v = String(h || '').trim();
 	const m = v.match(/^\/?([a-z0-9-]+\.html)(#.*)?$/i);
