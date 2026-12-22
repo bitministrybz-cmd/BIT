@@ -95,22 +95,22 @@
     "listHeading": "Work our men can take on",
     "items": [
       {
-        "item": "Farm work, planting and harvesting"
+        "item": "Farm work, planting and harvesting✕ Remove"
       },
       {
-        "item": "Block work, plastering and concrete"
+        "item": "Block work, plastering and concrete✕ Remove"
       },
       {
-        "item": "Woodworking and custom furniture"
+        "item": "Woodworking and custom furniture✕ Remove"
       },
       {
-        "item": "Welding, grills and metalwork"
+        "item": "Welding, grills and metalwork✕ Remove"
       },
       {
-        "item": "Yard work, clearing land and general labour"
+        "item": "Yard work, clearing land and general labour✕ Remove"
       },
       {
-        "item": "Short jobs, longer contracts or steady employment"
+        "item": "Short jobs, longer contracts or steady employment✕ Remove"
       }
     ],
     "buttonLabel": "Offer work or a project",
@@ -158,17 +158,32 @@
           {
             "image": "",
             "alt": "",
-            "caption": "Residents at work (photo coming soon)"
-          },
-          {
-            "image": "",
-            "alt": "",
             "caption": "An apprenticeship (photo coming soon)"
           },
           {
             "image": "",
             "alt": "",
+            "caption": "Residents at work (photo coming soon)"
+          },
+          {
+            "image": "",
+            "alt": "",
             "caption": "A sponsor visit (photo coming soon)"
+          },
+          {
+            "image": "/assets/images/uploads/get-involved-mxxz2n28yjs.jpg",
+            "alt": "",
+            "caption": ""
+          },
+          {
+            "image": "/assets/images/uploads/get-involved-mxxz2n2891a.jpg",
+            "alt": "",
+            "caption": ""
+          },
+          {
+            "image": "/assets/images/uploads/get-involved-mxxz2n28xgw.jpg",
+            "alt": "",
+            "caption": ""
           }
         ]
       },
@@ -242,16 +257,16 @@
     "listHeading": "Given by people who believed",
     "donated": [
       {
-        "item": "The house"
+        "item": "The house✕ Remove"
       },
       {
-        "item": "Solar panels, because we are off the grid"
+        "item": "Solar panels, because we are off the grid✕ Remove"
       },
       {
-        "item": "The furniture"
+        "item": "The furniture✕ Remove"
       },
       {
-        "item": "And so much more"
+        "item": "And so much more✕ Remove"
       }
     ],
     "image": "/assets/images/photos/first-house.jpg",
