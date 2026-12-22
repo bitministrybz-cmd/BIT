@@ -1471,3 +1471,6 @@ html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste i
 
 .anchor-spot { height: 0; scroll-margin-top: 90px; }
 #events, #ways, #work, #opportunities, #care-section { scroll-margin-top: 80px; }
+
+.intro-free { padding-top: 40px; padding-bottom: 8px; }
+.intro-free h2 { text-align: center; }

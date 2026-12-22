@@ -580,14 +580,7 @@ collections:
             name: "intro"
             widget: "object"
             fields:
-              - { label: "Small Label", name: "label", widget: "string" }
               - { label: "Heading", name: "heading", widget: "string" }
-              - label: "Paragraphs"
-                name: "paragraphs"
-                widget: "list"
-                summary: "{{fields.text}}"
-                fields:
-                  - { label: "Paragraph", name: "text", widget: "text" }
           - label: "Ways to Help (cards)"
             name: "ways"
             widget: "object"
