@@ -944,9 +944,9 @@ collections:
           - label: "Program Cards"
             name: "programs"
             widget: "object"
-            hint: "One card per program, with a photo, linking to its page. Four cards fit in one row; five or six show three to a row."
+            hint: "One card per program. Cards that point to a section (starting with /programs/#) scroll to it; others open their own page."
             fields:
-              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Opening Sentence (top of the page)", name: "label", widget: "string" }
               - { label: "Heading", name: "heading", widget: "string" }
               - label: "Cards"
                 name: "items"

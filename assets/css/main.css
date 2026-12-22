@@ -1466,3 +1466,5 @@ html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste i
 .programs-page .product-area { padding-bottom: 28px; }
 .programs-page .section-head { margin-bottom: 28px; }
 #residential .section-head .label, #skills .label { font-size: 1.7rem; letter-spacing: .06em; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+
+.program-lead { font-size: 1.2rem; line-height: 1.6; color: var(--text); max-width: 760px; margin: 0 auto 14px; }

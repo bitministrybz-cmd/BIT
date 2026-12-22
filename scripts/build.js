@@ -766,7 +766,7 @@ const BLOCKS = {
 			return [
 				`<section class="product-area${i % 2 ? ' flip bg-cream' : ''}" data-cms-item id="${attr(id)}">`,
 				'\t<div class="pa-title">',
-				`\t\t<span class="label">${esc(d.areaLabel || 'Our Products')}</span>`,
+				d.areaLabel ? `\t\t<span class="label">${esc(d.areaLabel)}</span>` : '',
 				`\t\t<h2>${esc(a.label)}</h2>`,
 				a.summary ? `\t\t<p>${esc(a.summary)}</p>` : '',
 				'\t</div>',
@@ -800,7 +800,7 @@ const BLOCKS = {
 		out.push([
 			'<section class="product-area" data-cms-item-template hidden>',
 			'\t<div class="pa-title">',
-			`\t\t<span class="label">${esc(d.areaLabel || 'Our Products')}</span>`,
+			d.areaLabel ? `\t\t<span class="label">${esc(d.areaLabel)}</span>` : '',
 			'\t\t<h2 data-cms="label">New product area</h2>',
 			'\t\t<p data-cms="summary"></p>',
 			'\t</div>',
