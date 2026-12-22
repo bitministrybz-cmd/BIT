@@ -76,6 +76,11 @@
       ]
     },
     {
+      "label": "Get Involved",
+      "href": "/get-involved/",
+      "children": []
+    },
+    {
       "label": "Gallery",
       "href": "/gallery/",
       "children": []
@@ -83,11 +88,6 @@
     {
       "label": "Resource Center",
       "href": "/resources/",
-      "children": []
-    },
-    {
-      "label": "Get Involved",
-      "href": "/get-involved/",
       "children": []
     },
     {
