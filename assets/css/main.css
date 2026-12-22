@@ -1496,3 +1496,5 @@ html.bit-editing .partner-url-edit:empty::before { content: "Website: paste it h
 .resources-page > .section, .resources-page > .cta-band { padding-top: 48px; padding-bottom: 48px; }
 .resources-page > .page-hero { padding-top: 56px; padding-bottom: 40px; }
 .resources-page .section-head { margin-bottom: 24px; }
+.resources-page > .page-hero { padding-top: 48px; padding-bottom: 8px; min-height: 0; }
+.resources-page > .page-hero + .section { padding-top: 12px; }
