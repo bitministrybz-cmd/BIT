@@ -1537,7 +1537,7 @@
 				sel: 0, dirty: false, ratios: knownRatios(),
 				scenes: f.scenes.map(function (sc) {
 					return { orig: sc, words: wordsOf(sc), big: !!sc.big, frame: sc.frame === 'border' ? 'border' : 'soft',
-						photos: (sc.photos || []).filter(function (p) { return p && p.image; }).map(function (p) { return { orig: p, image: p.image, alt: p.alt || '', pos: p.pos || '', scale: +p.scale || 1 }; }) };
+						photos: (sc.photos || []).filter(function (p) { return p && p.image; }).map(function (p) { return { orig: p, image: p.image, alt: p.alt || '', pos: p.pos || '', scale: +p.scale || 1, dx: +p.dx || 0, dy: +p.dy || 0 }; }) };
 				}),
 				board: f.board ? { orig: f.board, words: wordsOf(f.board), show: f.board.show !== false } : null
 			};
@@ -1774,6 +1774,38 @@
 		return story;
 	}
 
+	/* Grab a photo anywhere on it and drop it where you like on the slide. Its place is saved as a
+	   shift (a share of the photo area) from where the film would have put it. */
+	function makeMovable(p, card) {
+		card.classList.add('bit-film-movable');
+		card.addEventListener('pointerdown', function (e) {
+			if (e.button || e.target.closest('.bit-film-pctl')) return;
+			e.preventDefault();
+			var box = card.parentNode, br = box.getBoundingClientRect();
+			var sx = e.clientX, sy = e.clientY, dx0 = p.dx || 0, dy0 = p.dy || 0, moved = false;
+			try { card.setPointerCapture(e.pointerId); } catch (err) {}
+			card.classList.add('is-moving');
+			card.onpointermove = function (ev) {
+				if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
+				moved = true;
+				var nx = dx0 + (ev.clientX - sx) / br.width, ny = dy0 + (ev.clientY - sy) / br.height;
+				p.dx = Math.max(-1, Math.min(1, Math.round(nx * 1000) / 1000));
+				p.dy = Math.max(-1, Math.min(1, Math.round(ny * 1000) / 1000));
+				card.setAttribute('data-dx', p.dx); card.setAttribute('data-dy', p.dy);
+				film.dirty = true; filmSay('', ''); layoutPreview();
+			};
+			card.onpointerup = card.onpointercancel = function () {
+				card.onpointermove = card.onpointerup = card.onpointercancel = null;
+				card.classList.remove('is-moving');
+			};
+		});
+		card.addEventListener('dblclick', function (e) {
+			if (e.target.closest('.bit-film-pctl')) return;
+			p.dx = 0; p.dy = 0; card.removeAttribute('data-dx'); card.removeAttribute('data-dy');
+			film.dirty = true; filmSay('', ''); layoutPreview();
+		});
+	}
+
 	/* The buttons that sit on each photo of the slide: X removes it, Change swaps it, the description
 	   button names it, and the round handle in the corner drags it smaller or larger. */
 	function photoControls(sc, p, k, card) {
@@ -1853,6 +1885,9 @@
 				});
 				c.appendChild(im);
 				if (p.scale && p.scale !== 1) c.setAttribute('data-scale', p.scale);
+				if (p.dx) c.setAttribute('data-dx', p.dx);
+				if (p.dy) c.setAttribute('data-dy', p.dy);
+				makeMovable(p, c);
 				c.appendChild(photoControls(sc, p, k, c));
 				photos.appendChild(c);
 			});
@@ -1908,7 +1943,7 @@
 		main.appendChild(bar);
 		main.appendChild(el('p', 'bit-film-note', isBoard
 			? 'Click any words on the slide to change them. The photo and names on this slide come from the Our Board page.'
-			: 'Click any words on the slide to change them. Each photo has an X to remove it, Change to swap it, and a round handle in its corner: drag it to resize (double-click it to reset).'));
+			: 'Click any words on the slide to change them. Drag a photo to move it anywhere. Each photo has an X to remove it, Change to swap it, and a round handle in its corner to resize (double-click a photo or its handle to reset).'));
 		main.appendChild(el('div', 'bit-film-stage'));
 		drawPreview();
 	}
@@ -2078,6 +2113,8 @@
 				q.alt = String(p.alt || '').trim();
 				if (p.pos) q.pos = p.pos; else delete q.pos;
 				if (p.scale && Math.abs(p.scale - 1) > 0.01) q.scale = +p.scale.toFixed(2); else delete q.scale;
+				if (p.dx && Math.abs(p.dx) > 0.002) q.dx = +p.dx.toFixed(4); else delete q.dx;
+				if (p.dy && Math.abs(p.dy) > 0.002) q.dy = +p.dy.toFixed(4); else delete q.dy;
 				return q;
 			});
 			return o;
