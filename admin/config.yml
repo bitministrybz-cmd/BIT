@@ -481,74 +481,6 @@ collections:
               - { label: "Photo Description", name: "photoAlt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
           - *cta
 
-  # ---------- OUR PRODUCTS ----------
-  - name: "events"
-    label: "Events & Gallery"
-    files:
-      - file: "assets/content/events.json"
-        label: "Events & Gallery page"
-        name: "events"
-        preview_path: "events/"
-        fields:
-          - *seo
-          - label: "Top Section"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Big Title", name: "heading", widget: "string" }
-              - { label: "Text Under Title", name: "text", widget: "text" }
-          - label: "Events"
-            name: "events"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
-              - { label: "Text When There Are No Events", name: "emptyText", widget: "text" }
-              - label: "Events"
-                name: "items"
-                widget: "list"
-                required: false
-                summary: "{{fields.date}}: {{fields.title}}"
-                hint: "Newest first is usually best. Each event can have its own photo gallery. Delete the sample event before publishing. The Upcoming label is automatic (it follows the date)."
-                fields:
-                  - { label: "Event Name", name: "title", widget: "string" }
-                  - { label: "Date", name: "date", widget: "eventdate", required: false, hint: "Pick the day on the calendar. The Upcoming label shows by itself until the day has passed, then it disappears." }
-                  - { label: "Place", name: "location", widget: "string", required: false }
-                  - { label: "Description", name: "text", widget: "text", required: false }
-                  - label: "Event Photos"
-                    name: "gallery"
-                    widget: "list"
-                    required: false
-                    summary: "{{fields.caption}}"
-                    fields:
-                      - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
-                      - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
-                      - &galleryCaption { label: "Caption", name: "caption", widget: "string", required: false, hint: "Short line under the photo." }
-          - label: "Photo Gallery"
-            name: "gallery"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
-              - label: "Photos"
-                name: "photos"
-                widget: "list"
-                required: false
-                summary: "{{fields.caption}}"
-                hint: "Only use photos of residents with their written permission."
-                fields:
-                  - *galleryImage
-                  - *galleryAlt
-                  - *galleryCaption
-              - { label: "Gallery Button Words", name: "linkLabel", widget: "string", required: false, hint: "Button under the photos, e.g. View the full gallery. Leave empty to hide it." }
-              - { label: "Gallery Button Link", name: "link", widget: "string", required: false, hint: "/gallery/" }
-          - *cta
-
-  # ---------- GALLERY (/gallery/) ----------
   - name: "gallery"
     label: "Gallery"
     files:
@@ -607,7 +539,7 @@ collections:
                     hint: "Only use photos of residents with their written permission. Uploads go to the assets/images/gallery folder."
                     fields:
                       - { label: "Photo", name: "image", widget: "image", required: false, media_folder: "/assets/images/gallery", public_folder: "/assets/images/gallery", hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 and in full when clicked." }
-                      - *galleryAlt
+                      - &galleryAlt { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
                   - label: "Story Steps"
                     name: "stages"
                     widget: "list"
@@ -675,6 +607,100 @@ collections:
                   - { label: "Button Words", name: "buttonLabel", widget: "string", required: false }
                   - { label: "Link", name: "link", widget: "string", required: false, hint: "Leave empty to open the contact form instead." }
                   - { label: "Contact Reason", name: "reason", widget: "string", required: false, hint: "Must match a reason in Site Settings > Contact Information." }
+          - label: "Ways to Give: Intro"
+            name: "giveIntro"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Sponsor a Resident (cost of care)"
+            name: "care"
+            widget: "object"
+            hint: "The cost of care is shown here, never on the Admissions page."
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - label: "Giving Levels"
+                name: "levels"
+                widget: "list"
+                summary: "{{fields.amount}} {{fields.period}}"
+                fields:
+                  - { label: "Amount", name: "amount", widget: "string", hint: "Example: BZD $500" }
+                  - { label: "How Often", name: "period", widget: "string", hint: "Example: a month" }
+                  - { label: "In US Dollars", name: "usd", widget: "string", required: false, hint: "Example: about USD $250" }
+                  - { label: "Text", name: "text", widget: "text", required: false }
+              - { label: "Note Under the Cards", name: "note", widget: "text", required: false }
+          - label: "Option: Bank Transfer"
+            name: "bank"
+            widget: "object"
+            hint: "The bank name, account name and number themselves are edited in Site Settings > Donation Details, so they always match the pop-up."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Note Under Details", name: "note", widget: "text", required: false }
+          - label: "Option: Online through EMMC"
+            name: "online"
+            widget: "object"
+            hint: "The EMMC link, button words and designation are edited in Site Settings > Donation Details."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                summary: "{{fields.step}}"
+                hint: "Numbered steps. Click 'Add Steps' to add one."
+                fields:
+                  - { label: "Step", name: "step", widget: "text" }
+              - { label: "Note Under Button", name: "note", widget: "text", required: false }
+          - label: "Option: Pledge"
+            name: "pledge"
+            widget: "object"
+            hint: "The contact person, phone and email come from Site Settings > Contact Information."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button Words", name: "buttonLabel", widget: "string", hint: "This button opens the contact form." }
+          - label: "Other Ways to Give"
+            name: "moreMethods"
+            widget: "list"
+            required: false
+            summary: "{{fields.heading}}"
+            hint: "Beyond Bank Transfer, Online and Pledge above. Click 'Add Other Way to Give' to add one, X to remove, drag to reorder. Leave empty to show just the three ways above."
+            fields:
+              - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: Option 4" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Note", name: "note", widget: "text", required: false, hint: "Shown in a highlighted box under the text, same as the note on Bank Transfer. Leave empty to skip it." }
+          - label: "What Your Gift Helps Do"
+            name: "impact"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - *icon
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Vision (photo + text)"
+            name: "vision"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB. Leave empty to hide the photo." }
+              - { label: "Photo Description", name: "imageAlt", widget: "string", required: false }
+
+  # ---------- CONTACT ----------
           - label: "Offer Work, a Project or a Contract (green)"
             name: "work"
             widget: "object"
@@ -724,9 +750,9 @@ collections:
                     summary: "{{fields.caption}}"
                     hint: "Photos open large when clicked. A photo left empty shows a 'photo coming soon' tile."
                     fields:
-                      - *galleryImage
+                      - &galleryImage { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown cropped to 4:3 in the grid and in full when clicked." }
                       - *galleryAlt
-                      - *galleryCaption
+                      - &galleryCaption { label: "Caption", name: "caption", widget: "string", required: false, hint: "Short line under the photo." }
           - label: "Give in Kind"
             name: "inkind"
             widget: "object"
@@ -775,6 +801,63 @@ collections:
                   - { label: "Time Commitment", name: "commitment", widget: "string", required: false, hint: "Example: Two Saturdays a month, or Full time" }
                   - { label: "Description", name: "text", widget: "text" }
                   - { label: "How to Apply", name: "howToApply", widget: "text", required: false, hint: "Example: Email a short letter to ... by 31 March." }
+          - label: "Thank You"
+            name: "partnersIntro"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Groups"
+            name: "groups"
+            widget: "list"
+            summary: "{{fields.label}}"
+            hint: "Partners grouped by how they helped, e.g. Ministry partners, Churches, Businesses, Friends. Each group is its own band on the page."
+            fields:
+              - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. churches makes /partners/#churches" }
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string", required: false }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - label: "Partners"
+                name: "partners"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: "name", widget: "string", hint: "Write it the way they agreed to be shown: full name, first name only, or a group or church name." }
+                  - { label: "Small Line Under Name", name: "note", widget: "string", required: false, hint: "e.g. the full name of the organization, or Hope Gala" }
+                  - { label: "How They Helped", name: "text", widget: "text", required: false }
+                  - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Square logo or photo, at least 300 x 300 px, PNG or JPG under 200 KB. Shown in a circle. Leave empty to show the card with no logo area." }
+                  - { label: "Logo Description", name: "logoAlt", widget: "string", required: false, hint: "Leave empty to use the name." }
+                  - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Opens in a new tab. Leave empty for no link." }
+                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+          - label: "Events"
+            name: "events"
+            widget: "object"
+            fields:
+              - { label: "Small Label", name: "label", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text", required: false }
+              - { label: "Text When There Are No Events", name: "emptyText", widget: "text" }
+              - label: "Events"
+                name: "items"
+                widget: "list"
+                required: false
+                summary: "{{fields.date}}: {{fields.title}}"
+                hint: "Newest first is usually best. Each event can have its own photo gallery. Delete the sample event before publishing. The Upcoming label is automatic (it follows the date)."
+                fields:
+                  - { label: "Event Name", name: "title", widget: "string" }
+                  - { label: "Date", name: "date", widget: "eventdate", required: false, hint: "Pick the day on the calendar. The Upcoming label shows by itself until the day has passed, then it disappears." }
+                  - { label: "Place", name: "location", widget: "string", required: false }
+                  - { label: "Description", name: "text", widget: "text", required: false }
+                  - label: "Event Photos"
+                    name: "gallery"
+                    widget: "list"
+                    required: false
+                    summary: "{{fields.caption}}"
+                    fields:
+                      - *galleryImage
+                      - *galleryAlt
+                      - *galleryCaption
           - *cta
 
   # ---------- RESOURCE CENTER ----------
@@ -877,56 +960,6 @@ collections:
               - { label: "Button Link", name: "buttonLink", widget: "string", required: false }
           - *cta
 
-  # ---------- PARTNERS & SUPPORTERS (/partners/) ----------
-  - name: "partners"
-    label: "Partners & Supporters"
-    files:
-      - file: "assets/content/partners.json"
-        label: "Partners & Supporters page"
-        name: "partners"
-        preview_path: "partners/"
-        fields:
-          - *seo
-          - label: "Top Section"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Big Title", name: "heading", widget: "string" }
-              - { label: "Text Under Title", name: "text", widget: "text" }
-          - label: "Thank You"
-            name: "intro"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-          - label: "Groups"
-            name: "groups"
-            widget: "list"
-            summary: "{{fields.label}}"
-            hint: "Partners grouped by how they helped, e.g. Ministry partners, Churches, Businesses, Friends. Each group is its own band on the page."
-            fields:
-              - { label: "Section Link Name", name: "anchor", widget: "string", required: false, hint: "One lowercase word, e.g. churches makes /partners/#churches" }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string", required: false }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
-              - label: "Partners"
-                name: "partners"
-                widget: "list"
-                summary: "{{fields.name}}"
-                fields:
-                  - { label: "Name", name: "name", widget: "string", hint: "Write it the way they agreed to be shown: full name, first name only, or a group or church name." }
-                  - { label: "Small Line Under Name", name: "note", widget: "string", required: false, hint: "e.g. the full name of the organization, or Hope Gala" }
-                  - { label: "How They Helped", name: "text", widget: "text", required: false }
-                  - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Square logo or photo, at least 300 x 300 px, PNG or JPG under 200 KB. Shown in a circle. Leave empty to show the card with no logo area." }
-                  - { label: "Logo Description", name: "logoAlt", widget: "string", required: false, hint: "Leave empty to use the name." }
-                  - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Opens in a new tab. Leave empty for no link." }
-                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
-          - *cta
-
-  # ---------- OUR PROGRAMS ----------
-  # The program pages share one set of fields (&programFields), so they all work the same way.
   - name: "programs"
     label: "Our Programs"
     files:
@@ -1457,117 +1490,6 @@ collections:
               - { label: "Instructions at the Top", name: "intro", widget: "text" }
               - { label: "How to Return It", name: "returnText", widget: "text", hint: "The contact person, phone, email and location from Site Settings are printed under it." }
 
-  # ---------- WAYS TO GIVE ----------
-  - name: "give"
-    label: "Ways to Give"
-    files:
-      - file: "assets/content/give.json"
-        label: "Ways to Give page"
-        name: "give"
-        preview_path: "give/"
-        fields:
-          - *seo
-          - label: "Top Section"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Big Title", name: "heading", widget: "string" }
-              - { label: "Text Under Title", name: "text", widget: "text" }
-          - label: "Intro"
-            name: "intro"
-            widget: "object"
-            fields:
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-          - label: "Sponsor a Resident (cost of care)"
-            name: "care"
-            widget: "object"
-            hint: "The cost of care is shown here, never on the Admissions page."
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - label: "Giving Levels"
-                name: "levels"
-                widget: "list"
-                summary: "{{fields.amount}} {{fields.period}}"
-                fields:
-                  - { label: "Amount", name: "amount", widget: "string", hint: "Example: BZD $500" }
-                  - { label: "How Often", name: "period", widget: "string", hint: "Example: a month" }
-                  - { label: "In US Dollars", name: "usd", widget: "string", required: false, hint: "Example: about USD $250" }
-                  - { label: "Text", name: "text", widget: "text", required: false }
-              - { label: "Note Under the Cards", name: "note", widget: "text", required: false }
-          - label: "Option: Bank Transfer"
-            name: "bank"
-            widget: "object"
-            hint: "The bank name, account name and number themselves are edited in Site Settings > Donation Details, so they always match the pop-up."
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - { label: "Note Under Details", name: "note", widget: "text", required: false }
-          - label: "Option: Online through EMMC"
-            name: "online"
-            widget: "object"
-            hint: "The EMMC link, button words and designation are edited in Site Settings > Donation Details."
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - label: "Steps"
-                name: "steps"
-                widget: "list"
-                summary: "{{fields.step}}"
-                hint: "Numbered steps. Click 'Add Steps' to add one."
-                fields:
-                  - { label: "Step", name: "step", widget: "text" }
-              - { label: "Note Under Button", name: "note", widget: "text", required: false }
-          - label: "Option: Pledge"
-            name: "pledge"
-            widget: "object"
-            hint: "The contact person, phone and email come from Site Settings > Contact Information."
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - { label: "Button Words", name: "buttonLabel", widget: "string", hint: "This button opens the contact form." }
-          - label: "Other Ways to Give"
-            name: "moreMethods"
-            widget: "list"
-            required: false
-            summary: "{{fields.heading}}"
-            hint: "Beyond Bank Transfer, Online and Pledge above. Click 'Add Other Way to Give' to add one, X to remove, drag to reorder. Leave empty to show just the three ways above."
-            fields:
-              - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: Option 4" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - { label: "Note", name: "note", widget: "text", required: false, hint: "Shown in a highlighted box under the text, same as the note on Bank Transfer. Leave empty to skip it." }
-          - label: "What Your Gift Helps Do"
-            name: "impact"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - label: "Items"
-                name: "items"
-                widget: "list"
-                summary: "{{fields.text}}"
-                fields:
-                  - *icon
-                  - { label: "Text", name: "text", widget: "text" }
-          - label: "Vision (photo + text)"
-            name: "vision"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Text", name: "text", widget: "text" }
-              - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1000 px, JPG under 500 KB. Leave empty to hide the photo." }
-              - { label: "Photo Description", name: "imageAlt", widget: "string", required: false }
-
-  # ---------- CONTACT ----------
   - name: "contact"
     label: "Contact"
     files:

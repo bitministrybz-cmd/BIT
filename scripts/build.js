@@ -72,11 +72,6 @@ const PAGES = {
 			'help-list', 'give-cards', 'home-cta-button'],
 		hide: [['question', '#question-section'], ['quote', '#quote-section'], ['give', '#give-section']]
 	},
-	'give/index.html': {
-		data: 'give',
-		blocks: [...COMMON, 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'more-methods', 'impact-list', 'give-vision-image'],
-		hide: [['care', '#care-section'], ['impact', '#impact-section'], ['vision', '#vision-section']]
-	},
 	'contact/index.html': {
 		data: 'contact',
 		blocks: [...COMMON, 'contact-cards', 'hours-rows', 'map-embed', 'contact-help-button'],
@@ -93,11 +88,6 @@ const PAGES = {
 		blocks: [...COMMON, 'board-cards', 'hearts-paragraphs', 'hearts-photo', 'cta-button'],
 		hide: [['hearts', '#hearts-section']]
 	},
-	'events/index.html': {
-		data: 'events',
-		blocks: [...COMMON, 'event-list', 'events-gallery', 'events-gallery-link', 'cta-button'],
-		hide: [['gallery', '#gallery-section']]
-	},
 	'resources/index.html': {
 		data: 'resources',
 		blocks: [...COMMON, 'book-list', 'link-list', 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
@@ -106,18 +96,13 @@ const PAGES = {
 	'get-involved/index.html': {
 		data: 'involved',
 		blocks: [...COMMON, 'involved-paragraphs', 'ways-cards', 'work-paragraphs', 'work-list', 'work-button', 'action-groups', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
-			'opportunity-list', 'cta-button'],
-		hide: [['work', '#work'], ['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities']]
+			'opportunity-list', 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'more-methods', 'impact-list', 'give-vision-image', 'partner-groups', 'event-list', 'cta-button'],
+		hide: [['work', '#work'], ['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities'], ['care', '#care-section'], ['impact', '#impact-section'], ['vision', '#vision-section']]
 	},
 	'gallery/index.html': {
 		data: 'gallery',
 		blocks: [...COMMON, 'video-list', 'photo-categories', 'cta-button'],
 		hide: [['videos', '#videos'], ['photos', '#photos']]
-	},
-	'partners/index.html': {
-		data: 'partners',
-		blocks: [...COMMON, 'partner-groups', 'cta-button'],
-		hide: []
 	},
 	'privacy/index.html': {
 		data: 'privacy',
