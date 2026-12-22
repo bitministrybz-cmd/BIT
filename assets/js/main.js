@@ -405,7 +405,7 @@ function initContactModal() {
 			Phone: form.phone_number.value,
 			'Reason for contact': form.contact_reason.value,
 			Message: form.message.value
-		}).then(done).catch(fail);
+		}, 'contact').then(done).catch(fail);
 	});
 }
 
@@ -414,7 +414,36 @@ function initContactModal() {
    (formsubmit.co): free, no account, no keys. The very first time, FormSubmit emails that
    address an "Activate Form" link; once it is clicked, every message arrives in the inbox.
    `fields` = { 'Question': 'answer', ... } in the order they should appear in the email. */
-function sendByEmail(fields) {
+function sendByEmail(fields, kind) {
+	const ej = SITE.emailjs || {};
+	const template = kind === 'apply' ? ej.applyTemplateId : ej.contactTemplateId;
+	if (ej.serviceId && ej.publicKey && template) return sendByEmailJs(fields, ej, template);
+	return sendByFormSubmit(fields);
+}
+
+/* EmailJS (free plan, one REST call, no SDK). The email template shows {{subject}}, {{from_name}},
+   {{reply_to}} and {{message}} (every answer, one per line). */
+function sendByEmailJs(fields, ej, template) {
+	const lines = [];
+	let name = '';
+	Object.keys(fields).forEach((k) => {
+		if (k.charAt(0) === '_') return;
+		const v = String(fields[k]);
+		if (/^─+$/.test(v)) { lines.push('', k); return; }
+		lines.push(k + ': ' + v);
+		if (!name && /^(full )?name$/i.test(k)) name = v;
+	});
+	return fetch('https://api.emailjs.com/api/v1.0/email/send', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({
+			service_id: ej.serviceId, template_id: template, user_id: ej.publicKey,
+			template_params: { subject: fields._subject || 'Website message', from_name: name, reply_to: fields._replyto || '', message: lines.join('\n').trim() }
+		})
+	}).then((r) => r.text().then((t) => { if (!r.ok) throw new Error(`EmailJS answered ${r.status}: ${t}`); return t; }));
+}
+
+function sendByFormSubmit(fields) {
 	const to = (SITE.contact.formsubmitAlias || SITE.contact.email || '').trim();
 	if (!to) return Promise.reject(new Error('No contact email address in Site Settings'));
 	return fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
@@ -1168,7 +1197,7 @@ function initApplication() {
 		const payload = { _subject: `${settings.subject || 'New housing application'}${applicant ? ': ' + applicant : ''}`, ...data };
 		if (replyTo) payload._replyto = replyTo;
 		submitBtn.disabled = true; submitBtn.textContent = settings.sendingLabel || 'Sending…';
-		sendByEmail(payload)
+		sendByEmail(payload, 'apply')
 			.then(showDone)
 			.catch((err) => {
 				console.error('Application form error:', err);

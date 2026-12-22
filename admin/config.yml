@@ -129,6 +129,15 @@ collections:
                   - { label: "Name", name: "label", widget: "string", hint: "Example: Facebook" }
                   - { label: "Web Address", name: "url", widget: "string", hint: "The full link, starting with https://" }
                   - { label: "Icon", name: "icon", widget: "image", required: false, hint: "Optional small square icon, under 50 KB. Without it the name is shown." }
+          - label: "Form Email Service (EmailJS)"
+            name: "emailjs"
+            widget: "object"
+            hint: "ADVANCED. The contact form and the housing application are emailed through EmailJS when all of these are filled in. Leave them blank to use the free FormSubmit service instead. These IDs are public by design."
+            fields:
+              - { label: "Service ID", name: "serviceId", widget: "string", required: false }
+              - { label: "Public Key", name: "publicKey", widget: "string", required: false }
+              - { label: "Contact Form Template ID", name: "contactTemplateId", widget: "string", required: false }
+              - { label: "Application Form Template ID", name: "applyTemplateId", widget: "string", required: false }
 
   # ---------- HOMEPAGE ----------
   - name: "home"

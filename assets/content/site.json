@@ -200,5 +200,11 @@
       }
     ],
     "social": []
+  },
+  "emailjs": {
+    "serviceId": "",
+    "publicKey": "",
+    "contactTemplateId": "",
+    "applyTemplateId": ""
   }
 }
