@@ -941,13 +941,6 @@ collections:
         preview_path: "programs/"
         fields:
           - *seo
-          - label: "Top Section"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Big Title", name: "heading", widget: "string" }
-              - { label: "Text Under Title", name: "text", widget: "text" }
           - label: "Program Cards"
             name: "programs"
             widget: "object"
@@ -1011,12 +1004,6 @@ collections:
                   - { label: "Item", name: "item", widget: "text" }
               - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
               - { label: "Link", name: "linkLink", widget: "string", required: false, hint: "Currently: /disclaimer/" }
-          - label: "Residential Program (section)"
-            name: "residential"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
           - label: "What the House Provides (cards)"
             name: "cards"
             widget: "object"

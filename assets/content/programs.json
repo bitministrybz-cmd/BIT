@@ -3,11 +3,6 @@
     "title": "Our Programs | Believe in Them Halfway House Ministry",
     "description": "The work of Believe in Them in Belize: our prison ministry, and the life every resident shares at the house: daily living, counsel and fellowship, skills and work, entrepreneurship and family reconnection."
   },
-  "hero": {
-    "label": "Our Programs",
-    "heading": "How we walk with each man",
-    "text": "Believe in Them walks with every man who comes to us. Here is what we do."
-  },
   "programs": {
     "label": "Learn more",
     "heading": "What we do",
@@ -43,13 +38,9 @@
     "workLabel": "Have work, a project or a contract our men could take on? Tell us",
     "workLink": "/get-involved/#work"
   },
-  "residential": {
-    "label": "Residential Program",
-    "heading": "Life at the house"
-  },
   "cards": {
     "show": true,
-    "label": "What the house provides",
+    "label": "Residential Program",
     "heading": "Everything a man needs to begin again",
     "text": "All of it is free to the resident.",
     "items": [
