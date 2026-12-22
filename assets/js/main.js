@@ -408,7 +408,12 @@ function initContactModal() {
 			Phone: form.phone_number.value,
 			'Reason for contact': form.contact_reason.value,
 			Message: form.message.value
-		}, 'contact').then(done).catch(fail);
+		}, 'contact', {
+			title: 'New message from the website',
+			subtitle: `${form.from_name.value} wrote to Believe in Them about: ${form.contact_reason.value}.`,
+			replyTo: form.reply_to.value,
+			sections: [{ title: 'Message', rows: [['Name', form.from_name.value], ['Email', form.reply_to.value], ['Phone', form.phone_number.value], ['Reason for contact', form.contact_reason.value], ['Message', form.message.value]] }]
+		}).then(done).catch(fail);
 	});
 }
 
@@ -417,16 +422,46 @@ function initContactModal() {
    (formsubmit.co): free, no account, no keys. The very first time, FormSubmit emails that
    address an "Activate Form" link; once it is clicked, every message arrives in the inbox.
    `fields` = { 'Question': 'answer', ... } in the order they should appear in the email. */
-function sendByEmail(fields, kind) {
+function sendByEmail(fields, kind, doc) {
 	const ej = SITE.emailjs || {};
 	const template = kind === 'apply' ? ej.applyTemplateId : ej.contactTemplateId;
-	if (ej.serviceId && ej.publicKey && template) return sendByEmailJs(fields, ej, template);
+	if (ej.serviceId && ej.publicKey && template) return sendByEmailJs(fields, ej, template, doc);
 	return sendByFormSubmit(fields);
 }
 
 /* EmailJS (free plan, one REST call, no SDK). The email template shows {{subject}}, {{from_name}},
    {{reply_to}} and {{message}} (every answer, one per line). */
-function sendByEmailJs(fields, ej, template) {
+/* The email people receive: a branded, bordered HTML page (inline styles only, so every email app
+   shows it). doc = { title, subtitle, replyTo, sections: [{ title, rows: [[label, value], ...] }] }. */
+function buildEmailHtml(doc) {
+	const E = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '<br>');
+	const FONT = "font-family:Georgia,'Times New Roman',serif", SANS = 'font-family:Arial,Helvetica,sans-serif';
+	const origin = 'https://believeinthem.org';
+	const val = (v) => {
+		if (!v) return '<span style="color:#9aa3a6">&mdash;</span>';
+		if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return `<a href="mailto:${E(v)}" style="color:#a85a34">${E(v)}</a>`;
+		if (!/^\d{4}-\d{2}-\d{2}$/.test(v) && /^\+?[\d\s().-]{7,}$/.test(v)) return `<a href="tel:${E(v.replace(/[^\d+]/g, ''))}" style="color:#a85a34">${E(v)}</a>`;
+		return E(v);
+	};
+	const sections = (doc.sections || []).map((s) => `
+		<tr><td style="padding:22px 28px 8px"><div style="${SANS};font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;color:#a85a34;border-bottom:2px solid #a85a34;padding-bottom:6px">${E(s.title)}</div></td></tr>
+		<tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${s.rows.map((r, i) => `
+			<tr style="background:${i % 2 ? '#fbf8f2' : '#ffffff'}"><td width="38%" valign="top" style="${SANS};font-size:13px;color:#5a666b;padding:9px 12px;border:1px solid #e2d9c8">${E(r[0])}</td><td valign="top" style="${SANS};font-size:14px;color:#1f2a30;padding:9px 12px;border:1px solid #e2d9c8">${val(r[1])}</td></tr>`).join('')}
+		</table></td></tr>`).join('');
+	return `<div style="background:#f6f1e8;padding:24px 12px">
+	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #d8cdb8;border-radius:10px;border-collapse:separate;overflow:hidden">
+		<tr><td style="background:#333f46;padding:20px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+			<td width="58" valign="middle"><img src="${origin}/assets/images/logos/logo-letterhead.jpg" width="48" height="46" alt="" style="display:block;border-radius:4px;background:#fff"></td>
+			<td valign="middle" style="${FONT};color:#ffffff;font-size:22px">Believe in Them<div style="${SANS};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e6c8b0;margin-top:3px">Half Way House &middot; Louisville, Corozal District, Belize</div></td>
+		</tr></table></td></tr>
+		<tr><td style="background:#a85a34;height:4px;font-size:0;line-height:0">&nbsp;</td></tr>
+		<tr><td style="padding:26px 28px 6px"><div style="${FONT};font-size:24px;color:#1f2a30">${E(doc.title)}</div>${doc.subtitle ? `<div style="${SANS};font-size:14px;color:#5a666b;margin-top:6px;line-height:1.5">${E(doc.subtitle)}</div>` : ''}</td></tr>
+		${sections}
+		<tr><td style="padding:26px 28px 24px"><div style="${SANS};font-size:12px;color:#7b868a;border-top:1px solid #e2d9c8;padding-top:14px;line-height:1.6">${doc.replyTo ? `Press <b>Reply</b> to answer ${E(doc.replyTo)} directly.<br>` : ''}Sent from the form at believeinthem.org. You can print this email for the file.</div></td></tr>
+	</table></div>`;
+}
+
+function sendByEmailJs(fields, ej, template, doc) {
 	const lines = [];
 	let name = '';
 	Object.keys(fields).forEach((k) => {
@@ -441,7 +476,7 @@ function sendByEmailJs(fields, ej, template) {
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({
 			service_id: ej.serviceId, template_id: template, user_id: ej.publicKey,
-			template_params: { subject: fields._subject || 'Website message', from_name: name, reply_to: fields._replyto || '', message: lines.join('\n').trim() }
+			template_params: { subject: fields._subject || 'Website message', from_name: name, reply_to: fields._replyto || '', message: lines.join('\n').trim(), message_html: doc ? buildEmailHtml(doc) : '' }
 		})
 	}).then((r) => r.text().then((t) => { if (!r.ok) throw new Error(`EmailJS answered ${r.status}: ${t}`); return t; }));
 }
@@ -1201,7 +1236,20 @@ function initApplication() {
 		const payload = { _subject: `${settings.subject || 'New housing application'}${applicant ? ': ' + applicant : ''}`, ...data };
 		if (replyTo) payload._replyto = replyTo;
 		submitBtn.disabled = true; submitBtn.textContent = settings.sendingLabel || 'Sending…';
-		sendByEmail(payload, 'apply')
+		const doc = {
+			title: 'Housing application' + (applicant ? ': ' + applicant : ''),
+			subtitle: 'Every question on the form is listed below; a dash means it was left blank.',
+			replyTo: replyTo,
+			sections: sections.filter((s) => !s.hidden).map((sec, i) => ({
+				title: `${i + 1}. ${sec.querySelector('legend').textContent.replace(/^\d+/, '').trim()}`,
+				rows: fieldsOf(sec).map((f) => {
+					const d = f.querySelector('.details-box:not([hidden]) textarea');
+					const v = valueOf(f);
+					return [f.dataset.label, d && d.value.trim() ? `${v} (${d.value.trim()})` : v];
+				})
+			}))
+		};
+		sendByEmail(payload, 'apply', doc)
 			.then(showDone)
 			.catch((err) => {
 				console.error('Application form error:', err);
