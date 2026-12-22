@@ -16,7 +16,7 @@ const DEFAULTS = {
 	logo: '/assets/images/logos/logo-mark.svg',
 	nav: [{ label: 'Home', href: '/' }],
 	navButton: { label: '', href: '' },
-	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successMessage: 'Thank you. We will be in touch shortly.', sendingLabel: 'Sending…', errorText: 'Something went wrong. Please try again, or email us directly.', formsubmitAlias: '' },
+	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successHeading: 'Your message was sent', successMessage: 'Thank you. We will be in touch shortly.', sendingLabel: 'Sending…', errorText: 'Something went wrong. Please try again, or email us directly.', formsubmitAlias: '' },
 	donate: { heading: 'Make a Donation', intro: '', bankName: '', bankAccountName: '', bankAccountNumber: '', onlineHeading: '', onlineText: '', onlineDesignation: '', onlineUrl: '', onlineButton: '', thanks: '' },
 	footer: { blurb: '', copyright: '', credit: '', legal: [], social: [] }
 };
@@ -184,8 +184,10 @@ function buildContactModal() {
 					</div>
 				</div>
 				<div class="success-message" hidden>
-					<h2 tabindex="-1">Message sent</h2>
+					<div class="success-check" aria-hidden="true"></div>
+					<h2 tabindex="-1">${esc(c.successHeading)}</h2>
 					<p>${esc(c.successMessage)}</p>
+					<button type="button" class="btn btn-primary success-close">Close</button>
 				</div>
 			</div>
 		</div>
@@ -381,6 +383,7 @@ function initContactModal() {
 		}
 	});
 
+	overlay.querySelector('.success-close').addEventListener('click', () => overlay.querySelector('.modal-close').click());
 	form.addEventListener('submit', (e) => {
 		e.preventDefault();
 		if (!form.reportValidity()) return;

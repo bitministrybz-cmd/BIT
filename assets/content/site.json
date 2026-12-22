@@ -159,7 +159,8 @@
         "reason": "Housing a loved one"
       }
     ],
-    "successMessage": "Thank you for reaching out. We have received your message and will be in touch soon.",
+    "successHeading": "Your message was sent",
+    "successMessage": "Thank you for reaching out. Your message has been successfully sent, and we will be in touch with you soon.",
     "sendingLabel": "Sending…",
     "errorText": "Something went wrong. Please try again, or email us directly.",
     "formsubmitAlias": ""

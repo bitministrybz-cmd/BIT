@@ -83,6 +83,7 @@ collections:
                 hint: "The choices in the 'Reason for contact' drop-down of the contact form."
                 fields:
                   - { label: "Reason", name: "reason", widget: "string", hint: "Example: Make a pledge" }
+              - { label: "Message Sent Heading", name: "successHeading", widget: "string", hint: "The big line in the confirmation pop-up after someone sends the contact form." }
               - { label: "Message Sent Text", name: "successMessage", widget: "text", hint: "Shown after someone sends the contact form." }
               - { label: "While Sending Text", name: "sendingLabel", widget: "string", hint: "Shown on the Send button while the message is going out." }
               - { label: "If Sending Fails Text", name: "errorText", widget: "text", hint: "Shown under the Send button if the message could not be sent." }

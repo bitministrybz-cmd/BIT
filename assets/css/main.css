@@ -1520,3 +1520,9 @@ html.bit-editing .bit-card-tools { top: -15px; right: 10px; }
 html.bit-editing .bit-card-tools .bit-card-remove { padding: 5px 12px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
 html.bit-editing .bit-card-host { overflow: visible; }
 html.bit-editing details.fold.bit-card-host, html.bit-editing .action-group.bit-card-host { padding-top: 40px; }
+
+/* Contact form confirmation: a small centred pop-up with a check mark */
+.success-message { text-align: center; padding: 8px 0 4px; }
+.success-message .success-check { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: var(--sage, #7a8f7a); position: relative; }
+.success-message .success-check::after { content: ""; position: absolute; left: 22px; top: 14px; width: 14px; height: 28px; border: solid #fff; border-width: 0 5px 5px 0; transform: rotate(45deg); }
+.success-message p { margin: 0 auto 22px; max-width: 360px; }
