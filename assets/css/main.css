@@ -1530,3 +1530,24 @@ html.bit-editing details.fold.bit-card-host, html.bit-editing .action-group.bit-
 /* Application sent: check mark on the thank-you screen */
 .apply-success .icon { display: none; }
 .apply-success::before { content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/34px no-repeat; }
+
+/* Slideshow editor: everything is done on the slide itself */
+.bit-film-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 4px 0 8px; max-width: 760px; }
+.bit-film-addphoto { border: 0; border-radius: 999px; padding: 9px 18px; background: var(--heart); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.bit-film-addphoto:hover { background: var(--heart-dark); }
+.bit-film-addphoto:disabled { opacity: .45; cursor: not-allowed; }
+.bit-film-preview .film-card { cursor: default; }
+.bit-film-pctl { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .15s; outline: 2px dashed var(--heart); outline-offset: -2px; border-radius: 8px; }
+.bit-film-preview .film-card:hover .bit-film-pctl, .bit-film-preview .film-card:focus-within .bit-film-pctl { opacity: 1; }
+.bit-film-pctl > * { pointer-events: auto; position: absolute; }
+.bit-film-px { top: -12px; right: -12px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--heart); color: #fff; font-size: 14px; line-height: 1; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.bit-film-px:hover { background: #b3261e; }
+.bit-film-pchange { top: 8px; left: 8px; border: 0; border-radius: 999px; padding: 5px 12px; background: rgba(40,50,56,.88); color: #fff; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.bit-film-pdesc { top: 8px; left: 80px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(40,50,56,.88); color: #fff; cursor: pointer; }
+.bit-film-resize { right: -10px; bottom: -10px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--heart); cursor: nwse-resize; touch-action: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.bit-film-type { cursor: text; outline: none; border-radius: 4px; }
+.bit-film-type:hover, .bit-film-type:focus { box-shadow: 0 0 0 2px var(--heart); background: rgba(255,255,255,.35); }
+.bit-film-type:empty::before { content: attr(data-ph); opacity: .45; font-style: italic; }
+.bit-film-verse { display: block; }
+.bit-film-vt, .bit-film-vc { display: inline; }
+.bit-film-vc { display: block; }

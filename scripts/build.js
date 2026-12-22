@@ -315,7 +315,7 @@ const heroFilm = (f, board) => {
 		const layout = n >= 4 ? 'film-grow' : n === 3 ? 'film-trio' : `film-duo${duo++ % 2 ? ' flip' : ''}`;
 		const look = (sc.big ? ' is-big' : '') + (sc.frame === 'border' ? ' frame-border' : '');
 		out.push(`\t<div class="film-slide ${layout}${look}" data-dur="${n >= 4 ? 15000 : 10500}" aria-hidden="true">`, '\t\t<div class="film-photos">');
-		photos.forEach((p, k) => out.push(`\t\t\t<div class="film-card fc${k + 1}" data-ar="${photoRatio(p.image)}"><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"${p.pos ? ` style="object-position:${attr(p.pos)}"` : ''}></div>`));
+		photos.forEach((p, k) => out.push(`\t\t\t<div class="film-card fc${k + 1}" data-ar="${photoRatio(p.image)}"${p.scale && +p.scale !== 1 ? ` data-scale="${+p.scale}"` : ''}><img data-src="${attr(asset(p.image))}" alt="${attr(p.alt || '')}"${p.pos ? ` style="object-position:${attr(p.pos)}"` : ''}></div>`));
 		out.push('\t\t</div>', ...text(sc), '\t</div>');
 	});
 	const b = f.board || {};

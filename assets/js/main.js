@@ -775,8 +775,11 @@ function filmLayout(film) {
 			r.forEach((i) => {
 				const w = h * ar[i];
 				const dy = r.length > 1 ? (flip++ % 2 ? room : -room) : 0;
-				Object.assign(cards[i].style, { left: x + 'px', top: y + dy + 'px', width: w + 2 * pad + 'px', height: h + 2 * pad + 'px' });
-				x += w + 2 * pad + gap;
+				// a photo the editor made smaller or larger keeps its centre
+				const sc = Math.max(0.5, Math.min(1.3, +cards[i].dataset.scale || 1));
+				const cw = w + 2 * pad, ch = h + 2 * pad;
+				Object.assign(cards[i].style, { left: x + (cw - cw * sc) / 2 + 'px', top: y + dy + (ch - ch * sc) / 2 + 'px', width: cw * sc + 'px', height: ch * sc + 'px' });
+				x += cw + gap;
 			});
 			y += h + 2 * pad + gap + between;
 		});
