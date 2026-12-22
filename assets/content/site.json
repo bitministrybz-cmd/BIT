@@ -78,7 +78,28 @@
     {
       "label": "Get Involved",
       "href": "/get-involved/",
-      "children": []
+      "children": [
+        {
+          "label": "Ways to Help",
+          "href": "/get-involved/"
+        },
+        {
+          "label": "Offer Work or a Project",
+          "href": "/get-involved/#work"
+        },
+        {
+          "label": "Events",
+          "href": "/get-involved/#events"
+        },
+        {
+          "label": "Opportunities",
+          "href": "/get-involved/#opportunities"
+        },
+        {
+          "label": "Partners & Supporters",
+          "href": "/get-involved/#partners"
+        }
+      ]
     },
     {
       "label": "Gallery",
