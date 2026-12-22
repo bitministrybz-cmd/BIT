@@ -95,22 +95,22 @@
     "listHeading": "Work our men can take on",
     "items": [
       {
-        "item": "Farm work, planting and harvesting✕ Remove"
+        "item": "Farm work, planting and harvesting✕ Remove✕ Remove"
       },
       {
-        "item": "Block work, plastering and concrete✕ Remove"
+        "item": "Block work, plastering and concrete✕ Remove✕ Remove"
       },
       {
-        "item": "Woodworking and custom furniture✕ Remove"
+        "item": "Woodworking and custom furniture✕ Remove✕ Remove"
       },
       {
-        "item": "Welding, grills and metalwork✕ Remove"
+        "item": "Welding, grills and metalwork✕ Remove✕ Remove"
       },
       {
-        "item": "Yard work, clearing land and general labour✕ Remove"
+        "item": "Yard work, clearing land and general labour✕ Remove✕ Remove"
       },
       {
-        "item": "Short jobs, longer contracts or steady employment✕ Remove"
+        "item": "Short jobs, longer contracts or steady employment✕ Remove✕ Remove"
       }
     ],
     "buttonLabel": "Offer work or a project",
@@ -156,34 +156,19 @@
         "reason": "Employ or sponsor a resident",
         "gallery": [
           {
-            "image": "",
-            "alt": "",
-            "caption": "An apprenticeship (photo coming soon)"
-          },
-          {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-mxxz4cbck38.jpg",
             "alt": "",
             "caption": "Residents at work (photo coming soon)"
           },
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-mxxz4cbc5fm.jpg",
+            "alt": "",
+            "caption": "An apprenticeship (photo coming soon)"
+          },
+          {
+            "image": "/assets/images/uploads/get-involved-mxxz4cbc8c4.jpg",
             "alt": "",
             "caption": "A sponsor visit (photo coming soon)"
-          },
-          {
-            "image": "/assets/images/uploads/get-involved-mxxz2n28yjs.jpg",
-            "alt": "",
-            "caption": ""
-          },
-          {
-            "image": "/assets/images/uploads/get-involved-mxxz2n2891a.jpg",
-            "alt": "",
-            "caption": ""
-          },
-          {
-            "image": "/assets/images/uploads/get-involved-mxxz2n28xgw.jpg",
-            "alt": "",
-            "caption": ""
           }
         ]
       },
@@ -257,16 +242,16 @@
     "listHeading": "Given by people who believed",
     "donated": [
       {
-        "item": "The house✕ Remove"
+        "item": "The house✕ Remove✕ Remove"
       },
       {
-        "item": "Solar panels, because we are off the grid✕ Remove"
+        "item": "Solar panels, because we are off the grid✕ Remove✕ Remove"
       },
       {
-        "item": "The furniture✕ Remove"
+        "item": "The furniture✕ Remove✕ Remove"
       },
       {
-        "item": "And so much more✕ Remove"
+        "item": "And so much more✕ Remove✕ Remove"
       }
     ],
     "image": "/assets/images/photos/first-house.jpg",
