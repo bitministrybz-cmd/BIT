@@ -444,20 +444,20 @@ function buildEmailHtml(doc) {
 		return E(v);
 	};
 	const sections = (doc.sections || []).map((s) => `
-		<tr><td style="padding:22px 28px 8px"><div style="${SANS};font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;color:#a85a34;border-bottom:2px solid #a85a34;padding-bottom:6px">${E(s.title)}</div></td></tr>
-		<tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${s.rows.map((r, i) => `
-			<tr style="background:${i % 2 ? '#fbf8f2' : '#ffffff'}"><td width="38%" valign="top" style="${SANS};font-size:13px;color:#5a666b;padding:9px 12px;border:1px solid #e2d9c8">${E(r[0])}</td><td valign="top" style="${SANS};font-size:14px;color:#1f2a30;padding:9px 12px;border:1px solid #e2d9c8">${val(r[1])}</td></tr>`).join('')}
+		<tr><td style="padding:22px 24px 8px"><div style="${SANS};font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;color:#a85a34;border-bottom:2px solid #a85a34;padding-bottom:6px">${E(s.title)}</div></td></tr>
+		<tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${s.rows.map((r, i) => `
+			<tr style="background:${i % 2 ? '#fbf8f2' : '#ffffff'}"><td width="30%" valign="top" style="${SANS};font-size:13px;color:#5a666b;padding:9px 12px;border:1px solid #e2d9c8">${E(r[0])}</td><td valign="top" style="${SANS};font-size:14px;color:#1f2a30;padding:9px 12px;border:1px solid #e2d9c8">${val(r[1])}</td></tr>`).join('')}
 		</table></td></tr>`).join('');
-	return `<div style="background:#f6f1e8;padding:24px 12px">
-	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #d8cdb8;border-radius:10px;border-collapse:separate;overflow:hidden">
-		<tr><td style="background:#333f46;padding:20px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+	return `<div style="background:#f6f1e8;padding:14px 6px">
+	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #d8cdb8;border-radius:10px;border-collapse:separate;overflow:hidden">
+		<tr><td style="background:#333f46;padding:20px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 			<td width="58" valign="middle"><img src="${origin}/assets/images/logos/logo-letterhead.jpg" width="48" height="46" alt="" style="display:block;border-radius:4px;background:#fff"></td>
 			<td valign="middle" style="${FONT};color:#ffffff;font-size:22px">Believe in Them<div style="${SANS};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e6c8b0;margin-top:3px">Half Way House &middot; Louisville, Corozal District, Belize</div></td>
 		</tr></table></td></tr>
 		<tr><td style="background:#a85a34;height:4px;font-size:0;line-height:0">&nbsp;</td></tr>
-		<tr><td style="padding:26px 28px 6px"><div style="${FONT};font-size:24px;color:#1f2a30">${E(doc.title)}</div>${doc.subtitle ? `<div style="${SANS};font-size:14px;color:#5a666b;margin-top:6px;line-height:1.5">${E(doc.subtitle)}</div>` : ''}</td></tr>
+		<tr><td style="padding:26px 24px 6px"><div style="${FONT};font-size:24px;color:#1f2a30">${E(doc.title)}</div>${doc.subtitle ? `<div style="${SANS};font-size:14px;color:#5a666b;margin-top:6px;line-height:1.5">${E(doc.subtitle)}</div>` : ''}<div style="${SANS};font-size:12px;color:#7b868a;margin-top:10px;background:#fbf8f2;border:1px dashed #d8cdb8;padding:8px 12px;border-radius:6px">To print or save as a PDF: click the printer icon at the top right of this email in Gmail, then choose <b>Save as PDF</b> as the printer.</div></td></tr>
 		${sections}
-		<tr><td style="padding:26px 28px 24px"><div style="${SANS};font-size:12px;color:#7b868a;border-top:1px solid #e2d9c8;padding-top:14px;line-height:1.6">${doc.replyTo ? `Press <b>Reply</b> to answer ${E(doc.replyTo)} directly.<br>` : ''}Sent from the form at believeinthem.org. You can print this email for the file.</div></td></tr>
+		<tr><td style="padding:26px 24px 24px"><div style="${SANS};font-size:12px;color:#7b868a;border-top:1px solid #e2d9c8;padding-top:14px;line-height:1.6">${doc.replyTo ? `Press <b>Reply</b> to answer ${E(doc.replyTo)} directly.<br>` : ''}Sent from the form at believeinthem.org. </div></td></tr>
 	</table></div>`;
 }
 
