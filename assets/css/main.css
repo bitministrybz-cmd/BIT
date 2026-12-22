@@ -109,7 +109,7 @@ p + p { margin-top: 1em; }
 @media (max-width: 420px) { .brand-sub { display: none; } .brand-name { font-size: 1.3rem; } .brand img { width: 44px; } }
 
 /* ---------- Sections ---------- */
-.section { padding: 96px 0; position: relative; }
+.section { padding: 70px 0; position: relative; }
 .section-tight { padding: 64px 0; }
 .bg-cream { background: var(--cream); }
 .bg-sage { background: var(--sage-soft); }
@@ -124,7 +124,7 @@ p + p { margin-top: 1em; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .two-col.top { align-items: start; }
 @media (max-width: 768px) {
-	.section { padding: 68px 0; }
+	.section { padding: 56px 0; }
 	.two-col { grid-template-columns: 1fr; gap: 40px; }
 }
 
@@ -1498,3 +1498,25 @@ html.bit-editing .partner-url-edit:empty::before { content: "Website: paste it h
 .resources-page .section-head { margin-bottom: 24px; }
 .resources-page > .page-hero { padding-top: 48px; padding-bottom: 8px; min-height: 0; }
 .resources-page > .page-hero + .section { padding-top: 12px; }
+
+
+/* Layout audit 2026-12: one section rhythm (70px desktop / 56px mobile) and card rows that centre a short last row */
+.section-tight { padding: 52px 0; }
+.board-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.board-grid > * { flex: 0 0 calc((100% - 88px) / 5); min-width: 0; }
+@media (max-width: 1024px) { .board-grid > * { flex-basis: calc((100% - 44px) / 3); } }
+@media (max-width: 520px) { .board-grid > * { flex-basis: calc((100% - 22px) / 2); } }
+.partner-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.partner-cards > * { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; }
+@media (max-width: 860px) { .partner-cards > * { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 560px) { .partner-cards > * { flex-basis: 100%; } }
+@media (min-width: 769px) {
+	.give-cards:not(.cols-2):not(.cols-4):not(.link-cards) { display: flex; flex-wrap: wrap; justify-content: center; }
+	.give-cards:not(.cols-2):not(.cols-4):not(.link-cards) > * { flex: 1 1 280px; max-width: calc((100% - 48px) / 3); min-width: 0; }
+}
+
+/* In-page edit mode: the Remove pill straddles the top edge of its card instead of sitting on its text */
+html.bit-editing .bit-card-tools { top: -15px; right: 10px; }
+html.bit-editing .bit-card-tools .bit-card-remove { padding: 5px 12px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+html.bit-editing .bit-card-host { overflow: visible; }
+html.bit-editing details.fold.bit-card-host, html.bit-editing .action-group.bit-card-host { padding-top: 40px; }
