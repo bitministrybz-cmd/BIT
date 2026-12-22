@@ -730,8 +730,7 @@ collections:
                   - { label: "How They Helped", name: "text", widget: "text", required: false }
                   - { label: "Logo or Photo", name: "logo", widget: "image", required: false, hint: "Square logo or photo, at least 300 x 300 px, PNG or JPG under 200 KB. Shown in a circle. Leave empty to show the card with no logo area." }
                   - { label: "Logo Description", name: "logoAlt", widget: "string", required: false, hint: "Leave empty to use the name." }
-                  - { label: "Web Address", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Opens in a new tab. Leave empty for no link." }
-                  - { label: "Link Words", name: "linkLabel", widget: "string", required: false }
+                  - { label: "Website (www.example.org)", name: "url", widget: "string", required: false, hint: "Full address starting with https://. Opens in a new tab. Leave empty for no link." }
           - label: "Events"
             name: "events"
             widget: "object"

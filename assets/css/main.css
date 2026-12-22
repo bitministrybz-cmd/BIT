@@ -1485,3 +1485,9 @@ html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste i
 #ministry-partners .section-head { margin-bottom: 20px; }
 #partners-intro { padding-bottom: 8px; }
 #ministry-partners { padding-top: 8px; background: transparent; }
+
+.partner-url-edit { display: none; }
+html.bit-editing .partner-url-edit { display: block; margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--paper); font-size: .9rem; word-break: break-all; width: 100%; text-align: left; }
+html.bit-editing .partner-url-edit::before { content: "Website: "; font-weight: 700; color: var(--muted); }
+html.bit-editing .partner-url-edit:empty::before { content: "Website: paste it here (www.example.org)"; font-weight: 400; color: var(--muted); }
+.partner-site { word-break: break-all; }

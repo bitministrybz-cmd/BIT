@@ -1200,7 +1200,8 @@ const BLOCKS = {
 				`\t<h3>${esc(p.name)}</h3>`,
 				p.note ? `\t<p class="board-role">${esc(p.note)}</p>` : '',
 				p.text ? `\t<p>${esc(p.text)}</p>` : '',
-				p.url ? `\t<a class="text-link" href="${attr(href(p.url))}"${/^https?:/i.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(p.linkLabel || 'Visit')} ${/^https?:/i.test(p.url) ? '↗' : '→'}</a>` : '',
+				p.url ? `\t<a class="text-link partner-site" href="${attr(href(p.url))}"${/^https?:/i.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(String(p.url).replace(/^https?:\/\//i, '').replace(/\/+$/, ''))}</a>` : '',
+				`\t<p class="partner-url-edit" data-cms="groups[${i}].partners[${j}].url">${rawEsc(p.url)}</p>`,
 				'</article>'
 			].filter(Boolean).join('\n'), '\t\t\t')),
 			'\t\t</div>',

@@ -254,8 +254,7 @@
           "text": "The Belize Project finds people in Belize who are making a difference and walks alongside them with prayer, resources, mentoring, training and encouragement. Its Hope Gala supports rehabilitation, recovery and community restoration across Belize, and its website features Believe in Them and the support it has given.",
           "logo": "",
           "logoAlt": "",
-          "url": "https://hopegala.bz",
-          "linkLabel": "Visit hopegala.bz"
+          "url": "https://www.hopegala.bz"
         },
         {
           "name": "EMMC Church",
@@ -263,8 +262,7 @@
           "text": "EMMC lists our ministry on its donation page, so supporters can give online to Belize: Halfway House Ministry. [Placeholder: add anything else EMMC has done for the ministry.]",
           "logo": "",
           "logoAlt": "",
-          "url": "https://www.emmc.ca/donate",
-          "linkLabel": "Visit EMMC"
+          "url": "https://www.emmc.ca"
         },
         {
           "name": "Edenthal Church",
@@ -272,8 +270,7 @@
           "text": "[Placeholder: a sentence on how Edenthal Church supports Believe in Them.]",
           "logo": "",
           "logoAlt": "",
-          "url": "",
-          "linkLabel": ""
+          "url": ""
         }
       ]
     }
