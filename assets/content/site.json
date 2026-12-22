@@ -88,16 +88,16 @@
           "href": "/get-involved/#work"
         },
         {
+          "label": "Partners & Supporters",
+          "href": "/get-involved/#partners"
+        },
+        {
           "label": "Events",
           "href": "/get-involved/#events"
         },
         {
           "label": "Opportunities",
           "href": "/get-involved/#opportunities"
-        },
-        {
-          "label": "Partners & Supporters",
-          "href": "/get-involved/#partners"
         }
       ]
     },

@@ -108,7 +108,7 @@
     "reason": "Offer work, a project or a contract"
   },
   "action": {
-    "show": false,
+    "show": true,
     "label": "Helping in action",
     "heading": "See the people already helping",
     "intro": "Every photo here is someone who chose to believe in our residents. Find the way that fits you and join them.",
