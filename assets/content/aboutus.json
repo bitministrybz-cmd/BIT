@@ -52,27 +52,6 @@
       }
     ]
   },
-  "meaning": {
-    "label": "What it means",
-    "heading": "Our mission, line by line",
-    "items": [
-      {
-        "icon": "house",
-        "title": "A living environment",
-        "text": "Not an office or a program you visit once a week, but a home. Residents live together in a safe, stable house with structure, routine and people who care."
-      },
-      {
-        "icon": "heart",
-        "title": "That supports recovery",
-        "text": "Recovery does not end when rehab or a sentence ends. Daily encouragement, emotional and spiritual support, and accountability help residents stay on the path they have started."
-      },
-      {
-        "icon": "people",
-        "title": "For people in transition",
-        "text": "We serve people leaving drug and alcohol rehab, people leaving prison and people coming from broken homes: the moment when the risk of falling back is highest and support is often hardest to find. Most arrive with almost nothing, so we provide housing, food and everything they need, free of charge."
-      }
-    ]
-  },
   "story": {
     "label": "Our Story",
     "heading": "It all began with a vision",
@@ -129,46 +108,6 @@
     "show": true,
     "lead": "And we believe…",
     "text": "That with the right support, broken lives can be restored, and rebuilt stronger than before."
-  },
-  "journey": {
-    "show": true,
-    "label": "The journey",
-    "heading": "From the first door to today",
-    "intro": "Every step has been an answer to people knocking. These photos show how the home has grown.",
-    "steps": [
-      {
-        "label": "The beginning",
-        "title": "Where it started",
-        "text": "Our first home was secured in a hurry, because people were already knocking. It wasn't ideal, but it was a start.",
-        "image": "",
-        "alt": "",
-        "caption": ""
-      },
-      {
-        "label": "The next step",
-        "title": "Making room for more",
-        "text": "As more people came to us for help, the ministry moved to a new home.",
-        "image": "",
-        "alt": "",
-        "caption": ""
-      },
-      {
-        "label": "Today",
-        "title": "Where we are today",
-        "text": "Today our residents live at the house free of charge while they rebuild: growing food, learning trades and preparing for life after the house.",
-        "image": "",
-        "alt": "",
-        "caption": ""
-      },
-      {
-        "label": "Tomorrow",
-        "title": "Where we're going",
-        "text": "Our vision is a larger, fully equipped facility, with room for training, mentorship and more people who need a second chance.",
-        "image": "",
-        "alt": "",
-        "caption": ""
-      }
-    ]
   },
   "values": {
     "show": true,

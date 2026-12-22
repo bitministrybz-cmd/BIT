@@ -353,21 +353,6 @@ collections:
                 summary: "{{fields.item}}"
                 fields:
                   - { label: "Item", name: "item", widget: "string" }
-          - label: "What It Means (cards)"
-            name: "meaning"
-            widget: "object"
-            fields:
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - label: "Cards"
-                name: "items"
-                widget: "list"
-                summary: "{{fields.title}}"
-                hint: "Three cards look best."
-                fields:
-                  - *icon
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Text", name: "text", widget: "text" }
           - label: "Our Story (chapters)"
             name: "story"
             widget: "object"
@@ -397,26 +382,6 @@ collections:
               - { label: "Show this section?", name: "show", widget: "boolean", default: true }
               - { label: "Small Italic Lead-in", name: "lead", widget: "string" }
               - { label: "Quote", name: "text", widget: "text" }
-          - label: "The Journey (progress photos)"
-            name: "journey"
-            widget: "object"
-            fields:
-              - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
-              - label: "Steps"
-                name: "steps"
-                widget: "list"
-                summary: "{{fields.label}}: {{fields.title}}"
-                hint: "One step for each stage of the home, oldest first: where it started, each move, where it is today."
-                fields:
-                  - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: The beginning" }
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Text", name: "text", widget: "text", required: false }
-                  - { label: "Photo", name: "image", widget: "image", required: false, hint: "Landscape photo, about 1600 x 1200 px (4:3), JPG under 500 KB. Shown whole. Leave empty to show a placeholder." }
-                  - { label: "Photo Description", name: "alt", widget: "string", required: false, hint: "Describe the photo for people using screen readers." }
-                  - { label: "Caption", name: "caption", widget: "string", required: false }
           - label: "What Guides Us (green)"
             name: "values"
             widget: "object"

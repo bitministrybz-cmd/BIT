@@ -85,8 +85,8 @@ const PAGES = {
 	'about/index.html': {
 		data: 'aboutus',
 		// One page for About Us, Our Mission and Our Story (they used to be three pages).
-		blocks: [...COMMON, 'aboutus-paragraphs', 'aboutus-image', 'provide-list', 'meaning-cards', 'story-chapters', 'journey-steps', 'values-list', 'about-vision-button', 'explore-cards', 'cta-button'],
-		hide: [['registered', '#registered-card'], ['belief', '#belief-section'], ['journey', '#journey'], ['values', '#what-guides-us'], ['vision', '#our-vision']]
+		blocks: [...COMMON, 'aboutus-paragraphs', 'aboutus-image', 'provide-list', 'story-chapters', 'values-list', 'about-vision-button', 'explore-cards', 'cta-button'],
+		hide: [['registered', '#registered-card'], ['belief', '#belief-section'], ['values', '#what-guides-us'], ['vision', '#our-vision']]
 	},
 	'board/index.html': {
 		data: 'board',
