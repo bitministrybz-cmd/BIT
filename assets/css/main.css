@@ -1474,3 +1474,6 @@ html.bit-editing .video-url-edit:empty::before { content: "YouTube link: paste i
 
 .intro-free { padding-top: 40px; padding-bottom: 8px; }
 .intro-free h2 { text-align: center; }
+
+/* Get Involved: each menu item opens its group with a big heading */
+.group-first .label { font-size: 1.7rem; letter-spacing: .05em; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }

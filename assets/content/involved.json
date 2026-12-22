@@ -12,7 +12,7 @@
     "heading": "Our residents live here free of charge"
   },
   "ways": {
-    "label": "Ways to help",
+    "label": "Ways to Help",
     "heading": "Find your way to help",
     "cards": [
       {
@@ -73,7 +73,7 @@
   },
   "work": {
     "show": true,
-    "label": "Work for our men",
+    "label": "Offer Work or a Project",
     "heading": "Have work, a project or a contract?",
     "paragraphs": [
       {
@@ -262,7 +262,7 @@
     "items": []
   },
   "partnersIntro": {
-    "label": "Thank you",
+    "label": "Partners & Supporters",
     "heading": "We could not do this alone",
     "text": "The house, the solar panels, the furniture and so much more were given by people who believe in second chances. These are some of the partners who walk alongside us. We are deeply grateful for each one."
   },
