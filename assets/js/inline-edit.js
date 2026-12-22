@@ -75,15 +75,20 @@
 		}
 		// textContent, not innerText: innerText would save the CAPITALS that the design only shows on screen.
 		var t;
-		if (f.el.querySelector && f.el.querySelector('a[data-md-link]')) { // keep a link inside a paragraph as [words](address)
+		var src = f.el;
+		if (f.el.cloneNode && f.el.querySelector && f.el.querySelector('.bit-card-tools, .bit-photo-btn')) { // never save the editor's own buttons (Remove, Change photo) as text
+			src = f.el.cloneNode(true);
+			Array.prototype.forEach.call(src.querySelectorAll('.bit-card-tools, .bit-photo-btn'), function (x) { x.parentNode.removeChild(x); });
+		}
+		if (src.querySelector && src.querySelector('a[data-md-link]')) { // keep a link inside a paragraph as [words](address)
 			t = (function walk(n) {
 				return Array.prototype.map.call(n.childNodes, function (c) {
 					if (c.nodeType === 3) return c.nodeValue;
 					if (c.nodeType === 1 && c.hasAttribute('data-md-link')) return '[' + c.textContent + '](' + c.getAttribute('href') + ')';
 					return c.nodeType === 1 ? walk(c) : '';
 				}).join('');
-			})(f.el).replace(/[\s\u00a0]+/g, ' ').trim();
-		} else t = f.el.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
+			})(src).replace(/[\s\u00a0]+/g, ' ').trim();
+		} else t = src.textContent.replace(/[\s\u00a0]+/g, ' ').trim();
 		if (f.filter === 'quote') t = t.replace(/^["\u201c]+|["\u201d]+$/g, '').trim();
 		return t;
 	}
