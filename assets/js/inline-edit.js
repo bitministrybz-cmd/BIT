@@ -1462,7 +1462,7 @@
 	   In edit mode the film gets an "Edit slideshow" button. It opens a window like a slide program:
 	   the slides down the left (click one, drag or use ▲ ▼ to move it, ✕ to delete, + Add slide),
 	   and the chosen slide big on the right, drawn exactly like the film draws it. Its words can be
-	   typed right on the slide or in the boxes under it; its photos can be changed, added, removed
+	   typed right on the slide; its photos can be changed, added, removed
 	   and moved. Save writes the whole slide list (film.scenes in home.json) in ONE save, with any
 	   new photos, so History can undo it. The film's own code is not changed: it plays the new
 	   list after the website publishes it. */
