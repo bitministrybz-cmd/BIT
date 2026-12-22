@@ -84,6 +84,9 @@ collections:
                 fields:
                   - { label: "Reason", name: "reason", widget: "string", hint: "Example: Make a pledge" }
               - { label: "Message Sent Text", name: "successMessage", widget: "text", hint: "Shown after someone sends the contact form." }
+              - { label: "While Sending Text", name: "sendingLabel", widget: "string", hint: "Shown on the Send button while the message is going out." }
+              - { label: "If Sending Fails Text", name: "errorText", widget: "text", hint: "Shown under the Send button if the message could not be sent." }
+              - { label: "FormSubmit Alias (optional)", name: "formsubmitAlias", widget: "string", required: false, hint: "Optional. A FormSubmit random alias (from formsubmit.co) so the real email address is not in the page code. Leave blank to send straight to the Email above. The Email above is still shown to visitors." }
           - label: "Donation Details"
             name: "donate"
             widget: "object"
@@ -126,14 +129,6 @@ collections:
                   - { label: "Name", name: "label", widget: "string", hint: "Example: Facebook" }
                   - { label: "Web Address", name: "url", widget: "string", hint: "The full link, starting with https://" }
                   - { label: "Icon", name: "icon", widget: "image", required: false, hint: "Optional small square icon, under 50 KB. Without it the name is shown." }
-          - label: "Contact Form Service (EmailJS)"
-            name: "emailjs"
-            widget: "object"
-            hint: "ADVANCED. Only change if the contact form stops working. These IDs are public by design."
-            fields:
-              - { label: "Service ID", name: "serviceId", widget: "string" }
-              - { label: "Template ID", name: "templateId", widget: "string" }
-              - { label: "Public Key", name: "publicKey", widget: "string" }
 
   # ---------- HOMEPAGE ----------
   - name: "home"

@@ -16,10 +16,9 @@ const DEFAULTS = {
 	logo: '/assets/images/logos/logo-mark.svg',
 	nav: [{ label: 'Home', href: '/' }],
 	navButton: { label: '', href: '' },
-	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successMessage: 'Thank you. We will be in touch shortly.' },
+	contact: { intro: '', person: '', phone: '', email: '', address: '', reasons: [{ reason: 'General question' }], successMessage: 'Thank you. We will be in touch shortly.', sendingLabel: 'Sending…', errorText: 'Something went wrong. Please try again, or email us directly.', formsubmitAlias: '' },
 	donate: { heading: 'Make a Donation', intro: '', bankName: '', bankAccountName: '', bankAccountNumber: '', onlineHeading: '', onlineText: '', onlineDesignation: '', onlineUrl: '', onlineButton: '', thanks: '' },
-	footer: { blurb: '', copyright: '', credit: '', legal: [], social: [] },
-	emailjs: { serviceId: '', templateId: '', publicKey: '' }
+	footer: { blurb: '', copyright: '', credit: '', legal: [], social: [] }
 };
 
 function readSiteData() {
@@ -31,8 +30,7 @@ function readSiteData() {
 			navButton: { ...DEFAULTS.navButton, ...(d.navButton || {}) },
 			contact: { ...DEFAULTS.contact, ...(d.contact || {}) },
 			donate: { ...DEFAULTS.donate, ...(d.donate || {}) },
-			footer: { ...DEFAULTS.footer, ...(d.footer || {}) },
-			emailjs: { ...DEFAULTS.emailjs, ...(d.emailjs || {}) }
+			footer: { ...DEFAULTS.footer, ...(d.footer || {}) }
 		};
 	} catch (e) {
 		console.warn('site-data could not be read; using defaults', e);
@@ -247,14 +245,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	initBoardBios();
 	initEventBadges();
 	initApplication();
-
-	// EmailJS is loaded only once real IDs are filled in (Site Settings -> Contact Form Service).
-	if (SITE.emailjs.publicKey && !SITE.emailjs.publicKey.startsWith('YOUR_')) {
-		const s = document.createElement('script');
-		s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-		s.onload = () => emailjs.init({ publicKey: SITE.emailjs.publicKey });
-		document.head.appendChild(s);
-	}
 });
 
 function initNavToggle() {
@@ -401,18 +391,12 @@ function initContactModal() {
 		};
 		const fail = (err) => {
 			submitBtn.disabled = false; submitBtn.textContent = 'Send Message';
-			statusEl.textContent = 'Something went wrong. Please try again, or email us directly.';
+			statusEl.textContent = SITE.contact.errorText;
 			statusEl.classList.add('is-error');
 			console.error('Contact form error:', err);
 		};
-		submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+		submitBtn.disabled = true; submitBtn.textContent = SITE.contact.sendingLabel;
 		statusEl.textContent = ''; statusEl.classList.remove('is-error');
-		// EmailJS is used only if its IDs are filled in (Site Settings). Otherwise the message goes
-		// through FormSubmit straight to the Contact Information email address: nothing to set up.
-		if (typeof emailjs !== 'undefined') {
-			emailjs.sendForm(SITE.emailjs.serviceId, SITE.emailjs.templateId, form).then(done).catch(fail);
-			return;
-		}
 		sendByEmail({
 			_subject: `Website message: ${form.contact_reason.value} (${form.from_name.value})`,
 			_replyto: form.reply_to.value,
@@ -425,12 +409,13 @@ function initContactModal() {
 	});
 }
 
-/* Sends a form to the Email in Site Settings > Contact Information, through FormSubmit
+/* Sends a form through FormSubmit to the FormSubmit Alias in Site Settings > Contact Information if one
+   is filled in (hides the address from bots), otherwise to the Email there. Same free service:
    (formsubmit.co): free, no account, no keys. The very first time, FormSubmit emails that
    address an "Activate Form" link; once it is clicked, every message arrives in the inbox.
    `fields` = { 'Question': 'answer', ... } in the order they should appear in the email. */
 function sendByEmail(fields) {
-	const to = (SITE.contact.email || '').trim();
+	const to = (SITE.contact.formsubmitAlias || SITE.contact.email || '').trim();
 	if (!to) return Promise.reject(new Error('No contact email address in Site Settings'));
 	return fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
 		method: 'POST',

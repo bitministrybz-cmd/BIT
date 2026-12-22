@@ -159,7 +159,10 @@
         "reason": "Housing a loved one"
       }
     ],
-    "successMessage": "Thank you for reaching out. We have received your message and will be in touch soon."
+    "successMessage": "Thank you for reaching out. We have received your message and will be in touch soon.",
+    "sendingLabel": "Sending…",
+    "errorText": "Something went wrong. Please try again, or email us directly.",
+    "formsubmitAlias": ""
   },
   "donate": {
     "heading": "Make a Donation",
@@ -197,10 +200,5 @@
       }
     ],
     "social": []
-  },
-  "emailjs": {
-    "serviceId": "YOUR_EMAILJS_SERVICE_ID",
-    "templateId": "YOUR_EMAILJS_TEMPLATE_ID",
-    "publicKey": "YOUR_EMAILJS_PUBLIC_KEY"
   }
 }
