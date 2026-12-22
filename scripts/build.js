@@ -95,8 +95,8 @@ const PAGES = {
 	},
 	'resources/index.html': {
 		data: 'resources',
-		blocks: [...COMMON, 'book-list', 'link-list', 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
-		hide: [['books', '#books'], ['links', '#links'], ['trainers', '#trainers-section']]
+		blocks: [...COMMON, 'book-list', 'resource-downloads', 'cta-button'],
+		hide: [['books', '#books']]
 	},
 	'get-involved/index.html': {
 		data: 'involved',

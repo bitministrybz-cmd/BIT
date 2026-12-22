@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Resource Center | Believe in Them Halfway House Ministry",
-    "description": "Documentaries, books, brochures, referral information, supporters and the visiting trainers and counselors who serve the residents of Believe in Them in Belize."
+    "description": "Books, brochures and downloads about Believe in Them, the halfway house ministry in Louisville, Corozal District, Belize."
   },
   "hero": {
     "label": "Resource Center",
@@ -26,34 +26,6 @@
       }
     ]
   },
-  "links": {
-    "show": true,
-    "label": "Supporters and useful links",
-    "heading": "Friends of the ministry",
-    "intro": "Organizations that stand with Believe in Them, and other places to learn more.",
-    "items": [
-      {
-        "tag": "Supporter",
-        "icon": "handshake",
-        "title": "The Belize Project and Hope Gala",
-        "text": "The Belize Project walks alongside ministries across Belize, including halfway houses. Its Hope Gala website features Believe in Them and the support it has given.",
-        "url": "https://hopegala.bz",
-        "linkLabel": "Visit hopegala.bz",
-        "logo": "",
-        "logoAlt": ""
-      },
-      {
-        "tag": "Useful link",
-        "icon": "globe",
-        "title": "EMMC",
-        "text": "The Evangelical Mennonite Mission Conference lists our ministry on its donation page. Choose Belize: Halfway House Ministry to give online.",
-        "url": "https://www.emmc.ca/donate",
-        "linkLabel": "Visit EMMC",
-        "logo": "",
-        "logoAlt": ""
-      }
-    ]
-  },
   "downloads": {
     "label": "Downloads",
     "heading": "Guides and documents",
@@ -75,23 +47,6 @@
         "linkLabel": "Download the guide"
       }
     ]
-  },
-  "trainers": {
-    "show": true,
-    "label": "Visiting trainers and counselors",
-    "heading": "People who share their skills",
-    "intro": "Counselors, trainers and mentors visit the house to work with our residents. We are grateful for every one of them.",
-    "people": [
-      {
-        "name": "Mr. Wayne Moody",
-        "focus": "Minister of Transformation",
-        "text": "Mr. Moody is a life coach that provides training sessions with the residents.",
-        "photo": "",
-        "photoAlt": ""
-      }
-    ],
-    "buttonLabel": "Offer your skills",
-    "buttonLink": "/get-involved/#training"
   },
   "cta": {
     "heading": "Looking for something else?",
