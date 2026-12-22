@@ -589,9 +589,6 @@ collections:
             widget: "object"
             fields:
               - { label: "Show this section?", name: "show", widget: "boolean", default: true }
-              - { label: "Small Label", name: "label", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Intro", name: "intro", widget: "text", required: false }
               - { label: "View Gallery Button Words", name: "viewGalleryLabel", widget: "string", hint: "The button on each group that opens a large viewer to see every photo one by one. The number of photos is added." }
               - label: "Photo Groups"
                 name: "categories"
@@ -618,7 +615,6 @@ collections:
                     summary: "{{fields.title}}"
                     hint: "Optional. Tell this group's story in steps, e.g. barren ground, growing, harvest. Each step shows its own photos side by side, changing on their own, with its text fading in. When there are steps, the Photos list above is not used: put the photos in the steps."
                     fields:
-                      - { label: "Small Label", name: "label", widget: "string", required: false, hint: "Example: Step one" }
                       - { label: "Title", name: "title", widget: "string" }
                       - { label: "Text", name: "text", widget: "text", required: false }
                       - label: "Photos"

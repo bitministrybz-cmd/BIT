@@ -33,9 +33,6 @@
   },
   "photos": {
     "show": true,
-    "label": "Photos",
-    "heading": "Moments from the house",
-    "intro": "Each group shows three photos at a time that change on their own. Press View gallery to see every photo, one by one.",
     "viewGalleryLabel": "View gallery",
     "categories": [
       {
