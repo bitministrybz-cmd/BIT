@@ -207,6 +207,40 @@
             "details": ""
           },
           {
+            "label": "Country he is applying from",
+            "type": "select",
+            "required": true,
+            "options": [
+              {
+                "option": "Belize"
+              },
+              {
+                "option": "Guatemala"
+              },
+              {
+                "option": "Honduras"
+              },
+              {
+                "option": "Mexico"
+              },
+              {
+                "option": "El Salvador"
+              },
+              {
+                "option": "United States"
+              },
+              {
+                "option": "Canada"
+              },
+              {
+                "option": "Other"
+              }
+            ],
+            "hint": "Choose the country he lives in now.",
+            "width": "half",
+            "details": ""
+          },
+          {
             "label": "Social security number, if known",
             "type": "text",
             "required": false,
@@ -1031,8 +1065,8 @@
     ]
   },
   "success": {
-    "heading": "Application received",
-    "text": "Thank you. We have received the application and will be in touch, usually by phone. Remember that applying is not acceptance: every application is reviewed and a place depends on space.",
+    "heading": "Your application was submitted",
+    "text": "Your form has been successfully submitted and will be reviewed by the team at Believe in Them.",
     "buttonLabel": "Back to Admissions",
     "buttonLink": "/admissions/"
   },

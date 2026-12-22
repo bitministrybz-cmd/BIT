@@ -1156,6 +1156,7 @@ function initApplication() {
 			let msg = '';
 			if (f.hasAttribute('data-required') && !v) msg = f.dataset.type === 'agree' ? 'Please tick this box to continue.' : 'Please answer this question.';
 			else if (v && c && c.type === 'email' && !c.checkValidity()) msg = 'Please check this email address.';
+			else if (v && c && c.type === 'tel' && v.replace(/\D/g, '').length < 7) msg = 'Please enter a phone number with at least 7 digits.';
 			if (msg) { setError(f, msg); first = first || f; }
 		}));
 		return first;

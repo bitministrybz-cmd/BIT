@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<!-- Fonts: keep this URL identical in admin/preview-templates.js -->
 	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/main.css?v=c7a0c79d">
+	<link rel="stylesheet" href="../assets/css/main.css?v=a337fabb">
 	<!--cms-block:visibility-->
 	<!--/cms-block:visibility-->
 	<!--cms-block:site-data-->
@@ -150,30 +150,35 @@
 									<p class="field-hint" id="s3-q4-hint"><!--cms:form.sections[2].fields[3].hint-->For example Belizean.<!--/cms--></p>
 									<input type="text" id="s3-q4" name="Nationality" aria-describedby="s3-q4-hint">
 								</div>
+								<div class="form-field half" data-type="select" data-label="Country he is applying from" data-required>
+									<label for="s3-q5"><!--cms:form.sections[2].fields[4].label-->Country he is applying from<!--/cms--><span class="req" aria-hidden="true">*</span></label>
+									<p class="field-hint" id="s3-q5-hint"><!--cms:form.sections[2].fields[4].hint-->Choose the country he lives in now.<!--/cms--></p>
+									<select id="s3-q5" name="Country he is applying from" required aria-describedby="s3-q5-hint"><option value="">Choose…</option><option><!--cms:form.sections[2].fields[4].options[0].option-->Belize<!--/cms--></option><option>Guatemala</option><option>Honduras</option><option>Mexico</option><option>El Salvador</option><option>United States</option><option>Canada</option><option>Other</option></select>
+								</div>
 								<div class="form-field half" data-type="text" data-label="Social security number, if known">
-									<label for="s3-q5"><!--cms:form.sections[2].fields[4].label-->Social security number, if known<!--/cms--></label>
-									<input type="text" id="s3-q5" name="Social security number, if known">
+									<label for="s3-q6"><!--cms:form.sections[2].fields[5].label-->Social security number, if known<!--/cms--></label>
+									<input type="text" id="s3-q6" name="Social security number, if known">
 								</div>
 								<div class="form-field half" data-type="tel" data-label="Phone">
-									<label for="s3-q6"><!--cms:form.sections[2].fields[5].label-->Phone<!--/cms--></label>
-									<p class="field-hint" id="s3-q6-hint"><!--cms:form.sections[2].fields[5].hint-->If he has one. Example: 610-1234<!--/cms--></p>
-									<input type="tel" id="s3-q6" name="Phone" aria-describedby="s3-q6-hint">
+									<label for="s3-q7"><!--cms:form.sections[2].fields[6].label-->Phone<!--/cms--></label>
+									<p class="field-hint" id="s3-q7-hint"><!--cms:form.sections[2].fields[6].hint-->If he has one. Example: 610-1234<!--/cms--></p>
+									<input type="tel" id="s3-q7" name="Phone" aria-describedby="s3-q7-hint">
 								</div>
 								<div class="form-field half" data-type="email" data-label="Email">
-									<label for="s3-q7"><!--cms:form.sections[2].fields[6].label-->Email<!--/cms--></label>
-									<input type="email" id="s3-q7" name="Email">
+									<label for="s3-q8"><!--cms:form.sections[2].fields[7].label-->Email<!--/cms--></label>
+									<input type="email" id="s3-q8" name="Email">
 								</div>
 								<div class="form-field half" data-type="select" data-label="District">
-									<label for="s3-q8"><!--cms:form.sections[2].fields[7].label-->District<!--/cms--></label>
-									<select id="s3-q8" name="District"><option value="">Choose…</option><option><!--cms:form.sections[2].fields[7].options[0].option-->Belize<!--/cms--></option><option>Cayo</option><option>Corozal</option><option>Orange Walk</option><option>Stann Creek</option><option>Toledo</option><option>Outside Belize</option></select>
+									<label for="s3-q9"><!--cms:form.sections[2].fields[8].label-->District<!--/cms--></label>
+									<select id="s3-q9" name="District"><option value="">Choose…</option><option><!--cms:form.sections[2].fields[8].options[0].option-->Belize<!--/cms--></option><option>Cayo</option><option>Corozal</option><option>Orange Walk</option><option>Stann Creek</option><option>Toledo</option><option>Outside Belize</option></select>
 								</div>
 								<div class="form-field" data-type="textarea" data-label="Current address or facility" data-required>
-									<label for="s3-q9"><!--cms:form.sections[2].fields[8].label-->Current address or facility<!--/cms--><span class="req" aria-hidden="true">*</span></label>
-									<p class="field-hint" id="s3-q9-hint"><!--cms:form.sections[2].fields[8].hint-->Village or town and district, or the name of the prison, rehab centre or hospital where he is now.<!--/cms--></p>
-									<textarea id="s3-q9" name="Current address or facility" rows="3" required aria-describedby="s3-q9-hint"></textarea>
+									<label for="s3-q10"><!--cms:form.sections[2].fields[9].label-->Current address or facility<!--/cms--><span class="req" aria-hidden="true">*</span></label>
+									<p class="field-hint" id="s3-q10-hint"><!--cms:form.sections[2].fields[9].hint-->Village or town and district, or the name of the prison, rehab centre or hospital where he is now.<!--/cms--></p>
+									<textarea id="s3-q10" name="Current address or facility" rows="3" required aria-describedby="s3-q10-hint"></textarea>
 								</div>
 								<fieldset class="form-field choice-field" data-type="checkboxes" data-label="Languages he speaks">
-									<legend><!--cms:form.sections[2].fields[9].label-->Languages he speaks<!--/cms--></legend>
+									<legend><!--cms:form.sections[2].fields[10].label-->Languages he speaks<!--/cms--></legend>
 									<div class="choices">
 										<label class="choice"><input type="checkbox" name="Languages he speaks" value="English"> <span>English</span></label>
 										<label class="choice"><input type="checkbox" name="Languages he speaks" value="Spanish"> <span>Spanish</span></label>
@@ -185,7 +190,7 @@
 									</div>
 								</fieldset>
 								<fieldset class="form-field choice-field" data-type="checkboxes" data-label="ID documents he has">
-									<legend><!--cms:form.sections[2].fields[10].label-->ID documents he has<!--/cms--></legend>
+									<legend><!--cms:form.sections[2].fields[11].label-->ID documents he has<!--/cms--></legend>
 									<div class="choices">
 										<label class="choice"><input type="checkbox" name="ID documents he has" value="Social security card"> <span>Social security card</span></label>
 										<label class="choice"><input type="checkbox" name="ID documents he has" value="Birth certificate"> <span>Birth certificate</span></label>
@@ -566,8 +571,8 @@
 					</form>
 					<div class="apply-success" hidden>
 						<img class="icon" src="../assets/images/icons/heart.svg" alt="" width="44" height="44">
-						<h2 tabindex="-1"><!--cms:success.heading-->Application received<!--/cms--></h2>
-						<p><!--cms:success.text-->Thank you. We have received the application and will be in touch, usually by phone. Remember that applying is not acceptance: every application is reviewed and a place depends on space.<!--/cms--></p>
+						<h2 tabindex="-1"><!--cms:success.heading-->Your application was submitted<!--/cms--></h2>
+						<p><!--cms:success.text-->Your form has been successfully submitted and will be reviewed by the team at Believe in Them.<!--/cms--></p>
 						<!--cms-block:apply-success-button-->
 						<a class="btn btn-primary" href="../admissions/"><!--cms:success.buttonLabel-->Back to Admissions<!--/cms--></a>
 						<!--/cms-block:apply-success-button-->
@@ -579,6 +584,6 @@
 
 	<div id="site-footer"></div>
 	<div id="site-modal"></div>
-	<script src="../assets/js/main.js?v=a92776cf"></script>
+	<script src="../assets/js/main.js?v=aa395595"></script>
 </body>
 </html>
