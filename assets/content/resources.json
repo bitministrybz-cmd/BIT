@@ -8,31 +8,6 @@
     "heading": "Resources and support",
     "text": "Documentaries, books, guides and links for families, churches, partners and anyone helping someone make a fresh start."
   },
-  "videos": {
-    "show": true,
-    "label": "Documentaries",
-    "heading": "Watch our story",
-    "intro": "Films and news features about Believe in Them and the lives being rebuilt here. Press play to watch without leaving the page.",
-    "watchLabel": "Watch on YouTube",
-    "items": [
-      {
-        "title": "Believe in Them on Belize Watch",
-        "source": "Belize Watch",
-        "date": "August 18, 2026",
-        "text": "They did a documentary on what the Believe in Them Ministry is about.",
-        "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo",
-        "poster": ""
-      },
-      {
-        "title": "Resident testimonial",
-        "source": "",
-        "date": "",
-        "text": "",
-        "youtube": "https://youtu.be/bwTLBmRRZ7g",
-        "poster": ""
-      }
-    ]
-  },
   "books": {
     "show": true,
     "label": "Books",

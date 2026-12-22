@@ -5,8 +5,31 @@
   },
   "hero": {
     "label": "Gallery",
-    "heading": "See the life being rebuilt",
-    "text": "Photos from the house in Louisville, Corozal District, and the work our residents do every day."
+    "heading": "See the life being rebuilt"
+  },
+  "videos": {
+    "show": true,
+    "label": "Documentaries",
+    "heading": "Watch our story",
+    "watchLabel": "Watch on YouTube",
+    "items": [
+      {
+        "title": "Believe in Them on Belize Watch",
+        "source": "Belize Watch",
+        "date": "August 18, 2026",
+        "text": "They did a documentary on what the Believe in Them Ministry is about.",
+        "youtube": "https://www.youtube.com/watch?v=8WYle4zNcOo",
+        "poster": ""
+      },
+      {
+        "title": "Resident testimonial",
+        "source": "",
+        "date": "",
+        "text": "",
+        "youtube": "https://youtu.be/bwTLBmRRZ7g",
+        "poster": ""
+      }
+    ]
   },
   "photos": {
     "show": true,

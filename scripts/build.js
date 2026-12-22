@@ -100,8 +100,8 @@ const PAGES = {
 	},
 	'resources/index.html': {
 		data: 'resources',
-		blocks: [...COMMON, 'video-list', 'book-list', 'link-list', 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
-		hide: [['videos', '#videos'], ['books', '#books'], ['links', '#links'], ['trainers', '#trainers-section']]
+		blocks: [...COMMON, 'book-list', 'link-list', 'resource-downloads', 'trainer-list', 'trainers-button', 'cta-button'],
+		hide: [['books', '#books'], ['links', '#links'], ['trainers', '#trainers-section']]
 	},
 	'get-involved/index.html': {
 		data: 'involved',
@@ -111,8 +111,8 @@ const PAGES = {
 	},
 	'gallery/index.html': {
 		data: 'gallery',
-		blocks: [...COMMON, 'photo-categories', 'cta-button'],
-		hide: [['photos', '#photos']]
+		blocks: [...COMMON, 'video-list', 'photo-categories', 'cta-button'],
+		hide: [['videos', '#videos'], ['photos', '#photos']]
 	},
 	'partners/index.html': {
 		data: 'partners',
