@@ -269,7 +269,7 @@
   "groups": [
     {
       "anchor": "ministry-partners",
-      "label": "Ministry partners",
+      "label": "",
       "heading": "Walking alongside us",
       "intro": "",
       "partners": [
@@ -281,15 +281,7 @@
           "logoAlt": "",
           "url": "https://hopegala.bz",
           "linkLabel": "Visit hopegala.bz"
-        }
-      ]
-    },
-    {
-      "anchor": "churches",
-      "label": "Churches",
-      "heading": "Churches that stand with us",
-      "intro": "",
-      "partners": [
+        },
         {
           "name": "EMMC Church",
           "note": "Evangelical Mennonite Mission Conference",
