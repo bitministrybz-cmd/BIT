@@ -33,6 +33,7 @@
   },
   "photos": {
     "show": true,
+    "label": "Photos",
     "viewGalleryLabel": "View gallery",
     "categories": [
       {

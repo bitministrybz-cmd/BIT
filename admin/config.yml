@@ -521,6 +521,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Show this section?", name: "show", widget: "boolean", default: true }
+              - { label: "Small Label", name: "label", widget: "string" }
               - { label: "View Gallery Button Words", name: "viewGalleryLabel", widget: "string", hint: "The button on each group that opens a large viewer to see every photo one by one. The number of photos is added." }
               - label: "Photo Groups"
                 name: "categories"
