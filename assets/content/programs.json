@@ -131,29 +131,6 @@
     "buttonLabel": "",
     "buttonLink": ""
   },
-  "promise": {
-    "show": true,
-    "label": "Made by hands that are rebuilding",
-    "heading": "Every purchase helps rebuild a life",
-    "intro": "Our residents come to us straight from prison, from rehab or from a broken home, usually with almost nothing. What they make here gives them purpose, skills and a way to provide for themselves again.",
-    "cards": [
-      {
-        "icon": "house",
-        "title": "Free for every resident",
-        "text": "Residents live at the house free of charge. They pay no rent, and their housing, food and everything they need are provided."
-      },
-      {
-        "icon": "handshake",
-        "title": "Residents earn from their work",
-        "text": "When the things they make are sold, residents earn wages from their work: money in their own pockets as they prepare for life after the house."
-      },
-      {
-        "icon": "heart",
-        "title": "Sales keep the home running",
-        "text": "The same income goes back into the ministry to feed and house the residents and keep the facility running. The home is sustained by the work of its residents and by supporters who believe in them."
-      }
-    ]
-  },
   "areas": [
     {
       "anchor": "agriculture",
