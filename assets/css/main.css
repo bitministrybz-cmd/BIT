@@ -1491,3 +1491,8 @@ html.bit-editing .partner-url-edit { display: block; margin: 10px 0 0; padding: 
 html.bit-editing .partner-url-edit::before { content: "Website: "; font-weight: 700; color: var(--muted); }
 html.bit-editing .partner-url-edit:empty::before { content: "Website: paste it here (www.example.org)"; font-weight: 400; color: var(--muted); }
 .partner-site { word-break: break-all; }
+
+/* Resource Center: no big empty bands between sections */
+.resources-page > .section, .resources-page > .cta-band { padding-top: 48px; padding-bottom: 48px; }
+.resources-page > .page-hero { padding-top: 56px; padding-bottom: 40px; }
+.resources-page .section-head { margin-bottom: 24px; }
