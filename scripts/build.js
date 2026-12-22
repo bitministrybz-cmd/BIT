@@ -72,6 +72,11 @@ const PAGES = {
 			'help-list', 'give-cards', 'home-cta-button'],
 		hide: [['question', '#question-section'], ['quote', '#quote-section'], ['give', '#give-section']]
 	},
+	'donate/index.html': {
+		data: 'donate',
+		blocks: [...COMMON, 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'more-methods', 'impact-list', 'give-vision-image'],
+		hide: [['care', '#care-section'], ['impact', '#impact-section'], ['vision', '#vision-section']]
+	},
 	'contact/index.html': {
 		data: 'contact',
 		blocks: [...COMMON, 'contact-cards', 'hours-rows', 'map-embed', 'contact-help-button'],
@@ -96,8 +101,8 @@ const PAGES = {
 	'get-involved/index.html': {
 		data: 'involved',
 		blocks: [...COMMON, 'ways-cards', 'work-paragraphs', 'work-list', 'work-button', 'action-groups', 'inkind-paragraphs', 'inkind-list', 'inkind-image', 'inkind-button',
-			'opportunity-list', 'care-levels', 'bank-details', 'online-steps', 'online-designation', 'pledge-contacts', 'more-methods', 'impact-list', 'give-vision-image', 'partner-groups', 'event-list', 'cta-button'],
-		hide: [['work', '#work'], ['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities'], ['care', '#care-section'], ['impact', '#impact-section'], ['vision', '#vision-section']]
+			'opportunity-list', 'partner-groups', 'event-list', 'cta-button'],
+		hide: [['work', '#work'], ['action', '#in-action'], ['inkind', '#in-kind'], ['opportunities', '#opportunities']]
 	},
 	'gallery/index.html': {
 		data: 'gallery',

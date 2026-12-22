@@ -8,7 +8,7 @@
     "heading": "Restoring broken lives to build a better society",
     "text": "Believe in Them is a halfway house for people leaving prison or completing rehab. A place that offers not just shelter, but stability. Not just a bed, but a chance.",
     "primaryLabel": "Ways to Give",
-    "primaryLink": "/get-involved/#donate",
+    "primaryLink": "/donate/",
     "secondaryLabel": "Read Our Story",
     "secondaryLink": "/about/#our-story",
     "image": "/assets/images/photos/first-house.jpg",
@@ -446,21 +446,21 @@
         "title": "Bank transfer in Belize",
         "text": "Give directly to our Atlantic Bank account.",
         "linkLabel": "See account details",
-        "link": "/get-involved/#bank"
+        "link": "/donate/#bank"
       },
       {
         "icon": "globe",
         "title": "Give online through EMMC",
         "text": "Donate by card on the EMMC donation page and choose Belize: Halfway House Ministry.",
         "linkLabel": "How to give online",
-        "link": "/get-involved/#online"
+        "link": "/donate/#online"
       },
       {
         "icon": "handshake",
         "title": "Make a pledge",
         "text": "Pledge monthly, one-time or in-kind support. Let us know how you'd like to stand with us.",
         "linkLabel": "Make a pledge",
-        "link": "/get-involved/#pledge"
+        "link": "/donate/#pledge"
       }
     ]
   },

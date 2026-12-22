@@ -1,0 +1,104 @@
+{
+  "seo": {
+    "title": "Ways to Give | Believe in Them Halfway House Ministry",
+    "description": "Support Believe in Them by bank transfer at Atlantic Bank, online through EMMC, or with a monthly, one-time or in-kind pledge."
+  },
+  "hero": {
+    "label": "Make a Difference",
+    "heading": "Make a pledge",
+    "text": "Your belief in second chances can help us expand beyond these four walls. Your pledge isn't just a gift. It's a gateway to restoration."
+  },
+  "intro": {
+    "heading": "Ways to give",
+    "text": "Our residents live at the house free of charge. The home is sustained by their own work, through the products they make and sell, and by supporters like you. Choose the way to give that works best for you. If you have any questions, or would like to tell us about your gift, please get in touch."
+  },
+  "care": {
+    "show": true,
+    "label": "Sponsor a resident",
+    "heading": "What it takes to care for one man",
+    "text": "It costs about BZD $500 a month (about USD $250) to care for one resident, and that cost is carried by supporters, never by the resident. It covers his bed, meals, clothing, transport to the clinic and to see his family, training and everything else he needs to start again.",
+    "levels": [
+      {
+        "amount": "BZD $500",
+        "period": "a month",
+        "usd": "about USD $250",
+        "text": "Sponsors one resident's full care."
+      },
+      {
+        "amount": "BZD $125",
+        "period": "a week",
+        "usd": "about USD $62.50",
+        "text": "About a week of one resident's care."
+      },
+      {
+        "amount": "BZD $25",
+        "period": "a day",
+        "usd": "about USD $12.50",
+        "text": "Helps cover a day of care."
+      }
+    ],
+    "note": "Any amount helps. To sponsor a resident every month, choose one of the options below and let us know so we can thank you."
+  },
+  "bank": {
+    "label": "Option 1",
+    "heading": "Bank transfer in Belize",
+    "text": "Send a deposit or transfer directly to our account at Atlantic Bank.",
+    "note": "After you give, please let us know by phone or email so we can thank you and confirm your gift."
+  },
+  "online": {
+    "label": "Option 2",
+    "heading": "Give online through EMMC",
+    "text": "The Evangelical Mennonite Mission Conference (EMMC) lists our ministry on its donation page, so you can give online by card.",
+    "steps": [
+      {
+        "step": "Open the EMMC donation page using the button below."
+      },
+      {
+        "step": "Enter the amount you would like to give and your details."
+      },
+      {
+        "step": "Under “Please select designation”, choose Belize: Halfway House Ministry."
+      },
+      {
+        "step": "Complete the form. EMMC will send your gift to the designated ministry."
+      }
+    ],
+    "note": "The EMMC page also lists other ways to give to EMMC, such as by mail. If you use one of those, please contact us first so we can make sure your gift reaches the Halfway House Ministry."
+  },
+  "pledge": {
+    "label": "Option 3",
+    "heading": "Make a pledge",
+    "text": "To pledge your support, whether monthly, one-time or in-kind, please contact Mario Castellanos. Let us know how you'd like to stand with us.",
+    "buttonLabel": "Send us a message"
+  },
+  "impact": {
+    "show": true,
+    "heading": "What your gift helps do",
+    "items": [
+      {
+        "icon": "house",
+        "text": "Expand our space so we never have to turn anyone away."
+      },
+      {
+        "icon": "bed",
+        "text": "Provide beds, clothing and food for residents, who live here free of charge and often arrive with nothing."
+      },
+      {
+        "icon": "tools",
+        "text": "Offer skills training and mentorship to prepare residents for jobs and independence."
+      },
+      {
+        "icon": "sprout",
+        "text": "Create a safe, stable environment where healing can truly begin."
+      }
+    ]
+  },
+  "vision": {
+    "show": true,
+    "heading": "Building toward a larger facility",
+    "text": "We're working toward a larger, fully equipped facility: a place where more men can find the support they need to heal, grow and reintegrate into society with dignity. Will you be part of that vision?",
+    "image": "/assets/images/photos/first-house.jpg",
+    "imageAlt": "The current Believe in Them house in Louisville, Corozal District"
+  },
+  "moreMethods": []
+}
