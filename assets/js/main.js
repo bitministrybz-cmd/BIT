@@ -1209,8 +1209,16 @@ function initApplication() {
 			if (c) setTimeout(() => c.focus({ preventScroll: true }), 400);
 			return;
 		}
+		let sentDoc = null;
 		const showDone = () => {
 			form.hidden = true; success.hidden = false;
+			if (sentDoc && !success.querySelector('[data-copy-pdf]')) {
+				const copy = document.createElement('button');
+				copy.type = 'button'; copy.className = 'btn btn-outline'; copy.setAttribute('data-copy-pdf', ''); copy.textContent = settings.copyLabel || 'Download a copy of your application (PDF)';
+				copy.addEventListener('click', () => makeFilledPdf(sentDoc, copy));
+				const first = success.querySelector('a.btn'); success.insertBefore(copy, first || null);
+				copy.style.marginRight = '10px';
+			}
 			success.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			success.querySelector('h2').focus({ preventScroll: true });
 		};
@@ -1249,6 +1257,7 @@ function initApplication() {
 				})
 			}))
 		};
+		sentDoc = doc;
 		sendByEmail(payload, 'apply', doc)
 			.then(showDone)
 			.catch((err) => {
@@ -1287,6 +1296,56 @@ function imageData(src) {
 		const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b);
 	})).catch(() => null);
 }
+/* A completed copy of the application as a PDF, made in the browser from the answers just sent
+   (nothing is uploaded). doc = { title, sections: [{ title, rows: [[question, answer], ...] }] }. */
+function makeFilledPdf(doc, btn) {
+	const label = btn.textContent;
+	btn.disabled = true; btn.textContent = 'Preparing the PDF…';
+	Promise.all([loadJsPdf(), imageData(SITE_ROOT + 'assets/images/logos/logo-letterhead.jpg')]).then(([lib, logo]) => {
+		const pdf = new lib.jsPDF({ unit: 'pt', format: 'letter' });
+		const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
+		const M = 46, CW = W - 2 * M, BOTTOM = H - 50;
+		const SLATE = [51, 63, 70], TERRA = [168, 90, 52], MUTED = [100, 109, 113], LINE = [216, 205, 184], CREAM = [251, 248, 242];
+		const clean = (t) => String(t || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/\s+/g, ' ').trim();
+		const c = SITE.contact;
+		let y = M;
+		const head = () => {
+			if (logo) pdf.addImage(logo, 'JPEG', M, M - 6, 46, 44);
+			pdf.setTextColor(...SLATE); pdf.setFont('times', 'normal'); pdf.setFontSize(20); pdf.text(clean(SITE.siteName), M + 58, M + 18);
+			pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.5); pdf.setTextColor(...MUTED); pdf.text(clean(SITE.logoSubline), M + 58, M + 32);
+			[c.phone, c.email].filter(Boolean).forEach((t, i) => pdf.text(clean(t), W - M, M + 10 + i * 12, { align: 'right' }));
+			pdf.setDrawColor(...TERRA); pdf.setLineWidth(1.2); pdf.line(M, M + 46, W - M, M + 46);
+			y = M + 72;
+		};
+		const need = (h) => { if (y + h > BOTTOM) { pdf.addPage(); y = M; } };
+		head();
+		pdf.setTextColor(...SLATE); pdf.setFont('times', 'normal'); pdf.setFontSize(18); pdf.text(clean(doc.title), M, y); y += 14;
+		pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9); pdf.setTextColor(...MUTED);
+		pdf.text('Copy of the application sent on ' + new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }), M, y + 4); y += 12;
+		doc.sections.forEach((sec) => {
+			need(70); y += 16;
+			pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9.5); pdf.setTextColor(...TERRA); pdf.text(clean(sec.title).toUpperCase(), M, y);
+			pdf.setDrawColor(...TERRA); pdf.setLineWidth(1); pdf.line(M, y + 4, W - M, y + 4); y += 10;
+			sec.rows.forEach((r, i) => {
+				const q = pdf.splitTextToSize(clean(r[0]), CW * 0.36 - 16);
+				const a = pdf.splitTextToSize(clean(r[1]) || '-', CW * 0.64 - 16);
+				const h = Math.max(q.length, a.length) * 12 + 12;
+				need(h);
+				if (i % 2) { pdf.setFillColor(...CREAM); pdf.rect(M, y, CW, h, 'F'); }
+				pdf.setDrawColor(...LINE); pdf.setLineWidth(.5); pdf.rect(M, y, CW, h); pdf.line(M + CW * 0.36, y, M + CW * 0.36, y + h);
+				pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.5); pdf.setTextColor(...MUTED); pdf.text(q, M + 8, y + 14);
+				pdf.setFontSize(9.5); pdf.setTextColor(...(clean(r[1]) ? SLATE : MUTED)); pdf.text(a, M + CW * 0.36 + 8, y + 14);
+				y += h;
+			});
+		});
+		const pages = pdf.getNumberOfPages();
+		for (let i = 1; i <= pages; i++) { pdf.setPage(i); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8); pdf.setTextColor(...MUTED); pdf.text(`${clean(SITE.siteName)}  |  Page ${i} of ${pages}`, W / 2, H - 28, { align: 'center' }); }
+		const who = clean(doc.title.split(':')[1] || '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+		pdf.save('Housing-application' + (who ? '-' + who : '') + '.pdf');
+	}).catch((err) => { console.error('PDF error:', err); alert('The PDF could not be made. Please use your browser Print option instead.'); })
+		.then(() => { btn.disabled = false; btn.textContent = label; });
+}
+
 function makeApplicationPdf(form, opts, btn) {
 	const status = document.querySelector('.pdf-status');
 	const label = btn.innerHTML;
