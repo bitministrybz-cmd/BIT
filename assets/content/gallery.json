@@ -157,27 +157,6 @@
         "stages": []
       },
       {
-        "anchor": "welding",
-        "icon": "flame",
-        "title": "Welding",
-        "text": "Grills and metalwork made to order.",
-        "photos": [
-          {
-            "image": "/assets/images/gallery/welding/steel-wood-chair.jpg",
-            "alt": "A black steel chair with a wooden seat and backrest"
-          },
-          {
-            "image": "/assets/images/gallery/welding/bunk-bed-frame.jpg",
-            "alt": "Residents assembling a galvanized steel bunk bed frame with wooden slats"
-          },
-          {
-            "image": "/assets/images/gallery/welding/welded-chair-frames.jpg",
-            "alt": "Two welded steel chair frames waiting for their seats"
-          }
-        ],
-        "stages": []
-      },
-      {
         "anchor": "events",
         "icon": "calendar",
         "title": "Events",
@@ -193,48 +172,6 @@
           },
           {
             "image": "/assets/images/uploads/gallery-my0byrntnzw.jpg",
-            "alt": ""
-          }
-        ],
-        "stages": []
-      },
-      {
-        "anchor": "community-building",
-        "icon": "people",
-        "title": "Community Building",
-        "text": "Fellowship, working together and building community.",
-        "photos": [
-          {
-            "image": "",
-            "alt": ""
-          },
-          {
-            "image": "",
-            "alt": ""
-          },
-          {
-            "image": "",
-            "alt": ""
-          }
-        ],
-        "stages": []
-      },
-      {
-        "anchor": "journey-to-freedom",
-        "icon": "heart",
-        "title": "Journey to Freedom",
-        "text": "Moments from our residents' journey to a new life.",
-        "photos": [
-          {
-            "image": "",
-            "alt": ""
-          },
-          {
-            "image": "",
-            "alt": ""
-          },
-          {
-            "image": "",
             "alt": ""
           }
         ],
