@@ -139,15 +139,6 @@
         ]
       },
       {
-        "anchor": "employ-photos",
-        "icon": "handshake",
-        "title": "Sponsoring and employing residents",
-        "text": "Employers and sponsors giving residents a job, an apprenticeship or a helping hand.",
-        "buttonLabel": "Join them",
-        "reason": "Employ or sponsor a resident",
-        "gallery": []
-      },
-      {
         "anchor": "volunteer-photos",
         "icon": "calendar",
         "title": "Volunteering and visiting",
