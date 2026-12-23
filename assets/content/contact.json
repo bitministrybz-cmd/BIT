@@ -18,14 +18,14 @@
   "hours": {
     "show": true,
     "heading": "Office hours",
-    "text": "[Placeholder: one sentence about the best times to call or visit.]",
+    "text": "Weekday mornings and early afternoons are usually best for reaching our team, and house visits require a scheduled call ahead.",
     "rows": [
       {
-        "days": "[Placeholder: days, e.g. Monday to Friday]",
-        "time": "[Placeholder: hours]"
+        "days": "Monday to Friday]",
+        "time": "8:00am - 4:00pm"
       }
     ],
-    "note": "[Placeholder: e.g. Visits to the house are by appointment. Please call ahead.]"
+    "note": "Visits to the house are by appointment. Please call ahead.]"
   },
   "map": {
     "show": true,
