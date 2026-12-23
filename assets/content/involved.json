@@ -122,17 +122,17 @@
         "reason": "Training, counseling or mentorship",
         "gallery": [
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-my0bfrikwpe.jpg",
             "alt": "",
             "caption": "A training session (photo coming soon)"
           },
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-my0bfrikzba.jpg",
             "alt": "",
             "caption": "Counseling (photo coming soon)"
           },
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-my0bfrikoye.jpg",
             "alt": "",
             "caption": "Mentorship (photo coming soon)"
           }
@@ -145,23 +145,7 @@
         "text": "Employers and sponsors giving residents a job, an apprenticeship or a helping hand.",
         "buttonLabel": "Join them",
         "reason": "Employ or sponsor a resident",
-        "gallery": [
-          {
-            "image": "/assets/images/uploads/get-involved-mxxz4cbck38.jpg",
-            "alt": "",
-            "caption": "Residents at work (photo coming soon)"
-          },
-          {
-            "image": "/assets/images/uploads/get-involved-mxxz4cbc5fm.jpg",
-            "alt": "",
-            "caption": "An apprenticeship (photo coming soon)"
-          },
-          {
-            "image": "/assets/images/uploads/get-involved-mxxz4cbc8c4.jpg",
-            "alt": "",
-            "caption": "A sponsor visit (photo coming soon)"
-          }
-        ]
+        "gallery": []
       },
       {
         "anchor": "volunteer-photos",
@@ -172,17 +156,17 @@
         "reason": "Volunteering or in-kind help",
         "gallery": [
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-my0bfrikzsn.jpg",
             "alt": "",
             "caption": "Volunteers at the house (photo coming soon)"
           },
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-my0bfriky3k.jpg",
             "alt": "",
             "caption": "A visit (photo coming soon)"
           },
           {
-            "image": "",
+            "image": "/assets/images/uploads/get-involved-my0bfrikm4g.jpg",
             "alt": "",
             "caption": "Working together (photo coming soon)"
           }
