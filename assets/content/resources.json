@@ -30,20 +30,20 @@
     "label": "Downloads",
     "heading": "Guides and documents",
     "intro": "Download, print or share these with anyone who would like to know more about Believe in Them.",
-    "comingSoon": "Coming soon",
+    "comingSoon": "Download here",
     "items": [
       {
         "icon": "house",
         "title": "Ministry brochure",
         "text": "An overview of Believe in Them: who we are, what we provide and how you can help.",
-        "file": "",
+        "file": "/assets/images/uploads/resources-my0h613j.pdf",
         "linkLabel": "Download the brochure"
       },
       {
         "icon": "handshake",
-        "title": "Referral guide",
-        "text": "[Placeholder: how families, churches, rehab centres or the prison can refer someone to the house, and what happens next.]",
-        "file": "",
+        "title": "Application Form",
+        "text": "Complete this application form to apply for residency at the Believe in Them halfway house.",
+        "file": "/assets/images/uploads/resources-my0h3csu.pdf",
         "linkLabel": "Download the guide"
       }
     ]
